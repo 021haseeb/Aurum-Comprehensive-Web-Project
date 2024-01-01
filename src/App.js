@@ -53,7 +53,7 @@ export default function App() {
 
           
           {/* <Route path="/ProductDetailPage" element={<ProductDetailPage />}/> */}
-
+  
 
           {/* <Route path="/SingleProductPage" element={<SingleProductPage />}/>
           <Route path="/DetailTestimonial" element={<DetailTestimonial />}/>
