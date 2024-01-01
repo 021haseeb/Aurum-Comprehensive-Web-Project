@@ -4,10 +4,10 @@ import { message, Upload } from "antd";
 
 import InputField from "./inputFieldWithlabel";
 function SellItem() {
-  const [formData, setFormData] = React.useState({
-    email: "",
-    password: "",
-  });
+  // const [formData, setFormData] = React.useState({
+  //   email: "",
+  //   password: "",
+  // });
   const { Dragger } = Upload;
   const props = {
     name: "file",

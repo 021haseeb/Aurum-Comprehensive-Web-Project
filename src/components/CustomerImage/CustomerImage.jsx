@@ -44,7 +44,7 @@ const CustomerImage = () => {
   const [previewImage, setPreviewImage] = useState("");
   const [previewTitle, setPreviewTitle] = useState("");
 
-  // console.log(isLoading);
+  console.log(inventory);
 
   useEffect(() => {
     dispatch(fetchAllCustomerImages());

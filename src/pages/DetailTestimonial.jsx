@@ -47,18 +47,18 @@ function DetailTestimonial() {
                 <Star textcolor="text-white" />
               </div>
                 <div className="flex justify-between lg:w-[20%]  gap-10  mb-5 lg:mb-10">
-                    <a href="" className="flex items-center">
+                    <a href="/DetailTestimonial" className="flex items-center">
                         <FaFacebook className="h-8 w-8 lg:h-10 lg:w-10 hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
-                    <a href="" className="flex items-center">
+                    <a href="/DetailTestimonial" className="flex items-center">
                         <FaInstagram className="h-8 w-8 lg:h-10 lg:w-10  hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
 
-                    <a href="" className="flex items-center">
+                    <a href="/DetailTestimonial" className="flex items-center">
                         <FaTwitter className="h-8 w-8 lg:h-10 lg:w-10  hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
 
-                    <a href="" className="flex items-center">
+                    <a href="/DetailTestimonial" className="flex items-center">
                         <FaLinkedin className="h-8 w-8 lg:h-10 lg:w-10 hover:text-[#FEBA00] hover:scale-110  text-[#545454]" />{" "}
                     </a>
                 </div>

@@ -6,7 +6,6 @@ import Slider2Image from '../assets/cardimgtrade.svg';
 import Star from '../components/star/Star'
 // import CounterButton from '../components/counterButton/CounterButton'
 import TabsComponent from '../components/detailcartspec/TabsComponent'
-import LoginAndSign from '../components/button/LoginAndSign'
 import NumberInput from '../components/countbutton/NumberInput'
 import CardPlayerPrice from '../components/cardPlayer/CardPlayerPrice'
 import GetInTouch from '../components/getInTouch/GetInTouch';

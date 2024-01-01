@@ -3,9 +3,6 @@ import DesignSidebar from "./DesignShirtComponent/DesignSidebar";
 import FrontBackSide from "./DesignShirtComponent/FrontBackSide";
 import MainShirtDesign from "./DesignShirtComponent/MainShirtDesign";
 import ShirtProductDetail from "./DesignShirtComponent/ShirtProductDetail";
-import AddText from "./DesignShirtComponent/AddText";
-import UploadArt from "./DesignShirtComponent/UploadArt";
-import NameAndNumber from "./DesignShirtComponent/NameAndNumber";
 import HTD from "./DesignShirtComponent/HTD";
 
 function DesignShirt() {

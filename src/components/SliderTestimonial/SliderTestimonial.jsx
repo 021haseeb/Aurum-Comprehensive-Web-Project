@@ -9,8 +9,7 @@ import Dp from '../../assets/Dp.png';
 import 'swiper/swiper-bundle.css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
-// import { Link } from "react-router-dom";
-import Button from '../button/button';
+
 import { Link } from 'react-router-dom';
 
 function SliderTestimonial() {

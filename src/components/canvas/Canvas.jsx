@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { fabric } from "fabric"; // Import fabric from "fabric"
+import React from "react";
+// Import fabric from "fabric"
 import "./canvas.css";
 
 function Canvas() {
-  const [canvas, setCanvas] = useState(null);
-  const [selectedObject, setSelectedObject] = useState(null);
+  
+ 
 
   //   useEffect(() => {
   //     // Initialize fabric.js canvas

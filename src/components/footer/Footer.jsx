@@ -5,8 +5,7 @@ import f1 from "../../assets/logo1.png";
 import { TbPhoneCall } from "react-icons/tb";
 import { HiOutlineMailOpen } from "react-icons/hi";
 import { GrLocationPin } from "react-icons/gr";
-import { MdOutlineCalendarMonth } from "react-icons/md";
-import { FaUserTie } from "react-icons/fa";
+
 import { SiTrustpilot } from "react-icons/si";
 import {
   FaLinkedin,

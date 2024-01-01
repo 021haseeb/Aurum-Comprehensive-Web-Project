@@ -1,7 +1,6 @@
 import React from 'react'
 import Slider2Image from '../assets/cardimgtrade.svg';
 import CardPlayerPrice from './cardPlayer/CardPlayerPrice';
-import Labelbanner from './bannerlabel/Label';
 import BannerContainer from './bannerContainer/BannerContainer';
 import Filter from './filter/Filter';
 import Filtercoming from './FilterContainer/Filtercoming';

@@ -12,8 +12,9 @@ export default function CardPlayerPrice({ Heading, Sales, PlayerImg, price, labe
           <Link to='/SingleProductPage'>
            <div className={`mx-auto  hover:cursor-pointer hover:border hover:border-[#FEBA12] relative w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md p-2`} style={cardStyle}>
             <div className="relative">
-                <img src={PlayerImg} alt="card-image" className="h-[228px] w-[307px] object-cover rounded-lg border-4 shadow-2xl" />
+                <img src={PlayerImg} alt="card-test" className="h-[228px] w-[307px] object-cover rounded-lg border-4 shadow-2xl" />
                 {children}
+                
             </div>
 
             <div className="p-6">

@@ -24,7 +24,7 @@ function CustomeCategory() {
   const [createModalVisible, setCreateModalVisible] = useState(false);
   const [keyValue, setkeyValue] = useState("");
   const [dropdownCategory, setDropdownCategory] = useState([]);
-
+console.log(selectedCategory)
   useEffect(() => {
     dispatch(fetchAllCategories());
   }, [dispatch]);
@@ -33,7 +33,7 @@ function CustomeCategory() {
     if (keyValue === "") {
       setDropdownCategory(categories);
     }
-  }, [isLoading]);
+  }, [isLoading,keyValue,categories]);
 
   useEffect(() => {
     form.setFieldsValue(currentCategory);

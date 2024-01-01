@@ -12,9 +12,6 @@ import {
   updateOrderStatus,
   deleteOrder,
 } from "../features/order/orderSlice";
-
-import { HOST } from "../appConsts";
-
 const OrderList = () => {
   const [form] = Form.useForm();
   const dispatch = useDispatch();

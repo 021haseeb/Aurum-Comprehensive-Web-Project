@@ -5,7 +5,6 @@ import { LeftDLA } from './Blog';
 import DLA from '../components/DLA';
 import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
-import Button from '../components/button/button';
 import { MdOutlineCalendarMonth } from 'react-icons/md';
 import { FaUserTie } from 'react-icons/fa';
 import ButtonShare from '../components/button/ButtonShare';

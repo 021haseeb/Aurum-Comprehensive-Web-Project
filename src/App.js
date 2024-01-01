@@ -9,12 +9,10 @@ import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
-import Reviews from "./components/Review/Reviews";
 import Accordion from "./components/Accordion";
 // import Checkout from "./components/checkOut/Checkout";
 import StripePro from "./components/stripePro/stripePro";
 import AboutUs from "./components/AboutUs";
-import ProductDetailPage from "./pages/ProductDetailPage";
 import CategoryPage from "./pages/categoryPage";
 import CustomTshirt from "./components/customTshirt/CustomTshirt";
 import CustomerImage from "./components/CustomerImage/CustomerImage";
@@ -33,7 +31,6 @@ import SwiperCard2 from "./components/swiperCard/SwiperCard2";
 import Section2 from "./components/Section2/Section2";
 import ProductDetail from "./components/ProductDeatail/ProductDetail";
 import Section3 from "./components/Section3/Section3";
-import Testimonail from "./components/Review/Testimonail";
 import ContactUs from "./components/ContactUs";
 import Verification from "./pages/Verification";
 import PostHeading from "../src/pages/PostHeading"
@@ -43,7 +40,6 @@ import SliderTestimonial from "./components/SliderTestimonial/SliderTestimonial"
 import ExploreProducts from "./components/ExploreProducts/ExploreProducts";
 import Trade from "./components/Trade";
 import SingleProductPage from "./pages/SingleProductPage";
-import SilkCarosel from "./components/SilkCarosel";
 import DetailTestimonial from "./pages/DetailTestimonial";
 
 function App() {

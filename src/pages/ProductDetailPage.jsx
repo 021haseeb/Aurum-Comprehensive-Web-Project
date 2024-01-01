@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addItemToCart } from "../features/cart/cartSlice";
-import { HOST } from "../appConsts";
 import {
   fetchProductById,
   resetProductDetails,
@@ -95,7 +94,7 @@ const ProductDetailPage = () => {
     availableQuantity[availableVariants] !== undefined
   );
 
-  const cart = useSelector((state) => state.cart);
+ 
 
   const { productDetails, isLoading } = useSelector((state) => state.products);
 
@@ -131,13 +130,13 @@ const ProductDetailPage = () => {
       setSelectedSize(sizes[0]);
     }
   }, [variants]);
-  useEffect(() => {
-    variants &&
-      variants.forEach((variant) => {
-        const key = `${variant.color}-${variant.size}`;
-        availableQuantity[key] = variant.quantity;
-      });
-  }, [variants]);
+  // useEffect(() => {
+  //   variants &&
+  //     variants.forEach((variant) => {
+  //       const key = `${variant.color}-${variant.size}`;
+  //       availableQuantity[key] = variant.quantity;
+  //     });
+  // }, [variants]);
   const handleColorChange = (color) => {
     setSelectedColor(color);
   };
@@ -171,7 +170,7 @@ const ProductDetailPage = () => {
     <div className="container px-5 py-24 mx-auto">
       <div className="lg:w-4/5 mx-auto flex flex-wrap">
         <img
-          // src={images && `${HOST + "/" + images[0].url}`}
+        
           src={''}
           alt={name}
           className="lg:w-1/2 w-full object-cover object-center rounded border border-gray-200"
