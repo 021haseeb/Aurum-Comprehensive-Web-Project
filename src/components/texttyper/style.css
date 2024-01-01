@@ -1,0 +1,22 @@
+.text-typer {
+  position: relative;
+  font-family: 'Popin', sans-serif; /* Add the Popin font and fallback to a generic sans-serif font */
+}
+
+.text-typer::after {
+    content: "";
+    position: relative;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 5px; /* Adjust the border width as needed */
+    border-right: 5px solid;
+    animation: blink 1s infinite alternate;
+  
+  }
+  
+  @keyframes blink {
+    to {
+      opacity: 0;
+    }
+  }

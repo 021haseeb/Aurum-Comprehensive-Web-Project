@@ -1,0 +1,234 @@
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import orderService from "../order/orderService";
+
+const initialState = {
+  orders: [],
+  isLoading: false,
+  isSuccess: false,
+  isError: false,
+  errorMessage: "",
+};
+
+export const deleteOrder = createAsyncThunk(
+  "orders/deleteOrder",
+  async (orderId, thunkAPI) => {
+    try {
+      await orderService.deleteOrderById(orderId);
+      return orderId; // Return the orderId for use in reducers
+    } catch (error) {
+      const errorMessage =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(errorMessage);
+    }
+  }
+);
+
+export const updateOrderStatus = createAsyncThunk(
+  "orders/updateOrderStatus",
+  async ({ orderId, status }, thunkAPI) => {
+    try {
+      return await orderService.updateOrderStatus(orderId, status);
+    } catch (error) {
+      const errorMessage =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(errorMessage);
+    }
+  }
+);
+
+// Place an order
+export const placeOrder = createAsyncThunk(
+  "orders/placeOrder",
+  async (orderData, thunkAPI) => {
+    try {
+      return await orderService.placeOrder(orderData);
+    } catch (error) {
+      const errorMessage =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(errorMessage);
+    }
+  }
+);
+
+// Fetch all orders
+export const fetchOrders = createAsyncThunk(
+  "orders/fetchOrders",
+  async (_, thunkAPI) => {
+    try {
+      return await orderService.fetchAllOrders();
+    } catch (error) {
+      const errorMessage =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(errorMessage);
+    }
+  }
+);
+
+// Fetch order by ID
+export const fetchOrderById = createAsyncThunk(
+  "orders/fetchOrderById",
+  async (orderId, thunkAPI) => {
+    try {
+      return await orderService.getOrderById(orderId);
+    } catch (error) {
+      const errorMessage =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(errorMessage);
+    }
+  }
+);
+
+// Fetch orders by user
+export const fetchOrdersByUser = createAsyncThunk(
+  "orders/fetchOrdersByUser",
+  async (userId, thunkAPI) => {
+    try {
+      return await orderService.getOrdersByUser(userId);
+    } catch (error) {
+      const errorMessage =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(errorMessage);
+    }
+  }
+);
+const orderSlice = createSlice({
+  name: "orders",
+  initialState,
+  reducers: { resetOrders: (state) => initialState },
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchOrders.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(fetchOrders.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.orders = action.payload;
+      })
+      .addCase(fetchOrders.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload;
+      })
+
+      .addCase(fetchOrderById.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(fetchOrderById.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        // Handle the fetched order by ID
+      })
+      .addCase(fetchOrderById.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload;
+      })
+
+      .addCase(fetchOrdersByUser.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(fetchOrdersByUser.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.orders = action.payload;
+      })
+      .addCase(fetchOrdersByUser.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload;
+      })
+
+      .addCase(placeOrder.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(placeOrder.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.orders.push(action.payload);
+        // Handle the fulfilled order, if needed
+      })
+      .addCase(placeOrder.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload;
+      })
+
+      .addCase(updateOrderStatus.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(updateOrderStatus.fulfilled, (state, action) => {
+        ;
+        state.isLoading = false;
+        state.isSuccess = true;
+        // Find the index of the updated order in the orders array
+        const updatedOrderIndex = state.orders.findIndex(
+          (order) => order._id === action.payload.orderId
+        );
+        if (updatedOrderIndex !== -1) {
+          // If the order is found, update its status
+          state.orders[updatedOrderIndex].status = action.payload.status;
+        }
+      })
+
+      .addCase(updateOrderStatus.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload;
+      })
+
+      .addCase(deleteOrder.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(deleteOrder.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        // Remove the deleted order from the state.orders array
+        state.orders = state.orders.filter(order => order._id !== action.payload);
+      })
+      .addCase(deleteOrder.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload;
+      });
+  },
+});
+export const { resetOrders } = orderSlice.actions;
+
+export default orderSlice.reducer;
