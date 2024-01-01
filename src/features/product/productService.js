@@ -1,0 +1,62 @@
+import axios from "axios";
+// import Host from '../../appConsts'
+// const API_URL = `/api/products/`;
+
+import { HOST } from "../../appConsts";
+const API_URL = `${HOST}/api/products/`;
+
+const fetchMainProductsWithoutSubCategory = async () => {
+  const response = await axios.get(API_URL + "productsWithoutSubCategory");
+  return response.data;
+};
+
+// Fetch products by category
+const fetchProductsByCategory = async (categoryId) => {
+  const response = await axios.get(API_URL + "byCategory/" + categoryId);
+  return response.data;
+};
+
+// Fetch product details by ID
+const fetchProductById = async (productId) => {
+  const response = await axios.get(API_URL + productId + "/details");
+  return response.data;
+};
+
+// Create new Product
+const createProduct = async (productData) => {
+
+  const response = await axios.post(API_URL, productData);
+  return response.data;
+};
+
+// Get all products
+const fetchProducts = async () => {
+  const response = await axios.get(API_URL);
+  return response.data;
+};
+
+// Delete product
+const deleteProduct = async (productId) => {
+  const response = await axios.delete(API_URL + productId);
+
+  return response.data;
+};
+
+// update product
+const updateProduct = async (id, productData) => {
+
+  const response = await axios.put(API_URL + id, productData);
+  return response.data;
+};
+
+const productService = {
+  createProduct,
+  fetchProducts,
+  deleteProduct,
+  updateProduct,
+  fetchProductById,
+  fetchProductsByCategory,
+  fetchMainProductsWithoutSubCategory,
+};
+
+export default productService;
