@@ -10,8 +10,8 @@
     right: 0;
     bottom: 0;
     width: 5px; /* Adjust the border width as needed */
-    border-right: 5px solid;
-    animation: blink 1s infinite alternate;
+    /* border-right: 5px solid; */
+    /* animation: blink 1s infinite alternate; */
   
   }
   

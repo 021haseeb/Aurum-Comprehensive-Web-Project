@@ -18,13 +18,14 @@ export default function STDBAbout({ title, subTitle, description, buttonText, bu
             isHidden ? 'opacity-80' : 'opacity-100'
           } transition-opacity duration-500`}
         >
-          {isHidden ? `${description.substring(0, halfLength)}...` : description}
+          {/* {isHidden ? `${description.substring(0, halfLength)}...` : description} */}
+          {description}
         </p>
 
-        <div className={`${isHidden ? 'hidden' : 'block'}`}>
+        {/* <div className={`${isHidden ? 'hidden' : 'block'}`}> */}
           {/* <p className="text-white text-base font-normal leading-normal py-4 xl:w-[450px]">{description}</p> */}
         </div>
-
+{/* 
         <div className="flex justify-between w-28 cursor-pointer" onClick={toggleHidden}>
           <button className="text-yellow-500 text-base font-bold leading-normal">
             {isHidden ? buttonText : buttonText1}
@@ -34,12 +35,12 @@ export default function STDBAbout({ title, subTitle, description, buttonText, bu
             alt=""
             className={`ml-1 transition-transform transform ${isHidden ? 'rotate-0' : 'rotate-180'}`}
           />
-        </div>
+        </div> */}
 
-        <div className="w-28">
+        {/* <div className="w-28">
           <hr className="h-1 border-none bg-yellow-500" />
-        </div>
+        </div> */}
       </div>
-    </div>
+
   );
 }

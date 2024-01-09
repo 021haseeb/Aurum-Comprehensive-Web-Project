@@ -34,21 +34,21 @@ function SwiperCard() {
               <div className="swiper-slide">
                 <CardPlayer
                   PlayerImg={Player}
-                  Heading="Oswald the Lucky Rabbit Soccer Shirt"
+                  Heading="Amazes at Bahrain Jewellery Arabia"
                   Sales="140k Sales"
                 />
               </div>
               <div className="swiper-slide">
                 <CardPlayer
                   PlayerImg={Player}
-                  Heading="Oswald the Lucky Rabbit Soccer Shirt"
+                  Heading="Amazes at Bahrain Jewellery Arabia"
                   Sales="140k Sales"
                 />
               </div>
               <div className="swiper-slide">
                 <CardPlayer
                   PlayerImg={Player}
-                  Heading="Oswald the Lucky Rabbit Soccer Shirt"
+                  Heading="Amazes at Bahrain Jewellery Arabia"
                   Sales="140k Sales"
                 />
               </div>
@@ -59,8 +59,15 @@ function SwiperCard() {
           <div className="flex-col">
             <STDB
               title="Why us"
-              heading="Get the Collectibles"
-              description="Welcome to Aurum Memorabilia, where cherished history finds its home. We are a passionate team of collectors and enthusiasts dedicated."
+              heading="The Aurum Advantage
+              "
+              description="Why choose Aurum Memorabilia? We stand at the crossroads of expertise and passion,
+              offering a curated selection of collectibles that capture the essence of sports and
+              entertainment. Our commitment to authenticity ensures that every piece in our collection
+              is a genuine artifact of history. With a seamless blend of tradition and technology, we
+              provide a trusted platform for enthusiasts, collectors, and investors alike. Join us on this
+              extraordinary journey, where every piece has a story and every purchase is an investment
+              in nostalgia."
             />
             <Button
               btnLabel="More Products"

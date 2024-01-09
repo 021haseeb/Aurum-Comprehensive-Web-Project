@@ -1,10 +1,12 @@
 import React from 'react'
-import CartBag from"../../assets/CartBag.svg";
+
+import { Link } from 'react-router-dom';
 
 function CardPlayer({ Heading, Sales,PlayerImg }) {
     return (
+        <Link to="/Trade">
         <div className="cursor-pointer flex w-[340px] flex-col items-center justify-center rounded-xl bg-white shadow-md">
-            <img src={PlayerImg} alt="card-test" className="first-letter: mt-5 flex h-[228px] w-[307px] justify-center rounded-lg border-4 shadow-2xl" />
+            <img src={PlayerImg} alt="card-image" className="first-letter: mt-5 flex h-[228px] w-[307px] justify-center rounded-lg border-4 shadow-2xl" />
 
             <div className="p-6">
                 <h5 className="mb-2 text-2xl font-bold text-[#262626]">{Heading}</h5>
@@ -12,11 +14,18 @@ function CardPlayer({ Heading, Sales,PlayerImg }) {
             </div>
             <div className="p-6 pt-0 w-full">
                 
-                <button className="w-full flex justify-center items-center gap-10 rounded-lg bg-[#FEBA12] px-6 py-3 text-center  text-lg font-bold uppercase text-[#262626] shadow-md transition-all hover:shadow-lg hover:shadow-gray-900/20 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none" type="button">Add to cart
-                <img src={CartBag} alt=""  />
+                <button className="w-full flex justify-center items-center gap-10 rounded-lg bg-[#FEBA12] 
+                px-6 py-3 text-center  text-lg font-bold capitalize
+                 text-[#262626] shadow-md transition-all hover:shadow-lg
+                  hover:shadow-gray-900/20 focus:opacity-[0.85] 
+                  hover:scale-105 duration-200 focus:shadow-none active:opacity-[0.85] 
+                  active:shadow-none disabled:pointer-events-none disabled:opacity-50 
+                  disabled:shadow-none" type="button">View Products 
+                {/* <img src={CartBag} alt=""  /> */}
                 </button>
             </div>
         </div>
+        </Link>
 
     )
 }

@@ -14,22 +14,79 @@ const Accordion = () => {
         </div>
         <div className="flex flex-wrap justify-center items-center">
           <div className="w-full sm:px-4 lg:w-full">
-            <AccordionItem
-              header="How can I customize apparel?"
-              text="Our easy-to-use Design Studio allows you to customize t-shirts, polos, and other products with just a few keystrokes. Simply select a product and upload your own graphics or use ours. Add a logo, business name, or graphic to design clothing everyone will be proud to wear."
-            />
-            <AccordionItem
-              header="How much does custom clothing cost?"
-              text="Pricing for customized apparel is based on the product, quantity, and personalization method. Quantity is a big part of the cost, so the larger the order, the lower your per-item cost. In addition, design size significantly impacts the price for embroidered items, while the number of colors affects pricing for printed designs. <br/> Get a free estimate for any piece of personalized apparel with our Quote Calculators on every product page or reach out to our sales team at (800) 620-1233."
-            />
-            <AccordionItem
-              header="How quickly can I get my order?"
-              text="With rush shipping, we can deliver custom embroidered clothing within 6 business days and printed items as quickly as 2 business days. Our free standard shipping times are 11 business days for embroidery and 6 days for printed apparel."
-            />
-            <AccordionItem
-              header="How quickly can I get my order?"
-              text="With rush shipping, we can deliver custom embroidered clothing within 6 business days and printed items as quickly as 2 business days. Our free standard shipping times are 11 business days for embroidery and 6 days for printed apparel."
-            />
+            <div data-aos="fade-up">
+              <AccordionItem
+                header="What types of memorabilia do you specialize in?"
+                text="Aurum Memorabilia specializes in a wide range of collectibles, including sports memorabilia from football, basketball, baseball, F1, rugby, American football,
+                as well as items from the movie industry, comics, Marvel, DC, cricket, golf, and more."
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header="How can I sell my memorabilia through Aurum?"
+                text='Selling with Aurum is seamless. Visit our "Sell" page, fill out the form, and our team will guide you through the process of showcasing your memorabilia to
+                our community of collectors and enthusiasts.'
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header="Are the items on your platform authenticated?
+                "
+                text="Yes, authenticity is our priority. We work with trusted experts to ensure that each item in our collection is thoroughly authenticated, giving you confidence in
+                the genuineness of your purchase."
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header="Do you ship internationally?"
+                text="Absolutely! We offer international shipping to bring the joy of collecting to enthusiasts worldwide. Shipping details can be found in our shipping policy."
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header="Can I track the status of my order?"
+                text="Yes, you can track your order through our website. Once your order is shipped, you will receive a tracking number to monitor its journey to your doorstep."
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header="Are your auctions open to everyone?"
+                text="Yes, our auctions are open to all registered users. Simply create an account on our website to participate in the excitement of our live auctions."
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header=" How do you ensure the privacy and security of my information?
+                "
+                text="At Aurum Memorabilia, we prioritize the privacy and security of our customers. We employ industry-standard encryption and security measures to
+                safeguard your information. Refer to our privacy policy for detailed information."
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header="What payment methods do you accept?
+                "
+                text="We accept a variety of payment methods, including major credit cards and secure online payment gateways. Visit our payment options page for a complete
+                list."
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header=" Can I return an item if I am not satisfied?
+                "
+                text="Yes, we have a hassle-free return policy. If you are not satisfied with your purchase, please refer to our returns and refunds policy for instructions on
+                initiating a return."
+              />
+            </div>
+            <div data-aos="fade-up">
+              <AccordionItem
+                header="How can I contact Aurum Memorabilia for further assistance?
+
+                "
+                text='For any inquiries or assistance, you can reach out to our customer support team through the "Contact Us" page on our website. We are here to help and
+                ensure your experience with Aurum is exceptional.'
+              />
+            </div>
           </div>
 
         </div>

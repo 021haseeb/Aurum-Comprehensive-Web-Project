@@ -3,7 +3,10 @@ import { useNavigate } from "react-router-dom";
 import H1 from "../assets/H1.png";
 import H2 from "../assets/H2.png";
 import H3 from "../assets/H3.png";
-import BgDashbord from "../assets/BgDashbord.svg";
+import BgDashbord from "../assets/BgDashbord.png";
+// import H1 from "../assets/LIONEL MESSI ARGENTINA WORLD CUP FINAL MATCH WORN SHIRT VS FRANCE QATAR 2022.jpg";
+// import H2 from "../assets/KYLIAN MBAPPE GERMAIN CHAMP LEA MATCH WORNSHIRT VS BARCELONA 2021.jpg";
+// import H3 from "../assets/NEYMAR JR MATCH WORN FC BARCELONA LA LIGA SHIRT 2015-2016 GRACIAS JOHAN.jpg";
 import { useSelector, useDispatch } from "react-redux";
 import Spinner from "../components/Spinner";
 import { reset } from "../features/goals/goalSlice";
@@ -11,10 +14,11 @@ import { fetchBanners } from "../features/banner/bannerSlice";
 import Button from "../components/button/button";
 import '../index.css'
 import TextTyper from "../components/texttyper/TextTyper";
+// import GradientCssAnimate from "../components/GradientCssAnimate/GradientCssAnimate";
 
 
 function Dashboard() {
-  const textToRender = 'WE ARE connecting You to iconic moments...'
+  const textToRender = 'We Are connecting You to iconic moments...'
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
@@ -45,8 +49,8 @@ function Dashboard() {
 
 
   return (
-    <div className="md:flex md:mx-[32px] lg:mx-[44px] lg:flex ">
-      <div className="2xl:pl-10 md:w-1/2 mt-[44px] md:mt-[65px] xl:mt-[95px] px-2 md:flex-col md:justify-center md:items-center xl:mx-11"
+    <div className="md:flex] lg:flex ">
+      <div className=" 2xl:pl-10 md:w-1/2 mt-[44px] md:mt-[65px] xl:mt-[95px] px-2 md:flex-col md:justify-center md:items-center xl:mx-11"
         style={{
           backgroundImage: `url(${BgDashbord})`,
           backgroundSize: 'cover',
@@ -54,21 +58,31 @@ function Dashboard() {
           height: '10%',
           // width:'auto',
         }}>
+        {/* <GradientCssAnimate /> */}
         <h1 className="text-yellow-500 text-2xl md:text-xl lg:text-3xl 2xl:text-4xl font-bold  uppercase leading-[38px] text-center md:text-start">WelCome To aurum</h1>
-        {/* <h1 className="Auto-Typing text-center md:text-start  2xl:w-[700px]
-         text-white text-[34px] lg:text-6xl 2xl:text-6xl 
-        font-semibold uppercase leading-[70px] lg:pt-3.5">
-          WE ARE connecting You to iconic moments</h1> */}
-           <div className="px-6 md:px-0 text-center md:text-start h-60 md:h-56 2xl:h-[15rem]  2xl:w-[700px]
+        <div className="px-6 md:px-0 text-center md:text-start h-60 md:h-56 2xl:h-[15rem]  2xl:w-[700px]
          text-white text-[34px] lg:text-6xl 2xl:text-[73px] 
         font-semibold uppercase leading-[70px] lg:pt-3.5">
-              <TextTyper text={textToRender} interval={200} Markup={"code"}/>
-          </div>
+          <TextTyper text={textToRender} interval={200} Markup={"code"} />
+        </div>
 
         <div className="mt-[35px] md:mt-[25px] flex justify-center md:justify-start items-center">
           <Button btnLabel="Get in touch" bgColor="#FEBA12" arrowColor="black" pageLink='/ContactUs' />
         </div>
       </div>
+
+      {/* <div className="md:w-1/2 flex justify-center items-center mt-[52px] " >
+        <div className=" flex justify-between gap-3">
+          <img src={H1} alt=""
+            className=" h-[200px] md:h-[230px] lg:h-[200px] 2xl:h-[350px] 
+          hover:scale-110 duration-200 hover:z-50" />
+          <img src={H3} alt=""
+            className=" h-[200px] md:h-[230px] lg:h-[200px] 2xl:h-[350px] 
+          z-10 hover:scale-105 duration-200 hover:z-10" />
+          <img src={H2} alt=""
+            className="relative h-[200px] md:h-[230px] lg:h-[200px] 2xl:h-[350px] hover:scale-105 duration-200 hover:z-10" />
+        </div>
+      </div> */}
       <div className="md:w-1/2 flex justify-center items-center mt-[52px]" >
         <div className="relative">
           <img src={H1} alt=""

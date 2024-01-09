@@ -15,9 +15,9 @@ const typingRender = (text, updater, interval, reverseInterval) => {
         isReversing = false;
         localTypingIndex -= 1;
       } else {
-        isReversing = true;
-        clearInterval(printer);
-        printer = setInterval(reverseText, reverseInterval);
+        // isReversing = true;
+        // clearInterval(printer);
+        // printer = setInterval(reverseText, reverseInterval);
       }
     }
   };
@@ -36,10 +36,10 @@ const typingRender = (text, updater, interval, reverseInterval) => {
 };
 
 const TextTyper = ({
- 
+
   text = "",
   interval = 1000, // Change this value for slower typing speed
-  reverseInterval = 300, // Change this value for faster reversing speed
+  reverseInterval = 0, // Change this value for faster reversing speed
   Markup = "span"
 }) => {
   const [typedText, setTypedText] = useState("");
@@ -49,7 +49,7 @@ const TextTyper = ({
   }, [text, interval, reverseInterval]);
 
   return <Markup className={`text-typer text-[35px] md:text-[44px] 
-  lg:text-[48px] 2xl:text-[55px] font-bold uppercase leading-[51.20px] 
+  lg:text-[48px] 2xl:text-[55px] font-bold capitalize leading-[51.20px] 
   lg:leading-[60px] xl:leading-[77px]`}>{typedText}</Markup>;
 };
 

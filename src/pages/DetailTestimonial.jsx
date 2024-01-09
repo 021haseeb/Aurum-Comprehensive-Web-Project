@@ -11,10 +11,12 @@ import ButtonShare from '../components/button/ButtonShare';
 import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
 import Star from '../components/star/Star';
+import TextTyper from '../components/texttyper/TextTyper';
 
 
 
 function DetailTestimonial() {
+    const textToRender = 'Testimonial'
     return (
         <div>
             <div className="h-40 lg:h-[290px] 2xl:h-[425px] flex items-center justify-center"
@@ -22,7 +24,9 @@ function DetailTestimonial() {
                     backgroundImage: `url(${bgBlog})`,
                     backgroundSize: 'cover', backgroundPosition: 'center'
                 }}>
-                <h1 className='text-3xl lg:text-[55px] font-semibold text-white capitalize lg:-mt-28 2xl:-mt-20 -mt-10'>Testimonial</h1>
+                <h1 className='text-3xl lg:text-[55px] font-semibold text-white capitalize lg:-mt-28 2xl:-mt-20 -mt-10'>
+                    <TextTyper text={textToRender} interval={200} Markup={"code"}/>
+                    </h1>
             </div>
             <div className="flex justify-center items-center z-10 -mt-[75px] lg:-mt-[9rem] 2xl:-mt-[10rem] ">
                 <img src={Dp2} alt=''
@@ -47,18 +51,18 @@ function DetailTestimonial() {
                 <Star textcolor="text-white" />
               </div>
                 <div className="flex justify-between lg:w-[20%]  gap-10  mb-5 lg:mb-10">
-                    <a href="/DetailTestimonial" className="flex items-center">
+                    <a href="https://www.facebook.com/Aurummemorabilia" className="flex items-center" target="_blank">
                         <FaFacebook className="h-8 w-8 lg:h-10 lg:w-10 hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
-                    <a href="/DetailTestimonial" className="flex items-center">
+                    <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank">
                         <FaInstagram className="h-8 w-8 lg:h-10 lg:w-10  hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
 
-                    <a href="/DetailTestimonial" className="flex items-center">
+                    <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank">
                         <FaTwitter className="h-8 w-8 lg:h-10 lg:w-10  hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
 
-                    <a href="/DetailTestimonial" className="flex items-center">
+                    <a href="https://www.linkedin.com/company/aurum-memorabilia-w-l-l" className="flex items-center" target="_blank">
                         <FaLinkedin className="h-8 w-8 lg:h-10 lg:w-10 hover:text-[#FEBA00] hover:scale-110  text-[#545454]" />{" "}
                     </a>
                 </div>

@@ -25,6 +25,7 @@ const Checkout = () => {
   const [form] = useForm(); // Create form instance for payment information
 
   React.useEffect(() => {
+    debugger;
     if (isSuccess) {
       toast.success("Order placed successfully!");
 
@@ -41,6 +42,8 @@ const Checkout = () => {
     (state) => state.cart
   );
   const { isLogin } = useSelector((state) => state.auth);
+
+
 
   const handlePlaceOrder = async (value) => {
     if (isLogin) {

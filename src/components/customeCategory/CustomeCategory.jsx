@@ -8,7 +8,7 @@ import {
   fetchAllSubCategories,
   createCategory,
   updateCategory,
-} from "../../features/category/categorySlice";
+} from "../../features/category/categorySlice"; 
 import TabPane from "antd/es/tabs/TabPane";
 const { Option } = Select;
 
@@ -16,7 +16,7 @@ function CustomeCategory() {
   const [form] = Form.useForm();
   const [createForm] = Form.useForm();
   const dispatch = useDispatch();
-  const { categories, isLoading, message, subCategories } = useSelector(
+  const {  categories, isLoading, message ,subCategories} = useSelector(
     (state) => state.categories
   );
   const [selectedCategory, setSelectedCategory] = useState(null);
@@ -24,16 +24,18 @@ function CustomeCategory() {
   const [createModalVisible, setCreateModalVisible] = useState(false);
   const [keyValue, setkeyValue] = useState("");
   const [dropdownCategory, setDropdownCategory] = useState([]);
-console.log(selectedCategory)
+
   useEffect(() => {
+    debugger;
     dispatch(fetchAllCategories());
   }, [dispatch]);
+
 
   useEffect(() => {
     if (keyValue === "") {
       setDropdownCategory(categories);
     }
-  }, [isLoading,keyValue,categories]);
+  }, [isLoading]);
 
   useEffect(() => {
     form.setFieldsValue(currentCategory);
@@ -60,9 +62,10 @@ console.log(selectedCategory)
       title: "Confirm Delete",
       content: "Are you sure you want to delete this item?",
       onOk: () => {
-        dispatch(deleteCategory(categoryId))
-          .then((data) => showToast(data))
-          .catch((error) => console.log(error));
+        debugger;
+        dispatch(deleteCategory(categoryId)).then((data) =>
+          showToast(data)
+        ).catch((error) => console.log(error))
       },
     });
   };
@@ -85,6 +88,7 @@ console.log(selectedCategory)
     handleCreateModalClose();
   };
   const showToast = (data) => {
+    debugger;
     const { error, payload } = data;
     if (error) {
       toast.error(`${data.payload}`);

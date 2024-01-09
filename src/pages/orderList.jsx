@@ -8,10 +8,13 @@ import { toast } from "react-toastify";
 
 import {
   fetchOrders,
-  fetchOrdersByUser,
+ fetchOrdersByUser,
   updateOrderStatus,
   deleteOrder,
 } from "../features/order/orderSlice";
+
+// import { HOST } from "../appConsts";
+
 const OrderList = () => {
   const [form] = Form.useForm();
   const dispatch = useDispatch();
@@ -40,6 +43,7 @@ const OrderList = () => {
   // }, [currentRecord, form]);
 
   const handleUpdateModalOpen = async (record) => {
+    debugger;
     setCurrentRecord(record);
     setStatus(record.status);
     setUpdateModalVisible(true);
@@ -61,6 +65,7 @@ const OrderList = () => {
     handleUpdateModalClose();
   };
   const handleDelete = (orderId) => {
+    debugger;
     Modal.confirm({
       title: "Confirm Delete",
       content: "Are you sure you want to delete this product?",
@@ -136,9 +141,13 @@ const OrderList = () => {
     } else {
       setStatus(value);
     }
+    debugger;
   };
 
-  const handleChangeForStatus = (e) => {};
+  const handleChangeForStatus = (e) => {
+debugger
+
+  }
 
   return (
     <div className="container mx-auto mt-8 ">
@@ -152,13 +161,13 @@ const OrderList = () => {
             e ? dispatch(fetchOrdersByUser(e)) : dispatch(fetchOrders())
           }
         />
-        <Select
-          array={ArrayOfStatus}
-          placeholder="Select Status"
-          optionValue="name"
-          width="20%"
-          onChange={handleChangeForStatus}
-        />
+          <Select
+              array={ArrayOfStatus}
+              placeholder="Select Status"
+              optionValue="name"
+              width='20%'
+              onChange={handleChangeForStatus}
+            />
       </div>
       <Table
         columns={columns}

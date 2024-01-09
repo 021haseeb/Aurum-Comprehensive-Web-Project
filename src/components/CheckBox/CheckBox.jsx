@@ -1,0 +1,24 @@
+import React from 'react'
+import './style.css'
+function CheckBox({ Text, Img,onChange }) {
+    return (
+        <div className="h-[97px] bg-[#191919] w-[297px] rounded-lg flex justify-between items-center lg:px-5">
+            <img src={Img} alt="" className="" />
+            <h1 className="text-white text-2xl text-center ">{Text}</h1>
+            <div className=''>
+            <input
+                id="default-radio-2"
+                type="radio"
+                onChange={onChange}
+                value=""
+                name="default-radio"
+                // className="w-7 h-7 cursor-pointer  border-2 rounded-full border-[#FEBA12] active:bg-[#FEBA12] "
+                className="w-7 h-7 cursor-pointer appearance-none border-2 rounded-full 
+                border-[#FEBA12] checked:bg-[#FEBA12] checked:border-[#FEBA12]"
+            />
+        </div>
+        </div>
+    )
+}
+
+export default CheckBox

@@ -18,8 +18,8 @@ function GetInTouch() {
                 </div>
                 <div className='sm:w-[50%] flex justify-center items-center'>
                     <div className='flex-col justify-center text-center lg:items-start px-2'>
-                        <h1 className='text-white text-[40px] sm:text-[55px] font-semibold'>Get in Touch</h1>
-                        <h1 className='text-white text-3xl sm:text-[38px] pb-7'>News And more Updates</h1>
+                        <h1 className='text-white text-[40px] sm:text-[55px] font-semibold'>Subscription</h1>
+                        <h1 className='text-white text-3xl sm:text-[38px] pb-7 capitalize'>NewsLetter & more Updates</h1>
                         <div className="mx-2.5 sm:ml-0 xl:w-[550px] ">
                             <form className="items-start">
                                 <div className="relative mb-5 flex items-center w-full ">
@@ -32,9 +32,9 @@ function GetInTouch() {
                                     />
                                     <button
                                         type="submit"
-                                        className="absolute right-2 bg-[#FEBA12] hover:bg-[#fab200] font-semibold rounded-full text-[#262626] text-sm px-5 lg:px-[64px] py-2 text-center "
+                                        className="absolute capitalize right-2 bg-[#FEBA12] hover:bg-[#fab200] font-semibold rounded-full text-[#262626] text-base px-5 lg:px-[64px] py-2 text-center "
                                     >
-                                        Get In Touch
+                                        subscribe
                                     </button>
                                 </div>
                             </form>

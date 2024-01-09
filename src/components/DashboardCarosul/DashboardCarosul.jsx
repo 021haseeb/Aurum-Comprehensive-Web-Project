@@ -1,0 +1,33 @@
+import React from 'react'
+import { Carousel } from 'antd';
+import Dashboard from '../../pages/Dashboard';
+import Messi2 from '../../assets/D6.jpg';
+import Messi3 from '../../assets/D4.jpg';
+// import Messi4 from '../../assets/D5.jpeg';
+
+
+const contentStyle = {
+  // width: '100%',
+  // height: 'auto',
+  textAlign: 'center',
+  background: '#364d79',
+};
+
+
+export default function DashboardCarosul() {
+  return (
+    <Carousel autoplay autoplaySpeed={5000}  effect="fade"> 
+      <div style={contentStyle}>
+        <Dashboard />
+      </div>
+      <div style={contentStyle}>
+        {/* <img src={Messi4} alt='' className=' w-full h-[550px] 2xl:h-[650px] object-cover ' /> */}
+        <img src={Messi2}  className=' w-full h-[550px] 2xl:h-[650px] object-cover ' />
+      </div>
+      <div style={contentStyle}>
+        <img src={Messi3} alt='' className=' w-full h-[550px] 2xl:h-[650px] object-cover' />
+      </div>
+    </Carousel>
+
+  );
+}

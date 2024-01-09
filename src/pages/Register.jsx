@@ -7,7 +7,7 @@ import Spinner from "../components/Spinner";
 import signUp from "../assets/signUp.png";
 import ButtonIcon from "../components/button/ButtonIcon";
 import google from "../assets/google.svg";
-import facebook from "../assets/facebook.svg";
+import apple from "../assets/apple.svg";
 import InputField from "../components/sellItem/inputFieldWithlabel";
 import LoginAndSign from "../components/button/LoginAndSign";
 
@@ -20,7 +20,8 @@ function Register() {
     password2: "",
     phone: "",
   });
-
+  // firstName,
+  // lastName,
   const { firstName, lastName, email, password, password2, phone } = formData;
 
   const navigate = useNavigate();
@@ -38,9 +39,6 @@ function Register() {
     if (isSuccess || user) {
       navigate("/login");
     }
-    if (isSuccess && message) {
-      toast.success(message);
-    }
 
     dispatch(reset());
   }, [user, isError, isSuccess, message, navigate, dispatch]);
@@ -54,7 +52,6 @@ function Register() {
 
   const onSubmit = (e) => {
     e.preventDefault();
-
     if (password !== password2) {
       toast.error("Passwords do not match");
     } else {
@@ -77,7 +74,7 @@ function Register() {
   return (
     <>
       <section className="flex flex-col-reverse lg:flex-row">
-        <div className="2xl:w-[50%] lg:w-1/2 2xl:pt-20">
+        <div className="2xl:w-[50%] lg:w-1/2 2xl:pt-5">
           <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
             <div className="flex justify-between items-center">
               <h1 className="text-xl font-bold leading-tight tracking-tight text-white md:text-2xl ">
@@ -100,47 +97,44 @@ function Register() {
                 name="firstName"
                 label="Enter Your First Name"
                 onChange={onChange}
-                value={firstName}
+                type={"text"}
               />
               <InputField
                 name="lastName"
                 label=" Enter Your Last Name"
                 onChange={onChange}
-                value={lastName}
+                type={"text"}
               />
               <InputField
                 name="phone"
                 label="Enter Your Phone Number"
                 onChange={onChange}
-                value={phone}
+                type={"text"}
               />
               <InputField
                 name="email"
                 label="Enter Your Email"
-                type="email"
                 onChange={onChange}
-                value={email}
+                type={"email"}
               />
               <InputField
                 name="password"
                 label="Enter Your password"
-                type="password"
                 onChange={onChange}
-                value={password}
+                type={"password"}
               />
               <InputField
                 name="password2"
-                label="Repeat Password"
-                type="password"
+                label="Reapeat Password"
                 onChange={onChange}
-                value={password2}
+                type={"password"}
               />
               <LoginAndSign Text="Sign Up" />
               <p className="text-center text-sm text-white pt-2">OR</p>
             </form>
             <div className="flex justify-between items-center gap-10 xl:flex-row flex-col">
               <ButtonIcon LoginWith="Login with Google" Img={google} />
-              <ButtonIcon LoginWith="Login with Facebook" Img={facebook} />
+              <ButtonIcon LoginWith="Login with Apple" Img={apple} />
             </div>
           </div>
         </div>

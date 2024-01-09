@@ -3,6 +3,7 @@ import bg_verification from '../assets/bg_verification.png';
 import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
 import TextTyper from '../components/texttyper/TextTyper';
+import Table from '../components/Table/Table';
 
 export default function Verification() {
     const textToRender = 'Verification'
@@ -14,8 +15,8 @@ export default function Verification() {
                     backgroundSize: 'cover', backgroundPosition: 'center'
                 }}>
                 <h1 className='text-white text-[40px] lg:text-[55px] font-semibold leading-[70.40px]'>
-                    <TextTyper text={textToRender} interval={200} Markup={"code"}/>
-                    </h1>
+                    <TextTyper text={textToRender} interval={200} Markup={"code"} />
+                </h1>
             </div>
             <div className="flex flex-col items-center justify-center lg:mt-[88px] mx-5 lg:mx-[69px]">
                 <div className='my-6 lg:my-[45px]'>
@@ -42,11 +43,11 @@ export default function Verification() {
                     </form>
                 </div>
                 <h1 className="text-white text-[25px] lg:text-[40px] font-semibold leading-[51.20px] my-5 lg:my-[36px]">Verification Details</h1>
-                <textarea
+                {/* <textarea
                     className="h-[332px] rounded-[15px] border text-white bg-[#0F0F0F] border-yellow-400 w-full mb-10 p-4 focus:border-yellow-400 focus:outline-none"
                     placeholder="Type your text here..."
-                />
-
+                /> */}
+                <Table />
 
             </div>
 

@@ -12,21 +12,21 @@ import DS from "../assets/DS.JPG";
 function CustomizeAP({ imgLink, title, discription, buttonName, pageLink }) {
   return (
     <div className="flex items-center justify-center w-full">
-      <div className="py-5 w-full bg-white rounded-2xl border border-gray-300 hover:drop-shadow-2xl text-center">
-        <a href={pageLink} className="block">
+      <div className="py-5 w-full bg-[#191919] rounded-2xl border border-[#FEBA12] hover:drop-shadow-2xl text-center">
+        <a href={pageLink} className="block px-3">
           <img
             src={imgLink}
-            alt="Banner Image"
+            alt="Broken Image"
             loading="lazy"
-            className="mx-auto w-[95%] h-[20vh] object-cover"
+            className="mx-auto w-[300px] h-[20vh] object-cover bg-slate-400 rounded-lg"
           />
         </a>
-        <h2 className="text-xl font-semibold mt-4">{title}</h2>
-        <p className="lg:px-4 px-[3rem] text-base text-gray-600 mt-2">
+        <h2 className="text-xl font-semibold mt-4 text-[white]">{title}</h2>
+        <p className="lg:px-4 px-[3rem] text-base text-[white] mt-2">
           {discription}
         </p>
         <a href={pageLink}>
-          <button className="mx-auto mt-2 mb-auto px-[2rem] lg:mt-[30px] hover:bg-[#2499eb] border-2 text-md leading-[35px] border-[#27a6ff] bg-[#27a6ff] inline-block rounded-full text-white capitalize">
+          <button className=" mt-2 mb-auto px-[2rem] lg:mt-[30px] text-md leading-[35px] bg-[#FEBA12] inline-block rounded-lg text-[#262626] capitalize">
             {buttonName}
           </button>
         </a>
@@ -36,58 +36,40 @@ function CustomizeAP({ imgLink, title, discription, buttonName, pageLink }) {
 }
 const CustomizeAPDetail = [
   {
-    img: B1,
-    title: "Add Banner",
-    discription: "Let Add New Banner",
-    buttonName: "Add Banner",
+    // img: B1,
+    title: "Trade Product",
+    discription: "Let Add New Trade",
+    buttonName: "Add Trade",
     pageLink: "/banner",
   },
   {
-    img: P1,
+    // img: P1,
     title: "Add Product",
     discription: "Let Add New Product",
     buttonName: "Add Product",
     pageLink: "/productTable",
   },
+
+ 
   {
-    img: I1,
-    title: "Add Images",
-    discription: "Let Add New Images",
-    buttonName: "Add Images",
-    pageLink: "/customerImage",
-  },
-  {
-    img: T1,
-    title: "Add Testemonial",
-    discription: "Let Add New Testemonial",
-    buttonName: "Add Testemonial",
-    pageLink: "/testimonial",
-  },
-  {
-    img: CS,
+    // img: CS,
     title: "Cat & Sub-Category",
     discription: "Let Add Cate & Sub-Category",
     buttonName: "Add Category Or Sub",
     pageLink: "/customerCategory",
   },
-  {
-    img: DS,
-    title: "Design Shirt",
-    discription: "Let Design Shirt",
-    buttonName: "Design Shirt",
-    pageLink: "/designShirt",
-  },
+ 
 ];
 
 const CustomizationPage = ({ imgLink, imgURL }) => {
   return (
     <div className="">
       <TitleAndDescription
-        title={"Customization"}
+        title={"Admin Panel"}
         discription={"Get Customization According to their Requriment Pages."}
       />
       <div className="flex flex-wrap ">
-        <div className="grid grid-cols-4 gap-8 md:gap-4 lg:gap-8 px-[2rem] pb-[10rem]">
+        <div className="grid grid-cols-5 gap-8 md:gap-4 lg:gap-8 px-[2rem] pb-[10rem]">
           {CustomizeAPDetail &&
             CustomizeAPDetail.map((item, index) => (
               <CustomizeAP

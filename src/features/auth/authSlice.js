@@ -35,11 +35,15 @@ export const getUserById = createAsyncThunk(
 export const register = createAsyncThunk(
   "auth/register",
   async (user, thunkAPI) => {
+    debugger
     try {
       return await authService.register(user);
     } catch (error) {
+      debugger
       const message =
-        (error.response && error.response.data && error.response.data.error) ||
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
         error.message ||
         error.toString();
       return thunkAPI.rejectWithValue(message);
@@ -52,8 +56,9 @@ export const login = createAsyncThunk("auth/login", async (user, thunkAPI) => {
   try {
     return await authService.login(user);
   } catch (error) {
+    debugger
     const message =
-      (error.response && error.response.data && error.response.data.error) ||
+      (error.response && error.response.data && error.response.data.message) ||
       error.message ||
       error.toString();
     return thunkAPI.rejectWithValue(message);
@@ -90,7 +95,6 @@ export const authSlice = createSlice({
       state.isSuccess = false;
       state.isError = false;
       state.isLogin = false;
-
       state.message = "";
       state.user = null;
     },
@@ -101,11 +105,9 @@ export const authSlice = createSlice({
         state.isLoading = true;
       })
       .addCase(register.fulfilled, (state, action) => {
-        debugger;
         state.isLoading = false;
         state.isSuccess = true;
-        state.user = action.payload.user;
-        state.message = action.payload.message;
+        state.user = action.payload;
       })
       .addCase(register.rejected, (state, action) => {
         state.isLoading = false;

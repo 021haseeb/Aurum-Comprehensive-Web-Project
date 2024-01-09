@@ -7,11 +7,12 @@ import { store } from "./app/store";
 import { Provider } from "react-redux";
 import ErrorBoundary from "./components/errorBoundry/ErrorBoundary";
 
+
 ReactDOM.render(
   <React.StrictMode>
     <ErrorBoundary>
       <Provider store={store}>
-        <App />
+      <App />
       </Provider>
     </ErrorBoundary>
   </React.StrictMode>,

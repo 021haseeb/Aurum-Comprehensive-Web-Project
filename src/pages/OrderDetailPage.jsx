@@ -1,15 +1,18 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import React from "react";
-import { Table, Button, Space, Modal, Image, } from "antd";
+import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Table, Button, Space, Modal, Image, Tabs } from "antd";
 
 function OrderDetailPage() {
-  // const [updateModalVisible, setUpdateModalVisible] = useState(false);
-  // const [currentProduct, setCurrentProduct] = useState(null);
+  const [updateModalVisible, setUpdateModalVisible] = useState(false);
+  const [currentProduct, setCurrentProduct] = useState(null);
 
   const handleUpdateModalOpen = async (product) => {
-    // setCurrentProduct(product);
-    // setUpdateModalVisible(true);
+    setCurrentProduct(product);
+    setUpdateModalVisible(true);
   };
- 
+  const dispatch = useDispatch();
 
   const handleDelete = (productId) => {
     Modal.confirm({

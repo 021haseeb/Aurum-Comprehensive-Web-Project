@@ -1,17 +1,15 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable jsx-a11y/anchor-has-content */
 import React from "react";
-import f1 from "../../assets/logo1.png";
+import FLogo from "../../assets/FLogo.png";
 import { TbPhoneCall } from "react-icons/tb";
 import { HiOutlineMailOpen } from "react-icons/hi";
 import { GrLocationPin } from "react-icons/gr";
-
-import { SiTrustpilot } from "react-icons/si";
+import { FaInstagram } from "react-icons/fa";
 import {
   FaLinkedin,
   FaFacebook,
   FaTwitter,
-  FaYoutube,
   FaTiktok,
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
@@ -26,57 +24,55 @@ function Footer() {
           <div className="lg:w-[23%] w-full text-sm pb-5 lg:pb-0 ">
             <div className="flex sm:flex-none items-center justify-center lg:justify-start">
               <Link to="/">
-                <img src={f1} alt="Logo" className=" " />
+                <img src={FLogo} alt="Logo" className="h-[210px]" />
               </Link>
             </div>
-            <p className="text-white text-xl pt-2">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Nullam dictum aliquet accumsan porta lectus ridiculus in mattis.
-            </p>
-            <div className="flex justify-center lg:justify-start pt-14">
-              <a href="" className="flex items-center">
-                <FaFacebook className="h-6 w-6 lg:h-8 lg:w-8 mr-5 text-[#FEBA00]" />{" "}
+            {/* <p className="text-white text-lg pt-2">
+              Aurum Memorabilia stands as a testament to the enduring power of the past, inspiring wonder and admiration in the
+              hearts of all who venture into the captivating world of history's timeless treasures.
+            </p> */}
+            {/* <div className="flex justify-center lg:justify-start pt-14">
+              <a href="https://www.facebook.com/Aurummemorabilia" className="flex items-center" target="_blank">
+                <FaFacebook className="h-6 w-6 lg:h-8 lg:w-8 mr-5 text-[#FEBA00]" />
               </a>
-              <a href="" className="flex items-center">
+              <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank">
                 <FaTwitter className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
               </a>
-              <a href="" className="flex items-center">
-                <FaYoutube className="h-6 w-6 lg:h-8 lg:w-8  mr-5 text-[#FEBA00]" />{" "}
+              <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank">
+                <FaInstagram className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
               </a>
-              <a href="" className="flex items-center">
+              <a href="https://www.tiktok.com/@aurum.memorabilia?_t=8igyLeb1p2t&_r=1" className="flex items-center" target="_blank">
                 <FaTiktok className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
               </a>
-              <a href="" className="flex items-center">
+              <a href="https://www.linkedin.com/company/aurum-memorabilia-w-l-l/" className="flex items-center" target="_blank">
                 <FaLinkedin className="h-6 w-6 lg:h-8 lg:w-8  mr-5 text-[#FEBA00]" />{" "}
               </a>
-              <a href="" className="flex items-center">
-                <SiTrustpilot className="h-6 w-6 lg:h-8 lg:w-8 text-[#FEBA00]" />{" "}
-              </a>
-            </div>
+            </div> */}
           </div>
           <div className="lg:w-[15%] w-full text-sm pb-5 lg:pb-0 flex-col justify-start items-center  ">
             <p className="font-bold transform uppercase text-xl text-white pb-3">Company</p>
             <nav className="flex flex-col items-center lg:items-baseline justify-center lg:justify-normal">
-              <FooterLinks title='About Us' />
-              <FooterLinks title='Why Us' />
-              <FooterLinks title='Our Mission' />
-              <FooterLinks title='Verification' />
+              <FooterLinks title='Our Essence' linkpage="/AboutUs" />
+              {/* <FooterLinks title='Why Us' linkpage="/DetailTestimonial" /> */}
+              <FooterLinks title='Reach Us' linkpage="/ContactUs" />
+              <FooterLinks title='Verification' linkpage="/Verification" />
+              <FooterLinks title='Media Kit' linkpage="/#" />
             </nav>
           </div>
           <div className="lg:w-[15%] w-full text-sm pb-5 lg:pb-0 flex-col justify-start items-center ">
             <p className="font-bold transform uppercase text-xl text-white pb-3">Help</p>
             <nav className="flex flex-col items-center lg:items-baseline justify-center lg:justify-normal">
-              <FooterLinks title='Customer Support' />
-              <FooterLinks title='Delivery Details' />
-              <FooterLinks title='Terms & Condition' />
+              <FooterLinks title='Our Values' />
+              <FooterLinks title='Grading Terms' />
+              <FooterLinks title='Terms & Condition' linkpage="/TermAndCondition"  />
               <FooterLinks title='Privacy Policy' />
             </nav>
           </div>
           <div className="lg:w-[23%] w-full text-sm pb-5 flex-col justify-center  lg:justify-start items-center ">
             <p className="font-bold transform uppercase text-xl text-white pb-4">Recent Posts</p>
             <nav className="flex flex-col justify-center items-center lg:items-start">
-              <DLA date='Dec. 12,2023' text='Lorem ipsum dolor' admin='Admin' />
-              <DLA date='Dec. 12,2023' text='Lorem ipsum dolor' admin='Admin' />
+              <DLA date='Dec. 12,2023' text='Jewellery Arabia' admin='Admin' />
+              <DLA date='Dec. 12,2023' text='Jewellery Arabia' admin='Admin' />
             </nav>
           </div>
 
@@ -107,6 +103,23 @@ function Footer() {
                 info@aurummemorabilia.com
               </a>
             </span>
+            <div className="flex justify-center lg:justify-start pt-3">
+              <a href="https://www.facebook.com/Aurummemorabilia" className="flex items-center" target="_blank">
+                <FaFacebook className="h-6 w-6 lg:h-8 lg:w-8 mr-5 text-[#FEBA00]" />
+              </a>
+              <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank">
+                <FaTwitter className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
+              </a>
+              <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank">
+                <FaInstagram className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
+              </a>
+              <a href="https://www.tiktok.com/@aurum.memorabilia?_t=8igyLeb1p2t&_r=1" className="flex items-center" target="_blank">
+                <FaTiktok className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
+              </a>
+              <a href="https://www.linkedin.com/company/aurum-memorabilia-w-l-l/" className="flex items-center" target="_blank">
+                <FaLinkedin className="h-6 w-6 lg:h-8 lg:w-8  mr-5 text-[#FEBA00]" />{" "}
+              </a>
+            </div>
           </div>
         </div>
       </footer>

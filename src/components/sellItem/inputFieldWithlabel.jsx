@@ -4,7 +4,7 @@ function InputField({ name, label, onChange, value, id, type }) {
   return (
     <div className="relative z-0 py-3">
       <input
-        type={type ? type : "text"}
+        type={type}
         onChange={onChange}
         value={value}
         name={name}
@@ -12,10 +12,10 @@ function InputField({ name, label, onChange, value, id, type }) {
         autoComplete="off" // Set autoComplete to "on" to enable auto-complete
         className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-white peer"
         placeholder=" "
-        required
+        required=""
       />
       <label
-        for="floating_standard"
+        htmlFor="floating_standard"
         className="absolute text-sm text-white
         duration-300 transform -translate-y-6 scale-75 
         top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-white

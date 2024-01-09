@@ -7,8 +7,8 @@ import ConfettiComponent from "../confettiComponent/ConfettiComponent";
 
 const OrderConfirmation = () => {
   const location = useLocation();
-  const orderDetails = location.state;
-  console.log(orderDetails);
+  // const orderDetails = location.state;
+  // console.log(orderDetails);
 
   return (
     <div className="px-4 md:px-10 py-5">
@@ -39,7 +39,7 @@ const OrderConfirmation = () => {
             <div className="text-center">
               <h2 className="text-lg md:text-xl mb-2">Order Id.</h2>
               <p className="font-semibold text-xl md:text-2xl mb-6">
-                {orderDetails._id}
+                {/* {orderDetails._id} */}
               </p>
               <hr />
               <div className="grid grid-cols-2 items-center mb-4 md:mb-6 mt-16">
@@ -47,7 +47,7 @@ const OrderConfirmation = () => {
                   Total Quantity:
                 </span>
                 <span className="text-right font-semibold">
-                  {orderDetails.totalQuantity}
+                  {/* {orderDetails.totalQuantity} */}
                 </span>
               </div>
 
@@ -57,7 +57,7 @@ const OrderConfirmation = () => {
                   Total Price:
                 </span>
                 <span className="font-extrabold text-lg md:text-2xl">
-                  ${orderDetails.totalPrice.toFixed(2)}
+                  {/* ${orderDetails.totalPrice.toFixed(2)} */}
                 </span>
               </div>
               <hr className="my-4" />

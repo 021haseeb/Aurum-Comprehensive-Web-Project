@@ -15,8 +15,11 @@ function Collection() {
                 <div className="flex-col xl:pl-20">
                     <STDB
                         title='Our Mission'
-                        heading='Get the Collectibles'
-                        description='Welcome to Aurum Memorabilia, where cherished history finds its home. We are a passionate team of collectors and enthusiasts dedicated to curating an extraordinary collection of authentic memorabilia, connecting individuals with iconic moments from the world of sports, entertainment, and history.'
+                        heading='Unlock the Vault of Legends'
+                        description='Embark on a thrilling adventure with Aurum Memorabilia – a gathering place for the
+                        discerning collector and enthusiast. Dive into a world where every piece tells a story, and
+                        join our community in preserving the essence of sports and entertainment history.
+                        Discover, collect, and cherish the extraordinary at Aurum.'
                     />
                     <div className="hidden sm:block">
                     <Button btnLabel="Join Us" bgColor="#FEBA12" arrowColor="black" pageLink="/ContactUs" />

@@ -3,7 +3,7 @@ import axios from "axios";
 // const API_URL = `/api/products/`;
 
 import { HOST } from "../../appConsts";
-const API_URL = `${HOST}/api/products/`;
+const API_URL = `${HOST}/product/`;
 
 const fetchMainProductsWithoutSubCategory = async () => {
   const response = await axios.get(API_URL + "productsWithoutSubCategory");
@@ -24,14 +24,16 @@ const fetchProductById = async (productId) => {
 
 // Create new Product
 const createProduct = async (productData) => {
-
+  
   const response = await axios.post(API_URL, productData);
   return response.data;
 };
 
 // Get all products
 const fetchProducts = async () => {
+  debugger
   const response = await axios.get(API_URL);
+  debugger
   return response.data;
 };
 
@@ -44,7 +46,7 @@ const deleteProduct = async (productId) => {
 
 // update product
 const updateProduct = async (id, productData) => {
-
+  debugger
   const response = await axios.put(API_URL + id, productData);
   return response.data;
 };

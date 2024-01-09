@@ -1,9 +1,11 @@
 import React from 'react'
 import RatingStar from './RatingStar/RatingStar'
+import { Link } from 'react-router-dom'
 
 function ReviewDetail({ Profile, UserName, Comments, Rating }) {
   return (
-    <div className="flex justify-center items-center">
+    <Link to='/DetailTestimonial'>
+    <div className="flex justify-center items-center" >
       <div className="text-center">
         <div className="flex justify-center z-10 relative">
           <img
@@ -20,6 +22,7 @@ function ReviewDetail({ Profile, UserName, Comments, Rating }) {
         </div>
       </div>
     </div>
+    </Link>
 
   )
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import backgroundimage from '../../assets/Rectangle42199.svg';
 import Amenteis from '../amenties/Amenteis';
 
+
 export default function ProductDetail() {
     return (
         <>

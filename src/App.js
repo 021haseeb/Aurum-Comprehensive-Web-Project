@@ -4,25 +4,16 @@ import "react-toastify/dist/ReactToastify.css";
 import Header from "./components/header/Header1";
 import Dashboard from "./pages/Dashboard";
 import ProductPage from "./pages/product";
-import ShoppingCart from "./pages/shoppingCart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Navbar from "./components/navbar/Navbar";
 import Footer from "./components/footer/Footer";
 import Accordion from "./components/Accordion";
-// import Checkout from "./components/checkOut/Checkout";
 import StripePro from "./components/stripePro/stripePro";
 import AboutUs from "./components/AboutUs";
 import CategoryPage from "./pages/categoryPage";
-import CustomTshirt from "./components/customTshirt/CustomTshirt";
-import CustomerImage from "./components/CustomerImage/CustomerImage";
-import Testimonial from "./components/Testimonial/Testimonial";
 import Catalog from "./pages/Catalog";
-import OrderConfirmation from "./components/orderConfirmation/OrderConfirmation";
-import OrderDetailPage from "./pages/OrderDetailPage";
-import OrderList from "./pages/orderList";
 import CustomerCategory from "./components/customeCategory/CustomeCategory";
-import DesignShirt from "./components/DesignShirt/DesignShirt";
 import SwiperCard from "./components/swiperCard/SwiperCard";
 import Affiliates from "./components/affiliates/Affiliates";
 import GetInTouch from "./components/getInTouch/GetInTouch";
@@ -41,84 +32,137 @@ import ExploreProducts from "./components/ExploreProducts/ExploreProducts";
 import Trade from "./components/Trade";
 import SingleProductPage from "./pages/SingleProductPage";
 import DetailTestimonial from "./pages/DetailTestimonial";
+import AurumCart from "./pages/shoppingCartAurum";
+import CustomizationPage from "./pages/CustomizationPage";
+import Banner from "./components/Banner/Banner";
+import OrderConfirmationAurum from "./components/orderConfirmation/OrderConfirmationAurum";
+import IntroVideo from './assets/IntroVideo.mp4';
+import { useEffect, useState } from "react";
+import './index.css';
+import TermAndCondition from "./components/TermsAndCondition/TermAndCondition";
+import DashboardCarosul from "./components/DashboardCarosul/DashboardCarosul";
+import Aos from "aos";
+import "aos/dist/aos.css";
 
 function App() {
+  const [runAnimation, setRunAnimation] = useState(true);
+ 
+  useEffect(() => {
+    Aos.init({ duration: 2000 });
+  }, []);
+
+  useEffect(() => {
+    const chalja = () => {
+      setTimeout(() => {
+        const videotop = document.getElementById('videotop');
+        if (videotop) {
+          videotop.style.opacity = '0'; // Fade out the video
+          setTimeout(() => {
+            videotop.style.display = 'none'; // Hide the video after fading out
+            document.getElementById('main').style.display = 'block'; // Show the main content
+            setRunAnimation(true);
+          }, 1000); // Adjust the delay as needed
+        }
+      }, 5000);
+    };
+
+    if (runAnimation) {
+      chalja();
+      // setRunAnimation(true); // Set runAnimation to false after running the animation
+    }
+  }, [runAnimation]);
+
+
   return (
-    <div>
-      <Router>
-        <Header />
-        <Navbar />
-        <ToastContainer autoClose={1000} />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <>
-                <Dashboard />
-                <Section2 />
-                <Section3 />
-                <ProductDetail />
-                <Collection />
-                <SwiperCard />
-                <SwiperCard2 />
-                <ExploreProducts />
-                {/* <Reviews /> */}
-                <SliderTestimonial /> 
-                <Accordion />
-                <GetInTouch />
-                <Affiliates />
-                {/* <SilkCarosel/> */}
-              </>
-            }
-          />
-          <Route
-            path="/product"
-            element={
-              <>
-                <ProductPage />
-                <Accordion />
-              </>
-            }
-          />
-          <Route path="/shopingCart" element={<ShoppingCart />} />
-          <Route path="/orderConfirmation" element={<OrderConfirmation />} />
-          <Route path="/checkout" element={<StripePro />} />
+    <>
+      <video
+        id="videotop"
+        autoPlay
+        loop
+        muted="muted"
+        className="lg:h-[100vh] object-cover w-full"
+      >
+        <source src={IntroVideo} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      <div id="main" className="hidden">
+        <Router>
+          <Header />
+          <Navbar />
+          <ToastContainer autoClose={2000} />
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <>
+                  <DashboardCarosul />
+                  {/* <Dashboard /> */}
+                  <div data-aos="fade-up"><Section2 /></div>
+                  <div className="relative z-50" data-aos="fade-up"><Section3 /></div>
+                  <div data-aos="fade-up"><ProductDetail /></div>
+                  <div data-aos="fade-up"><Collection /></div>
+                  <div data-aos="fade-up"> <SwiperCard /> </div>
+                  <div data-aos="fade-up"><SwiperCard2 /></div>
+                  <div data-aos="fade-up"><ExploreProducts /></div>
+                  {/* <div data-aos="fade-up"><SliderTestimonial /></div> */}
+                  <div data-aos="fade-up"><Accordion /></div>
+                  <div data-aos="fade-up"> <GetInTouch /></div>
+                  <div data-aos="fade-up"><Affiliates /></div>
 
-          <Route
-            path="/category/:categoryName/:categoryId"
-            element={<CategoryPage />}
-          />
-          {/* <Route path="/ProductDetailPage" element={<ProductDetailPage />}/> */}
-          <Route path="/SingleProductPage" element={<SingleProductPage />}/>
-          <Route path="/DetailTestimonial" element={<DetailTestimonial />}/>
-          <Route path="/login" element={<Login />} />
-          <Route path="/Trade" element={<Trade />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/catalog" element={<Catalog />} />
-          <Route path="/AboutUs" element={<AboutUs />} />
-          <Route path="/ContactUs" element={<ContactUs />} />
-          <Route path="/Verification" element={<Verification />} />
+                </>
+              }
+            />
+            <Route
+              path="/product"
+              element={
+                <>
+                  <ProductPage />
+                  <Accordion />
+                </>
+              } />
 
-          <Route path="/whyUs" element={<PostHeading />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/SellItem" element={<SellItem />} />
-          <Route path="/PostHeading" element={<PostHeading/>} />
-          <Route
-            path="/customerCategory"
-            exact
-            element={<CustomerCategory />}
-          />
-          <Route path="/customerImage" exact element={<CustomerImage />} />
-          <Route path="/orderList" exact element={<OrderList />} />
-          <Route path="/testimonial" exact element={<Testimonial />} />
-          <Route path="/customTshirt" exact element={<CustomTshirt />} />
-          <Route path="/designShirt" exact element={<DesignShirt />} />
-          <Route path="/orderDetailPage" exact element={<OrderDetailPage />} />
-        </Routes>
+            <Route path="/shoppingCartAurum" element={<AurumCart />} />
+            <Route path="/TermAndCondition" element={<TermAndCondition />} />
 
-        <Footer />
-      </Router>
-    </div>
+            <Route path="/OrderConfirmationAurum" element={<OrderConfirmationAurum />} />
+            <Route path="/checkout" element={<StripePro />} />
+            <Route
+              path="/category/:categoryName/:categoryId"
+              element={<CategoryPage />}
+            />
+            {/* <Route path="/ProductDetailPage" element={<ProductDetailPage />}/> */}
+            <Route path="/SingleProductPage/:productId" element={<SingleProductPage />} />
+            <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/Trade" element={<Trade />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/catalog" element={<Catalog />} />
+            <Route path="/AboutUs" element={<AboutUs />} />
+            <Route path="/ContactUs" element={<ContactUs />} />
+            <Route path="/Verification" element={<Verification />} />
+            <Route path="/AM-Admin" element={<CustomizationPage />} />
+            <Route path="/whyUs" element={<PostHeading />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/SellItem" element={<SellItem />} />
+            <Route path="/PostHeading" element={<PostHeading />} />
+            <Route path="/Banner" element={<Banner />} />
+            {/* <Route path="/ProductTable" element={<ProductTable />} /> */}
+            <Route
+              path="/customerCategory"
+              exact
+              element={<CustomerCategory />}
+            />
+            {/* <Route path="/customerImage" exact element={<CustomerImage />} /> */}
+            {/* <Route path="/orderList" exact element={<OrderList />} /> */}
+            {/* <Route path="/testimonial" exact element={<Testimonial />} /> */}
+            {/* <Route path="/customTshirt" exact element={<CustomTshirt />} /> */}
+            {/* <Route path="/orderDetailPage" exact element={<OrderDetailPage />} /> */}
+          </Routes>
+
+          <Footer />
+        </Router>
+      </div>
+    </ >
   );
 }
 

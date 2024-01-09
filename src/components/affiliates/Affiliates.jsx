@@ -3,6 +3,8 @@ import TitleAndDescription from '../titleAndDescription/TitleAndDescription'
 import Bahrain from '../../assets/Bahrain.svg'
 import RFC from '../../assets/RFC.svg'
 import Brinks from '../../assets/Brinks.svg'
+import Carousel from "react-multi-carousel";
+import "react-multi-carousel/lib/styles.css";
 
 const LOGOS = [
   <img src={Bahrain} alt=""/>,
@@ -11,22 +13,49 @@ const LOGOS = [
 ];
 
 function Affiliates() {
+  const responsive = {
+    superLargeDesktop: {
+      // the naming can be any, depends on you.
+      breakpoint: { max: 4000, min: 3000 },
+      items: 5
+    },
+    desktop: {
+      breakpoint: { max: 3000, min: 1024 },
+      items: 3,
+      centerMode: true, // Add this line to center the items
+    },
+    tablet: {
+      breakpoint: { max: 1024, min: 464 },
+      items: 2
+    },
+    mobile: {
+      breakpoint: { max: 464, min: 0 },
+      items: 1
+    }
+  };
   return (
     <div className='bg-[#161515] lg:pt-5 pt-32 sm:mt-0 '>
       <div className='pt-10 lg:pt-0'>
-      <TitleAndDescription
-        title={"Our Affiliates"}
-        discription={"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis."}
-      />
+        <TitleAndDescription
+          title={"OUR AFFILIATES"}
+          // discription={"Endeavors play a pivotal role in amplifying our brand's reach, establishing credibility, and fostering long-lasting connections with our audience and partners alike. Currently Aurum memorabilia is associated with the following:"}
+        />
       </div>
-      <div className="relative m-auto  overflow-hidden">
-        <div className='py-7 justify-end items-center px-[10%] animate-infinite-slider  flex '>
+      <div className="relative m-auto items-center  overflow-hidden">
+        <Carousel responsive={responsive} arrows={false}
+          swipeable={false}
+          infinite={true}
+          autoPlay={true}
+          autoPlaySpeed={3000}
+          transitionDuration={300}
+        >
           {LOGOS.map((logo, index) => (
             <div className="w-[33.3%] mx-auto" key={index}>
               {logo}
             </div>
           ))}
-        </div>
+        </Carousel>
+       
       </div>
     </div>
   )

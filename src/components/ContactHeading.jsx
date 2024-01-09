@@ -1,7 +1,7 @@
 import React from 'react';
 import TextTyper from './texttyper/TextTyper';
 
-export default function ContactHeading({ backgroundImage, description }) {
+export default function ContactHeading({ backgroundImage, description,heading }) {
     const textToRender = 'Contact Us'
     return (
         <div
@@ -15,7 +15,7 @@ export default function ContactHeading({ backgroundImage, description }) {
             <div className="text-center lg:-mt-20 2xl:-mt-36">
                 <h1 className="text-white text-[35px] md:text-[44px] lg:text-[48px] 2xl:text-[55px] font-bold uppercase leading-[51.20px] lg:leading-[60px] xl:leading-[77px]">
                     {/* {heading} */}
-                    <TextTyper text={textToRender} interval={200} Markup={"code"}/>
+                    <TextTyper text={heading} interval={200} Markup={"code"}/>
                 </h1>
                 <p className="text-lg 2xl:text-2xl font-normal leading-normal px-[18px] sm:px-[55px] md:px-[155px] lg:px-[245px] xl:px-[333px] pt-1 xl:pt-2">
                     {description}

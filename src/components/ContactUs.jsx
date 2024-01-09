@@ -13,8 +13,9 @@ export default function ContactUs() {
     <div className=''>
       <ContactHeading
                 backgroundImage={backgroundimage}
-                heading="Contact US"
-                description="Welcome to Aurum Memorabilia, where cherished history finds its home. We are a passionate team of collectors and enthusiasts dedicated to curating an extraordinary collection of authentic memorabilia."
+                heading="Connecting Passion to Service"
+                description="Reach Out to Aurum Memorabilia for Inquiries, Assistance, and a Personalized Touch in Your
+                Collecting Journey."
             />
       <ContactForm/>
       <GetInTouch />

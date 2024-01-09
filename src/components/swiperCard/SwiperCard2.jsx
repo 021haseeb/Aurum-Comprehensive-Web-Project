@@ -32,8 +32,12 @@ function SwiperCard2() {
                     <div className="flex-col">
                         <STDB
                             title='Most Recent'
-                            heading='Get the Collectibles'
-                            description='Welcome to Aurum Memorabilia, where cherished history finds its home. We are a passionate team of collectors and enthusiasts dedicated.'
+                            heading='The Aurum Advantage'
+                            description='Discover the allure of our "Most Recent" additions to the Aurum Marketplace. Immerse
+                            yourself in a curated collection of the latest and most coveted memorabilia from the worlds of
+                            sports and entertainment. From thrilling victories to cinematic masterpieces, these treasures
+                            are the latest chapters in the ongoing narrative of cultural history. Explore now and be among
+                            the first to claim these exceptional pieces for your collection.'
                         />
                         <Button btnLabel="More Products" bgColor="#FEBA12" arrowColor="black"  pageLink="/Trade"/>
                     </div>
@@ -44,19 +48,19 @@ function SwiperCard2() {
                             <div className="swiper-slide">
                                 <CardPlayer
                                     PlayerImg={Slider2Image}
-                                    Heading='Oswald the Lucky Rabbit Soccer Shirt'
+                                    Heading='Amazes at Bahrain Jewellery Arabia'
                                     Sales='140k Sales' />
                             </div>
                             <div className="swiper-slide">
                                 <CardPlayer
                                     PlayerImg={Slider2Image}
-                                    Heading='Oswald the Lucky Rabbit Soccer Shirt'
+                                    Heading='Amazes at Bahrain Jewellery Arabia'
                                     Sales='140k Sales' />
                             </div>
                             <div className="swiper-slide">
                                 <CardPlayer
                                     PlayerImg={Slider2Image}
-                                    Heading='Oswald the Lucky Rabbit Soccer Shirt'
+                                    Heading='Amazes at Bahrain Jewellery Arabia'
                                     Sales='140k Sales' />
                             </div>
                         </div>

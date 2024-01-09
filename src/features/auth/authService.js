@@ -1,12 +1,13 @@
 import axios from "axios";
-import { BaseURL } from "../../appConsts";
-const API_URL = `${BaseURL}`;
+import { HOST } from "../../appConsts";
+const API_URL = `${HOST}/user/`;
+const API_URL_authentication = `${HOST}/authentication/`;
 
 // Register user
-const register = async (userData) => {
-
-  const response = await axios.post(API_URL + '/user', userData);
-
+const register = async (data) => {
+  debugger
+  const response = await axios.post(API_URL, data);
+  debugger
   // if (response.data) {
   //   localStorage.setItem('user', JSON.stringify(response.data))
   // }
@@ -16,13 +17,11 @@ const register = async (userData) => {
 
 // Login user
 const login = async (userData) => {
-
-  const response = await axios.post(API_URL + "/authentication/login", userData);
-
+  const response = await axios.post(API_URL_authentication + "login", userData);
+  debugger
   if (response.data) {
     localStorage.setItem("user", JSON.stringify(response.data));
   }
-
   return response.data;
 };
 

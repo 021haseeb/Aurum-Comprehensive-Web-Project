@@ -8,7 +8,7 @@ import Spinner from "../components/Spinner";
 import { Checkbox } from "antd";
 import InputField from "../components/sellItem/inputFieldWithlabel";
 import google from "../assets/google.svg";
-import facebook from "../assets/facebook.svg";
+import apple from "../assets/apple.svg";
 import ButtonIcon from "../components/button/ButtonIcon";
 import LoginAndSign from "../components/button/LoginAndSign";
 
@@ -19,10 +19,9 @@ function Login() {
   });
 
   const { email, password } = formData;
-
+  const prevLocation = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const prevLocation = useLocation();
   const { user, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.auth
   );
@@ -30,7 +29,7 @@ function Login() {
     if (isError) {
       toast.error(message);
     }
-
+    debugger;
     if (isSuccess || user) {
       navigate(
         `${prevLocation?.state?.from ? prevLocation?.state?.from : "/"}`
@@ -45,7 +44,7 @@ function Login() {
     }));
   };
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
 
     const userData = {
@@ -53,7 +52,10 @@ function Login() {
       password,
     };
 
-    dispatch(login(userData));
+    var res = await dispatch(login(userData));
+    if (!res.error) {
+      window.location.reload();
+    }
   };
 
   if (isLoading) {
@@ -73,12 +75,17 @@ function Login() {
               <form className="space-y-2 " onSubmit={onSubmit}>
                 {/* Email */}
 
-                <InputField name="email" label="Email" onChange={onChange} />
+                <InputField
+                  name="email"
+                  label="Email"
+                  onChange={onChange}
+                  type={"email"}
+                />
                 <InputField
                   name="password"
                   label="Password"
                   onChange={onChange}
-                  type="password"
+                  type={"password"}
                 />
                 <Checkbox className="border-[#FEBA12] text-white">
                   Remember me
@@ -88,7 +95,7 @@ function Login() {
               </form>
               <div className="flex justify-between  items-center lg:gap-10 2xl:gap-10 gap-2 ">
                 <ButtonIcon LoginWith="Login with Google" Img={google} />
-                <ButtonIcon LoginWith="Login with Facebook" Img={facebook} />
+                <ButtonIcon LoginWith="Login with Apple" Img={apple} />
               </div>
               <div className="pt-5 flex justify-between items-center">
                 <Link to="/" className="text-sm text-white underline">

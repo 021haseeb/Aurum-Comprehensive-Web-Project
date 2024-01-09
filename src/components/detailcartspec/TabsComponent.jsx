@@ -9,7 +9,7 @@ const TabsComponent = () => {
   
     return (
       <>
-          <ul className="flex  -mb-px text-sm font-medium text-center" id="default-tab" role="tablist">
+          <ul className="flex   -mb-px text-sm font-medium text-center" id="default-tab" role="tablist">
                 <li className="me-2 w-1/2  " role="presentation">
                     <button
                         className={`inline-block p-4 w-full text-white border-b-2 font-semibold text-xl rounded-t-lg ${activeTab === 'profile' ? 'border-[#FEBA00]' : 'border-transparent'} ${activeTab === 'profile' ? 'text-yellow-500' : ''}`}
