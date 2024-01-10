@@ -4,8 +4,10 @@ import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
 import CardPlayerPrice from '../cardPlayer/CardPlayerPrice';
 import { CustomButtonGroup } from '../CustomArrows';
+import { getWishlistIdsFromLocalStorage } from '../../utils/localStorageUtils';
 
 export default function RCarousel() {
+    var wishList = getWishlistIdsFromLocalStorage();
     const responsive = {
         superLargeDesktop: {
             // the naming can be any, depends on you.
@@ -43,6 +45,8 @@ export default function RCarousel() {
                             PricetextColor="#FEBA12"
                             label="50% off"
                             cardBgColor="#1E1E1E"
+                            starColor={wishList.includes(item._id)?"FaStar":"GoStar"}
+                            ProductId={item._id}
                         />
                     </div>
                 ))}

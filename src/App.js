@@ -43,6 +43,7 @@ import TermAndCondition from "./components/TermsAndCondition/TermAndCondition";
 import DashboardCarosul from "./components/DashboardCarosul/DashboardCarosul";
 import Aos from "aos";
 import "aos/dist/aos.css";
+import WishList from "./components/wishlist/WishList";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -133,6 +134,8 @@ function App() {
             {/* <Route path="/ProductDetailPage" element={<ProductDetailPage />}/> */}
             <Route path="/SingleProductPage/:productId" element={<SingleProductPage />} />
             <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
+            {/* <Route path="/WishList/:productId" element={<WishList />} /> */}
+            {/* <Route path="/WishList" element={<WishList />} /> */}
             <Route path="/login" element={<Login />} />
             <Route path="/Trade" element={<Trade />} />
             <Route path="/register" element={<Register />} />

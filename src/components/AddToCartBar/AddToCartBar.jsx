@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react'
 import CartBag from "../../assets/CartBag.svg";
 import { Link } from 'react-router-dom';
 
-function AddToCartBar() {
+function AddToCartBar({handleWishList}) {
 const[cartItems,SetCartItems] =useState([])
+
 useEffect(()=>{
     SetCartItems(JSON.parse(localStorage.getItem("cartData"))??[])
     debugger
@@ -16,6 +17,8 @@ useEffect(()=>{
                 <p className='text-lg font-semibold'>({cartItems.length}) Products in your Cart</p>
                 <Link to="/shoppingCartAurum"> 
                 <div className='text-black font-bold underline text-lg hover:scale-105 duration-200  cursor-pointer'>View Cart</div></Link>
+                <Link onClick={()=>handleWishList(true)}>
+                <div className='text-black font-bold underline text-lg hover:scale-105 duration-200  cursor-pointer'>Wishlist</div></Link>
             </div>
         </div>
     )
