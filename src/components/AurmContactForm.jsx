@@ -2,6 +2,7 @@ import React, { useState ,useRef } from 'react'
 import LoginAndSign from './button/LoginAndSign'
 import emailjs from '@emailjs/browser';
 import {YOUR_SERVICE_ID,YOUR_TEMPLATE_ID,YOUR_PUBLIC_KEY} from '../appConsts'
+import { toast } from 'react-toastify';
 
 export default function AurmContactForm() {
     const form = useRef();
@@ -13,16 +14,14 @@ export default function AurmContactForm() {
 
 const handleSubmit =(e)=>{
     e.preventDefault();
-    // console.log(form.current)
-    
-    debugger
-    // console.log(details)
-
     emailjs.send(YOUR_SERVICE_ID, YOUR_TEMPLATE_ID, details, YOUR_PUBLIC_KEY)
       .then((result) => {
-        console.log(result.text);
+        toast.success("Your Message Sent Successfully!");
+        setDetails({name:"",email:"",message:""})
+        // console.log(result.text);
       }, (error) => {
-        console.log(error.text);
+        // console.log(error.text);
+        toast.error(error.text);
       });
 
 }
