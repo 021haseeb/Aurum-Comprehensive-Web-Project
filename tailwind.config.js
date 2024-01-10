@@ -27,5 +27,8 @@ module.exports = {
     },
   },
 
-  plugins: [],
+  plugins: [
+    require('@tailwindcss/forms'),
+    // Add any other plugins if needed
+  ],
 };

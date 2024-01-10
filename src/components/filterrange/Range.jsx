@@ -1,26 +1,30 @@
 import React from 'react';
 
-const RangeFilter = ({ title, year1, year2 }) => {
+const RangeFilter = ({ title }) => {
   return (
     <div className="2xl:items-center 2xl:flex-col 2xl:justify-center" >
-      <h1 className="text-white text-lg 2xl:text-2xl font-medium leading-[23.04px] pb-[7px] px-1">{title}</h1>
+      <h1 className="text-white text-lg leading-[20px] pb-[7px] ">{title}</h1>
       <div className="flex items-center  gap-3 2xl:gap-5">
-      <input
-  type="text"
-  className="border text-center outline-none text-lg 2xl:text-xl w-20 2xl:w-24 border-yellow-500 py-[6.5px] bg-zinc-900 rounded-[10px] mx-auto"
-  value={year1}
-  readOnly
-/>
-
-        <div className="h-[2px] w-16 bg-yellow-400"></div>
         <input
-  type="text"
-  className="border text-center outline-none text-lg 2xl:text-xl w-20 2xl:w-24 border-yellow-500 py-[6.5px] bg-zinc-900 rounded-[10px] mx-auto"
-  value={year2}
-  readOnly
-/>
+          type="number"
+          className=" text-center outline-none text-base  w-20 2xl:w-24 border-[#FEBA12]  py-[5px] bg-transparent rounded-[10px] mx-auto"
+          // value={}
+          min="0"
+          placeholder='Min'
 
+        />
+
+        <div className="h-[2px] w-16 bg-[#FEBA12] "></div>
+        <input
+          type="number"
+          className=" text-center outline-none text-base w-20 2xl:w-24 border-[#FEBA12]  py-[5px] bg-transparent rounded-[10px] mx-auto"
+          // value=""
+          min="0"
+          placeholder='Max'
+
+        />
       </div>
+      <p className='text-[#FEBA12] text-sm underline cursor-pointer tracking-wide pt-4'>Apply Filter</p>
     </div>
   );
 };
