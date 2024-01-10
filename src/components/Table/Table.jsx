@@ -1,6 +1,6 @@
 import React from 'react'
 
-function Table() {
+function Table({data}) {
     return (
 
 
@@ -17,31 +17,23 @@ function Table() {
                         <th scope="col" className="px-6 py-3 border-[#FEBA12] border">
                             Owner
                         </th>
-                        <th scope="col" className="px-6 py-3 border-[#FEBA12] border">
-                            Item No.
-                        </th>
-                        <th scope="col" className="px-6 py-3 border-[#FEBA12] border">
-                            % Per Share
-                        </th>
+                       
                     </tr>
                 </thead>
                 <tbody>
+                    
+
                     <tr className="">
                         <th scope="row" className="px-6 py-4 font-medium  whitespace-nowrap border-[#FEBA12] border ">
-                            12345
+                            {data.certificateID}
                         </th>
                         <td className="px-6 py-4 border-[#FEBA12] border ">
-                            Lorem Ipsum is simply dummy text of the printing and
+                        {data.description}
                         </td>
                         <td className="px-6 py-4 border-[#FEBA12] border">
-                            Lorem Ipsum
+                        {data.owner}
                         </td>
-                        <td className="px-6 py-4 border-[#FEBA12] border">
-                            10
-                        </td>
-                        <td className="px-6 py-4 border-[#FEBA12] border">
-                            5%
-                        </td>
+                       
                     </tr>
 
 

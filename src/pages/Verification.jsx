@@ -1,11 +1,30 @@
-import React from 'react'
+import React, { useState } from 'react'
 import bg_verification from '../assets/bg_verification.png';
 import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
 import TextTyper from '../components/texttyper/TextTyper';
 import Table from '../components/Table/Table';
 
+import axios from "axios";
+import { HOST } from "../appConsts";
+import { toast } from 'react-toastify';
+
+
 export default function Verification() {
+
+const [verificationId,setVerificationId]=useState("")
+const [verificationDetails,setVerificationDetails]=useState({})
+const   handleSubmit= async(e)=>{
+    e.preventDefault();
+   if(verificationId){
+    const response = await axios.get(HOST + `/productVerification/getVerifiedProductById?certificateID=${verificationId}`);
+    setVerificationDetails(response.data)
+    console.log(response)
+   }else{
+    toast.error(" Certificate ID should not be null")
+   }
+}
+
     const textToRender = 'Verification'
     return (
         <div>
@@ -27,13 +46,16 @@ export default function Verification() {
                     <form className="items-start">
                         <div className="relative mb-5 flex items-center w-full ">
                             <input
-                                type="email"
-                                id="email"
+                                type="text"
+                                id="Verificationid"
                                 className="shadow-lg bg-[#2A2A2A] text-white text-md lg:text-lg font-medium rounded-full w-full p-3.5 "
                                 placeholder="Certificate ID"
                                 required
+                                name='verificationId'
+                                onChange={(e)=>setVerificationId(e.target.value)}
                             />
                             <button
+                            onClick={handleSubmit}
                                 type="submit"
                                 className="absolute right-2 bg-[#FEBA12] hover:bg-[#fab200] font-semibold rounded-full text-[#262626] text-sm px-5 lg:px-[64px] py-2 text-center "
                             >
@@ -42,12 +64,12 @@ export default function Verification() {
                         </div>
                     </form>
                 </div>
-                <h1 className="text-white text-[25px] lg:text-[40px] font-semibold leading-[51.20px] my-5 lg:my-[36px]">Verification Details</h1>
-                {/* <textarea
-                    className="h-[332px] rounded-[15px] border text-white bg-[#0F0F0F] border-yellow-400 w-full mb-10 p-4 focus:border-yellow-400 focus:outline-none"
-                    placeholder="Type your text here..."
-                /> */}
-                <Table />
+               {Object.keys(verificationDetails).length > 0 && 
+              <>
+               <h1 className="text-white text-[25px] lg:text-[40px] font-semibold leading-[51.20px] my-5 lg:my-[36px]">Verification Details</h1>
+                
+                <Table  data={verificationDetails}/>
+              </>}
 
             </div>
 
