@@ -32,9 +32,9 @@ export default function Trade() {
     }, []);
 
     return (
-        <div>
-            <AddToCartBar />
-            <div className=" h-48 lg:h-[290px] 2xl:h-[425px] flex items-center"
+        <div className=''>
+            <AddToCartBar handleWishList={SetIsWishlist} />
+            <div className=" h-48 lg:h-[290px] 2xl:h-[425px] flex items-center "
                 style={{
                     backgroundImage: `url(${BgTrade})`,
                     backgroundSize: '100% 100%',
@@ -48,12 +48,9 @@ export default function Trade() {
                     </h1>
                 </div>
             </div>
-            {/* <TabBar /> */}
-            <AddToCartBar handleWishList={SetIsWishlist} />
-            <div className=" lg:flex  lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-5 2xl:mx-[48px] gap-4 2xl:gap-10 mt-8">
-
-                <div className=" lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-[5rem] 2xl:mx-[7rem] lg:gap-16 2xl:gap-20 mt-8">
-                    <div className=" lg:w-1/3 xl:w-[22%] lg:space-y-12 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
+            <div className="lg:flex  lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-5 2xl:mx-[48px] gap-4 2xl:gap-10 mt-8">
+                <div className=" lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-[4rem] 2xl:mx-[5rem] lg:gap-16 2xl:gap-20 mt-8">
+                    <div className=" lg:w-full xl:w-[35%] lg:space-y-12 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
                         <TopTabs />
                         <Filter />
                         <div className='!mt-3'><SidebarFilter /></div>
@@ -90,22 +87,14 @@ export default function Trade() {
                                     {/* {index === 8 && <BannerContainer />} */}
                                 </React.Fragment>
                             ))}
-
                         </div>
-
-
                         {isWishlist && <WishList isWishlist={isWishlist} SetIsWishlist={SetIsWishlist} />}
-
-                        <div className="lg:hidden flex items-center justify-center mx-auto"> {/* Added mx-auto */}
-                            <Filtercoming />
-                        </div>
-
                     </div>
                 </div>
-                <Pagination />
-                <GetInTouch />
-                <Affiliates />
             </div>
+            <Pagination />
+            <GetInTouch />
+            <Affiliates />
         </div>
     )
 }

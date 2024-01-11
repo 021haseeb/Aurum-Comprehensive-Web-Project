@@ -10,7 +10,7 @@ export default function ExploreProducts() {
         <div className='text-center pt-28 md:pt-0 md:w-1/2 md:text-start md:flex md:justify-center md:items-center xl:pl-7 '>
           {/* <div className='flex-col justify-center'> */}
           <div className="lg:mx-6 md:mx-3.5 md:mt-2">
-            <h1 className="text-white  text-4xl md:text-3xl lg:text-4xl 2xl:text-[60px] font-bold uppercase md:leading-[40px] leading-[50px]">Discover, Collect, Cherish</h1>
+            <h1 className="text-white  text-4xl md:text-3xl lg:text-4xl 2xl:text-[60px] font-bold uppercase md:leading-[40px] 2xl:leading-[60px]">Discover, Collect, Cherish</h1>
             <h1 className="text-white text-2xl md:text-2xl  xl:text-3xl  font-bold uppercase leading-[50px] inline-block">Visit Our Online Store
             </h1>
             <p className="text-white mx-4 md:mx-0 lg:text-xl md:text-lg lg:font-normal md:font-light leading-tight md:leading-relaxed lg:mt-[14px] mt-4 whitespace-normal">

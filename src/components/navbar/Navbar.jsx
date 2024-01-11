@@ -63,7 +63,7 @@ const Navbar = () => {
               to="https://storage.net-fs.com/hosting/6160920/57/"
               className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
               target="_blank">
-              Virtual Tours
+              Virtual Tour
             </Link>
             <Link
               to="/ContactUs"
@@ -175,7 +175,7 @@ const Navbar = () => {
                 to="https://storage.net-fs.com/hosting/6160920/57/"
                 className={`block  hover:text-[#FEBA12] hover:font-bold py-2 2xl:text-lg lg:text-sm ${textColor}`}
                 target="_blank">
-                Virtual Tours
+                Virtual Tour
               </Link>
               <Link
                 to="/ContactUs"
