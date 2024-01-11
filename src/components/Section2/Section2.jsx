@@ -27,10 +27,10 @@ function Section2() {
         </div>
       </div>
       {/* for web page */}
-      <div className=' hidden 2xl:h-[60rem] 2xl:my-28 lg:my-28 lg:flex lg:flex-row-reverse justify-center items-center'
+      <div className='lg:h-[713px] hidden 2xl:h-[60rem] 2xl:my-28 lg:my-28 lg:flex lg:flex-row-reverse justify-center items-center'
         style={{
           backgroundImage: `url(${BgSection2})`,
-          backgroundSize: '100% 100%',
+          backgroundSize: 'cover',
           backgroundPosition: 'center',
           marginLeft:"40px", 
           marginRight:'40px' 
