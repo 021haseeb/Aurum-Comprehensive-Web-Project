@@ -47,16 +47,16 @@ const TabsComponent = () => {
             </p>
             <p className=" text-white text-start">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ducimus, iste fugiat dolorem culpa praesentium nulla ut accusamus suscipit, ipsam tenetur optio est sequi quos hic!</p>
           </div>
-          <div className={`py-7 space-y-3 rounded-lg  ${activeTab === 'dashboard' ? '' : 'hidden'}`} id="dashboard" role="tabpanel" aria-labelledby="dashboard-tab">
+          <div className={`py-7 space-y-4 rounded-lg  ${activeTab === 'dashboard' ? '' : 'hidden'}`} id="dashboard" role="tabpanel" aria-labelledby="dashboard-tab">
             <div className="space-y-4">
-              <div className='flex w-full text-white gap-16'>
+              {/* <div className='flex w-full text-white gap-16'>
                 <p className=" text-start text-lg w-[26%]">Size</p>
                 <p className="text-start">Large,Medium ,Small</p>
               </div>
               <div className='flex text-white gap-16'>
                 <p className=" text-start text-lg w-[26%]">Shirt Height</p>
                 <p className="text-start">size42, size43</p>
-              </div>
+              </div> */}
               <div className='flex text-white gap-16'>
                 <p className=" text-start text-lg w-[26%] whitespace-normal">Material</p>
                 <p className="text-start">100% Cotton</p>

@@ -16,10 +16,7 @@ export default function AboutUsCollection() {
                     <STDBAbout
                         title="AURUM"
                         subTitle="OUR MISSION"
-                        description="At Aurum Memorabilia, our mission is to celebrate and preserve the timeless allure of historic treasures. We curate a distinguished collection of authentic memorabilia, providing enthusiasts with a tangible connection to iconic moments from the realms of sports, entertainment, and history. With unwavering dedication, we strive to create an immersive experience where ownership becomes a cherished journey, intertwining the past with the present and passing on legacies to future generations.
-
-                        ...
-                        "
+                        description="At Aurum Memorabilia, our mission is to celebrate and preserve the timeless allure of historic treasures. We curate a distinguished collection of authentic memorabilia, providing enthusiasts with a tangible connection to iconic moments from the realms of sports, entertainment, and history. With unwavering dedication, we strive to create an immersive experience where ownership becomes a cherished journey, intertwining the past with the present and passing on legacies to future generations."
                         // buttonText="Read More"
                         // buttonText1="Read less"
                         buttonImage={droparrow} />

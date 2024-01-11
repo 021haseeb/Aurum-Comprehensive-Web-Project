@@ -1,20 +1,15 @@
 import React, { useState } from 'react'
-import CardData from "../CardData.json";
-// NEYMAR JR MATCH WORN FC BARCELONA LA LIGA SHIRT 2015-2016 GRACIAS JOHAN
 import CardPlayerPrice from './cardPlayer/CardPlayerPrice';
 import Filter from './filter/Filter';
-import Filtercoming from './FilterContainer/Filtercoming';
 import Pagination from './Pagination';
 import BgTrade from '../assets/BgTrade.png';
 import GetInTouch from './getInTouch/GetInTouch';
 import Affiliates from './affiliates/Affiliates';
-import TextTyper from './texttyper/TextTyper';
 import AddToCartBar from './AddToCartBar/AddToCartBar';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { fetchProducts } from '../features/product/productSlice';
 import { getWishlistIdsFromLocalStorage } from '../utils/localStorageUtils';
-import { Modal } from 'antd';
 import WishList from './wishlist/WishList';
 import SidebarFilter from './SidebarFilter/SidebarFilter';
 import TopTabs from './TopTabs/TopTabs';
@@ -22,9 +17,9 @@ export default function Trade() {
     const [isWishlist, SetIsWishlist] = useState(false)
     var wishList = getWishlistIdsFromLocalStorage();
     const dispatch = useDispatch();
-    const { products, isLoading } = useSelector((state) => state.products);
+    const { products } = useSelector((state) => state.products);
 
-    const textToRender = 'Marketplace of Legends'
+    // const textToRender = 'Marketplace of Legends'
     // const filteredProducts = products.filter((card) => !wishList.includes(card._id));
 
     useEffect(() => {
@@ -43,8 +38,9 @@ export default function Trade() {
                 }}>
                 <div className='flex-col justify-between gap-5 space-y-10 pl-[15%]'>
                     <h1 className='text-3xl lg:text-[45px] font-semibold text-white capitalize'>Welcome to our </h1>
-                    <h1 className='text-3xl lg:text-[70px] font-semibold text-[#FEBA12] capitalize'>
-                        <TextTyper text={textToRender} interval={200} Markup={"code"} />
+                    <h1 data-aos="fade-up" className='text-3xl lg:text-[70px] font-semibold text-[#FEBA12] capitalize'>
+                        {/* <TextTyper text={textToRender} interval={200} Markup={"code"} /> */}
+                        Marketplace of Legends
                     </h1>
                 </div>
             </div>

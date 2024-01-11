@@ -1,7 +1,7 @@
 
 import { React, useState } from "react";
-import CardData from "../CardData.json";
-import COD from '../assets/COD.svg';
+// import CardData from "../CardData.json";
+// import COD from '../assets/COD.svg';
 import COD2 from '../assets/COD2.svg';
 import CheckBox from "../components/CheckBox/CheckBox";
 import { ShopingCartLogin, ShopingCartAddress } from "../components/ShopingCartLogin/ShopingCartLogin";
@@ -12,12 +12,12 @@ import DDT from "../components/DDT/DDT";
 import InputField from "../components/InputField/InputField";
 import GetInTouch from "../components/getInTouch/GetInTouch";
 import Affiliates from "../components/affiliates/Affiliates";
-import CardPlayerPrice from "../components/cardPlayer/CardPlayerPrice";
+// import CardPlayerPrice from "../components/cardPlayer/CardPlayerPrice";
 import OrderConfirmationAurum from "../components/orderConfirmation/OrderConfirmationAurum";
 import { IoIosCloseCircleOutline } from "react-icons/io";
-import Carousel from "react-multi-carousel";
+// import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
-import { CustomButtonGroup } from "../components/CustomArrows";
+// import { CustomButtonGroup } from "../components/CustomArrows";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 
 const AurumCart = () => {
