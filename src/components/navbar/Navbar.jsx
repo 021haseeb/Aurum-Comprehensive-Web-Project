@@ -34,11 +34,11 @@ const Navbar = () => {
                 Home
               </Link> */}
               <Link
-              to="/AboutUs"
-              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm  ${textColor}`}
-            >
-              Our Essence
-            </Link>
+                to="/AboutUs"
+                className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm  ${textColor}`}
+              >
+                Our Essence
+              </Link>
             </div>
             <Link
               to="/Trade"
@@ -58,7 +58,7 @@ const Navbar = () => {
             >
               News
             </Link>
-            
+
             <Link
               to="https://storage.net-fs.com/hosting/6160920/57/"
               className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
@@ -143,12 +143,13 @@ const Navbar = () => {
           <div className="absolute bg-[#121212] -ml-4 z-50 w-full">
             <div className="md:hidden p-3 ">
               <Link
-                to="/"
+                to="/AboutUs"
                 onClick={() => setIsOpen(!isOpen)}
                 className="block text-white hover:text-[#FEBA12] py-2"
               >
-                Home
+                Our Essence
               </Link>
+
               <Link
                 to="/Trade"
                 onClick={() => setIsOpen(!isOpen)}
@@ -171,11 +172,10 @@ const Navbar = () => {
                 News
               </Link>
               <Link
-                to="/AboutUs"
-                onClick={() => setIsOpen(!isOpen)}
-                className="block text-white hover:text-[#FEBA12] py-2"
-              >
-               Our Essence
+                to="https://storage.net-fs.com/hosting/6160920/57/"
+                className={`block  hover:text-[#FEBA12] hover:font-bold py-2 2xl:text-lg lg:text-sm ${textColor}`}
+                target="_blank">
+                Virtual Tours
               </Link>
               <Link
                 to="/ContactUs"
@@ -184,12 +184,26 @@ const Navbar = () => {
               >
                 Reach Us
               </Link>
-              <Link
-                to="https://storage.net-fs.com/hosting/6160920/57/"
-                className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
-                target="_blank">
-                Virtual Tours
-              </Link>
+              <div className="flex justify-around py-5">
+                <Link to="/Login">
+                  <button
+                    className="bg-[#171717] 
+                text-[#818181]
+                border-2
+                font-semibold
+                border-[#818181]
+                2xl:text-lg rounded-3xl h-[40px] 
+                w-[110px] 
+                flex
+                justify-center 
+                items-center hover:scale-105 duration-300 focus:text-[#FEBA12] focus:border-[#FEBA12]"
+                  >
+                    Login
+                  </button>
+                </Link>
+                <LoginAndSell name="Sell" bgColor="#FEBA12" textColor="#262626" PageLink="/SellItem" />
+              </div>
+
             </div>
           </div>
         )}

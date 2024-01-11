@@ -59,11 +59,12 @@ function Dashboard() {
           // width:'auto',
         }}>
         {/* <GradientCssAnimate /> */}
-        <h1 className="text-yellow-500 text-2xl md:text-xl lg:text-3xl 2xl:text-4xl font-bold  uppercase leading-[38px] text-center md:text-start">WelCome To aurum</h1>
-        <div className="px-6 md:px-0 text-center md:text-start h-60 md:h-56 2xl:h-[15rem]  2xl:w-[700px]
+        <h1 className="text-yellow-500 text-2xl md:text-xl lg:text-3xl 2xl:text-4xl font-bold  capitalize leading-[38px] text-center md:text-start">WelCome To aurum</h1>
+        <div data-aos="fade-right" className="px-6 md:px-0 text-center md:text-start h-60 md:h-56 2xl:h-[15rem]  2xl:w-[700px]
          text-white text-[34px] lg:text-6xl 2xl:text-[73px] 
-        font-semibold uppercase leading-[70px] lg:pt-3.5">
-          <TextTyper text={textToRender} interval={200} Markup={"code"} />
+        font-semibold capitalize leading-[70px] lg:pt-3.5">
+          {/* <TextTyper text={textToRender} interval={200} Markup={"code"} /> */}
+          We Are connecting You to iconic moments.
         </div>
 
         <div className="mt-[35px] md:mt-[25px] flex justify-center md:justify-start items-center">
