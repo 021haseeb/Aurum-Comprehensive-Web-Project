@@ -29,14 +29,20 @@ export default function RCarousel() {
     };
     // 
     return (
-        <div className="lg:w-full  xl:mx-auto flex-col mt-16 overflow-hidden">
-            <div className="mb-9">
+        <div className="lg:w-full mx-auto xl:mx-auto justify-center items-center mt-16 overflow-hidden">
+            <div className="mb-9 flex items-center justify-center md:justify-start">
                 <h1 className="text-start text-2xl lg:text-4xl font-semibold text-white">Recommended</h1>
             </div>
             {/* <div className="text-white w-full lg:m-0 justify-center flex lg:justify-start space-x-4 lg:space-x-0 lg:gap-5 xl:gap-[24px]"> */}
-            <Carousel responsive={responsive} arrows={false} customButtonGroup={<CustomButtonGroup />}   >
+            
+            <Carousel responsive={responsive}
+             arrows={false}
+              customButtonGroup={<CustomButtonGroup />}
+                // centerMode={true}
+              >
                 {CardData.map((item, index) => (
-                    <div className="lg:p-10 2xl:p-1 flex justify-center items-center">
+                    // <div className="lg:p-10 2xl:p-1 mx-7 flex justify-center items-center">
+                    <div className="lg:p-10 2xl:p-1 flex justify-center items-center" >
                         <CardPlayerPrice
                             key={index}
                             PlayerImg={item.PlayerImg}

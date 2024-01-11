@@ -10,20 +10,20 @@ function Pagination() {
                         <path d="M238.475 475.535l7.071-7.07c4.686-4.686 4.686-12.284 0-16.971L50.053 256 245.546 60.506c4.686-4.686 4.686-12.284 0-16.971l-7.071-7.07c-4.686-4.686-12.284-4.686-16.97 0L10.454 247.515c-4.686 4.686-4.686 12.284 0 16.971l211.051 211.05c4.686 4.686 12.284 4.686 16.97-.001z"></path>
                     </svg>
                 </a>
-                <a className="hidden md:flex hover:font-bold hover:text-black w-10 h-10 mx-1 justify-center items-center text-[#7A7A7A] rounded-full hover:bg-[#FEBA12]" href="#" title="Page 1">
+                <a className="flex hover:font-bold hover:text-black w-10 h-10 mx-1 justify-center items-center text-[#7A7A7A] rounded-full hover:bg-[#FEBA12]" href="#" title="Page 1">
                     1
                 </a>
-                <a className="hidden md:flex hover:font-bold hover:text-black w-10 h-10 mx-1 justify-center items-center text-[#7A7A7A] rounded-full hover:bg-[#FEBA12]" href="#" title="Page 1">
+                <a className="flex hover:font-bold hover:text-black w-10 h-10 mx-1 justify-center items-center text-[#7A7A7A] rounded-full hover:bg-[#FEBA12]" href="#" title="Page 1">
                     2
                 </a>
 
-                <a className="hidden md:flex w-10 h-10 mx-1 justify-center items-center rounded-full border border-black bg-[#FEBA12] text-black font-bold pointer-events-none" href="#" aria-current="page" title="Page 3">
+                <a className="flex w-10 h-10 mx-1 justify-center items-center rounded-full border border-black bg-[#FEBA12] text-black font-bold pointer-events-none" href="#" aria-current="page" title="Page 3">
                     3
                 </a>
-                <a className="hidden md:flex hover:font-bold hover:text-black w-10 h-10 mx-1 justify-center items-center text-[#7A7A7A] rounded-full hover:bg-[#FEBA12]" href="#" title="Page 1">
+                <a className="flex hover:font-bold hover:text-black w-10 h-10 mx-1 justify-center items-center text-[#7A7A7A] rounded-full hover:bg-[#FEBA12]" href="#" title="Page 1">
                     4
                 </a>
-                <a className="hidden md:flex hover:font-bold hover:text-black w-10 h-10 mx-1 justify-center items-center text-[#7A7A7A] rounded-full hover:bg-[#FEBA12]" href="#" title="Page 1">
+                <a className="flex hover:font-bold hover:text-black w-10 h-10 mx-1 justify-center items-center text-[#7A7A7A] rounded-full hover:bg-[#FEBA12]" href="#" title="Page 1">
                     5
                 </a>
                 <a className="flex w-10 h-10 ml-1 justify-center items-center" href="#" title="Next Page">

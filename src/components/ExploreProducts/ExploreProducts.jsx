@@ -6,7 +6,7 @@ import Button from '../button/button';
 export default function ExploreProducts() {
   return (
     <>
-      <div className='bg-cover md:flex md:flex-row-reverse lg:px-6 h-[709px] bg-center bg-no-repeat xl:h-[585px] lg:gap-x-6 2xl:my-28 lg:my-28 lg:h-[470px] md:h-[370px] 2xl:h-[46rem] w-full' style={{ backgroundImage: `url(${backgroundimage})` }}>
+      <div className='bg-cover md:flex md:flex-row-reverse lg:px-6 h-[909px] bg-center bg-no-repeat xl:h-[585px] lg:gap-x-6 2xl:my-28 lg:my-28 lg:h-[470px] md:h-[370px] 2xl:h-[46rem] w-full' style={{ backgroundImage: `url(${backgroundimage})` }}>
         <div className='text-center pt-28 md:pt-0 md:w-1/2 md:text-start md:flex md:justify-center md:items-center xl:pl-7 '>
           {/* <div className='flex-col justify-center'> */}
           <div className="lg:mx-6 md:mx-3.5 md:mt-2">
