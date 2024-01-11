@@ -1,9 +1,23 @@
-import React from 'react';
+import React, { useState } from 'react';
 import GetInTouchCup from "../../assets/GetInTouchCup.png";
 import BgGetInTouch from "../../assets/BgGetInTouch.svg";
 import './style.css';
+import { toast } from 'react-toastify';
 
 function GetInTouch() {
+    const [subcriptionEmail,setSubcriptionEmail]=useState("")
+    const handleSubscription = (e)=>{
+        e.preventDefault();
+        if(subcriptionEmail){
+            toast.success("Thanks For Your Subscription", {
+                onClose: () => setSubcriptionEmail("")
+            });
+        }else{
+            toast.error("Email is Required", {
+                onClose: () => setSubcriptionEmail("")
+            });
+        }
+    }
     return (
 
         <div className='bgImg h-[420px] mt-20 sm:my-0 pb-10 sm:mb-0 lg:mt-48 2xl:mt-48 '
@@ -28,9 +42,12 @@ function GetInTouch() {
                                         id="email"
                                         className="shadow-lg bg-[#2A2A2A] text-white text-md lg:text-lg font-medium rounded-full w-full p-3.5 "
                                         placeholder="Email Address"
+                                        value={subcriptionEmail}
                                         required
+                                        onChange={(e)=>setSubcriptionEmail(e.target.value)}
                                     />
                                     <button
+                                    onClick={handleSubscription}
                                         type="submit"
                                         className="absolute capitalize right-2 bg-[#FEBA12] hover:bg-[#fab200] font-semibold rounded-full text-[#262626] text-base px-5 lg:px-[64px] py-2 text-center "
                                     >

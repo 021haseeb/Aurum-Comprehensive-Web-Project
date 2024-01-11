@@ -21,7 +21,7 @@ function SingleProductPage() {
   const dispatch = useDispatch();
   const { products } = useSelector((state) => state.products);
 
-
+debugger
   const [singleProduct, SetSingleProduct] = useState({})
   useEffect(() => {
     if (!products.length) {
@@ -106,7 +106,7 @@ function SingleProductPage() {
 
             </div>
             <div className="h-[300px] ">
-              <TabsComponent /> {/* Use it like this */}
+              <TabsComponent description={singleProduct?.description} details={singleProduct?.details} /> {/* Use it like this */}
             </div>
             <div className="lg:flex flex-col   lg:gap-3 2xl:gap-5 lg:justify-between ">
 

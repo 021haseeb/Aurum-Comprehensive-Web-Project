@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Header from "./components/header/Header1";
-import Dashboard from "./pages/Dashboard";
 import ProductPage from "./pages/product";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -27,7 +26,6 @@ import Verification from "./pages/Verification";
 import PostHeading from "../src/pages/PostHeading"
 import Blog from "../src/pages/Blog"
 import SellItem from "./components/sellItem/sellItem";
-import SliderTestimonial from "./components/SliderTestimonial/SliderTestimonial";
 import ExploreProducts from "./components/ExploreProducts/ExploreProducts";
 import Trade from "./components/Trade";
 import SingleProductPage from "./pages/SingleProductPage";
