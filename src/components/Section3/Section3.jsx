@@ -35,7 +35,7 @@ function Section3() {
       <div className='2xl:h-[800px] lg:h-[600px] hidden
         lg:flex justify-center items-center 
          relative z-50'
-        style={{ backgroundImage: `url(${S3})`, backgroundSize: 'cover', backgroundPosition: 'center', marginLeft:"50px", marginRight:'50px' }}>
+        style={{ backgroundImage: `url(${S3})`, backgroundSize: '100% 100%', backgroundPosition: 'center', marginLeft:"50px", marginRight:'50px' }}>
         {/* <div className="lg:w-[55%] flex justify-center items-center border border-red-500"> */}
           <div className='flex-col mx-[2.5rem] lg:w-[55%] justify-center items-center lg:pl-24 2xl:pl-32 '>
             <HTD
