@@ -12,7 +12,7 @@ const CustomRightArrow = ({ onClick }) => {
 const CustomButtonGroup = ({ next, previous, goToSlide, carouselState }) => {
   const { totalItems, currentSlide } = carouselState;
   return (
-    <div className="custom-button-group flex justify-between w-full  absolute">
+    <div className="custom-button-group justify-between hidden md:flex w-full px-auto  absolute">
 
       {/* <div>Current slide is {currentSlide}</div> */}
       <button className="w-10 h-10 rounded-[50%] bg-yellow-500 flex items-center justify-center" onClick={() => previous()}>

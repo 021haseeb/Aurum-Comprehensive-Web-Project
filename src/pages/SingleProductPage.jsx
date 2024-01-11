@@ -128,7 +128,7 @@ function SingleProductPage() {
             </div>
           </div>
         </div>
-        <div className="border">
+        <div>
           <RCarousel />
         </div>
       </div>

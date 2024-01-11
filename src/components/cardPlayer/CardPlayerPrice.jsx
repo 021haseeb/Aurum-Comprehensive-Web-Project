@@ -71,7 +71,7 @@ export default function CardPlayerPrice({
   return (
     <>
       <div
-        className={`mr-auto p-4 hover:cursor-pointer hover:shadow-amber-400 relative w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md`}
+        className={`mr-0 lg:mr-auto p-4 hover:cursor-pointer  hover:shadow-amber-400 relative w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md`}
         key={ProductId}
         style={cardStyle}
       >
