@@ -10,23 +10,23 @@ export default function ExploreProducts() {
         <div className='text-center pt-28 md:pt-0 md:w-1/2 md:text-start md:flex md:justify-center md:items-center xl:pl-7 '>
           {/* <div className='flex-col justify-center'> */}
           <div className="lg:mx-6 md:mx-3.5 md:mt-2">
-          <h1 className="text-white  text-4xl md:text-3xl lg:text-4xl 2xl:text-[60px] font-bold uppercase md:leading-[41.92px] leading-4">Discover, Collect, Cherish</h1>
-          <h1 className="text-white text-2xl md:text-2xl  xl:text-3xl  font-bold uppercase leading-[50px] inline-block border-b-2 border-black">Visit Our Online Store
-</h1>
-          <p className="text-white mx-4 md:mx-0 lg:text-xl md:text-lg lg:font-normal md:font-light leading-tight md:leading-relaxed lg:mt-[14px] mt-4 whitespace-normal">
-          Explore the extraordinary at Aurum Memorabilia's online store. Immerse yourself in a world of
-iconic sports moments, cinematic treasures, and cultural artifacts. Your journey into the
-extraordinary begins here. Visit our online store and make history yours.
-          </p>
-          <div className="flex justify-center md:justify-start items-center mt-6 md:mt-1">
-            <Button
-              btnLabel="More Products"
-              bgColor="black"
-              arrowColor="white"
-              textColor="white" 
-              pageLink="/Trade"
+            <h1 className="text-white  text-4xl md:text-3xl lg:text-4xl 2xl:text-[60px] font-bold uppercase md:leading-[40px] leading-[50px]">Discover, Collect, Cherish</h1>
+            <h1 className="text-white text-2xl md:text-2xl  xl:text-3xl  font-bold uppercase leading-[50px] inline-block">Visit Our Online Store
+            </h1>
+            <p className="text-white mx-4 md:mx-0 lg:text-xl md:text-lg lg:font-normal md:font-light leading-tight md:leading-relaxed lg:mt-[14px] mt-4 whitespace-normal">
+              Explore the extraordinary at Aurum Memorabilia's online store. Immerse yourself in a world of
+              iconic sports moments, cinematic treasures, and cultural artifacts. Your journey into the
+              extraordinary begins here. Visit our online store and make history yours.
+            </p>
+            <div className="flex justify-center md:justify-start items-center mt-6 md:mt-1">
+              <Button
+                btnLabel="More Products"
+                bgColor="black"
+                arrowColor="white"
+                textColor="white"
+                pageLink="/Trade"
               />
-          </div>
+            </div>
           </div>
         </div>
         <div className='lg:w-[58%] md:w-[70%] flex justify-center items-center mt-14 md:mt-0'>

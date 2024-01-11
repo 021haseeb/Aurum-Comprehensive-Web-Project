@@ -13,6 +13,8 @@ import AddToCartBar from './AddToCartBar/AddToCartBar';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { fetchProducts } from '../features/product/productSlice';
+import SidebarFilter from './SidebarFilter/SidebarFilter';
+import TopTabs from './TopTabs/TopTabs';
 export default function Trade() {
 
     const dispatch = useDispatch();
@@ -25,6 +27,7 @@ export default function Trade() {
 
     return (
         <div>
+            <AddToCartBar />
             <div className=" h-48 lg:h-[290px] 2xl:h-[425px] flex items-center"
                 style={{
                     backgroundImage: `url(${BgTrade})`,
@@ -39,16 +42,14 @@ export default function Trade() {
                     </h1>
                 </div>
             </div>
-            {/* <TabBar /> */}
-            <AddToCartBar />
-            <div className=" lg:flex  lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-5 2xl:mx-[48px] gap-4 2xl:gap-10 mt-8">
+
+            <div className=" lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-[5rem] 2xl:mx-[7rem] lg:gap-16 2xl:gap-20 mt-8">
                 <div className=" lg:w-1/3 xl:w-[22%] lg:space-y-12 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
+                    <TopTabs />
                     <Filter />
-                    <div className="hidden lg:block lg:space-y-12">
-                        {/* <Filtercoming />
-                        <FilterPicachu /> */}
-                    </div>
+                    <div className='!mt-3'><SidebarFilter /></div>
                 </div>
+                {/* right side */}
                 <div className=' lg:w-[75%] text-white m-1.5 lg:m-0 lg:flex lg:flex-wrap space-y-4 lg:space-y-0  lg:gap-2 lg:px-1 2xl:gap-[34px]'>
                     <div className='text-white m-1.5 lg:m-0 lg:flex lg:flex-wrap space-y-4 lg:space-y-0 lg:gap-5  2xl:gap-[34px] flex justify-center items-start'>
                         {products.map((card, index) => (
