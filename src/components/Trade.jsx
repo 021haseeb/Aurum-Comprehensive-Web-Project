@@ -24,7 +24,7 @@ export default function Trade() {
     const dispatch = useDispatch();
     const { products, isLoading } = useSelector((state) => state.products);
 
-    const textToRender = 'Marketplace of Legends'
+    // const textToRender = 'Marketplace of Legends'
     // const filteredProducts = products.filter((card) => !wishList.includes(card._id));
 
     useEffect(() => {
@@ -43,8 +43,9 @@ export default function Trade() {
                 }}>
                 <div className='flex-col justify-between gap-5 space-y-10 pl-[15%]'>
                     <h1 className='text-3xl lg:text-[45px] font-semibold text-white capitalize'>Welcome to our </h1>
-                    <h1 className='text-3xl lg:text-[70px] font-semibold text-[#FEBA12] capitalize'>
-                        <TextTyper text={textToRender} interval={200} Markup={"code"} />
+                    <h1 data-aos="fade-up" className='text-3xl lg:text-[70px] font-semibold text-[#FEBA12] capitalize'>
+                        {/* <TextTyper text={textToRender} interval={200} Markup={"code"} /> */}
+                        Marketplace of Legends
                     </h1>
                 </div>
             </div>

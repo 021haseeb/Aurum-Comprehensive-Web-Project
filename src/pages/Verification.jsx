@@ -25,7 +25,7 @@ const   handleSubmit= async(e)=>{
    }
 }
 
-    const textToRender = 'Verification'
+    // const textToRender = 'Verification'
     return (
         <div>
             <div className="h-[160px] lg:h-[342px] 2xl:h-[420px] flex items-center justify-center"
@@ -34,7 +34,8 @@ const   handleSubmit= async(e)=>{
                     backgroundSize: 'cover', backgroundPosition: 'center'
                 }}>
                 <h1 data-aos="fade-up" className='text-white text-[40px] lg:text-[55px] font-semibold leading-[70.40px]'>
-                    <TextTyper text={textToRender} interval={200} Markup={"code"} />
+                    {/* <TextTyper text={textToRender} interval={200} Markup={"code"} /> */}
+                    Verification
                 </h1>
             </div>
             <div className="flex flex-col items-center justify-center lg:mt-[88px] mx-5 lg:mx-[69px]">
