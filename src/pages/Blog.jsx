@@ -12,7 +12,7 @@ import DLA from '../components/DLA';
 import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
 import Pagination from '../components/Pagination';
-import TextTyper from '../components/texttyper/TextTyper';
+// import TextTyper from '../components/texttyper/TextTyper';
 
 export const LeftDLA = () => {
     return (
@@ -33,7 +33,7 @@ export const LeftDLA = () => {
 
 
 const Blog = () => {
-    const textToRender = 'Bahrain Jewellery Arabia 2023.'
+    // const textToRender = 'Bahrain Jewellery Arabia 2023.'
     return (
         <div>
             {/* <div className=" h-40 lg:h-[290px] 2xl:h-[425px] flex items-center justify-center"
@@ -47,9 +47,9 @@ const Blog = () => {
                 </h1>
             </div> */}
             <div className="relative  mb-12 overflow-hidden h-64 lg:h-[400px] 2xl:h-[550px] flex items-center justify-center">
-                <div className="relative z-30 p-5  text-white text-3xl lg:text-[55px] font-semibold capitalize">
+                {/* <div className="relative z-30 p-5  text-white text-3xl lg:text-[55px] font-semibold capitalize">
                     <TextTyper text={textToRender} interval={200} Markup={"code"} />
-                </div>
+                </div> */}
                 <video autoPlay loop muted="muted" className="absolute z-10 w-auto min-w-full min-h-full max-w-none">
                     <source src={blog} type="video/mp4" />
                     Your browser does not support the video tag.

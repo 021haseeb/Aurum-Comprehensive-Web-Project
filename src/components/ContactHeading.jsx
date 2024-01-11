@@ -12,7 +12,7 @@ export default function ContactHeading({ backgroundImage, description,heading })
                 backgroundPosition: 'center',
             }}
         >
-            <div className="text-center lg:-mt-20 2xl:-mt-36">
+            <div data-aos="fade-up" className="text-center lg:-mt-20 2xl:-mt-36">
                 <h1 className="text-white text-[35px] md:text-[44px] lg:text-[48px] 2xl:text-[55px] font-bold uppercase leading-[51.20px] lg:leading-[60px] xl:leading-[77px]">
                     {/* {heading} */}
                     <TextTyper text={heading} interval={200} Markup={"code"}/>

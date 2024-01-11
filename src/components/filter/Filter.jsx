@@ -12,27 +12,27 @@ export default function Filter() {
   };
 
   return (
-<div className={`bg-zinc-900 rounded-xl w-[292px] xl:w-[300px] 2xl:w-full text-white transition-all duration-500 ${isHidden ? 'h-16' : 'h-auto'}`}>
-    {/* <div className="bg-zinc-900 rounded-xl w-[292px] xl:w-[300px] 2xl:w-full text-white"> */}
-      <div className='flex justify-between px-5 py-2.5'>
+    <div className={`!mt-7 w-[292px] xl:w-[300px] 2xl:w-full text-white transition-all duration-500 ${isHidden ? 'h-12' : 'h-auto'}`}>
+      {/* <div className="bg-zinc-900 rounded-xl w-[292px] xl:w-[300px] 2xl:w-full text-white"> */}
+      <div className='flex justify-between px-1 '>
         <div className='flex items-center justify-center gap-5'>
           <img src={filterimg} alt=""
-           style={{
-            width: '31px',
-            height: '31px'
-          }}
-           />
-          <div className="flex items-center">
-            <h1 className="text-white text-center text-xl font-medium font-['Poppins'] leading-[23.04px]">Filter</h1>
-          </div>
+            style={{
+              width: '20px',
+              // height: '31px'
+            }}
+          />
+          {/* <div className="flex items-center">
+            <h1 className="text-white text-center text-lg leading-[23.04px]">Filter</h1>
+          </div> */}
         </div>
 
         <div>
           <div
             onClick={toggleHidden}
             style={{
-              width: '39px',
-              height: '39px',
+              width: '30px',
+              height: '30px',
               borderRadius: '50%',
               overflow: 'hidden',
               backgroundColor: "#505050 ",
@@ -53,16 +53,14 @@ export default function Filter() {
       </div>
 
       <div className={`overflow-hidden ${isHidden ? 'h-0' : 'h-auto'}`}>
-      {/* <div className={` ${isHidden ? 'hidden' : 'block'}`}> */}
+        {/* <div className={` ${isHidden ? 'hidden' : 'block'}`}> */}
         <div className="h-[10px] border-b border-b-neutral-700"></div>
         <div className='px-5 space-y-5 pt-5 items-center flex flex-col justify-center'>
-          <RangeFilter title="Year" year1="2020" year2="2021" />
+          <RangeFilter title="Year" year1="" year2="2021" />
           <RangeFilter title="Price" year1="$500" year2="$1000" />
-          <div className="pt-4 pb-10 w-full">
-            <LoginAndSign Text="apply filter" />
-          </div>
         </div>
       </div>
+        <div className="h-[10px] border-b border-b-neutral-700 mt-5"></div>
     </div>
   );
 }

@@ -1,5 +1,4 @@
 import React from 'react'
-import './style.css'
 function CheckBox({ Text, Img,onChange }) {
     return (
         <div className="h-[97px] bg-[#191919] w-[297px] rounded-lg flex justify-between items-center lg:px-5">
@@ -14,7 +13,7 @@ function CheckBox({ Text, Img,onChange }) {
                 name="default-radio"
                 // className="w-7 h-7 cursor-pointer  border-2 rounded-full border-[#FEBA12] active:bg-[#FEBA12] "
                 className="w-7 h-7 cursor-pointer appearance-none border-2 rounded-full 
-                border-[#FEBA12] checked:bg-[#FEBA12] checked:border-[#FEBA12]"
+                border-[#FEBA12] checked:!bg-[#FEBA12] checked:!border-[#FEBA12] hover:!bg-[#FEBA12]"
             />
         </div>
         </div>

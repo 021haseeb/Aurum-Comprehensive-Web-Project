@@ -43,10 +43,12 @@ import TermAndCondition from "./components/TermsAndCondition/TermAndCondition";
 import DashboardCarosul from "./components/DashboardCarosul/DashboardCarosul";
 import Aos from "aos";
 import "aos/dist/aos.css";
+// import WishList from "./components/wishlist/WishList";
+// import SidebarFilter from "./components/SidebarFilter/SidebarFilter";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
- 
+
   useEffect(() => {
     Aos.init({ duration: 2000 });
   }, []);
@@ -133,6 +135,8 @@ function App() {
             {/* <Route path="/ProductDetailPage" element={<ProductDetailPage />}/> */}
             <Route path="/SingleProductPage/:productId" element={<SingleProductPage />} />
             <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
+            {/* <Route path="/WishList/:productId" element={<WishList />} /> */}
+            {/* <Route path="/WishList" element={<WishList />} /> */}
             <Route path="/login" element={<Login />} />
             <Route path="/Trade" element={<Trade />} />
             <Route path="/register" element={<Register />} />
@@ -160,6 +164,8 @@ function App() {
           </Routes>
 
           <Footer />
+          
+
         </Router>
       </div>
     </ >

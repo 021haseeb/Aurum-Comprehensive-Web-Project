@@ -9,15 +9,18 @@ import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
 import CrousalProduct from '../components/singlepagecrousal/CrousalProduct';
 import AddToCart from '../components/button/AddToCart';
-// import CardPlayerPrice1 from '../components/cardPlayer/CardPlayerPrice1';
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProducts } from '../features/product/productSlice';
-// import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
-// import { CustomButtonGroup } from '../components/CustomArrows';
 import RCarousel from '../components/RecommendedCarousel/RCarousel';
+import WishList from '../components/wishlist/WishList';
+import { getWishlistIdsFromLocalStorage } from '../utils/localStorageUtils';
+import LoginPromptModal from '../components/LoginPromptModal ';
+import { toast } from 'react-toastify';
 function SingleProductPage() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const responsive = {
     superLargeDesktop: {
       // the naming can be any, depends on you.
@@ -41,42 +44,72 @@ function SingleProductPage() {
   const dispatch = useDispatch();
   const { products, isLoading } = useSelector((state) => state.products);
 
-  
+
   const [singleProduct, SetSingleProduct] = useState({})
   useEffect(() => {
-    if(!products.length){
+    if (!products.length) {
       dispatch(fetchProducts());
     }
-   
+
     SetSingleProduct(products.find((item) => item._id === productId))
-    
-  }, [productId,dispatch])
+
+  }, [productId, dispatch])
   useEffect(() => {
-   
+
     SetSingleProduct(products.find((item) => item._id === productId))
-  
+
   }, [products])
-  
-  const handleAddToCart =()=>{
-    var NewcCrtArray=[]
-    var cartData= localStorage.getItem("cartData")
+
+  useEffect(() => {
+    // Check if user object is present in localStorage
+    const userString = localStorage.getItem('user');
+    if (userString) {
+      // const user = JSON.parse(userString);
+      setIsLoggedIn(true);
+    }
+  }, []); // Run this effect only once on component mount
+
+  const handleAddToCart = () => {
+    var NewcCrtArray = []
+    var cartData = localStorage.getItem("cartData")
 
     debugger
-    if(!cartData){
+    if (!cartData) {
       NewcCrtArray.push(singleProduct)
 
-    }else{
-      NewcCrtArray=  JSON.parse(cartData)
+    } else {
+      NewcCrtArray = JSON.parse(cartData)
       NewcCrtArray.push(singleProduct)
     }
 
-    localStorage.setItem("cartData",JSON.stringify(NewcCrtArray))
-    // else{
-    //   cartData.push(singleProduct)
-    // }
-
-  
+    localStorage.setItem("cartData", JSON.stringify(NewcCrtArray))
   }
+
+  const handleStarClick = (Key) => {
+    // Check if user is logged in
+    debugger
+    if (isLoggedIn) {
+    
+  // Retrieve current wishlist from local storage
+  var wishlist = getWishlistIdsFromLocalStorage();
+  // Check if the Key is already in the wishlist
+  const index = wishlist.indexOf(Key);
+  if (index !== -1) {
+    // If Key is already in the wishlist, remove it
+    // wishlist.splice(index, 1);
+    toast.success("Added Successfully");
+  } else {
+    // If Key is not in the wishlist, add it
+    wishlist.push(Key);
+    toast.success("Added Successfully");
+  }
+  // Update the local storage with the modified wishlist
+  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+    } else {
+      // Show login prompt modal if not logged in
+      setShowLoginPrompt(true);
+    }
+  };
   return (
     <section className="">
       <div className=" lg:px-10 2xl:px-32 lg:py-5 ">
@@ -99,20 +132,25 @@ function SingleProductPage() {
             </div>
             <div className="lg:flex flex-col  lg:gap-3 2xl:gap-5 lg:justify-between ">
 
-              <AddToCart text="Add to Wish List" boderColor="#FEBA12" textColor="#FEBA12" />
+
+              <AddToCart text="Add to Wish List" boderColor="#FEBA12" textColor="#FEBA12"
+              //  pageLink={`/WishList/${productId}`} 
+              onClick={()=>handleStarClick(productId)}
+               />
+
               {/* <AddToCart text="Add to cart" pageLink="/shoppingCartAurum" */}
               <AddToCart text="Add to cart" pageLink="/Trade"
-                CartImg={CartBag} bgColor="#FEBA12"  onClick={handleAddToCart}/>
+                CartImg={CartBag} bgColor="#FEBA12" onClick={handleAddToCart} />
             </div>
           </div>
         </div>
         <div className="">
-        <RCarousel />
-      </div>
+          <RCarousel />
+        </div>
       </div>
       <GetInTouch />
       <Affiliates />
-
+      {showLoginPrompt && <LoginPromptModal onClose={() => setShowLoginPrompt(false)} />}
     </section>
   )
 }

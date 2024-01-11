@@ -50,7 +50,7 @@ const AurumCart = () => {
   const handleCloseModal = () => {
     setOrderConfirmationVisibility(false);
   };
-  const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
+  const [isCashOnCardSelected, setCashOnCardSelected] = useState();
   const handleCashOnCardChange = () => {
     setCashOnCardSelected(!isCashOnCardSelected);
 
@@ -71,8 +71,8 @@ const AurumCart = () => {
               <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
               <ShoppingCartImgs />
               <div className="flex justify-between ">
-                <CheckBox Img={COD} Text="Cash on delivery" onChange={() => setCashOnCardSelected(false)} />
-                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} />
+                {/* <CheckBox Img={COD} Text="Cash on delivery" onChange={() => setCashOnCardSelected(false)} /> */}
+                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange}  />
               </div>
 
               <div className="rounded-xl bg-transparent h-[225px] ">
