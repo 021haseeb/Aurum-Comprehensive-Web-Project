@@ -20,11 +20,11 @@ export default function DashboardCarosul() {
     <Carousel autoplay autoplaySpeed={5000}  effect="fade"> 
       <div style={contentStyle}>
         {/* <Dashboard /> */}
-        <img src={D1}  className=' w-full h-[550px] 2xl:h-[650px] object-cover ' />
+        <img src={D2}  className=' w-full h-[550px] 2xl:h-[650px] object-cover ' />
       </div>
       <div style={contentStyle}>
         {/* <img src={Messi4} alt='' className=' w-full h-[550px] 2xl:h-[650px] object-cover ' /> */}
-        <img src={D2}  className=' w-full h-[550px] 2xl:h-[650px] object-cover ' />
+        <img src={D1}  className=' w-full h-[550px] 2xl:h-[650px] object-cover ' />
       </div>
       <div style={contentStyle}>
         <img src={D3} alt='' className=' w-full h-[550px] 2xl:h-[650px] object-cover' />
