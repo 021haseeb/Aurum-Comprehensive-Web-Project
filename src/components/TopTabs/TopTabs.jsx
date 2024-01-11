@@ -7,7 +7,7 @@ function classNames(...classes) {
 
 export default function TopTabs() {
   let [categories] = useState({
-    Auction: [
+    Filter: [
       // {
       //   id: 1,
       //   title: 'Does drinking coffee make you smarter?',

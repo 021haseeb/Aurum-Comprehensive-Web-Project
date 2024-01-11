@@ -33,7 +33,7 @@ const   handleSubmit= async(e)=>{
                     backgroundImage: `url(${bg_verification})`,
                     backgroundSize: 'cover', backgroundPosition: 'center'
                 }}>
-                <h1 className='text-white text-[40px] lg:text-[55px] font-semibold leading-[70.40px]'>
+                <h1 data-aos="fade-up" className='text-white text-[40px] lg:text-[55px] font-semibold leading-[70.40px]'>
                     <TextTyper text={textToRender} interval={200} Markup={"code"} />
                 </h1>
             </div>

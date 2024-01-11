@@ -22,9 +22,9 @@ export default function Filter() {
               // height: '31px'
             }}
           />
-          <div className="flex items-center">
+          {/* <div className="flex items-center">
             <h1 className="text-white text-center text-lg leading-[23.04px]">Filter</h1>
-          </div>
+          </div> */}
         </div>
 
         <div>
