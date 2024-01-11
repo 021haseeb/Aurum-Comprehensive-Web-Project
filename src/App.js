@@ -43,8 +43,8 @@ import TermAndCondition from "./components/TermsAndCondition/TermAndCondition";
 import DashboardCarosul from "./components/DashboardCarosul/DashboardCarosul";
 import Aos from "aos";
 import "aos/dist/aos.css";
-import WishList from "./components/wishlist/WishList";
-import SidebarFilter from "./components/SidebarFilter/SidebarFilter";
+// import WishList from "./components/wishlist/WishList";
+// import SidebarFilter from "./components/SidebarFilter/SidebarFilter";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
