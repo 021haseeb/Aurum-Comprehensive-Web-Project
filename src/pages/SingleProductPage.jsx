@@ -1,48 +1,25 @@
 import React, { useEffect, useState } from 'react';
-// import CardData from '../CardData.json'
 import CartBag from "../assets/CartBag.svg"
-// import Star from '../components/star/Star'
 import TabsComponent from '../components/detailcartspec/TabsComponent'
-// import NumberInput from '../components/countbutton/NumberInput'
-// import CardPlayerPrice from '../components/cardPlayer/CardPlayerPrice'
 import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
 import CrousalProduct from '../components/singlepagecrousal/CrousalProduct';
 import AddToCart from '../components/button/AddToCart';
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchProducts } from '../features/product/productSlice';
 import "react-multi-carousel/lib/styles.css";
 import RCarousel from '../components/RecommendedCarousel/RCarousel';
-import WishList from '../components/wishlist/WishList';
 import { getWishlistIdsFromLocalStorage } from '../utils/localStorageUtils';
 import LoginPromptModal from '../components/LoginPromptModal ';
 import { toast } from 'react-toastify';
 function SingleProductPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
-  const responsive = {
-    superLargeDesktop: {
-      // the naming can be any, depends on you.
-      breakpoint: { max: 4000, min: 3000 },
-      items: 5
-    },
-    desktop: {
-      breakpoint: { max: 3000, min: 1024 },
-      items: 4
-    },
-    tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2
-    },
-    mobile: {
-      breakpoint: { max: 464, min: 0 },
-      items: 1
-    }
-  };
+
   const { productId } = useParams();
   const dispatch = useDispatch();
-  const { products, isLoading } = useSelector((state) => state.products);
+  const { products } = useSelector((state) => state.products);
 
 
   const [singleProduct, SetSingleProduct] = useState({})

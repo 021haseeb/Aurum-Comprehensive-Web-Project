@@ -2,12 +2,12 @@
 // ProductCard.js
 import React from "react";
 import TitleAndDescription from "../components/titleAndDescription/TitleAndDescription";
-import B1 from "../assets/Banner.JPG";
-import P1 from "../assets/Products.JPG";
-import I1 from "../assets/images.JPG";
-import T1 from "../assets/testimonial.JPG";
-import CS from "../assets/CS.JPG";
-import DS from "../assets/DS.JPG";
+// import B1 from "../assets/Banner.JPG";
+// import P1 from "../assets/Products.JPG";
+// import I1 from "../assets/images.JPG";
+// import T1 from "../assets/testimonial.JPG";
+// import CS from "../assets/CS.JPG";
+// import DS from "../assets/DS.JPG";
 
 function CustomizeAP({ imgLink, title, discription, buttonName, pageLink }) {
   return (

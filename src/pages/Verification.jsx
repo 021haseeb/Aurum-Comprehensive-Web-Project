@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import bg_verification from '../assets/bg_verification.png';
 import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
-import TextTyper from '../components/texttyper/TextTyper';
+// import TextTyper from '../components/texttyper/TextTyper';
 import Table from '../components/Table/Table';
 
 import axios from "axios";

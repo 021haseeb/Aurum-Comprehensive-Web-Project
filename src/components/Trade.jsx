@@ -1,20 +1,15 @@
 import React, { useState } from 'react'
-import CardData from "../CardData.json";
-// NEYMAR JR MATCH WORN FC BARCELONA LA LIGA SHIRT 2015-2016 GRACIAS JOHAN
 import CardPlayerPrice from './cardPlayer/CardPlayerPrice';
 import Filter from './filter/Filter';
-import Filtercoming from './FilterContainer/Filtercoming';
 import Pagination from './Pagination';
 import BgTrade from '../assets/BgTrade.png';
 import GetInTouch from './getInTouch/GetInTouch';
 import Affiliates from './affiliates/Affiliates';
-import TextTyper from './texttyper/TextTyper';
 import AddToCartBar from './AddToCartBar/AddToCartBar';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { fetchProducts } from '../features/product/productSlice';
 import { getWishlistIdsFromLocalStorage } from '../utils/localStorageUtils';
-import { Modal } from 'antd';
 import WishList from './wishlist/WishList';
 import SidebarFilter from './SidebarFilter/SidebarFilter';
 import TopTabs from './TopTabs/TopTabs';
@@ -22,7 +17,7 @@ export default function Trade() {
     const [isWishlist, SetIsWishlist] = useState(false)
     var wishList = getWishlistIdsFromLocalStorage();
     const dispatch = useDispatch();
-    const { products, isLoading } = useSelector((state) => state.products);
+    const { products } = useSelector((state) => state.products);
 
     // const textToRender = 'Marketplace of Legends'
     // const filteredProducts = products.filter((card) => !wishList.includes(card._id));
