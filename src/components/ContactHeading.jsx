@@ -5,7 +5,7 @@ export default function ContactHeading({ backgroundImage, description,heading })
     
     return (
         <div
-            className='text-white bg-cover bg-center bg-no-repeat h-[408px] sm:h-[415px] xl:h-[485px] 2xl:h-[845px] flex pt-11 lg:pt-0 lg:justify-center lg:items-center '
+            className='text-white bg-cover bg-center bg-no-repeat h-[428px] sm:h-[415px] xl:h-[485px] 2xl:h-[845px] flex pt-11 lg:pt-0 lg:justify-center lg:items-center '
             style={{
                 backgroundImage: `url(${backgroundImage})`,
                 backgroundSize: 'cover ',

@@ -50,9 +50,10 @@ const AurumCart = () => {
   const handleCloseModal = () => {
     setOrderConfirmationVisibility(false);
   };
-  const [isCashOnCardSelected, setCashOnCardSelected] = useState();
+
+  const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
   const handleCashOnCardChange = () => {
-    setCashOnCardSelected(!isCashOnCardSelected);
+    setCashOnCardSelected(true);
 
   };
 
@@ -62,26 +63,26 @@ const AurumCart = () => {
     <>
       <div className="px-4 md:px-10 2xl:px-28 ">
         <div className=" ">
-          <h1 className="text-[40px] font-semibold text-white mt-5 mb-10 text-center capitalize">
+          <h1 className="text-[24px] md:text-[40px] font-semibold text-white mt-5 mb-10 text-center capitalize">
             Shopping Cart
           </h1>
-          <div className="flex flex-col md:flex-row justify-between gap-5 xl:gap-10 ">
-            <div className=" w-[50%]  flex-col lg:gap-6 flex  ">
+          <div className="flex  flex-col-reverse md:flex md:flex-row justify-between gap-5 xl:gap-10 ">
+            {/* LEft Side */}
+            <div className=" md:w-[50%] hidden md:flex flex-col gap-4   ">
               <ShopingCartLogin text="Login" Change="Change" Email="aurumuser@gmail.com" user="Aurum User" />
               <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
               <ShoppingCartImgs />
-              <div className="flex justify-between ">
-                {/* <CheckBox Img={COD} Text="Cash on delivery" onChange={() => setCashOnCardSelected(false)} /> */}
-                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange}  />
+              <div className="flex justify-start items-start">
+                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} checked={isCashOnCardSelected} />
               </div>
 
-              <div className="rounded-xl bg-transparent h-[225px] ">
+              <div className={`rounded-xl bg-transparent h-auto ${isCashOnCardSelected ? 'md:h-[225px]' : ''}`}>
                 {isCashOnCardSelected && (
-                  <div className="rounded-xl bg-[#191919] h-[225px] p-5">
+                  <div className="rounded-xl bg-[#191919] md:h-[225px] p-5">
                     <h1 className="text-lg text-white">Card Number *</h1>
                     <InputField Name="Card Number" />
 
-                    <div className="flex justify-between mt-5">
+                    <div className="md:flex justify-between mt-5">
                       <div className="">
                         <h1 className="text-lg text-white">Valid Date *</h1>
                         <div className="flex gap-11">
@@ -101,21 +102,63 @@ const AurumCart = () => {
 
             </div>
             {/* Right Side */}
-            <div className="w-[50%] flex-col justify-between flex">
-              <div className="w-full bg-[#191919] rounded-lg">
-                <div className="px-10 py-8">
-                  <h2 className="text-2xl md:text-xl font-semibold mb-2 md:mb-2 text-white ">Your Order</h2>
-                  <hr className=" border border-[#404040] my-5" />
-
-                  <OrderCart />
-                  <OrderCart />
-                  <hr className=" border border-[#FEBA12] my-5" />
-                  <DDT />
+            <div className="w-full  md:w-[50%]  flex-col justify-between ">
+              <div className="w-full  flex-col justify-between">
+                <div className="w-full bg-[#191919] rounded-lg">
+                  <div className="p-1.5 md:p-2.5 lg:px-10 lg:py-5">
+                    <h2 className="text-2xl md:text-xl font-semibold mb-2 md:mb-2 text-white ">Your Order</h2>
+                    <hr className=" border-[#404040] my-5" />
+                    <div className="h-[370px] lg:h-[345px] overflow-y-scroll scrollbar-hide">
+                    <OrderCart />
+                    <OrderCart />
+                    <OrderCart />
+                    <OrderCart />
+                    <OrderCart />
+                    <OrderCart />
+                    <OrderCart />
+                    </div>
+                    <hr className=" border-[#FEBA12] my-5" />
+                    <DDT />
+                  </div>
                 </div>
               </div>
-              <div className="">
+              <div className="flex md:hidden md:w-[50%]  flex-col gap-4 lg:gap-6 mt-2">
+                <ShopingCartLogin text="Login" Change="Change" Email="aurumuser@gmail.com" user="Aurum User" />
+                <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
+                <ShoppingCartImgs />
+                <div className="flex justify-center md:justify-start ">
+                  {/* <CheckBox Img={COD} Text="Cash on delivery" onChange={() => setCashOnCardSelected(false)} /> */}
+                  <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} />
+                </div>
+
+                <div className="rounded-xl bg-transparent h-auto md:h-[225px] ">
+                  {isCashOnCardSelected && (
+                    <div className="rounded-xl bg-[#191919] md:h-[225px] p-5">
+                      <h1 className="text-lg text-white">Card Number *</h1>
+                      <InputField Name="Card Number" />
+
+                      <div className="md:flex justify-between mt-5">
+                        <div className="">
+                          <h1 className="text-lg text-white">Valid Date *</h1>
+                          <div className="flex gap-11">
+                            <InputField Name="Month" />
+                            <InputField Name="Year" />
+                          </div>
+                        </div>
+                        <div>
+                          <h1 className="text-lg text-white">CVV *</h1>
+                          <InputField Name="Enter CVV" />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+
+              </div>
+              <div className="mt-5">
                 <AddToCart text="Pay $410.00" onClick={handleAddToCart} bgColor="#FEBA12" />
-                {/* {/ Order Confirmation Modal /} */}
+                {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (
                   <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md flex items-center justify-center z-50">
                     <div className="bg-transparent p-8 rounded-lg">
@@ -134,6 +177,7 @@ const AurumCart = () => {
               </div>
             </div>
           </div>
+
           <p className="text-[#757575] text-sm text-start my-4 2xl:ml-[1rem]">Your card details would be securely saved for faster payments. Your CVV will not be stored</p>
         </div>
       </div>

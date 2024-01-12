@@ -43,7 +43,6 @@ const OrderList = () => {
   // }, [currentRecord, form]);
 
   const handleUpdateModalOpen = async (record) => {
-    debugger;
     setCurrentRecord(record);
     setStatus(record.status);
     setUpdateModalVisible(true);
@@ -65,7 +64,7 @@ const OrderList = () => {
     handleUpdateModalClose();
   };
   const handleDelete = (orderId) => {
-    debugger;
+    ;
     Modal.confirm({
       title: "Confirm Delete",
       content: "Are you sure you want to delete this product?",
@@ -141,11 +140,11 @@ const OrderList = () => {
     } else {
       setStatus(value);
     }
-    debugger;
+    ;
   };
 
   const handleChangeForStatus = (e) => {
-debugger
+
 
   }
 

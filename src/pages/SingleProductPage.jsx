@@ -50,7 +50,7 @@ function SingleProductPage() {
     var NewcCrtArray = []
     var cartData = localStorage.getItem("cartData")
 
-    debugger
+  
     if (!cartData) {
       NewcCrtArray.push(singleProduct)
 
@@ -64,7 +64,7 @@ function SingleProductPage() {
 
   const handleStarClick = (Key) => {
     // Check if user is logged in
-    debugger
+  
     if (isLoggedIn) {
 
       // Retrieve current wishlist from local storage
@@ -106,7 +106,7 @@ function SingleProductPage() {
 
             </div>
             <div className="h-[300px] ">
-              <TabsComponent /> {/* Use it like this */}
+              <TabsComponent description={singleProduct?.description} details={singleProduct?.details} /> {/* Use it like this */}
             </div>
             <div className="lg:flex flex-col   lg:gap-3 2xl:gap-5 lg:justify-between ">
 
@@ -128,7 +128,7 @@ function SingleProductPage() {
             </div>
           </div>
         </div>
-        <div className="border">
+        <div>
           <RCarousel />
         </div>
       </div>

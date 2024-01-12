@@ -12,7 +12,7 @@ export default function Filter() {
   };
 
   return (
-    <div className={`!mt-7 w-[292px] xl:w-[300px] 2xl:w-full text-white transition-all duration-500 ${isHidden ? 'h-12' : 'h-auto'}`}>
+    <div className={`hidden lg:block !mt-7 w-[292px] xl:w-[300px] 2xl:w-full text-white transition-all duration-500 ${isHidden ? 'h-12' : 'h-auto'}`}>
       {/* <div className="bg-zinc-900 rounded-xl w-[292px] xl:w-[300px] 2xl:w-full text-white"> */}
       <div className='flex justify-between px-1 '>
         <div className='flex items-center justify-center gap-5'>

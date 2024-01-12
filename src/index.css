@@ -1,5 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
+/* Scroll Bar Start  */
+/* Add this to your Tailwind CSS stylesheet or use inline styles */
+.scrollbar-hide {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent; /* For Firefox */
+}
+
+/* For WebKit browsers (Chrome, Safari) */
+.scrollbar-hide::-webkit-scrollbar {
+  width: 5px;
+}
+
+.scrollbar-hide::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+/* Scroll bar hidden End */
 
 /*  */
 
@@ -17,6 +33,9 @@ body {
   font-family: 'Poppins', sans-serif;
   overflow-x: hidden;
 }
+
+
+
 
 .octagon {
   width: 365px;

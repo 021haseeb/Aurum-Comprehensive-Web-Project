@@ -192,7 +192,7 @@ const orderSlice = createSlice({
         state.isSuccess = false;
       })
       .addCase(updateOrderStatus.fulfilled, (state, action) => {
-        debugger;
+     
         state.isLoading = false;
         state.isSuccess = true;
         // Find the index of the updated order in the orders array

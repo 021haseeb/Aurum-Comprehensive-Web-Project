@@ -31,9 +31,9 @@ const createProduct = async (productData) => {
 
 // Get all products
 const fetchProducts = async () => {
-  debugger
+  
   const response = await axios.get(API_URL);
-  debugger
+  
   return response.data;
 };
 
@@ -46,7 +46,7 @@ const deleteProduct = async (productId) => {
 
 // update product
 const updateProduct = async (id, productData) => {
-  debugger
+  
   const response = await axios.put(API_URL + id, productData);
   return response.data;
 };

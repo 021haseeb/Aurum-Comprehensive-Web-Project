@@ -12,48 +12,21 @@ const products = [
 ]
 
 
-export default function WishList({isWishlist,SetIsWishlist}) {
+export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, setWishlistDetails}) {
+
    
-    // var wishlist = JSON.parse(localStorage.getItem('wishlist'))??[];
-    const [wishlist, setWishlist] = useState(JSON.parse(localStorage.getItem('wishlist'))??[] );
-  
-    // useEffect(() => {
-    //   // Get the current wishlist from local storage
-    //   const currentWishlist = JSON.parse(localStorage.getItem('wishlist'))??[];
-  
-    //   // Check if the product is not already in the wishlist
-    //   if (!currentWishlist.includes(productId)) {
-    //     // Add the product to the wishlist
-    //     debugger
-    //     const updatedWishlist = [...currentWishlist, productId];
-  
-    //     // Update local storage with the updated wishlist
-    //     localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
-  
-    //     // Update the state for reactivity
-    //     setWishlist(updatedWishlist);
-    //   }
-  
-    //   // Cleanup function to remove the ID from wishlist on component unmount
-    // //   return () => {
-    // //     const updatedWishlist = currentWishlist.filter(id => id == productId);
-    // //     localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
-  
-    // //     // Update the state for reactivity
-    // //     setWishlist(updatedWishlist);
-    // //   };
-    // }, [productId]);
   
     const handleClose = () => {
-      SetIsWishlist(false);
+        SetIsWishlist(false);
     };
-  
+
     const handleRemoveFromWishlist = (id) => {
-      const updatedWishlist = wishlist.filter(item => item !== id);
-      localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
-  
-      // Update the state for reactivity
-      setWishlist(updatedWishlist);
+        debugger
+        const updatedWishlist = wishlistDatils.filter(item => item !== id);
+        localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
+
+        // Update the state for reactivity
+        setWishlistDetails(updatedWishlist);
     };
 
     // const [isWishlist, SetIsWishlist] = useState(true)
@@ -104,15 +77,15 @@ export default function WishList({isWishlist,SetIsWishlist}) {
                                             </div>
 
                                             <div className="text-white mt-8 flex flex-col">
-          {localStorage.getItem('wishlist') && JSON.parse(localStorage.getItem('wishlist')).map((id) => (
-            <div key={id} className="flex items-center">
-              <p>{id}</p>
-              <IoIosCloseCircleOutline className="h-6 w-6" aria-hidden="true"
-                 onClick={() => handleRemoveFromWishlist(id)}
-              />
-            </div>
-          ))}
-        </div>
+                                                {wishlistDatils.map((id) => (
+                                                    <div key={id} className="flex items-center">
+                                                        <p>{id}</p>
+                                                        <IoIosCloseCircleOutline className="h-6 w-6" aria-hidden="true"
+                                                            onClick={() => handleRemoveFromWishlist(id)}
+                                                        />
+                                                    </div>
+                                                ))}
+                                            </div>
                                             <div className="mt-8">
                                                 <div className="flow-root">
                                                     <ul role="list" className="-my-6 divide-y divide-gray-200">
@@ -172,7 +145,7 @@ export default function WishList({isWishlist,SetIsWishlist}) {
                                                 <AddToCart text="Checkout" boderColor="#FEBA12" textColor="#FEBA12" pageLink="/shoppingCartAurum" />
                                             </div>
                                             <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
-                                                <SimpleButton Text="continue Shopping" pageLink="/Trade" />
+                                                {/* <SimpleButton Text="continue Shopping" pageLink="/Trade" /> */}
                                                 {/* <button text="Checkout" boderColor="#FEBA12" textColor="#FEBA12" pageLink="/shoppingCartAurum" >
                                 continue Shopping
                           </button> */}

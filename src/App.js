@@ -2,7 +2,6 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import Header from "./components/header/Header1";
-import Dashboard from "./pages/Dashboard";
 import ProductPage from "./pages/product";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -27,7 +26,6 @@ import Verification from "./pages/Verification";
 import PostHeading from "../src/pages/PostHeading"
 import Blog from "../src/pages/Blog"
 import SellItem from "./components/sellItem/sellItem";
-import SliderTestimonial from "./components/SliderTestimonial/SliderTestimonial";
 import ExploreProducts from "./components/ExploreProducts/ExploreProducts";
 import Trade from "./components/Trade";
 import SingleProductPage from "./pages/SingleProductPage";
@@ -43,6 +41,7 @@ import TermAndCondition from "./components/TermsAndCondition/TermAndCondition";
 import DashboardCarosul from "./components/DashboardCarosul/DashboardCarosul";
 import Aos from "aos";
 import "aos/dist/aos.css";
+import IntroVedio from "./components/IntroVedio/IntroVedio";
 // import WishList from "./components/wishlist/WishList";
 // import SidebarFilter from "./components/SidebarFilter/SidebarFilter";
 
@@ -82,7 +81,7 @@ function App() {
         autoPlay
         loop
         muted="muted"
-        className="lg:h-[100vh] object-cover w-full"
+        className="h-[100vh] lg:h-[100vh] lg:object-cover w-full"
       >
         <source src={IntroVideo} type="video/mp4" />
         Your browser does not support the video tag.
@@ -123,6 +122,7 @@ function App() {
                 </>
               } />
 
+            <Route path="/IntroVedio" element={<IntroVedio />} />
             <Route path="/shoppingCartAurum" element={<AurumCart />} />
             <Route path="/TermAndCondition" element={<TermAndCondition />} />
 
