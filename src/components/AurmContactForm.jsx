@@ -37,7 +37,7 @@ const onChange = (e) => {
         <div className="">
             <h1 className="text-white text-[35px] font-semibold uppercase leading-[44.80px]">Get In Touch</h1>
             <div className='md:w-[] xl:mt-4'>
-                <p className="text-white pt-0.5 text-base font-normal leading-tight sm:leading-normal pb-4 ">Lorem ipsum dolor sit amet consectetur. Sem nunc varius id fringilla</p>
+                {/* <p className="text-white pt-0.5 text-base font-normal leading-tight sm:leading-normal pb-4 ">Lorem ipsum dolor sit amet consectetur. Sem nunc varius id fringilla</p> */}
                 <hr className='border-t-10 border-solid border-yellow-500 font-bold' />
             </div>
             <form  ref={form} onSubmit={handleSubmit} className="pt-[36px]">

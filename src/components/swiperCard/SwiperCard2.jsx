@@ -5,7 +5,9 @@ import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
 import './styles.css';
-import Slider2Image from '../../assets/Slider2Image.png';
+import Slider1Image from '../../assets/Spalding Official NBA Game Ball Basketball 1989 - 1990_V2.jpg';
+import Slider2Image from '../../assets/2022 Azerbaijan GP Gloves Lewis Hamilton-.jpg';
+import Slider3Image from '../../assets/CASEMIRO BRAZIL VS PERU COPA AMERICA 2021 MATCH WORN SHIRT.jpg';
 import STDB from '../sTDB/STDB';
 import Button from '../button/button';
 import CardPlayer from '../cardPlayer/CardPlayer';
@@ -47,19 +49,19 @@ function SwiperCard2() {
                         <div className="swiper-wrapper">
                             <div className="swiper-slide">
                                 <CardPlayer
-                                    PlayerImg={Slider2Image}
-                                    Heading='Amazes at Bahrain Jewellery Arabia'
+                                    PlayerImg={Slider1Image}
+                                    Heading='Spalding Official NBA Game Ball Basketball 1989 - 1990_V2'
                                     Sales='140k Sales' />
                             </div>
                             <div className="swiper-slide">
                                 <CardPlayer
                                     PlayerImg={Slider2Image}
-                                    Heading='Amazes at Bahrain Jewellery Arabia'
+                                    Heading='2022 Azerbaijan GP Gloves Lewis Hamilton-'
                                     Sales='140k Sales' />
                             </div>
                             <div className="swiper-slide">
                                 <CardPlayer
-                                    PlayerImg={Slider2Image}
+                                    PlayerImg={Slider3Image}
                                     Heading='Amazes at Bahrain Jewellery Arabia'
                                     Sales='140k Sales' />
                             </div>

@@ -30,13 +30,13 @@ function Collection() {
                 <div className='flex w-full justify-center items-center gap-20 '>
                     <FramedImages
                         // className='p-3 relative'
-                        src={PicaChu}
+                        src={Football}
                         w="25"
                         h="0" />
                     <FramedImages
                         // className='p-3 relative'
-                        src={Football}
-                        w="19.2"
+                        src={PicaChu}
+                        w="25"
                         h="0" />
                 </div>
                 <div className='flex w-full  justify-center items-center gap-20 '>

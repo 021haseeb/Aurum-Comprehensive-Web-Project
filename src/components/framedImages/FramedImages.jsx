@@ -24,6 +24,7 @@ const FramedImages = ({ src, h, w , className}) => {
             alt="YellowFrameImage"
             // className={` h-full w-full`}
             className={`h-full w-full`}
+            loading="lazy"
           />
         ) : (
           <div className="p-20 w-full h-full bg-gray-300"></div>
