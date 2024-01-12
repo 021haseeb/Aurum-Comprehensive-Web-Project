@@ -1,8 +1,8 @@
 import React from 'react'
 function CheckBox({ Text, Img,onChange }) {
     return (
-        <div className="h-[97px] bg-[#191919] w-[297px] rounded-lg flex justify-between items-center lg:px-5">
-            <img src={Img} alt="" className="" />
+        <div className="h-[97px] bg-[#191919] w-[297px] rounded-lg flex justify-between items-center lg:px-5 px-1.5">
+            <img src={Img} alt="" className="w-10 h-16 sm:w-auto sm:h-auto" />
             <h1 className="text-white text-2xl text-center ">{Text}</h1>
             <div className=''>
             <input
