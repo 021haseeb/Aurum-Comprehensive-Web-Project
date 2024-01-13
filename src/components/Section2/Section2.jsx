@@ -15,7 +15,7 @@ function Section2() {
             heading="Aurum"
             title="Unveiling the World of Aurum Memorabilia"
             description="Welcome to Aurum Memorabilia Trading Company, your gateway to an exclusive world of
-            sports and entertainment collectibles. Nestled in the heart of the Bahrain Financial Harbor,
+            sports and entertainment collectibles. Nestled in the heart of the Bahrain Financial Harbour,
             we take pride in being the first-of-its-kind business in the GCC region. At Aurum, we
             breathe life into the cherished memories of iconic sports moments and blockbuster
             entertainment, offering a unique platform to buy, sell, and auction memorabilia that
@@ -41,7 +41,7 @@ function Section2() {
             heading="Aurum"
             title="Unveiling the World of Aurum Memorabilia"
             description="Welcome to Aurum Memorabilia Trading Company, your gateway to an exclusive world of
-            sports and entertainment collectibles. Nestled in the heart of the Bahrain Financial Harbor,
+            sports and entertainment collectibles. Nestled in the heart of the Bahrain Financial Harbour,
             we take pride in being the first-of-its-kind business in the GCC region. At Aurum, we
             breathe life into the cherished memories of iconic sports moments and blockbuster
             entertainment, offering a unique platform to buy, sell, and auction memorabilia that

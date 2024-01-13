@@ -5,7 +5,9 @@ import "swiper/css";
 import "swiper/css/effect-coverflow";
 import "swiper/css/pagination";
 import "./styles.css";
-import Player from "../../assets/Player.svg";
+import Player1 from "../../assets/Ronaldo match-worn Carling Cup Final 2004 shirt.jpg";
+import Player2 from "../../assets/KYLIAN MBAPPE GERMAIN CHAMP LEA MATCH WORNSHIRT VS BARCELONA 2021.jpg";
+import Player3 from "../../assets/Messi3.jpg";
 import STDB from "../sTDB/STDB";
 import Button from "../button/button";
 import CardPlayer from "../cardPlayer/CardPlayer";
@@ -33,22 +35,22 @@ function SwiperCard() {
             <div className="swiper-wrapper">
               <div className="swiper-slide">
                 <CardPlayer
-                  PlayerImg={Player}
-                  Heading="Amazes at Bahrain Jewellery Arabia"
+                  PlayerImg={Player1}
+                  Heading="Ronaldo match-worn Carling Cup Final 2004 shirt"
                   Sales="140k Sales"
                 />
               </div>
               <div className="swiper-slide">
                 <CardPlayer
-                  PlayerImg={Player}
-                  Heading="Amazes at Bahrain Jewellery Arabia"
+                  PlayerImg={Player2}
+                  Heading="KYLIAN MBAPPE GERMAIN CHAMP LEA MATCH WORNSHIRT VS BARCELONA 2021"
                   Sales="140k Sales"
                 />
               </div>
               <div className="swiper-slide">
                 <CardPlayer
-                  PlayerImg={Player}
-                  Heading="Amazes at Bahrain Jewellery Arabia"
+                  PlayerImg={Player3}
+                  Heading="_MESSI ITALY VS ARGENTINA MESSI RARE MATCH ISSUED SHIRT"
                   Sales="140k Sales"
                 />
               </div>
