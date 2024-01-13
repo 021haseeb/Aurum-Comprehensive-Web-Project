@@ -124,7 +124,7 @@ export default function SidebarFilter() {
     return (
         <div className="">
             {/* side bar start */}
-            <form className="hidden lg:block">
+            <form className="hidden border lg:block">
                 {filters.map((section) => (
                     <Disclosure as="div" key={section.id} className="border-b border-[#404040] py-5 ">
                         {({ open }) => (

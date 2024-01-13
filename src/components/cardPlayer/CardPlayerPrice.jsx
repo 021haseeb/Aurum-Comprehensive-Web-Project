@@ -45,22 +45,22 @@ export default function CardPlayerPrice({
 
   const handleStarClick = (Key) => {
     // Check if user is logged in
-    debugger
+  
     if (isLoggedIn) {
       setStarIcon((prevIcon) => (prevIcon === 'GoStar' ? 'FaStar' : 'GoStar'));
-  // Retrieve current wishlist from local storage
-  var wishlist = getWishlistIdsFromLocalStorage();
-  // Check if the Key is already in the wishlist
-  const index = wishlist.indexOf(Key);
-  if (index !== -1) {
-    // If Key is already in the wishlist, remove it
-    wishlist.splice(index, 1);
-  } else {
-    // If Key is not in the wishlist, add it
-    wishlist.push(Key);
-  }
-  // Update the local storage with the modified wishlist
-  localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      // Retrieve current wishlist from local storage
+      var wishlist = getWishlistIdsFromLocalStorage();
+      // Check if the Key is already in the wishlist
+      const index = wishlist.indexOf(Key);
+      if (index !== -1) {
+        // If Key is already in the wishlist, remove it
+        wishlist.splice(index, 1);
+      } else {
+        // If Key is not in the wishlist, add it
+        wishlist.push(Key);
+      }
+      // Update the local storage with the modified wishlist
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
     } else {
       // Show login prompt modal if not logged in
       setShowLoginPrompt(true);
@@ -78,18 +78,18 @@ export default function CardPlayerPrice({
         <div className="relative">
           <img src={PlayerImg} alt="card-image" className="h-[228px] w-[307px] object-cover rounded-lg shadow-2xl" />
           <div className="absolute top-2 right-2.5 text-yellow-400">
-          {starIcon === 'FaStar' ? (
-  <FaStar
-    className="w-7 h-7 cursor-pointer"
-    style={{ fill: 'yellow' }}
-    onClick={() => handleStarClick(ProductId)}
-  />
-) : (
-  <GoStar
-    className="w-7 h-7 cursor-pointer"
-    onClick={() => handleStarClick(ProductId)}
-  />
-)}
+            {starIcon === 'FaStar' ? (
+              <FaStar
+                className="w-7 h-7 cursor-pointer"
+                style={{ fill: 'yellow' }}
+                onClick={() => handleStarClick(ProductId)}
+              />
+            ) : (
+              <GoStar
+                className="w-7 h-7 cursor-pointer"
+                onClick={() => handleStarClick(ProductId)}
+              />
+            )}
           </div>
           {children}
         </div>
@@ -97,9 +97,8 @@ export default function CardPlayerPrice({
         <div className="py-3">
           <h5
             data-tooltip-target="tooltip-default"
-            className={`mb-2 text-lg capitalize font-semiboldbold text-start overflow-hidden ${
-              isWhiteBg ? 'text-black' : 'text-white'
-            } line-clamp-2 hover:text-[13px] h-[3.8rem]`}
+            className={`mb-2 text-lg capitalize font-semiboldbold text-start overflow-hidden ${isWhiteBg ? 'text-black' : 'text-white'
+              } line-clamp-2 hover:text-[13px] h-[3.8rem]`}
           >
             {Heading}
           </h5>

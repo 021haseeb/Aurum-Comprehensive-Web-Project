@@ -26,7 +26,7 @@ function CustomeCategory() {
   const [dropdownCategory, setDropdownCategory] = useState([]);
 
   useEffect(() => {
-    debugger;
+    ;
     dispatch(fetchAllCategories());
   }, [dispatch]);
 
@@ -62,7 +62,7 @@ function CustomeCategory() {
       title: "Confirm Delete",
       content: "Are you sure you want to delete this item?",
       onOk: () => {
-        debugger;
+        ;
         dispatch(deleteCategory(categoryId)).then((data) =>
           showToast(data)
         ).catch((error) => console.log(error))
@@ -88,7 +88,7 @@ function CustomeCategory() {
     handleCreateModalClose();
   };
   const showToast = (data) => {
-    debugger;
+    ;
     const { error, payload } = data;
     if (error) {
       toast.error(`${data.payload}`);

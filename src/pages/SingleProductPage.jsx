@@ -21,7 +21,7 @@ function SingleProductPage() {
   const dispatch = useDispatch();
   const { products } = useSelector((state) => state.products);
 
-debugger
+
   const [singleProduct, SetSingleProduct] = useState({})
   useEffect(() => {
     if (!products.length) {
@@ -50,7 +50,7 @@ debugger
     var NewcCrtArray = []
     var cartData = localStorage.getItem("cartData")
 
-    debugger
+  
     if (!cartData) {
       NewcCrtArray.push(singleProduct)
 
@@ -64,7 +64,7 @@ debugger
 
   const handleStarClick = (Key) => {
     // Check if user is logged in
-    debugger
+  
     if (isLoggedIn) {
 
       // Retrieve current wishlist from local storage

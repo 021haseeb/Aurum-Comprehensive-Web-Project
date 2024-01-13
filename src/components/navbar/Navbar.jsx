@@ -25,7 +25,7 @@ const Navbar = () => {
             </Link>
           </div>
 
-          <div className="hidden md:flex space-x-8 items-center">
+          <div className="hidden lg:flex space-x-8 items-center">
             <div className="relative">
               {/* <Link
                 to="/"
@@ -81,8 +81,8 @@ const Navbar = () => {
                 border-2
                 font-semibold
                 border-[#818181]
-                2xl:text-lg rounded-3xl h-[40px] 
-                w-[110px] 
+                lg:text-lg text-base md:py-2 md:px-3 md:text-sm rounded-3xl lg:h-[40px] 
+                lg:w-[110px] 
                 flex
                 justify-center 
                 items-center hover:scale-105 duration-300 focus:text-[#FEBA12] focus:border-[#FEBA12]"
@@ -97,8 +97,8 @@ const Navbar = () => {
                 border-2
                 font-semibold
                 border-[#818181]
-                2xl:text-lg rounded-3xl h-[40px] 
-                w-[110px] 
+                lg:text-lg text-base md:py-2 md:px-3 md:text-sm rounded-3xl lg:h-[40px] 
+                lg:w-[110px] 
                 flex
                 justify-center 
                 items-center hover:scale-105 duration-300 focus:text-[#FEBA12] focus:border-[#FEBA12]"
@@ -119,7 +119,7 @@ const Navbar = () => {
             </Link>
 
           </div>
-          <div className="md:hidden">
+          <div className="lg:hidden">
             <button
               onClick={toggleNavbar}
               className="text-[#FEBA12] focus:outline-none"
@@ -141,7 +141,7 @@ const Navbar = () => {
         {/* Mobile menu */}
         {isOpen && (
           <div className="absolute bg-[#121212] -ml-4 z-50 w-full">
-            <div className="md:hidden p-3 ">
+            <div className="lg:hidden p-3 ">
               <Link
                 to="/AboutUs"
                 onClick={() => setIsOpen(!isOpen)}
@@ -184,7 +184,7 @@ const Navbar = () => {
               >
                 Reach Us
               </Link>
-              <div className="flex justify-around py-5">
+              <div className="flex justify-around md:hidden py-5">
                 <Link to="/Login">
                   <button
                     className="bg-[#171717] 
@@ -192,7 +192,7 @@ const Navbar = () => {
                 border-2
                 font-semibold
                 border-[#818181]
-                2xl:text-lg rounded-3xl h-[40px] 
+                lg:text-lg text-base rounded-3xl h-[40px] 
                 w-[110px] 
                 flex
                 justify-center 

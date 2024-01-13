@@ -41,6 +41,7 @@ import TermAndCondition from "./components/TermsAndCondition/TermAndCondition";
 import DashboardCarosul from "./components/DashboardCarosul/DashboardCarosul";
 import Aos from "aos";
 import "aos/dist/aos.css";
+import IntroVedio from "./components/IntroVedio/IntroVedio";
 // import WishList from "./components/wishlist/WishList";
 // import SidebarFilter from "./components/SidebarFilter/SidebarFilter";
 
@@ -80,7 +81,7 @@ function App() {
         autoPlay
         loop
         muted="muted"
-        className="lg:h-[100vh] object-cover w-full"
+        className="h-[100vh] lg:h-[100vh] lg:object-cover w-full"
       >
         <source src={IntroVideo} type="video/mp4" />
         Your browser does not support the video tag.
@@ -121,6 +122,7 @@ function App() {
                 </>
               } />
 
+            <Route path="/IntroVedio" element={<IntroVedio />} />
             <Route path="/shoppingCartAurum" element={<AurumCart />} />
             <Route path="/TermAndCondition" element={<TermAndCondition />} />
 

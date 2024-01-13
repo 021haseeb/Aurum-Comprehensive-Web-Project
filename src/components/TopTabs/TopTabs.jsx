@@ -31,7 +31,7 @@ export default function TopTabs() {
   })
 
   return (
-    <div className="!w-full max-w-md px-2 sm:px-0 ">
+    <div className="lg:!w-full max-w-md px-2 sm:px-0 ">
       <Tab.Group>
         <Tab.List className="flex space-x-1 rounded-full bg-[#1E1E1E] p-1">
           {Object.keys(categories).map((category) => (

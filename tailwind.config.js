@@ -3,6 +3,11 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+  fontFamily:{
+    'poppins':['poppins', 'sans-serif'],
+    'futura':['Futura']
+  },
+
       colors: {
         theme: {
           light: "white",
