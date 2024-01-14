@@ -14,14 +14,17 @@ import WishList from './wishlist/WishList';
 import Sidebar from './SidebarFilter/Sidebar';
 export default function Trade() {
     const [isWishlist, SetIsWishlist] = useState(false)
+    const [filters, setFilters] = useState({
+        productId:"",categoryName:"",subCategoryName:"",itemType:"",certification:"",soldItem:""
+    })
     const [wishlistDatils, setWishlistDetails] = useState(getWishlistIdsFromLocalStorage());
     const dispatch = useDispatch();
     const { products } = useSelector((state) => state.products);
 
     useEffect(() => {
         // setWishlistDetails();
-        dispatch(fetchProducts());
-    }, []);
+        dispatch(fetchProducts(filters));
+    }, [filters]);
     useEffect(() => {
         // setWishlistDetails();
         setWishlistDetails(getWishlistIdsFromLocalStorage());
@@ -48,7 +51,7 @@ export default function Trade() {
                 <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-[3rem] 2xl:mx-[5rem] lg:gap-14 2xl:gap-20 mt-8">
                     <div className=" flex-col lg:w-[28%] 2xl:w-[25%] lg:space-y-3 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
                         <Filter />
-                        <Sidebar />
+                        <Sidebar setFilters={setFilters}/>
                     </div>
                     {/* right side */}
                     <div className='lg:w-[75%]  2xl:w-full  text-white m-1.5 lg:m-0 md:flex lg:flex lg:justify-start md:items-start flex justify-center items-center'>

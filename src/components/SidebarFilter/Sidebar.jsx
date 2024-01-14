@@ -22,7 +22,7 @@ const subCategories = [
 ]
 const filters = [
     {
-        id: 'category',
+        id: 'categoryName',
         name: 'Category',
         options: [
             { value: 'Sport', label: 'Sport', checked: false },
@@ -30,12 +30,12 @@ const filters = [
         ],
     },
     {
-        id: 'itemtype',
+        id: 'itemType',
         name: 'Item Type',
         options: [
             { value: 'singlecards', label: 'Single Cards', checked: false },
             { value: 'comics', label: 'Comics', checked: false },
-            { value: 'memorabilia', label: 'Memorabilia', checked: true },
+            { value: 'memorabilia', label: 'Memorabilia', checked: false },
             { value: 'cases/boxes/packs', label: 'Cases/Boxes/Packs', checked: false },
             { value: 'photos&videoTapes', label: 'Photos & Video Tapes', checked: false },
             { value: 'videogames', label: 'Video Games', checked: false },
@@ -47,15 +47,16 @@ const filters = [
             { value: 'coins&currency', label: 'Coins & Currency', checked: false },
             { value: 'photos', label: 'Photos', checked: false },
             { value: 'VHS&betamax', label: 'VHS & Betamax', checked: false },
+            { value: 'VHS&string', label: 'string', checked: false },
         ],
     },
     {
-        id: 'subcategory',
+        id: 'subCategoryName',
         name: 'Sub Category',
         options: [
             { value: 'baseball', label: 'Baseball', checked: false },
             { value: 'basketball', label: 'Basketball', checked: false },
-            { value: 'football', label: 'Football', checked: true },
+            { value: 'football', label: 'Football', checked: false },
             { value: 'pakemon', label: 'Pakemon', checked: false },
             { value: 'soccer', label: 'Soccer', checked: false },
             { value: 'marvel', label: 'Marvel', checked: false },
@@ -85,7 +86,7 @@ const filters = [
         options: [
             { value: 'PSA', label: 'PSA', checked: false },
             { value: 'BGS', label: 'BGS', checked: false },
-            { value: 'CGC', label: 'CGC', checked: true },
+            { value: 'CGC', label: 'CGC', checked: false },
             { value: 'VAULT', label: 'VAULT', checked: false },
             { value: 'CSG', label: 'CSG', checked: false },
             { value: 'PSA_DNA', label: 'PSA_DNA', checked: false },
@@ -108,7 +109,7 @@ const filters = [
         ],
     },
     {
-        id: 'showonly',
+        id: 'soldItem',
         name: 'Show Only',
         options: [
             { value: 'solditems', label: 'Sold Items', checked: false },
@@ -121,8 +122,19 @@ function classNames(...classes) {
     return classes.filter(Boolean).join(' ')
 }
 
-export default function Sidebar() {
+
+export default function Sidebar({setFilters}) {
     const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
+
+
+    const handleFilterClick=(section,option)=>{
+        debugger
+  
+        setFilters((prevFilters) => ({
+            ...prevFilters,
+            [section.id]: option.label,
+          }));
+    }
     return (
         <div className="">
             <div>
@@ -316,12 +328,12 @@ export default function Sidebar() {
                                                 <Disclosure.Panel className="pt-5">
                                                     <div className="space-y-4">
                                                         {section.options.map((option, optionIdx) => (
-                                                            <div key={option.value} className="flex items-center">
+                                                            <div key={option.value} className="flex items-center" onClick={()=>handleFilterClick(section,option)}>
                                                                 <input
                                                                     id={`filter-${section.id}-${optionIdx}`}
                                                                     name={`${section.id}[]`}
                                                                     defaultValue={option.value}
-                                                                    type="checkbox"
+                                                                    type="radio"
                                                                     defaultChecked={option.checked}
                                                                     className="h-4 w-4 rounded border-[#404040] text-[#FEBA12]  focus:ring-[#FEBA12] "
                                                                 />

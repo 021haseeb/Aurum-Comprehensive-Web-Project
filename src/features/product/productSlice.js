@@ -70,8 +70,10 @@ export const fetchProductById = createAsyncThunk(
 export const fetchProducts = createAsyncThunk(
   "products/fetchProducts",
   async (_, thunkAPI) => {
+
+    
     try {
-      return await productService.fetchProducts();
+      return await productService.fetchProducts(_);
     } catch (error) {
       const message =
         (error.response &&
