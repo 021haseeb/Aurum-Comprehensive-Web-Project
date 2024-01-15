@@ -98,36 +98,42 @@ function Register() {
                 label="Enter Your First Name"
                 onChange={onChange}
                 type={"text"}
+                errorMessage="First Name is Required"
               />
               <InputField
                 name="lastName"
                 label=" Enter Your Last Name"
                 onChange={onChange}
                 type={"text"}
+                errorMessage="Last Name is Required"
               />
               <InputField
                 name="phone"
                 label="Enter Your Phone Number"
                 onChange={onChange}
                 type={"text"}
+                errorMessage="Phone Number is Required"
               />
               <InputField
                 name="email"
                 label="Enter Your Email"
                 onChange={onChange}
                 type={"email"}
+                errorMessage="Email is required"
               />
               <InputField
                 name="password"
                 label="Enter Your password"
                 onChange={onChange}
                 type={"password"}
+                errorMessage="Password is Required"
               />
               <InputField
                 name="password2"
                 label="Reapeat Password"
                 onChange={onChange}
                 type={"password"}
+                errorMessage="Password is Required"
               />
               <LoginAndSign Text="Sign Up" />
               <p className="text-center text-sm text-white pt-2">OR</p>

@@ -80,12 +80,14 @@ function Login() {
                   label="Email"
                   onChange={onChange}
                   type={"email"}
+                  errorMessage="Email is Required"
                 />
                 <InputField
                   name="password"
                   label="Password"
                   onChange={onChange}
                   type={"password"}
+                  errorMessage="Password is Required"
                 />
                 <Checkbox className="border-[#FEBA12] text-white">
                   Remember me
