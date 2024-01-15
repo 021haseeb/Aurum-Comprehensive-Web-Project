@@ -65,7 +65,7 @@ function Login() {
   return (
     <>
       <section className="">
-        <div className="flex justify-center items-center my-20 ">
+        <div className="flex justify-center items-center my-10 ">
           <div className="rounded-lg shadow  bg-[#1B1B1B]  w-[550px]">
             <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
               <h1 className="text-2xl font-semibold leading-8 tracking-tight md:text-2xl text-center text-white">

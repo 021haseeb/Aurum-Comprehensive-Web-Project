@@ -73,9 +73,9 @@ function Register() {
 
   return (
     <>
-      <section className="flex flex-col-reverse lg:flex-row">
-        <div className="2xl:w-[50%] lg:w-1/2 2xl:pt-5">
-          <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
+      <section className="">
+        <div className="flex justify-center items-center my-10">
+          <div className="p-6 space-y-4 md:space-y-6 sm:p-8 rounded-lg shadow  bg-[#1B1B1B]  w-[550px]">
             <div className="flex justify-between items-center">
               <h1 className="text-xl font-bold leading-tight tracking-tight text-white md:text-2xl ">
                 Sign up
@@ -145,13 +145,13 @@ function Register() {
           </div>
         </div>
 
-        <div className="2xl:w-full">
+        {/* <div className="2xl:w-full">
           <img
             src={signUp}
             alt=""
             className="w-full lg:h-[50rem] 2xl:h-[60rem] object-cover object-center"
           />
-        </div>
+        </div> */}
       </section>
     </>
   );

@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 // import { Switch } from "antd";
 import useDarkMode from "../../customHook/useDarkMode";
 import LoginAndSell from "../button/LoginAndSell";
+import LogoutAndLogin from "../button/LogoutAndLogin";
 const Navbar = () => {
   const { toggleMode, textColor, bgColor } = useDarkMode();
   const [isOpen, setIsOpen] = useState(false);
@@ -17,10 +18,10 @@ const Navbar = () => {
   };
   return (
     <nav className={`shadow-md shadow-bottom lg:px-0 px-4  ${bgColor}`}>
-      <div className="lg:px-20 2xl:px-32 ">
+      <div className="lg:px-16 2xl:px-32 ">
         <div className="flex justify-between items-center lg:py-0 py-3">
-          <div className=" ">
-            <Link to="/">
+          <div className="">
+            <Link to="/"  onClick={() => setIsOpen(!isOpen)}>
               <img src={Logo} alt="Logo" className="w-[125px] h-full" />
             </Link>
           </div>
@@ -74,50 +75,19 @@ const Navbar = () => {
           </div>
           <div className="hidden md:flex justify-center gap-5 items-center ">
             {localStorage.getItem("user") ? (
-              <button
-                onClick={logOut}
-                className="bg-[#171717] 
-                text-[#818181]
-                border-2
-                font-semibold
-                border-[#818181]
-                lg:text-lg text-base md:py-2 md:px-3 md:text-sm rounded-3xl lg:h-[40px] 
-                lg:w-[110px] 
-                flex
-                justify-center 
-                items-center hover:scale-105 duration-300 focus:text-[#FEBA12] focus:border-[#FEBA12]"
-              >
-                Logout
-              </button>
+              <div onClick={logOut} >
+                <LogoutAndLogin text=" Logout" />
+              </div>
             ) : (
-              <Link to="/Login">
-                <button
-                  className="bg-[#171717] 
-                text-[#818181]
-                border-2
-                font-semibold
-                border-[#818181]
-                lg:text-lg text-base md:py-2 md:px-3 md:text-sm rounded-3xl lg:h-[40px] 
-                lg:w-[110px] 
-                flex
-                justify-center 
-                items-center hover:scale-105 duration-300 focus:text-[#FEBA12] focus:border-[#FEBA12]"
-                >
-                  Login
-                </button>
-              </Link>
+              <LogoutAndLogin PageLink="/Login" text="Login" />
             )}
-
             <LoginAndSell name="Sell" bgColor="#FEBA12" textColor="#262626" PageLink="/SellItem" />
-            <Link to="/">
-              <img
-                src={OnOff}
-                alt="Logo"
-                className="w-[36px] h-[36px]"
-                onClick={toggleMode}
-              />
-            </Link>
-
+            <img
+              src={OnOff}
+              alt="Logo"
+              className="w-[36px] h-[36px] cursor-pointer"
+              onClick={toggleMode}
+            />
           </div>
           <div className="lg:hidden">
             <button
@@ -138,7 +108,7 @@ const Navbar = () => {
             </button>
           </div>
         </div>
-        {/* Mobile menu */}
+        {/* Mobile menu start*/}
         {isOpen && (
           <div className="absolute bg-[#121212] -ml-4 z-50 w-full">
             <div className="lg:hidden p-3 ">
@@ -184,29 +154,23 @@ const Navbar = () => {
               >
                 Reach Us
               </Link>
-              <div className="flex justify-around md:hidden py-5">
-                <Link to="/Login">
-                  <button
-                    className="bg-[#171717] 
-                text-[#818181]
-                border-2
-                font-semibold
-                border-[#818181]
-                lg:text-lg text-base rounded-3xl h-[40px] 
-                w-[110px] 
-                flex
-                justify-center 
-                items-center hover:scale-105 duration-300 focus:text-[#FEBA12] focus:border-[#FEBA12]"
-                  >
-                    Login
-                  </button>
-                </Link>
+              <div className="flex justify-around md:hidden py-3" onClick={() => setIsOpen(!isOpen)}>
+                {localStorage.getItem("user") ? (
+                  <div onClick={logOut} >
+                    <LogoutAndLogin text=" Logout" />
+                  </div>
+                ) : (
+                  <LogoutAndLogin PageLink="/Login" text="Login" />
+                )}
+
+
                 <LoginAndSell name="Sell" bgColor="#FEBA12" textColor="#262626" PageLink="/SellItem" />
               </div>
 
             </div>
           </div>
         )}
+        {/* Mobile menu  end*/}
       </div>
     </nav>
   );

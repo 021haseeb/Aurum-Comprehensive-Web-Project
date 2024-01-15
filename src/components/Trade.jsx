@@ -12,10 +12,12 @@ import { fetchProducts } from '../features/product/productSlice';
 import { getWishlistIdsFromLocalStorage } from '../utils/localStorageUtils';
 import WishList from './wishlist/WishList';
 import Sidebar from './SidebarFilter/Sidebar';
+import TopTabs from './TopTabs/TopTabs';
+import TradeCheckBox from './CheckBox/TradeCheckBox';
 export default function Trade() {
     const [isWishlist, SetIsWishlist] = useState(false)
     const [filters, setFilters] = useState({
-        productId:"",categoryName:"",subCategoryName:"",itemType:"",certification:"",soldItem:""
+        productId: "", categoryName: "", subCategoryName: "", itemType: "", certification: "", soldItem: ""
     })
     const [wishlistDatils, setWishlistDetails] = useState(getWishlistIdsFromLocalStorage());
     const dispatch = useDispatch();
@@ -47,64 +49,55 @@ export default function Trade() {
                     </h1>
                 </div>
             </div>
-            <div className=" lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-5 2xl:mx-[48px] gap-4 2xl:gap-10 mt-8">
-                <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center lg:mx-[3rem] 2xl:mx-[5rem] lg:gap-14 2xl:gap-20 mt-8">
-                    <div className=" flex-col lg:w-[28%] 2xl:w-[25%] lg:space-y-3 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
-                        <Filter />
-                        <Sidebar setFilters={setFilters}/>
+            <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center 2xl:mx-[48px] gap-4 2xl:gap-0 mt-8">
+                <div className=" w-full lg:flex lg:justify-start lg:items-start justify-center  space-y-5 lg:space-y-0 items-center lg:mx-[1rem] 2xl:mx-[3rem] lg:gap-0 2xl:gap-0 mt-8">
+                    {/* Left side start */}
+                    <div className='lg:w-[35%] 2xl:w-[25%] w-full'>
+                        <div className=" flex-col lg:w-full  lg:space-y-3 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
+                            <div className="hidden lg:block "><TopTabs /></div>
+                            <div className='hidden  lg:flex flex-col lg:gap-5 w-[80%]  py-2 mt-2'>
+                                <TradeCheckBox Text="Allow Offer (230)" />
+                                <TradeCheckBox Text="Fixed Price (230)" />
+                            </div>
+                            <div className=''><Filter /></div>
+                            <Sidebar setFilters={setFilters} />
+                        </div>
                     </div>
+                    {/* Left side end*/}
                     {/* right side */}
-                    <div className='lg:w-[75%]  2xl:w-full  text-white m-1.5 lg:m-0 md:flex lg:flex lg:justify-start md:items-start flex justify-center items-center'>
+                    <div className='w-full'>
+                        <div className='lg:w-full  text-white m-1.5 lg:m-0 md:flex lg:flex lg:justify-start md:items-start flex justify-center items-center'>
+                            {!isWishlist && (
+                                <div className=' flex flex-col md:flex-row md:flex md:flex-wrap md:gap-10  lg:flex lg:flex-row space-y-6 md:space-y-0 lg:m-0 text-white  lg:space-y-0 lg:gap-3 2xl:gap-3 justify-center  items-start'>
+                                    {products.map((card, index) => (
+                                        <React.Fragment key={card._id}>
+                                            <CardPlayerPrice
+                                                key={card._id}
+                                                Status='Availabe'
+                                                PlayerImg={card.imageURL}
+                                                Heading={card.heading}
+                                                price={card.price}
+                                                PricetextColor="#FEBA12"
+                                                cardBgColor="#1E1E1E"
+                                                starColor={wishlistDatils.includes(card._id) ? "FaStar" : "GoStar"}
+                                                ProductId={card._id}
+                                            />
+                                        </React.Fragment>
+                                    ))}
+                                </div>
+                            )}
 
-                        {!isWishlist && (
-                            <div className='flex flex-col md:flex-row md:flex md:flex-wrap md:gap-10 lg:flex space-y-6 md:space-y-0 lg:m-0 text-white  lg:space-y-0 lg:gap-5   2xl:gap-[34px] justify-center items-start'>
-                                {products.map((card, index) => (
-                                    <React.Fragment key={card._id}>
-                                        <CardPlayerPrice
-                                            key={card._id}
-                                            Status='Availabe'
-                                            PlayerImg={card.imageURL}
-                                            Heading={card.heading}
-                                            price={card.price}
-                                            PricetextColor="#FEBA12"
-                                            cardBgColor="#1E1E1E"
-                                            starColor={wishlistDatils.includes(card._id) ? "FaStar" : "GoStar"}
-                                            ProductId={card._id}
-                                        />
-                                    </React.Fragment>
-                                ))}
-                            </div>
-                        )}
-                        {/* 
-                        {!isWishlist && (
-                            <div className='text-white m-1.5 lg:m-0 lg:flex lg:flex-wrap lg:space-y-0 lg:gap-5  2xl:gap-[34px] flex justify-center items-start'>
-                                {products.map((card, index) => (
-                                    <React.Fragment key={card._id}>
-                                        <CardPlayerPrice
-                                            key={card._id}
-                                            Status='Availabe'
-                                            PlayerImg={card.imageURL}
-                                            Heading={card.heading}
-                                            price={card.price}
-                                            PricetextColor="#FEBA12"
-                                            cardBgColor="#1E1E1E"
-                                            starColor={wishlistDatils.includes(card._id) ? "FaStar" : "GoStar"}
-                                            ProductId={card._id}
-                                        />
-                                    </React.Fragment>
-                                ))}
-                            </div>
-                        )} */}
-
-                        {isWishlist && (
-                            <WishList
-                                isWishlist={isWishlist}
-                                SetIsWishlist={SetIsWishlist}
-                                wishlistDatils={wishlistDatils}
-                                setWishlistDetails={setWishlistDetails}
-                            />
-                        )}
+                            {isWishlist && (
+                                <WishList
+                                    isWishlist={isWishlist}
+                                    SetIsWishlist={SetIsWishlist}
+                                    wishlistDatils={wishlistDatils}
+                                    setWishlistDetails={setWishlistDetails}
+                                />
+                            )}
+                        </div>
                     </div>
+                    {/* right side end*/}
                 </div>
             </div>
             <Pagination />
