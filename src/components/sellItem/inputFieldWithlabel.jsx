@@ -1,6 +1,6 @@
 import React from "react";
 
-function InputField({ name, label, onChange, value, id, type }) {
+function InputField({ name, label, onChange, value, id, type, errorMessage }) {
   return (
     <div className="relative z-0 py-3">
       <input
@@ -12,10 +12,18 @@ function InputField({ name, label, onChange, value, id, type }) {
         autoComplete="off" // Set autoComplete to "on" to enable auto-complete
         className="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-white peer"
         placeholder=" "
-        required=""
+        required
+        onInvalid={(e) => {
+          e.target.setCustomValidity(
+            errorMessage??"Input Field is Requred"
+          );
+        }}
+        onInput={(e) => {
+          e.target.setCustomValidity("");
+        }}
       />
       <label
-        htmlFor="floating_standard"
+        htmlFor={id}
         className="absolute text-sm text-white
         duration-300 transform -translate-y-6 scale-75 
         top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-white
@@ -26,6 +34,12 @@ function InputField({ name, label, onChange, value, id, type }) {
       >
         {label}
       </label>
+      {/* Custom error message for the required attribute */}
+      {/* {errorMessage && (
+        <span className="text-red-500 text-sm mt-1">
+          {errorMessage}
+        </span>
+      )} */}
     </div>
   );
 }
