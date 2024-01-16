@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 function LoginAndSell({ PageLink, name, bgColor, textColor, borderColor, focusTextColor, focusBorderColor, FocusShadow }) {
     return (
-        <Link to={PageLink}>
+        <Link to={PageLink} >
             <button
                 className={`
                     font-semibold

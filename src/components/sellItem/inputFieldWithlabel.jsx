@@ -23,8 +23,13 @@ function InputField({ name, label, onChange, value, id, type, errorMessage }) {
         }}
       />
       <label
+<<<<<<< Updated upstream
         htmlFor={id}
         className="absolute text-sm text-white
+=======
+        htmlFor="floating_standard"
+        className="absolute text-sm font-light text-white
+>>>>>>> Stashed changes
         duration-300 transform -translate-y-6 scale-75 
         top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-white
         peer-placeholder-shown:scale-100 
