@@ -25,18 +25,26 @@ function Login() {
   const { user, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.auth
   );
-  useEffect(() => {
-    if (isError) {
-      toast.error(message);
-    }
-    debugger;
-    if (isSuccess || user) {
-      navigate(
-        `${prevLocation?.state?.from ? prevLocation?.state?.from : "/"}`
-      );
-    }
-  }, [user, isError, isSuccess, message, prevLocation, navigate, dispatch]);
+  // useEffect(() => {
+  //   if (isSuccess || user) {
+  //     console.log("prevLocation:", prevLocation);
+  //     console.log("prevLocation?.state?.from:", prevLocation?.state?.from);
+  //     debugger
+  //     toast.success("Successfully Login", () => {
+        
+  //       const redirectPath = prevLocation?.state?.from || "/";
+  //       console.log("Redirecting to:", redirectPath);
+  //       navigate(redirectPath);
+  //     });
+  //   }
+  // }, [user, isError,isLoading, isSuccess, message, prevLocation, navigate, dispatch])
+useEffect(()=>{
 
+
+  if(localStorage.getItem('user')){
+    navigate('/');
+  }
+},[])
   const onChange = (e) => {
     setFormData((prevState) => ({
       ...prevState,
@@ -53,8 +61,17 @@ function Login() {
     };
 
     var res = await dispatch(login(userData));
+    debugger
     if (!res.error) {
-      window.location.reload();
+      if (res) {
+        localStorage.setItem("user", JSON.stringify(res));
+      }
+      toast.success("Successfully Login");
+      setFormData({email: "",
+      password: ""})
+      navigate('/');
+    }else{
+      toast.error(res.payload);
     }
   };
 
