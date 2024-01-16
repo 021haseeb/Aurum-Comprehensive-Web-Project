@@ -4,7 +4,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { register, reset } from "../features/auth/authSlice";
 import Spinner from "../components/Spinner";
-import signUp from "../assets/signUp.png";
 import ButtonIcon from "../components/button/ButtonIcon";
 import google from "../assets/google.svg";
 import apple from "../assets/apple.svg";
@@ -32,15 +31,15 @@ function Register() {
   );
 
   useEffect(() => {
-    if (isError) {
-      toast.error(message);
-    }
+    // if (isError) {
+    //   toast.error(message);
+    // }
 
-    if (isSuccess || user) {
-      navigate("/login");
-    }
+    // if (isSuccess || user) {
+    //   navigate("/login");
+    // }
 
-    dispatch(reset());
+    // dispatch(reset());
   }, [user, isError, isSuccess, message, navigate, dispatch]);
 
   const onChange = (e) => {
@@ -63,7 +62,19 @@ function Register() {
         phone,
       };
 
-      dispatch(register(userData));
+   const res = dispatch(register(userData));
+  //  if(!res.error){
+  //  }
+
+  if (!res.error) {
+    if (res) {
+      localStorage.setItem("user", JSON.stringify(res));
+    }
+    toast.success("Successfully Registered and LogedIn");
+    navigate('/');
+  }else{
+    toast.error(res.payload);
+  }
     }
   };
 
@@ -95,42 +106,42 @@ function Register() {
             <form className="space-y-2" onSubmit={onSubmit}>
               <InputField
                 name="firstName"
-                label="Enter Your First Name"
+                label="First Name"
                 onChange={onChange}
                 type={"text"}
                 errorMessage="First Name is Required"
               />
               <InputField
                 name="lastName"
-                label=" Enter Your Last Name"
+                label=" Last Name"
                 onChange={onChange}
                 type={"text"}
                 errorMessage="Last Name is Required"
               />
               <InputField
                 name="phone"
-                label="Enter Your Phone Number"
+                label="Phone Number"
                 onChange={onChange}
                 type={"text"}
                 errorMessage="Phone Number is Required"
               />
               <InputField
                 name="email"
-                label="Enter Your Email"
+                label="Email"
                 onChange={onChange}
                 type={"email"}
                 errorMessage="Email is required"
               />
               <InputField
                 name="password"
-                label="Enter Your password"
+                label="password"
                 onChange={onChange}
                 type={"password"}
                 errorMessage="Password is Required"
               />
               <InputField
                 name="password2"
-                label="Reapeat Password"
+                label="Confirm Password"
                 onChange={onChange}
                 type={"password"}
                 errorMessage="Password is Required"

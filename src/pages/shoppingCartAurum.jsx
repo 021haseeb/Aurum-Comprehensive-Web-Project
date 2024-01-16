@@ -176,7 +176,16 @@ const AurumCart = () => {
   };
   // console.log(cardData)
 
+  var order = JSON.parse(localStorage.getItem("cartData")) ?? []
+  // var total = 0;
+  const total = order?.reduce((accumulator, item) => {
+    // Assuming the "price" property is a string like "$100", you may need to parse it to a number
+    const price = parseFloat(item.price.replace('$', '')) || 0;
+    return accumulator + price;
+  }, 0);
 
+  console.log("Total Price:", total);
+  const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] = useState(false);
   const handleAddToCart = () => {
     setOrderConfirmationVisibility(true);
@@ -185,29 +194,26 @@ const AurumCart = () => {
     setOrderConfirmationVisibility(false);
   };
 
-  const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
+
   const handleCashOnCardChange = () => {
-    setCashOnCardSelected(true);
-
+    debugger
+    setCashOnCardSelected(!isCashOnCardSelected);
   };
-
-
-
   return (
     <>
       <div className="px-4 md:px-10 2xl:px-28 ">
-        <div className=" ">
+        <div className="">
           <h1 className="text-[24px] md:text-[40px] font-semibold text-white mt-5 mb-10 text-center capitalize">
             Shopping Cart
           </h1>
           <div className="flex  flex-col-reverse md:flex md:flex-row justify-between gap-5 xl:gap-10 ">
             {/* LEft Side */}
-            <div className=" md:w-[50%] hidden md:flex flex-col gap-4   ">
+            <div className="md:w-[50%] hidden md:flex flex-col gap-4   ">
               <ShopingCartLogin text="Login" Change="Change" Email="aurumuser@gmail.com" user="Aurum User" />
               <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
               <ShoppingCartImgs />
               <div className="flex justify-start items-start">
-                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} checked={isCashOnCardSelected} />
+                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} checked={isCashOnCardSelected} value={isCashOnCardSelected}/>
               </div>
 
               <div className={`rounded-xl bg-transparent h-auto ${isCashOnCardSelected ? 'md:h-[225px]' : ''}`}>
@@ -273,28 +279,28 @@ const AurumCart = () => {
                 <div className="w-full bg-[#191919] rounded-lg">
                   <div className="p-1.5 md:p-2.5 lg:px-10 lg:py-5">
                     <h2 className="text-2xl md:text-xl font-semibold mb-2 md:mb-2 text-white ">Your Order</h2>
-                    <hr className=" border-[#404040] my-5" />
+                    <hr className=" border-[#404040] mt-5" />
                     <div className="h-[370px] lg:h-[345px] overflow-y-scroll scrollbar-hide">
-                      <OrderCart />
-                      <OrderCart />
-                      <OrderCart />
-                      <OrderCart />
-                      <OrderCart />
-                      <OrderCart />
-                      <OrderCart />
+                      {order?.map((item, index) => (
+                        <OrderCart key={index} data={item} />
+                      ))}
                     </div>
                     <hr className=" border-[#FEBA12] my-5" />
-                    <DDT />
+                    <DDT total={total} />
                   </div>
                 </div>
               </div>
+
+
+
+
+              {/* mobile view */}
               <div className="flex md:hidden md:w-[50%]  flex-col gap-4 lg:gap-6 mt-2">
                 <ShopingCartLogin text="Login" Change="Change" Email="aurumuser@gmail.com" user="Aurum User" />
                 <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
                 <ShoppingCartImgs />
                 <div className="flex justify-center md:justify-start ">
-                  {/* <CheckBox Img={COD} Text="Cash on delivery" onChange={() => setCashOnCardSelected(false)} /> */}
-                  <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} />
+                  <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} value={isCashOnCardSelected}/>
                 </div>
 
                 <div className="rounded-xl bg-transparent h-auto md:h-[225px] ">
@@ -322,10 +328,8 @@ const AurumCart = () => {
 
 
               </div>
-              <div className="mt-5">
-                <AddToCart text="Pay $410.00"
-                  //  onClick={handleAddToCart}
-                  onClick={onSubmit} bgColor="#FEBA12" />
+              <div className="md:mt-10 lg:mt-8">
+                <AddToCart text={"Pay $ " + total} onClick={handleAddToCart} bgColor="#FEBA12" />
                 {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (
                   <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md flex items-center justify-center z-50">
@@ -345,15 +349,12 @@ const AurumCart = () => {
               </div>
             </div>
           </div>
-
           <p className="text-[#757575] text-sm text-start my-4 2xl:ml-[1rem]">Your card details would be securely saved for faster payments. Your CVV will not be stored</p>
         </div>
       </div>
       <div className="px-4 md:px-10 2xl:px-28 ">
         <RCarousel />
       </div>
-      {/* </div> */}
-      {/* </div> */}
       <GetInTouch />
       <Affiliates />
     </>

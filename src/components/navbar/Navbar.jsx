@@ -1,27 +1,48 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Logo from "../../assets/logo1.png";
 import OnOff from "../../assets/OnOff.svg";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 // import { Switch } from "antd";
 import useDarkMode from "../../customHook/useDarkMode";
 import LoginAndSell from "../button/LoginAndSell";
 import LogoutAndLogin from "../button/LogoutAndLogin";
+import { useDispatch,useSelector } from "react-redux";
+import { logout, reset } from "./../../features/auth/authSlice";
+import { toast } from "react-toastify";
 const Navbar = () => {
   const { toggleMode, textColor, bgColor } = useDarkMode();
   const [isOpen, setIsOpen] = useState(false);
+  const [login, setIsLogin] = useState(false);
+  const {  isSuccess } = useSelector(
+    (state) => state.auth
+  );
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+useEffect(()=>{
+if(isSuccess){
+  setIsLogin(true)
+}else{
+  setIsLogin(false)
+}
+
+
+},[isSuccess])
   const toggleNavbar = () => {
     setIsOpen(!isOpen);
   };
   const logOut = () => {
+    dispatch(logout());
+    dispatch(reset());
+    navigate("/");
     localStorage.removeItem("user");
-    window.location.reload();
+    toast.success("Successfully Logout")
   };
   return (
     <nav className={`shadow-md shadow-bottom lg:px-0 px-4  ${bgColor}`}>
       <div className="lg:px-16 2xl:px-32 ">
         <div className="flex justify-between items-center lg:py-0 py-3">
           <div className="">
-            <Link to="/"  onClick={() => setIsOpen(!isOpen)}>
+            <Link to="/">
               <img src={Logo} alt="Logo" className="w-[125px] h-full" />
             </Link>
           </div>
@@ -155,7 +176,8 @@ const Navbar = () => {
                 Reach Us
               </Link>
               <div className="flex justify-around md:hidden py-3" onClick={() => setIsOpen(!isOpen)}>
-                {localStorage.getItem("user") ? (
+                {/* {localStorage.getItem("user") ? ( */}
+                {login ? (
                   <div onClick={logOut} >
                     <LogoutAndLogin text=" Logout" />
                   </div>

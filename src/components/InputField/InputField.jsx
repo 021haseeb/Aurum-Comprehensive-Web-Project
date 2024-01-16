@@ -8,7 +8,7 @@ function InputField({ Name }) {
                 id="floating_standard"
                 className="block py-2.5 px-0 w-full text-sm
                  text-white bg-transparent border-0 border-b-2
-                  border-gray-300 appearance-none dark:text-white   
+                  border-gray-300 appearance-none 
                   focus:outline-none focus:ring-0 focus:border-[#FEBA12] peer" placeholder=" "
                 min="0"
                 pattern="[0-9]*" />

@@ -31,7 +31,7 @@ const createProduct = async (productData) => {
 
 // Get all products
 const fetchProducts = async (filters) => {
-  debugger
+
   const response = await axios.get(API_URL,
     {
       params: filters,
