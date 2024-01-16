@@ -1,5 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
+
+
+.grayscale {
+  filter: grayscale(100%);
+}
+
 /* Scroll Bar Start  */
 /* Add this to your Tailwind CSS stylesheet or use inline styles */
 .scrollbar-hide {

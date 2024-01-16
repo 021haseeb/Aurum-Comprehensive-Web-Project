@@ -42,7 +42,7 @@ if(isSuccess){
       <div className="lg:px-16 2xl:px-32 ">
         <div className="flex justify-between items-center lg:py-0 py-3">
           <div className="">
-            <Link to="/"  onClick={() => setIsOpen(!isOpen)}>
+            <Link to="/">
               <img src={Logo} alt="Logo" className="w-[125px] h-full" />
             </Link>
           </div>

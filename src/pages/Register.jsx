@@ -106,42 +106,42 @@ function Register() {
             <form className="space-y-2" onSubmit={onSubmit}>
               <InputField
                 name="firstName"
-                label="Enter Your First Name"
+                label="First Name"
                 onChange={onChange}
                 type={"text"}
                 errorMessage="First Name is Required"
               />
               <InputField
                 name="lastName"
-                label=" Enter Your Last Name"
+                label=" Last Name"
                 onChange={onChange}
                 type={"text"}
                 errorMessage="Last Name is Required"
               />
               <InputField
                 name="phone"
-                label="Enter Your Phone Number"
+                label="Phone Number"
                 onChange={onChange}
                 type={"text"}
                 errorMessage="Phone Number is Required"
               />
               <InputField
                 name="email"
-                label="Enter Your Email"
+                label="Email"
                 onChange={onChange}
                 type={"email"}
                 errorMessage="Email is required"
               />
               <InputField
                 name="password"
-                label="Enter Your password"
+                label="password"
                 onChange={onChange}
                 type={"password"}
                 errorMessage="Password is Required"
               />
               <InputField
                 name="password2"
-                label="Reapeat Password"
+                label="Confirm Password"
                 onChange={onChange}
                 type={"password"}
                 errorMessage="Password is Required"
