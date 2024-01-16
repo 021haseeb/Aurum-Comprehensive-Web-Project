@@ -128,7 +128,7 @@ const AccordionItem = ({ header, text }) => {
         </div>
 
         <div className="w-full ">
-          <h4 className="text-base sm:text-lg leading-tight font-semibold text-white">{header}</h4>
+          <h4 className="text-base sm:text-lg leading-tight  text-white">{header}</h4>
         </div>
       </button>
 

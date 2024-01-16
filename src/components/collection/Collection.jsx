@@ -36,20 +36,20 @@ function Collection() {
                     <FramedImages
                         // className='p-3 relative'
                         src={PicaChu}
-                        w="25"
-                        h="0" />
+                        w="19"
+                        h="30" />
                 </div>
-                <div className='flex w-full  justify-center items-center gap-20 '>
+                <div className='flex w-fullVISIT OUR ONLINE STOREVISIT OUR ONLINE STORE mt-5 justify-center items-center gap-20 '>
                     <FramedImages
                         // className='p-3 relative'
                         src={Wresling}
-                        w="19.2"
+                        w="19"
                         h="30" />
                     <FramedImages
                         // className='p-3 relative'
                         src={Flycard}
-                        w="25"
-                        h="0" />
+                        w="20"
+                        h="10" />
                 </div>
             </div>
         </div>

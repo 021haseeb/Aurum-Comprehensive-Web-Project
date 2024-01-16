@@ -31,9 +31,9 @@ function GetInTouch() {
                     <img src={GetInTouchCup} alt="Placeholder" className='z-10 relative lg:-mt-32' />
                 </div>
                 <div className='sm:w-[50%] flex justify-center items-center'>
-                    <div className='flex-col justify-center text-center lg:items-start px-2'>
-                        <h1 className='text-white text-4xl lg:text-[50px] font-semibold'>Subscription</h1>
-                        <h1 className='text-white text-2xl sm:text-[30px] py-5 capitalize'>NewsLetter & more Updates</h1>
+                    <div className='flex-col justify-center text-center lg:items-start px-2 w-[90%] lg:w-auto'>
+                        <h1 className='text-white text-4xl lg:text-[50px] mt-3 font-semibold'>Subscription</h1>
+                        <h1 className='text-white lg:text-xl text-lg py-5 capitalize'>NewsLetter & more Updates</h1>
                         <div className="mx-2.5 sm:ml-0 xl:w-[550px] ">
                             <form className="items-start">
                                 <div className="relative mb-5 flex items-center w-full ">
