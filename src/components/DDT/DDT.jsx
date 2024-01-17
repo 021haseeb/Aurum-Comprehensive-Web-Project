@@ -1,6 +1,6 @@
 import React from 'react'
 
-function DDT() {
+function DDT({total}) {
   return (
     <div className="  space-y-4">
     <div className='flex w-full justify-between items-center text-white'>
@@ -20,7 +20,7 @@ function DDT() {
     <div className='flex w-full justify-between items-center text-white'>
       <p className=" text-start text-lg ">Total</p>
       <div className="flex gap-0.5 justify-center">
-      <p className="text-start text-4xl font-bold text-[#FEBA12]">$410.00</p>
+      <p className="text-start text-4xl font-bold text-[#FEBA12]">${total}</p>
       {/* <span className="text-lg font-normal">Express</span> */}
       </div>
     </div>

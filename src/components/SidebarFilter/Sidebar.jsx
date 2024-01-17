@@ -209,7 +209,7 @@ export default function Sidebar({ setFilters }) {
                                                                             id={`filter-mobile-${section.id}-${optionIdx}`}
                                                                             name={`${section.id}[]`}
                                                                             defaultValue={option.value}
-                                                                            type="checkbox"
+                                                                            type="radio"
                                                                             defaultChecked={option.checked}
                                                                             className="h-4 w-4 rounded  border-[#404040] text-[#FEBA12]  focus:ring-[#FEBA12]"
                                                                         />

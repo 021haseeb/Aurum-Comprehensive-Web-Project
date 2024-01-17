@@ -1,5 +1,5 @@
 import React from 'react'
-function CheckBox({ Text, Img,onChange }) {
+function CheckBox({ Text, Img,onChange, value }) {
     return (
         <div className="h-[97px] bg-[#191919] w-[297px] rounded-lg flex justify-between items-center lg:px-5 px-1.5">
             <img src={Img} alt="" className="w-10 h-16 sm:w-auto sm:h-auto" />
@@ -7,9 +7,10 @@ function CheckBox({ Text, Img,onChange }) {
             <div className=''>
             <input
                 id="default-radio-2"
-                type="radio"
+                type="checkbox"
                 onChange={onChange}
-                value=""
+                value={value}
+                checked= {value}
                 name="default-radio"
                 // className="w-7 h-7 cursor-pointer  border-2 rounded-full border-[#FEBA12] active:bg-[#FEBA12] "
                 className="w-7 h-7 cursor-pointer appearance-none border-2 rounded-full 
