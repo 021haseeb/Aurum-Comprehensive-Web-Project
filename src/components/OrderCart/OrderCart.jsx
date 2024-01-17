@@ -6,7 +6,7 @@ function OrderCart({ data }) {
   return (
     <div className="bg-[#282828] rounded-lg h-28 md:h-[144px]  flex justify-between my-5">
       <div className="flex h-full items-center px-1.5 md:pl-5">
-        <img src={orderImg} alt="" className="mr-1.5 md:mr-4 h-24 md:h-auto" />
+        <img src={data?.imageURL} alt="" className="mr-1.5 md:mr-4 h-24  md:w-[8rem] md:h-[7rem] rounded-lg" />
         <div className=' 2xl:w-[40rem]'>
         <div className=" w-full">
           <h1 className="text-white text-sm md:text-sm lg:text-lg lg:font-medium line-clamp-2 capitalize lg:mb-1">{data?.heading}</h1>

@@ -175,7 +175,7 @@ const AurumCart = () => {
     // console.log(`Field ${e.target.name} changed: ${e.target.value}`);
   };
   // console.log(cardData)
-
+debugger
   var order = JSON.parse(localStorage.getItem("cartData")) ?? []
   // var total = 0;
   const total = order?.reduce((accumulator, item) => {
@@ -185,6 +185,7 @@ const AurumCart = () => {
   }, 0);
 
   console.log("Total Price:", total);
+
   const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] = useState(false);
   const handleAddToCart = () => {
