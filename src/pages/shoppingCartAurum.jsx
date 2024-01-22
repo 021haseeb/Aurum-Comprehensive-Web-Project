@@ -1,5 +1,5 @@
 
-import { React, useState } from "react";
+import { React, useState, useEffect } from "react";
 // import CardData from "../CardData.json";
 // import COD from '../assets/COD.svg';
 import COD2 from '../assets/COD2.svg';
@@ -24,6 +24,8 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 const AurumCart = () => {
+  const [order, setorder] = useState(JSON.parse(localStorage.getItem("cartData")) ?? []);
+  const [total, settotal] = useState("");
 
   const [cardData, setCardData] = useState({
     cardnumber: "",
@@ -78,7 +80,7 @@ const AurumCart = () => {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-  
+
     const userData = {
       cardnumber,
       expmonth,
@@ -86,39 +88,39 @@ const AurumCart = () => {
       cvv,
       price
     };
-  
+
     console.log(userData);
-  
+
     const currentYear = new Date().getFullYear();
     const currentMonth = new Date().getMonth() + 1; // Month is zero-based, so we add 1
-  
+
     // Check if the card number is valid
     if (cardnumber.length === 16) {
-  
+
       // Check if the expiration year is greater than or equal to the last two digits of the current year
       if (parseInt(expyear, 10) >= currentYear % 100) {
-  
+
         // Check if the expiration month is greater than the current month if the year is the current year
         if (parseInt(expyear, 10) > currentYear || parseInt(expmonth, 10) > currentMonth) {
-  
+
           // Check if the CVV length is less than or equal to 3
           if (cvv.length <= 3) {
             try {
               const response = await axios.post('Api_Goes_Here', userData);
-  
+
               // Check if the response status is 200
               if (response.status === 200 && response.data.isSuccess) {
                 console.log("Payment Result:", response.data);
-  
+
                 // Set the order confirmation modal to be visible
                 toast.success("Payment Successfully");
                 setOrderConfirmationVisibility(true);
-  
+
                 // Add any further logic based on the payment response
               } else {
                 // Handle payment failure
                 console.error("Payment failed. Error details:", response.data.Error);
-  
+
                 // Show a toast message for payment failure
                 toast.error("Payment failed. Please try again.");
               }
@@ -143,9 +145,9 @@ const AurumCart = () => {
       toast.error("Invalid card number. Card number should be 16 digits.");
     }
   };
-  
-  
-  
+
+
+
   const responsive = {
     superLargeDesktop: {
       // the naming can be any, depends on you.
@@ -175,16 +177,23 @@ const AurumCart = () => {
     // console.log(`Field ${e.target.name} changed: ${e.target.value}`);
   };
   // console.log(cardData)
-debugger
-  var order = JSON.parse(localStorage.getItem("cartData")) ?? []
-  // var total = 0;
-  const total = order?.reduce((accumulator, item) => {
-    // Assuming the "price" property is a string like "$100", you may need to parse it to a number
-    const price = parseFloat(item.price.replace('$', '')) || 0;
-    return accumulator + price;
-  }, 0);
 
-  console.log("Total Price:", total);
+  useEffect(() => {
+    if (JSON.parse(localStorage.getItem("cartData"))?.lengh) {
+      setorder(JSON.parse(localStorage.getItem("cartData")) ?? [])
+      // var total = 0;
+      const total = order?.reduce((accumulator, item) => {
+        // Assuming the "price" property is a string like "$100", you may need to parse it to a number
+        const price = parseFloat(item.price.replace('$', '')) || 0;
+        return accumulator + price;
+      }, 0);
+
+      // console.log("Total Price:", total);
+      settotal(total)
+    }
+
+  }, [order, total])
+
 
   const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] = useState(false);
@@ -197,8 +206,14 @@ debugger
 
 
   const handleCashOnCardChange = () => {
-    debugger
+
     setCashOnCardSelected(!isCashOnCardSelected);
+  };
+  const handleRemoveItem = (id) => {
+    debugger
+    var remainingOrder = order.filter((item) => item._id !== id)
+    localStorage.setItem("cartData", JSON.stringify(remainingOrder))
+    setorder(remainingOrder)
   };
   return (
     <>
@@ -214,7 +229,7 @@ debugger
               <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
               <ShoppingCartImgs />
               <div className="flex justify-start items-start">
-                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} checked={isCashOnCardSelected} value={isCashOnCardSelected}/>
+                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} checked={isCashOnCardSelected} value={isCashOnCardSelected} />
               </div>
 
               <div className={`rounded-xl bg-transparent h-auto ${isCashOnCardSelected ? 'md:h-[225px]' : ''}`}>
@@ -283,7 +298,7 @@ debugger
                     <hr className=" border-[#404040] mt-5" />
                     <div className="h-[370px] lg:h-[345px] overflow-y-scroll scrollbar-hide">
                       {order?.map((item, index) => (
-                        <OrderCart key={index} data={item} />
+                        <OrderCart key={index} data={item} removeItem={handleRemoveItem} />
                       ))}
                     </div>
                     <hr className=" border-[#FEBA12] my-5" />
@@ -301,7 +316,7 @@ debugger
                 <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
                 <ShoppingCartImgs />
                 <div className="flex justify-center md:justify-start ">
-                  <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} value={isCashOnCardSelected}/>
+                  <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} value={isCashOnCardSelected} />
                 </div>
 
                 <div className="rounded-xl bg-transparent h-auto md:h-[225px] ">
