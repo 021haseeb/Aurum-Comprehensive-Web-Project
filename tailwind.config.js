@@ -3,10 +3,10 @@ module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
-  fontFamily:{
-    'poppins':['poppins', 'sans-serif'],
-    'futura':['Futura']
-  },
+      fontFamily: {
+        'poppins': ['poppins', 'sans-serif'],
+        'futura': ['Futura']
+      },
 
       colors: {
         theme: {
@@ -33,7 +33,7 @@ module.exports = {
   },
 
   plugins: [
+    require('postcss-nested')(),
     require('@tailwindcss/forms'),
-    // Add any other plugins if needed
   ],
 };

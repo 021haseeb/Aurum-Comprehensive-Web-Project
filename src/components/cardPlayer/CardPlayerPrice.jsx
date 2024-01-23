@@ -18,6 +18,7 @@ export default function CardPlayerPrice({
   cardBgColor = 'white',
   PricetextColor,
   children,
+  ProductDetail
 }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
@@ -43,26 +44,20 @@ export default function CardPlayerPrice({
     backgroundColor: cardBgColor,
   };
 
-  const handleStarClick = (Key) => {
-    // Check if user is logged in
-  
+  const handleStarClick = (item) => {
+
     if (isLoggedIn) {
       setStarIcon((prevIcon) => (prevIcon === 'GoStar' ? 'FaStar' : 'GoStar'));
-      // Retrieve current wishlist from local storage
       var wishlist = getWishlistIdsFromLocalStorage();
-      // Check if the Key is already in the wishlist
-      const index = wishlist.indexOf(Key);
-      if (index !== -1) {
-        // If Key is already in the wishlist, remove it
-        wishlist.splice(index, 1);
-      } else {
-        // If Key is not in the wishlist, add it
-        wishlist.push(Key);
+
+      var Wlenght = wishlist.length
+      var currentItem = wishlist.filter((items) => items._id !== item._id)
+      if (currentItem.length === Wlenght) {
+        currentItem.push(item);
       }
-      // Update the local storage with the modified wishlist
-      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+
+      localStorage.setItem('wishlist', JSON.stringify(currentItem));
     } else {
-      // Show login prompt modal if not logged in
       setShowLoginPrompt(true);
     }
   };
@@ -82,12 +77,12 @@ export default function CardPlayerPrice({
               <FaStar
                 className="w-7 h-7 cursor-pointer"
                 style={{ fill: 'yellow' }}
-                onClick={() => handleStarClick(ProductId)}
+                onClick={() => handleStarClick(ProductDetail)}
               />
             ) : (
               <GoStar
                 className="w-7 h-7 cursor-pointer"
-                onClick={() => handleStarClick(ProductId)}
+                onClick={() => handleStarClick(ProductDetail)}
               />
             )}
           </div>

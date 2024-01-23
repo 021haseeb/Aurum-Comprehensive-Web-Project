@@ -16,6 +16,7 @@ import TopTabs from './TopTabs/TopTabs';
 import TradeCheckBox from './CheckBox/TradeCheckBox';
 export default function Trade() {
     const [isWishlist, SetIsWishlist] = useState(false)
+    const [Wishlistids, SetWishlistids] = useState([])
     const [filters, setFilters] = useState({
         productId: "", categoryName: "", subCategoryName: "", itemType: "", certification: "", soldItem: ""
     })
@@ -27,8 +28,15 @@ export default function Trade() {
         dispatch(fetchProducts(filters));
     }, [filters]);
     useEffect(() => {
+        var data = getWishlistIdsFromLocalStorage()
+        var pIds = []
+        data.map((item) => {
+            pIds.push(item._id)
+        })
+        SetWishlistids(pIds)
         setWishlistDetails(getWishlistIdsFromLocalStorage());
-    }, [isWishlist]);
+        debugger
+    }, [isWishlist, Wishlistids]);
     return (
         <div className=''>
             <AddToCartBar
@@ -80,8 +88,9 @@ export default function Trade() {
                                                 price={card.price}
                                                 PricetextColor="#FEBA12"
                                                 cardBgColor="#1E1E1E"
-                                                starColor={wishlistDatils.includes(card._id) ? "FaStar" : "GoStar"}
+                                                starColor={Wishlistids.includes(card._id) ? "FaStar" : "GoStar"}
                                                 ProductId={card._id}
+                                                ProductDetail={card}
                                             />
                                         </React.Fragment>
                                     ))}

@@ -1,10 +1,8 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect } from 'react'
 import { Dialog, Transition } from '@headlessui/react'
-import { XMarkIcon } from '@heroicons/react/24/outline'
 import AddToCart from '../button/AddToCart'
-import SimpleButton from '../button/SimpleButton'
 import { IoIosCloseCircleOutline } from 'react-icons/io'
-import { Link, useParams } from "react-router-dom";
+import { getWishlistIdsFromLocalStorage } from '../../utils/localStorageUtils'
 
 const products = [
 
@@ -14,12 +12,18 @@ const products = [
 
 export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, setWishlistDetails }) {
 
-
-
     const handleClose = () => {
         SetIsWishlist(false);
     };
+    const handleRemoveItem = (id) => {
+        debugger
+        var wishlist = getWishlistIdsFromLocalStorage();
+        var currentItem = wishlist.filter((items) => items._id !== id)
+        localStorage.setItem('wishlist', JSON.stringify(currentItem));
 
+        setWishlistDetails(currentItem)
+    };
+    // useEffect(){}
     const handleRemoveFromWishlist = (id) => {
         debugger
         const updatedWishlist = wishlistDatils.filter(item => item !== id);
@@ -75,95 +79,48 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
                                                     </button>
                                                 </div>
                                             </div>
+                                            {/* <div className="mt-10  bg-[#404040]/30 rounded-lg"> */}
+                                            <div className="flex mt-8 justify-center items-center ">
+                                                <ul role="list" className=" overflow-y-scroll h-[370px] lg:h-[360px] 2xl:h-[680px] scrollbar-hide">
+                                                    {wishlistDatils.map((item) => (
+                                                        <li key={item._id} className="flex my-3 p-2  bg-[#404040]/30 border-b border-yellow-500 rounded-lg">
+                                                            <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md">
+                                                                <img
+                                                                    src={item.imageURL}
+                                                                    alt=""
+                                                                    className="h-full w-full object-cover object-center flex items-center"
+                                                                />
+                                                            </div>
 
-                                            <div className=" border text-white mt-8 flex flex-col">
-                                                {wishlistDatils.map((id) => (
-                                                    <div key={id} className="flex items-center">
-                                                        <p>{id}</p>
-                                                        <IoIosCloseCircleOutline className="h-6 w-6" aria-hidden="true"
-                                                            onClick={() => handleRemoveFromWishlist(id)}
-                                                        />
-                                                    </div>
-                                                ))}
-                                            </div>
-                                            <div className="mt-8 h-[8rem] bg-[#404040]/30 rounded-lg">
-                                                <div className=" flow-root">
-                                                    <ul role="list" className="-my-6 divide-y divide-gray-200">
-                                                        {/* {products.map((product) => (
-                                                            <li key={product.id} className="flex py-6 border">
-                                                                <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                                                    <img
-                                                                        src={product.imageSrc}
-                                                                        alt={product.imageAlt}
-                                                                        className="h-full w-full object-cover object-center"
-                                                                    />
+                                                            <div className="ml-4 flex flex-1 flex-col">
+                                                                <div className="flex justify-between text-sm font-medium text-gray-900">
+                                                                    <h3 className='text-white  text-xs w-full'>
+                                                                        {item?.description?.title}
+                                                                    </h3>
+                                                                    <p className=" text-yellow-500 w-14 ml-1">
+                                                                        {item.price}
+                                                                    </p>
                                                                 </div>
-
-                                                                <div className="ml-4 flex flex-1 flex-col">
-                                                                    <div>
-                                                                        <div className="flex justify-between text-base font-medium text-gray-900">
-                                                                            <h3>
-                                                                                <a href={product.href}>{product.name}</a>
-                                                                            </h3>
-                                                                            <p className="ml-4">{product.price}</p>
-                                                                        </div>
-                                                                        <p className="mt-1 text-sm text-white">{product.color}</p>
-                                                                    </div>
-                                                                    <div className="flex flex-1 items-end justify-between text-sm">
-                                                                        <p className="text-gray-500">Qty {product.quantity}</p>
-
-                                                                        <div className="flex">
-                                                                            <button
-                                                                                type="button"
-                                                                                className="font-medium text-indigo-600 hover:text-indigo-500"
-                                                                            >
-                                                                                Remove
-                                                                            </button>
-                                                                        </div>
+                                                                <p class="mt-1 text-sm text-[#8E8E8E]">{item.categoryName}</p>
+                                                                <div className="flex flex-1 items-end justify-between text-sm">
+                                                                    <p className="text-[#8E8E8E]">Qty {item.soldItem === 'no' ? '1' : '0'}</p>
+                                                                    <div className="flex">
+                                                                        <button
+                                                                            type="button"
+                                                                            className="font-medium text-red-500 hover:text-red-400" onClick={() => handleRemoveItem(item._id)}
+                                                                        >
+                                                                            Remove
+                                                                        </button>
                                                                     </div>
                                                                 </div>
-                                                            </li>
-                                                        ))} */}
-                                                        {products.map((product) => (
-                                                            <li className="flex py-6 ">
-                                                                <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
-                                                                    <img
-                                                                        src={product.imageSrc}
-                                                                        alt={product.imageAlt}
-                                                                        className=" h-full w-full object-cover object-center"
-                                                                    />
-                                                                </div>
-
-                                                                <div className="ml-4 flex flex-1 flex-col">
-                                                                    <div>
-                                                                        <div className="flex justify-between text-base font-medium text-gray-900">
-                                                                            <h3>
-                                                                                <a className='text-white' href={product.href}>{product.name}</a>
-                                                                            </h3>
-                                                                            {/* <p className="ml-4 text-white">10</p> */}
-                                                                            <p className="ml-4 text-white">{product.price}</p>
-                                                                        </div>
-                                                                        <p className="mt-1 text-sm text-white">Red</p>
-                                                                    </div>
-                                                                    <div className="flex flex-1 items-end justify-between text-sm">
-                                                                        <p className="text-yellow-500">Qty {product.quantity}</p>
-
-                                                                        <div className="flex">
-                                                                            <button
-                                                                                type="button"
-                                                                                className="font-medium text-red-500 hover:text-red-400"
-                                                                            >Remove
-                                                                            </button>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </li>
-
-                                                        ))}
-                                                    </ul>
-                                                </div>
+                                                            </div>
+                                                        </li>
+                                                    ))}
+                                                </ul>
                                             </div>
                                         </div>
+
+                                        {/* </div> */}
 
                                         <div className="border-t border-gray-200 px-4 py-6 sm:px-6">
                                             <div className="flex justify-between text-base font-medium text-yellow-500">
