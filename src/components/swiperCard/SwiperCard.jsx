@@ -37,21 +37,21 @@ function SwiperCard() {
                 <CardPlayer
                   PlayerImg={Player1}
                   Heading="Ronaldo match-worn Carling Cup Final 2004 shirt"
-                  Sales="140k Sales"
+                  Sales=""
                 />
               </div>
               <div className="swiper-slide">
                 <CardPlayer
                   PlayerImg={Player2}
                   Heading="KYLIAN MBAPPE GERMAIN CHAMP LEA MATCH WORNSHIRT VS BARCELONA 2021"
-                  Sales="140k Sales"
+                  Sales=""
                 />
               </div>
               <div className="swiper-slide">
                 <CardPlayer
                   PlayerImg={Player3}
                   Heading="_MESSI ITALY VS ARGENTINA MESSI RARE MATCH ISSUED SHIRT"
-                  Sales="140k Sales"
+                  Sales=""
                 />
               </div>
             </div>

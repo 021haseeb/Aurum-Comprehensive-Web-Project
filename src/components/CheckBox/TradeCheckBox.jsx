@@ -7,7 +7,7 @@ function TradeCheckBox({Text}) {
               id="tradeCheckbox"
               name="tradeCheckbox"
               defaultValue=""
-              type="radio"
+              type="checkbox"
 
                 className="h-4 w-4 rounded text-[#FEBA12]  focus:ring-[#FEBA12] "
             />

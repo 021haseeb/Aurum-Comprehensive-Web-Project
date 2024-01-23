@@ -12,10 +12,10 @@ const products = [
 ]
 
 
-export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, setWishlistDetails}) {
+export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, setWishlistDetails }) {
 
-   
-  
+
+
     const handleClose = () => {
         SetIsWishlist(false);
     };
@@ -43,7 +43,7 @@ export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, s
                     leaveFrom="opacity-100"
                     leaveTo="opacity-0"
                 >
-                    <div className="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" />
+                    <div className="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity" />
                 </Transition.Child>
 
                 <div className="fixed inset-0 overflow-hidden">
@@ -62,8 +62,8 @@ export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, s
                                     <div className="flex h-full flex-col overflow-y-scroll bg-black shadow-xl">
                                         <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
                                             <div className="flex items-start justify-between">
-                                                <Dialog.Title className="text-lg font-medium text-yellow-500">Shopping cart</Dialog.Title>
-                                                <div className="ml-3 flex h-7 items-center">
+                                                <Dialog.Title className="text-xl  font-semibold text-yellow-500 ">WhishList Cart</Dialog.Title>
+                                                <div className=" ml-3 flex h-7 items-center">
                                                     <button
                                                         type="button"
                                                         className="relative -m-2 p-2 text-gray-400 hover:text-white"
@@ -76,7 +76,7 @@ export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, s
                                                 </div>
                                             </div>
 
-                                            <div className="text-white mt-8 flex flex-col">
+                                            <div className=" border text-white mt-8 flex flex-col">
                                                 {wishlistDatils.map((id) => (
                                                     <div key={id} className="flex items-center">
                                                         <p>{id}</p>
@@ -86,11 +86,11 @@ export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, s
                                                     </div>
                                                 ))}
                                             </div>
-                                            <div className="mt-8">
-                                                <div className="flow-root">
+                                            <div className="mt-8 h-[8rem] bg-[#404040]/30 rounded-lg">
+                                                <div className=" flow-root">
                                                     <ul role="list" className="-my-6 divide-y divide-gray-200">
-                                                        {products.map((product) => (
-                                                            <li key={product.id} className="flex py-6">
+                                                        {/* {products.map((product) => (
+                                                            <li key={product.id} className="flex py-6 border">
                                                                 <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
                                                                     <img
                                                                         src={product.imageSrc}
@@ -107,7 +107,7 @@ export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, s
                                                                             </h3>
                                                                             <p className="ml-4">{product.price}</p>
                                                                         </div>
-                                                                        <p className="mt-1 text-sm text-gray-500">{product.color}</p>
+                                                                        <p className="mt-1 text-sm text-white">{product.color}</p>
                                                                     </div>
                                                                     <div className="flex flex-1 items-end justify-between text-sm">
                                                                         <p className="text-gray-500">Qty {product.quantity}</p>
@@ -123,6 +123,42 @@ export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, s
                                                                     </div>
                                                                 </div>
                                                             </li>
+                                                        ))} */}
+                                                        {products.map((product) => (
+                                                            <li className="flex py-6 ">
+                                                                <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md border border-gray-200">
+                                                                    <img
+                                                                        src={product.imageSrc}
+                                                                        alt={product.imageAlt}
+                                                                        className=" h-full w-full object-cover object-center"
+                                                                    />
+                                                                </div>
+
+                                                                <div className="ml-4 flex flex-1 flex-col">
+                                                                    <div>
+                                                                        <div className="flex justify-between text-base font-medium text-gray-900">
+                                                                            <h3>
+                                                                                <a className='text-white' href={product.href}>{product.name}</a>
+                                                                            </h3>
+                                                                            {/* <p className="ml-4 text-white">10</p> */}
+                                                                            <p className="ml-4 text-white">{product.price}</p>
+                                                                        </div>
+                                                                        <p className="mt-1 text-sm text-white">Red</p>
+                                                                    </div>
+                                                                    <div className="flex flex-1 items-end justify-between text-sm">
+                                                                        <p className="text-yellow-500">Qty {product.quantity}</p>
+
+                                                                        <div className="flex">
+                                                                            <button
+                                                                                type="button"
+                                                                                className="font-medium text-red-500 hover:text-red-400"
+                                                                            >Remove
+                                                                            </button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </li>
+
                                                         ))}
                                                     </ul>
                                                 </div>
@@ -131,8 +167,8 @@ export default function WishList({ isWishlist, SetIsWishlist,  wishlistDatils, s
 
                                         <div className="border-t border-gray-200 px-4 py-6 sm:px-6">
                                             <div className="flex justify-between text-base font-medium text-yellow-500">
-                                                <p>Subtotal</p>
-                                                <p>$262.00</p>
+                                                <p >Subtotal</p>
+                                                <p className='font-semibold text-xl'>$ ....</p>
                                             </div>
                                             <p className="mt-0.5 text-sm text-white">Shipping and taxes calculated at checkout.</p>
                                             <div className="mt-6">

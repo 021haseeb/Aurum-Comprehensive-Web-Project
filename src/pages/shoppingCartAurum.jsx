@@ -1,7 +1,5 @@
 
-import { React, useState } from "react";
-// import CardData from "../CardData.json";
-// import COD from '../assets/COD.svg';
+import { React, useState, useEffect } from "react";
 import COD2 from '../assets/COD2.svg';
 import CheckBox from "../components/CheckBox/CheckBox";
 import { ShopingCartLogin, ShopingCartAddress } from "../components/ShopingCartLogin/ShopingCartLogin";
@@ -9,21 +7,26 @@ import ShoppingCartImgs from "../components/ShoppingCartImgs/ShoppingCartImgs";
 import OrderCart from "../components/OrderCart/OrderCart";
 import AddToCart from "../components/button/AddToCart";
 import DDT from "../components/DDT/DDT";
-// import InputField from "../components/InputField/InputField";
 import InputField from "../components/sellItem/inputFieldWithlabel";
 import GetInTouch from "../components/getInTouch/GetInTouch";
 import Affiliates from "../components/affiliates/Affiliates";
-// import CardPlayerPrice from "../components/cardPlayer/CardPlayerPrice";
 import OrderConfirmationAurum from "../components/orderConfirmation/OrderConfirmationAurum";
 import { IoIosCloseCircleOutline } from "react-icons/io";
-// import Carousel from "react-multi-carousel";
 import "react-multi-carousel/lib/styles.css";
-// import { CustomButtonGroup } from "../components/CustomArrows";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import axios from "axios";
 import { toast } from "react-toastify";
+import AddToCartBar from "../components/AddToCartBar/AddToCartBar";
+import { useDispatch, useSelector } from 'react-redux';
+import { getWishlistIdsFromLocalStorage } from '../utils/localStorageUtils';
+import { fetchProducts } from '../features/product/productSlice';
+import WishList from "../components/wishlist/WishList";
+
 
 const AurumCart = () => {
+  const [order, setorder] = useState(JSON.parse(localStorage.getItem("cartData")) ?? []);
+  const [total, settotal] = useState("");
+  const [isWishlist, SetIsWishlist] = useState(false)
 
   const [cardData, setCardData] = useState({
     cardnumber: "",
@@ -33,52 +36,9 @@ const AurumCart = () => {
     price: "25.58"
   });
   const { cardnumber, expmonth, expyear, cvv, price } = cardData;
-  // const onSubmit = async (e) => {
-  //   e.preventDefault();
-
-  //   const userData = {
-  //     cardnumber,
-  //     expmonth,
-  //     expyear,
-  //     cvv,
-  //     price
-  //   };
-
-  //   console.log(userData);
-
-  //   if (cardnumber.length == 16) {
-
-  //     try {
-  //       const response = await axios.post('http://localhost:3001/api/make-payment', userData);
-  //       // console.log('Payment Response:', response.data);
-  //       // Check if the response status is 200
-  //       if (response.status === 200 && response.data.isSuccess) {
-  //         console.log("Payment Result:", response.data);
-
-  //         // Set the order confirmation modal to be visible
-  //         toast.success("Payment Successfully");
-  //         setOrderConfirmationVisibility(true);
-
-  //         // Add any further logic based on the payment response
-  //       } else {
-  //         // Handle payment failure
-  //         console.error("Payment failed. Error details:", response.data.Error);
-
-  //         // Show a toast message for payment failure
-  //         toast.error("Payment failed. Please try again.");
-  //       }
-  //     } catch (error) {
-  //       console.error('Payment failed:', error);
-  //       // Handle error appropriately
-  //     }
-  //   } else (
-  //     toast.error("card Number is invalid")
-  //   )
-  // };
-
   const onSubmit = async (e) => {
     e.preventDefault();
-  
+
     const userData = {
       cardnumber,
       expmonth,
@@ -86,39 +46,39 @@ const AurumCart = () => {
       cvv,
       price
     };
-  
+
     console.log(userData);
-  
+
     const currentYear = new Date().getFullYear();
     const currentMonth = new Date().getMonth() + 1; // Month is zero-based, so we add 1
-  
+
     // Check if the card number is valid
     if (cardnumber.length === 16) {
-  
+
       // Check if the expiration year is greater than or equal to the last two digits of the current year
       if (parseInt(expyear, 10) >= currentYear % 100) {
-  
+
         // Check if the expiration month is greater than the current month if the year is the current year
         if (parseInt(expyear, 10) > currentYear || parseInt(expmonth, 10) > currentMonth) {
-  
+
           // Check if the CVV length is less than or equal to 3
           if (cvv.length <= 3) {
             try {
               const response = await axios.post('Api_Goes_Here', userData);
-  
+
               // Check if the response status is 200
               if (response.status === 200 && response.data.isSuccess) {
                 console.log("Payment Result:", response.data);
-  
+
                 // Set the order confirmation modal to be visible
                 toast.success("Payment Successfully");
                 setOrderConfirmationVisibility(true);
-  
+
                 // Add any further logic based on the payment response
               } else {
                 // Handle payment failure
                 console.error("Payment failed. Error details:", response.data.Error);
-  
+
                 // Show a toast message for payment failure
                 toast.error("Payment failed. Please try again.");
               }
@@ -143,48 +103,34 @@ const AurumCart = () => {
       toast.error("Invalid card number. Card number should be 16 digits.");
     }
   };
-  
-  
-  
-  const responsive = {
-    superLargeDesktop: {
-      // the naming can be any, depends on you.
-      breakpoint: { max: 4000, min: 3000 },
-      items: 5
-    },
-    desktop: {
-      breakpoint: { max: 3000, min: 1024 },
-      items: 4
-    },
-    tablet: {
-      breakpoint: { max: 1024, min: 464 },
-      items: 2
-    },
-    mobile: {
-      breakpoint: { max: 464, min: 0 },
-      items: 1
-    }
-  };
+
+
+
+
   const onChange = (e) => {
     setCardData((prevState) => ({
       ...prevState,
       [e.target.name]: e.target.value,
     }));
-
-    // Log the values when they change
-    // console.log(`Field ${e.target.name} changed: ${e.target.value}`);
   };
-  // console.log(cardData)
-debugger
-  var order = JSON.parse(localStorage.getItem("cartData")) ?? []
-  // var total = 0;
-  const total = order?.reduce((accumulator, item) => {
-    // Assuming the "price" property is a string like "$100", you may need to parse it to a number
-    const price = parseFloat(item.price.replace('$', '')) || 0;
-    return accumulator + price;
-  }, 0);
 
-  console.log("Total Price:", total);
+
+  useEffect(() => {
+    if (JSON.parse(localStorage.getItem("cartData"))?.lengh) {
+      setorder(JSON.parse(localStorage.getItem("cartData")) ?? [])
+      // var total = 0;
+      const total = order?.reduce((accumulator, item) => {
+        // Assuming the "price" property is a string like "$100", you may need to parse it to a number
+        const price = parseFloat(item.price.replace('$', '')) || 0;
+        return accumulator + price;
+      }, 0);
+
+      // console.log("Total Price:", total);
+      settotal(total)
+    }
+
+  }, [order, total])
+
 
   const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] = useState(false);
@@ -197,12 +143,34 @@ debugger
 
 
   const handleCashOnCardChange = () => {
-    debugger
+
     setCashOnCardSelected(!isCashOnCardSelected);
   };
+  const handleRemoveItem = (id) => {
+    debugger
+    var remainingOrder = order.filter((item) => item._id !== id)
+    localStorage.setItem("cartData", JSON.stringify(remainingOrder))
+    setorder(remainingOrder)
+  };
+
+
+  const [wishlistDatils, setWishlistDetails] = useState(getWishlistIdsFromLocalStorage());
+  const dispatch = useDispatch();
+  const { products } = useSelector((state) => state.products);
+
+
+  useEffect(() => {
+    setWishlistDetails(getWishlistIdsFromLocalStorage());
+  }, [isWishlist]);
+
+
   return (
     <>
-      <div className="px-4 md:px-10 2xl:px-28 ">
+      <AddToCartBar
+        Wishlist="Wishlist"
+        handleWishList={SetIsWishlist} />
+
+      <div className="px-4 md:px-10 2xl:px-28">
         <div className="">
           <h1 className="text-[24px] md:text-[40px] font-semibold text-white mt-5 mb-10 text-center capitalize">
             Shopping Cart
@@ -214,7 +182,7 @@ debugger
               <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
               <ShoppingCartImgs />
               <div className="flex justify-start items-start">
-                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} checked={isCashOnCardSelected} value={isCashOnCardSelected}/>
+                <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} checked={isCashOnCardSelected} value={isCashOnCardSelected} />
               </div>
 
               <div className={`rounded-xl bg-transparent h-auto ${isCashOnCardSelected ? 'md:h-[225px]' : ''}`}>
@@ -283,7 +251,7 @@ debugger
                     <hr className=" border-[#404040] mt-5" />
                     <div className="h-[370px] lg:h-[345px] overflow-y-scroll scrollbar-hide">
                       {order?.map((item, index) => (
-                        <OrderCart key={index} data={item} />
+                        <OrderCart key={index} data={item} removeItem={handleRemoveItem} />
                       ))}
                     </div>
                     <hr className=" border-[#FEBA12] my-5" />
@@ -301,7 +269,7 @@ debugger
                 <ShopingCartAddress text="Address" Change="Change" desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum." />
                 <ShoppingCartImgs />
                 <div className="flex justify-center md:justify-start ">
-                  <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} value={isCashOnCardSelected}/>
+                  <CheckBox Img={COD2} Text="Cash on Card" onChange={handleCashOnCardChange} value={isCashOnCardSelected} />
                 </div>
 
                 <div className="rounded-xl bg-transparent h-auto md:h-[225px] ">
@@ -353,6 +321,14 @@ debugger
           <p className="text-[#757575] text-sm text-start my-4 2xl:ml-[1rem]">Your card details would be securely saved for faster payments. Your CVV will not be stored</p>
         </div>
       </div>
+      {isWishlist && (
+        <WishList
+          isWishlist={isWishlist}
+          SetIsWishlist={SetIsWishlist}
+          wishlistDatils={wishlistDatils}
+          setWishlistDetails={setWishlistDetails}
+        />
+      )}
       <div className="px-4 md:px-10 2xl:px-28 ">
         <RCarousel />
       </div>

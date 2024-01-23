@@ -38,6 +38,7 @@ export default function RCarousel() {
                 {CardData.map((item, index) => (
                     <div className="lg:px-2 2xl:p-1 flex justify-center">
                         <CardPlayerPrice
+                            Status="Available"
                             key={index}
                             PlayerImg={item.PlayerImg}
                             Heading={item.Heading}
@@ -45,7 +46,7 @@ export default function RCarousel() {
                             PricetextColor="#FEBA12"
                             label="50% off"
                             cardBgColor="#1E1E1E"
-                            starColor={wishList.includes(item._id)?"FaStar":"GoStar"}
+                            starColor={wishList.includes(item._id) ? "FaStar" : "GoStar"}
                             ProductId={item._id}
                         />
                     </div>

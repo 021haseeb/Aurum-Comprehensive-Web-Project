@@ -51,19 +51,19 @@ function SwiperCard2() {
                                 <CardPlayer
                                     PlayerImg={Slider1Image}
                                     Heading='Spalding Official NBA Game Ball Basketball 1989 - 1990_V2'
-                                    Sales='140k Sales' />
+                                    Sales='' />
                             </div>
                             <div className="swiper-slide">
                                 <CardPlayer
                                     PlayerImg={Slider2Image}
                                     Heading='2022 Azerbaijan GP Gloves Lewis Hamilton-'
-                                    Sales='140k Sales' />
+                                    Sales='' />
                             </div>
                             <div className="swiper-slide">
                                 <CardPlayer
                                     PlayerImg={Slider3Image}
-                                    Heading='Amazes at Bahrain Jewellery Arabia'
-                                    Sales='140k Sales' />
+                                    Heading='CASEMIRO BRAZIL VS PERU COPA AMERICA 2021 MATCH WORN SHIRT'
+                                    Sales='' />
                             </div>
                         </div>
                     </div>

@@ -50,7 +50,7 @@ function SingleProductPage() {
     var NewcCrtArray = []
     var cartData = localStorage.getItem("cartData")
 
-  
+
     if (!cartData) {
       NewcCrtArray.push(singleProduct)
 
@@ -64,25 +64,25 @@ function SingleProductPage() {
 
   const handleStarClick = (Key) => {
     // Check if user is logged in
-  
+
     if (isLoggedIn) {
 
-      // Retrieve current wishlist from local storage
+
       var wishlist = getWishlistIdsFromLocalStorage();
-      // Check if the Key is already in the wishlist
-      const index = wishlist.indexOf(Key);
-      if (index !== -1) {
-        // If Key is already in the wishlist, remove it
-        // wishlist.splice(index, 1);
-        toast.success("Added Successfully");
-      } else {
-        // If Key is not in the wishlist, add it
-        wishlist.push(Key);
-        toast.success("Added Successfully");
+      if (wishlist) {
+        var items = wishlist.find((item) => item._id === Key)
+        if (!items) {
+          wishlist.push(singleProduct)
+        } else {
+          var newItem = wishlist.filter((item) => item._id !== Key)
+
+          wishlist = newItem
+        }
       }
-      // Update the local storage with the modified wishlist
-      localStorage.setItem('wishlist', JSON.stringify(wishlist));
-    } else {
+      localStorage.setItem("wishlist", JSON.stringify(wishlist))
+
+
+
       // Show login prompt modal if not logged in
       setShowLoginPrompt(true);
     }
@@ -113,7 +113,7 @@ function SingleProductPage() {
 
               <div className="my-4 lg:my-0">
                 <AddToCart text="Add to Wish List" boderColor="#FEBA12" textColor="#FEBA12"
-                  //  pageLink={`/WishList/${productId}`} 
+
                   onClick={() => handleStarClick(productId)}
                 />
               </div>

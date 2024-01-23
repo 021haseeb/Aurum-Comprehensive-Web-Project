@@ -24,16 +24,17 @@ export default function Trade() {
     const { products } = useSelector((state) => state.products);
 
     useEffect(() => {
-        // setWishlistDetails();
         dispatch(fetchProducts(filters));
     }, [filters]);
     useEffect(() => {
-        // setWishlistDetails();
         setWishlistDetails(getWishlistIdsFromLocalStorage());
     }, [isWishlist]);
     return (
         <div className=''>
-            <AddToCartBar handleWishList={SetIsWishlist} />
+            <AddToCartBar
+                ViewCart="ViewCart"
+                Wishlist="Wishlist"
+                handleWishList={SetIsWishlist} />
             <div className="h-48 lg:h-[290px] 2xl:h-[425px] flex items-center "
                 style={{
                     backgroundImage: `url(${BgTrade})`,
@@ -55,7 +56,7 @@ export default function Trade() {
                     <div className='lg:w-[35%] 2xl:w-[25%] w-full'>
                         <div className=" flex-col lg:w-full  lg:space-y-3 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
                             <div className="hidden lg:block "><TopTabs /></div>
-                            <div className='hidden  lg:flex flex-col lg:gap-5 w-[80%]  py-2 mt-2'>
+                            <div className='hidden  lg:flex flex-col lg:gap-5  w-[87%]  py-2 mt-2'>
                                 <TradeCheckBox Text="Allow Offer (230)" />
                                 <TradeCheckBox Text="Fixed Price (230)" />
                             </div>
@@ -73,7 +74,7 @@ export default function Trade() {
                                         <React.Fragment key={card._id}>
                                             <CardPlayerPrice
                                                 key={card._id}
-                                                Status='Availabe'
+                                                Status='Available'
                                                 PlayerImg={card.imageURL}
                                                 Heading={card.heading}
                                                 price={card.price}
