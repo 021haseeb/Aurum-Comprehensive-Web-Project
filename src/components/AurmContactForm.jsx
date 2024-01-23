@@ -42,9 +42,9 @@ const onChange = (e) => {
             </div>
             <form  ref={form} onSubmit={handleSubmit} className="pt-[36px]">
                 <div style={{ display: 'flex', flexDirection: 'column', marginBottom: '20px' }}>
-                    <label htmlFor="Ename" className="text-neutral-200 text-lg font-medium leading-[27px]" style={{ marginLeft: '5px' }}>Name</label>
+                    <label htmlFor="Ename" className="text-neutral-200 text-sm font-medium leading-[27px]" style={{ marginLeft: '5px' }}>Name</label>
                     <input
-                        className="fname border-b-2 border-white p-2 mb-5 bg-transparent text-white outline-none"
+                        className="fname p-2 mb-5 bg-transparent text-white outline-none"
                         type="text"
                         name="name"
                         id="name"
@@ -54,9 +54,9 @@ const onChange = (e) => {
                     />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', marginBottom: '20px' }}>
-                    <label htmlFor="Email" className="text-neutral-200 text-lg font-medium leading-[27px]" style={{ marginLeft: '5px' }}>Email</label>
+                    <label htmlFor="Email" className="text-neutral-200 text-sm font-medium leading-[27px]" style={{ marginLeft: '5px' }}>Email</label>
                     <input
-                        className="fname border-b-2 border-white p-2 mb-5 bg-transparent text-white outline-none"
+                        className="fname  p-2 mb-5 bg-transparent text-white outline-none"
                         type="email"
                         name="email"
                         id="email"
@@ -66,9 +66,9 @@ const onChange = (e) => {
                     />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', marginBottom: '20px' }}>
-                    <label htmlFor="Message" className="text-neutral-200 text-lg font-medium leading-[27px]" style={{ marginLeft: '5px' }}>Message</label>
+                    <label htmlFor="Message" className="text-neutral-200 text-sm font-medium leading-[27px]" style={{ marginLeft: '5px' }}>Message</label>
                     <input
-                        className="fname border-b-2 border-white p-2 mb-5 bg-transparent text-white outline-none"
+                        className="fname  p-2 mb-5 bg-transparent text-white outline-none"
                         type="text"
                         name="message"
                         id="message"
