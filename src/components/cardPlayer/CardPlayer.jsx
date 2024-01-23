@@ -6,10 +6,10 @@ function CardPlayer({ Heading, Sales, PlayerImg }) {
     return (
         <Link to="/Trade">
             <div className="cursor-pointer flex w-[340px] flex-col items-center justify-center rounded-xl bg-white shadow-md">
-                <img src={PlayerImg} alt="card-image" className="first-letter: mt-5 flex h-[240px] w-[307px] justify-center rounded-xl border-4 shadow-2xl" />
+                <img src={PlayerImg} alt="cardimage" className="first-letter: mt-5 flex h-[240px] w-[307px] justify-center rounded-xl border-4 shadow-2xl" />
                 <div className="px-6 py-2">
                     <h5 className="mb-2 text-lg capitalize font-semibold text-[#262626]">{Heading}</h5>
-                    <p className="text-xl font-semibold leading-relaxed text-[#686868]">{Sales}</p>
+                    <p className="text-xl h-[1rem]  font-semibold leading-relaxed text-[#686868]">{Sales}</p>
                 </div>
                 <div className="p-6 pt-0 w-full">
                     <button className="w-full flex justify-center items-center gap-10 rounded-lg bg-[#FEBA12] 

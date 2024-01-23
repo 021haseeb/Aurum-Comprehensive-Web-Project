@@ -1,11 +1,9 @@
 import { Fragment, useState } from 'react'
 import { Dialog, Disclosure, Menu, Transition } from '@headlessui/react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
-import { ChevronDownIcon, FunnelIcon, MinusIcon, PlusIcon, Squares2X2Icon } from '@heroicons/react/20/solid'
+import { ChevronDownIcon, FunnelIcon, MinusIcon } from '@heroicons/react/20/solid'
 import TopTabs from '../TopTabs/TopTabs'
 import TradeCheckBox from '../CheckBox/TradeCheckBox'
-
-
 
 const sortOptions = [
     { name: 'Most Popular', href: '#', current: true },
@@ -26,7 +24,7 @@ const filters = [
         id: 'categoryName',
         name: 'Category',
         options: [
-            { value: 'Sport', label: 'Sport', checked: false },
+            { value: 'Sport', label: 'Sport', checked: true },
             { value: 'Non-Sport', label: 'Non-Sport', checked: false },
         ],
     },
@@ -40,13 +38,13 @@ const filters = [
             { value: 'photos&videoTapes', label: 'Photos & Video Tapes', checked: false },
             { value: 'videogames', label: 'Video Games', checked: false },
             { value: 'tickets&passes', label: 'Tickets & Passes', checked: false },
-            { value: 'othes', label: 'Othes', checked: false },
             { value: 'art', label: 'Art', checked: false },
             { value: 'coins&currency', label: 'Coins & Currency', checked: false },
             { value: 'photos', label: 'Photos', checked: false },
             { value: 'F1', label: 'F 1', checked: false },
             { value: 'UPC', label: 'UPC', checked: false },
             { value: '', label: 'All', checked: false },
+            { value: 'others', label: 'Others', checked: false },
         ],
     },
     {
@@ -60,7 +58,6 @@ const filters = [
             { value: 'marvel', label: 'Marvel', checked: false },
             { value: 'popculture/entertainment', label: 'Pop Culture/Entertainment', checked: false },
             { value: 'starwars', label: 'Star Wars', checked: false },
-            { value: 'other', label: 'Other', checked: false },
             { value: 'racing', label: 'Racing', checked: false },
             { value: 'wrestling', label: 'Wrestling', checked: false },
             { value: 'boxing/MMA', label: 'Boxing/MMA', checked: false },
@@ -70,6 +67,7 @@ const filters = [
             { value: 'olympics', label: 'Olympics', checked: false },
             { value: 'otherssport', label: 'Others Sport', checked: false },
             { value: 'americanfootball', label: 'American Football', checked: false },
+            { value: 'others', label: 'Others', checked: false },
         ],
     },
     {
@@ -209,7 +207,7 @@ export default function Sidebar({ setFilters }) {
                                                                             id={`filter-mobile-${section.id}-${optionIdx}`}
                                                                             name={`${section.id}[]`}
                                                                             defaultValue={option.value}
-                                                                            type="radio"
+                                                                            type="checkbox"
                                                                             defaultChecked={option.checked}
                                                                             className="h-4 w-4 rounded  border-[#404040] text-[#FEBA12]  focus:ring-[#FEBA12]"
                                                                         />
@@ -327,7 +325,7 @@ export default function Sidebar({ setFilters }) {
                                                                     id={`filter-${section.id}-${optionIdx}`}
                                                                     name={`${section.id}[]`}
                                                                     defaultValue={option.value}
-                                                                    type="radio"
+                                                                    type="checkbox"
                                                                     defaultChecked={option.checked}
                                                                     className="h-4 w-4 rounded border-[#404040] text-[#FEBA12]  focus:ring-[#FEBA12] "
                                                                 />
