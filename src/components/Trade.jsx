@@ -40,7 +40,7 @@ export default function Trade() {
     return (
         <div className=''>
             <AddToCartBar
-                ViewCart="ViewCart"
+                ViewCart="Cart"
                 Wishlist="Wishlist"
                 handleWishList={SetIsWishlist} />
             <div className="h-48 lg:h-[290px] 2xl:h-[425px] flex items-center "
