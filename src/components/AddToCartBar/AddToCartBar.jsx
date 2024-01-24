@@ -12,13 +12,13 @@ function AddToCartBar({ViewCart, Wishlist, handleWishList }) {
 
     return (
         <div className='h-[30px] lg:h-[50px] bg-[#FEBA12] lg:px-16 2xl:px-32 flex justify-center items-center' >
-            <div className='flex lg:gap-10 gap-3  md:gap-8 items-center'>
+            <div className='flex lg:gap-10 gap-2 md:gap-8 items-center'>
                 <img src={CartBag} alt="" className='lg:w-8 lg:h-8 w-5 h-5' />
-                <p className='lg:text-lg text-sm font-semibold'>({cartItems.length}) Products in your Cart & Wishlist</p>
+                <p className='lg:text-lg text-sm font-semibold'>({cartItems.length})View your Cart & Wishlist</p>
                 <Link to="/shoppingCartAurum">
-                    <div className='text-black font-bold underline lg:text-lg text-sm hover:scale-105 duration-200  cursor-pointer'>{ViewCart}</div></Link>
+                    <div className='text-black font-bold  underline lg:text-lg text-sm hover:scale-105 duration-200  cursor-pointer'>{ViewCart}</div></Link>
                 <Link onClick={() => handleWishList(true)}>
-                    <div className='text-black font-bold underline lg:text-lg text-sm hover:scale-105 duration-200  cursor-pointer'>{Wishlist}</div></Link>
+                    <div className='text-black font-bold  underline lg:text-lg text-sm hover:scale-105 duration-200  cursor-pointer'>{Wishlist}</div></Link>
             </div>
         </div>
     )

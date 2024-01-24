@@ -35,7 +35,7 @@ export default function Trade() {
         })
         SetWishlistids(pIds)
         setWishlistDetails(getWishlistIdsFromLocalStorage());
-        debugger
+
     }, [isWishlist, Wishlistids]);
     return (
         <div className=''>
