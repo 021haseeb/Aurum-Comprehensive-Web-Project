@@ -43,7 +43,6 @@ function SellItem() {
             />
             <InputField
               name="phoneNumber"
-
               label="PhoneNumber"
             />
             <InputField
