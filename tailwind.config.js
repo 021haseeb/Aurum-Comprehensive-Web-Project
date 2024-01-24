@@ -29,6 +29,13 @@ module.exports = {
           },
         },
       },
+      /* Responsive class for 320px width */
+      screens: {
+        'xs': '320px',
+      },
+      fontSize: {
+        'xs': '0.7rem',
+      },
     },
   },
 

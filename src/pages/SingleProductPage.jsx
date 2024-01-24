@@ -12,7 +12,6 @@ import "react-multi-carousel/lib/styles.css";
 import RCarousel from '../components/RecommendedCarousel/RCarousel';
 import { getWishlistIdsFromLocalStorage } from '../utils/localStorageUtils';
 import LoginPromptModal from '../components/LoginPromptModal ';
-import { toast } from 'react-toastify';
 function SingleProductPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
@@ -28,23 +27,16 @@ function SingleProductPage() {
       dispatch(fetchProducts());
     }
 
-    SetSingleProduct(products.find((item) => item._id === productId))
-
-  }, [productId, dispatch])
+    SetSingleProduct(products.find((item) => item._id === productId))}, [productId, dispatch])
   useEffect(() => {
-
-    SetSingleProduct(products.find((item) => item._id === productId))
-
-  }, [products])
+    SetSingleProduct(products.find((item) => item._id === productId))}, [products])
 
   useEffect(() => {
-    // Check if user object is present in localStorage
-    const userString = localStorage.getItem('user');
+       const userString = localStorage.getItem('user');
     if (userString) {
-      // const user = JSON.parse(userString);
-      setIsLoggedIn(true);
+            setIsLoggedIn(true);
     }
-  }, []); // Run this effect only once on component mount
+  }); // Run this effect only once on component mount
 
   const handleAddToCart = () => {
     var NewcCrtArray = []

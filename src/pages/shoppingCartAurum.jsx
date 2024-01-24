@@ -17,9 +17,7 @@ import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import axios from "axios";
 import { toast } from "react-toastify";
 import AddToCartBar from "../components/AddToCartBar/AddToCartBar";
-import { useDispatch, useSelector } from 'react-redux';
 import { getWishlistIdsFromLocalStorage } from '../utils/localStorageUtils';
-import { fetchProducts } from '../features/product/productSlice';
 import WishList from "../components/wishlist/WishList";
 
 
@@ -153,12 +151,7 @@ const AurumCart = () => {
     setorder(remainingOrder)
   };
 
-
   const [wishlistDatils, setWishlistDetails] = useState(getWishlistIdsFromLocalStorage());
-  const dispatch = useDispatch();
-  const { products } = useSelector((state) => state.products);
-
-
   useEffect(() => {
     setWishlistDetails(getWishlistIdsFromLocalStorage());
   }, [isWishlist]);
