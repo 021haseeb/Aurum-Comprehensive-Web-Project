@@ -6,7 +6,7 @@ import LoginAndSign from "../button/LoginAndSign";
 
 const OrderConfirmationAurum = () => {
   const location = useLocation();
-  const orderDetails = location.state;
+  // const orderDetails = location.state;
 
   return (
     <div className="flex items-center justify-center mx-auto lg:mx-0">

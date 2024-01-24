@@ -27,27 +27,8 @@ function Footer() {
                 <img src={FLogo} alt="Logo" className="h-[160px] lg:h-[210px]" />
               </Link>
             </div>
-            {/* <p className="text-white text-lg pt-2">
-              Aurum Memorabilia stands as a testament to the enduring power of the past, inspiring wonder and admiration in the
-              hearts of all who venture into the captivating world of history's timeless treasures.
-            </p> */}
-            {/* <div className="flex justify-center lg:justify-start pt-14">
-              <a href="https://www.facebook.com/Aurummemorabilia" className="flex items-center" target="_blank">
-                <FaFacebook className="h-6 w-6 lg:h-8 lg:w-8 mr-5 text-[#FEBA00]" />
-              </a>
-              <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank">
-                <FaTwitter className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
-              </a>
-              <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank">
-                <FaInstagram className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
-              </a>
-              <a href="https://www.tiktok.com/@aurum.memorabilia?_t=8igyLeb1p2t&_r=1" className="flex items-center" target="_blank">
-                <FaTiktok className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
-              </a>
-              <a href="https://www.linkedin.com/company/aurum-memorabilia-w-l-l/" className="flex items-center" target="_blank">
-                <FaLinkedin className="h-6 w-6 lg:h-8 lg:w-8  mr-5 text-[#FEBA00]" />{" "}
-              </a>
-            </div> */}
+          
+         
           </div>
           <div className="lg:w-[15%] w-full text-sm pb-5 lg:pb-0 flex-col justify-start items-center  ">
             <p className="font-bold transform uppercase text-xl text-white pb-3">Company</p>
@@ -104,19 +85,19 @@ function Footer() {
               </a>
             </span>
             <div className="flex justify-center lg:justify-start pt-3">
-              <a href="https://www.facebook.com/Aurummemorabilia" className="flex items-center" target="_blank">
+              <a href="https://www.facebook.com/Aurummemorabilia" className="flex items-center" target="_blank" rel="noreferrer">
                 <FaFacebook className="h-6 w-6 lg:h-8 lg:w-8 mr-5 text-[#FEBA00]" />
               </a>
-              <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank">
+              <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank" rel="noreferrer">
                 <FaTwitter className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
               </a>
-              <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank">
+              <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank" rel="noreferrer">
                 <FaInstagram className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
               </a>
-              <a href="https://www.tiktok.com/@aurum.memorabilia?_t=8igyLeb1p2t&_r=1" className="flex items-center" target="_blank">
+              <a href="https://www.tiktok.com/@aurum.memorabilia?_t=8igyLeb1p2t&_r=1" className="flex items-center" target="_blank" rel="noreferrer">
                 <FaTiktok className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
               </a>
-              <a href="https://www.linkedin.com/company/aurum-memorabilia-w-l-l/" className="flex items-center" target="_blank">
+              <a href="https://www.linkedin.com/company/aurum-memorabilia-w-l-l/" className="flex items-center" target="_blank" rel="noreferrer">
                 <FaLinkedin className="h-6 w-6 lg:h-8 lg:w-8  mr-5 text-[#FEBA00]" />{" "}
               </a>
             </div>
