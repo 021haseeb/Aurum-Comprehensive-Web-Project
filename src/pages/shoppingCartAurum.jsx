@@ -304,6 +304,8 @@ const AurumCart = () => {
                         />
                       </button>
                       <OrderConfirmationAurum />
+                      {/* <popUpSubscription /> */}
+
                     </div>
                   </div>
                 )}

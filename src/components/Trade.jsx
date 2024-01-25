@@ -82,7 +82,7 @@ export default function Trade() {
                                         <React.Fragment key={card._id}>
                                             <CardPlayerPrice
                                                 key={card._id}
-                                                Status='Available'
+                                                Status={card.soldItem === "yes" ? "Sold" : "Available"}
                                                 PlayerImg={card.imageURL}
                                                 Heading={card.heading}
                                                 price={card.price}
