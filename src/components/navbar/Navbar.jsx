@@ -66,7 +66,7 @@ if(isSuccess){
               to="/Trade"
               className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
             >
-              MarketPlace
+              Marketplace
             </Link>
             <Link
               to="/Verification"
@@ -146,7 +146,7 @@ if(isSuccess){
                 onClick={() => setIsOpen(!isOpen)}
                 className="block text-white hover:text-[#FEBA12] py-2"
               >
-                MarketPlace
+                Marketplace
               </Link>
               <Link
                 to="/Verification"
