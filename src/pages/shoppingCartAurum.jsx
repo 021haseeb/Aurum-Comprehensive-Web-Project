@@ -300,11 +300,10 @@ const AurumCart = () => {
                         <IoIosCloseCircleOutline
                           size={30}  // Set the desired size here
                           className="cursor-pointer text-gray-500 hover:text-white"
-
                         />
                       </button>
                       <OrderConfirmationAurum />
-                      {/* <popUpSubscription /> */}
+                      
 
                     </div>
                   </div>

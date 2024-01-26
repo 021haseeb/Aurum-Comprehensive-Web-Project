@@ -51,7 +51,7 @@ function GetInTouch() {
                                         type="submit"
                                         className="absolute capitalize right-2 bg-[#FEBA12] hover:bg-[#fab200] font-semibold rounded-full text-[#262626] text-base px-5 lg:px-[64px] py-2 text-center "
                                     >
-                                        subscribe
+                                        Subscribe
                                     </button>
                                 </div>
                             </form>

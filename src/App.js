@@ -42,11 +42,21 @@ import DashboardCarosul from "./components/DashboardCarosul/DashboardCarosul";
 import Aos from "aos";
 import "aos/dist/aos.css";
 import IntroVedio from "./components/IntroVedio/IntroVedio";
-// import WishList from "./components/wishlist/WishList";
-// import SidebarFilter from "./components/SidebarFilter/SidebarFilter";
+import ShowPopup from "./components/PopupInitial/showPopup";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
+  const [isShowPopup, setShowPopup] = useState(true);
+  var userSubscribed = false;
+  useEffect(() => {
+
+    if (!userSubscribed) {
+      setShowPopup(true);
+    }
+    else {
+      setShowPopup(false);
+    }
+  }, []);
 
   useEffect(() => {
     Aos.init({ duration: 2000 });
@@ -91,26 +101,26 @@ function App() {
           <Header />
           <Navbar />
           <ToastContainer autoClose={2000} />
+          {isShowPopup && <ShowPopup />}
           <Routes>
             <Route
               path="/"
               element={
-                <>
-                  <DashboardCarosul />
-                  {/* <Dashboard /> */}
-                  <div data-aos="fade-up"><Section2 /></div>
-                  <div className="relative z-50" data-aos="fade-up"><Section3 /></div>
-                  <div data-aos="fade-up"><ProductDetail /></div>
-                  <div data-aos="fade-up"><Collection /></div>
-                  <div data-aos="fade-up"> <SwiperCard /> </div>
-                  <div data-aos="fade-up"><SwiperCard2 /></div>
-                  <div data-aos="fade-up"><ExploreProducts /></div>
-                  {/* <div data-aos="fade-up"><SliderTestimonial /></div> */}
-                  <div data-aos="fade-up"><Accordion /></div>
-                  <div data-aos="fade-up"> <GetInTouch /></div>
-                  <div data-aos="fade-up"><Affiliates /></div>
-
-                </>
+                <div>
+                  <>
+                    <DashboardCarosul />
+                    <div data-aos="fade-up"><Section2 /></div>
+                    <div className="relative z-10" data-aos="fade-up"><Section3 /></div>
+                    <div data-aos="fade-up"><ProductDetail /></div>
+                    <div data-aos="fade-up"><Collection /></div>
+                    <div data-aos="fade-up"> <SwiperCard /> </div>
+                    <div data-aos="fade-up"><SwiperCard2 /></div>
+                    <div data-aos="fade-up"><ExploreProducts /></div>
+                    <div data-aos="fade-up"><Accordion /></div>
+                    <div data-aos="fade-up"> <GetInTouch /></div>
+                    <div data-aos="fade-up"><Affiliates /></div>
+                  </>
+                </div>
               }
             />
             <Route
@@ -164,7 +174,7 @@ function App() {
           </Routes>
 
           <Footer />
-          
+
 
         </Router>
       </div>
