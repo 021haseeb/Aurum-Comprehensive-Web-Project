@@ -89,21 +89,21 @@ export default function CardPlayerPrice({
           {children}
         </div>
 
-        <div className="py-3">
+     
           <h5
             data-tooltip-target="tooltip-default"
-            className={`mb-2 text-lg capitalize font-semiboldbold text-start overflow-hidden ${isWhiteBg ? 'text-black' : 'text-white'
+            className={`mt-3 w-[100%] mb-2 text-lg capitalize font-semiboldbold text-start overflow-hidden ${isWhiteBg ? 'text-black' : 'text-white'
               } line-clamp-2 hover:text-[13px] h-[3.8rem]`}
           >
             {Heading}
           </h5>
-          <div className="flex justify-between items-center">
+          <div className="flex  justify-between items-center  w-full">
             <p className={`rounded-full text-black text-center text-sm font-semibold px-2 bg-[#FEBA12]`}>{Status}</p>
             {price && <p className={`text-xl text-white font-semibold leading-relaxed ${PricetextColor}`}>{price}</p>}
           </div>
-        </div>
+ 
 
-        <div className="pt-0 w-full" key={ProductId}>
+        <div className="mt-3 w-full" key={ProductId}>
           <Link to={`/SingleProductPage/${ProductId}`}>
             <button
               className={`w-full hover:scale-105 duration-200 flex justify-center items-center gap-10 rounded-lg 
