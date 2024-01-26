@@ -23,13 +23,13 @@ function SingleProductPage() {
 
   const [singleProduct, SetSingleProduct] = useState({})
   useEffect(() => {
-    if (!products.length) {
+    if (!products?.products.length) {
       dispatch(fetchProducts());
     }
 
-    SetSingleProduct(products.find((item) => item._id === productId))}, [productId, dispatch])
+    SetSingleProduct(products?.products.find((item) => item._id === productId))}, [productId, dispatch])
   useEffect(() => {
-    SetSingleProduct(products.find((item) => item._id === productId))}, [products])
+    SetSingleProduct(products?.products.find((item) => item._id === productId))}, [products])
 
   useEffect(() => {
        const userString = localStorage.getItem('user');
