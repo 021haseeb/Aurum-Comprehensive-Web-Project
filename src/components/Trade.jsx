@@ -27,7 +27,7 @@ export default function Trade() {
     itemType: [],
     certification: [],
     soldItem: [],
-    limit: 10,
+    limit: 12,
     page: 1,
     // productId: "", categoryName: "", subCategoryName: "", itemType: "", certification: "", soldItem: ""
   });
@@ -38,7 +38,7 @@ export default function Trade() {
  
   const fetchData = async () => {
     await dispatch(fetchProducts(filters));
-    // setTotalPages(Math.ceil(products?.totalCount / filters.limit));
+    
   };
   useEffect(() => {
     fetchData();
