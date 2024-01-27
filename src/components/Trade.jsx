@@ -52,7 +52,7 @@ export default function Trade() {
     });
     SetWishlistids(pIds);
     setWishlistDetails(getWishlistIdsFromLocalStorage());
-  }, [isWishlist, Wishlistids]);
+  }, [isWishlist]);
   const handlePagination = (page) => {
     // Validate the page number to make sure it's within bounds
     if (page >= 1 && page <= products.totalPages) {

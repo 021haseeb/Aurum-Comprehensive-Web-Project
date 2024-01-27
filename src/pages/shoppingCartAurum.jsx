@@ -291,7 +291,7 @@ const AurumCart = () => {
 
               </div>
               <div className="md:mt-10 lg:mt-8">
-                <AddToCart text={"Pay $ " + total} onClick={handleAddToCart} bgColor="#FEBA12" />
+               {total && <AddToCart text={"Pay $ " + total} onClick={handleAddToCart} bgColor="#FEBA12"  />}
                 {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (
                   <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md flex items-center justify-center z-50">
