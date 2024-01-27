@@ -3,12 +3,12 @@ import CartBag from "../../assets/CartBag.svg";
 import { Link } from 'react-router-dom';
 
 function AddToCartBar({ ViewCart, Wishlist, handleWishList }) {
-    const [cartItems, SetCartItems] = useState([])
+    const [cartItems, setCartItems] = useState([]);
 
     useEffect(() => {
-        SetCartItems(JSON.parse(localStorage.getItem("cartData")) ?? [])
-
-    }, [localStorage.getItem("cartData")])
+        const storedCartData = JSON.parse(localStorage.getItem('cartData')) ?? [];
+        setCartItems(storedCartData);
+    }, []);
 
     return (
         <div className='h-[30px] lg:h-[50px] bg-[#FEBA12] lg:px-16 2xl:px-32 flex justify-center items-center' >
