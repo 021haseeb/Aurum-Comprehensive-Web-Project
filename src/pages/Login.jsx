@@ -64,6 +64,7 @@ useEffect(()=>{
     debugger
     if (!res.error) {
       if (res) {
+        debugger
         localStorage.setItem("user", JSON.stringify(res));
       }
       toast.success("Successfully Login");

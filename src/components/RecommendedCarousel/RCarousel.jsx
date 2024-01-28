@@ -36,7 +36,7 @@ export default function RCarousel() {
             {/* <div className="text-white w-full lg:m-0 justify-center flex lg:justify-start space-x-4 lg:space-x-0 lg:gap-5 xl:gap-[24px]"> */}
             <Carousel responsive={responsive} arrows={false} customButtonGroup={<CustomButtonGroup />}>
                 {CardData.map((item, index) => (
-                    <div className="lg:px-2 2xl:p-1 flex justify-center">
+                    <div className="lg:px-2 2xl:p-1 flex justify-center" key={index}>
                         <CardPlayerPrice
                             Status="Available"
                             key={index}

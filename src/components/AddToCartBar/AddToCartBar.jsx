@@ -15,7 +15,7 @@ function AddToCartBar({ ViewCart, Wishlist, handleWishList }) {
             <div className='flex lg:gap-10 sm:gap-1  gap-2 md:gap-8 items-center'>
                 <img src={CartBag} alt="" className='lg:w-8 lg:h-8 w-5 h-5' />
                 <p className='lg:text-lg text-sm  font-semibold'>({cartItems.length})View Cart & Wishlist</p>
-      {    cartItems.length===0?'': <Link to="/shoppingCartAurum">
+      {    cartItems?.length===0?'': <Link to="/shoppingCartAurum">
                     <div className='text-black font-semibold  underline lg:text-lg text-sm hover:scale-105 duration-200  cursor-pointer'>{ViewCart}</div></Link>}
                 <Link onClick={() => handleWishList(true)}>
                     <div className='text-black font-semibold underline lg:text-lg text-sm hover:scale-105 duration-200  cursor-pointer'>{Wishlist}</div></Link>

@@ -43,23 +43,25 @@ import Aos from "aos";
 import "aos/dist/aos.css";
 import IntroVedio from "./components/IntroVedio/IntroVedio";
 import ShowPopup from "./components/PopupInitial/showPopup";
+import ScrollToTop from "./utils/ScrollToTop";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
   const [isShowPopup, setShowPopup] = useState(true);
   var userSubscribed = false;
-  useEffect(() => {
+  // useEffect(() => {
 
+   
+  // }, []);
+
+  useEffect(() => {
+    Aos.init({ duration: 2000 });
     if (!userSubscribed) {
       setShowPopup(true);
     }
     else {
       setShowPopup(false);
     }
-  }, []);
-
-  useEffect(() => {
-    Aos.init({ duration: 2000 });
   }, []);
 
   useEffect(() => {
@@ -100,6 +102,7 @@ function App() {
         <Router>
           <Header />
           <Navbar />
+          <ScrollToTop />
           <ToastContainer autoClose={2000} />
           {isShowPopup && <ShowPopup />}
           <Routes>
