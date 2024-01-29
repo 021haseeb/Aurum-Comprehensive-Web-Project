@@ -27,7 +27,7 @@ export default function Trade() {
     itemType: [],
     certification: [],
     soldItem: [],
-    limit: 10,
+    limit: 12,
     page: 1,
     // productId: "", categoryName: "", subCategoryName: "", itemType: "", certification: "", soldItem: ""
   });
@@ -35,24 +35,37 @@ export default function Trade() {
     getWishlistIdsFromLocalStorage()
   );
   const dispatch = useDispatch();
- 
+
   const fetchData = async () => {
     await dispatch(fetchProducts(filters));
-    // setTotalPages(Math.ceil(products?.totalCount / filters.limit));
+
   };
   useEffect(() => {
     fetchData();
   }, [filters]);
   const { products } = useSelector((state) => state.products);
+
+  // useEffect(() => {
+  //   var data = getWishlistIdsFromLocalStorage();
+  //   var pIds = [];
+  //   data.map((item) => {
+  //     pIds.push(item._id);
+  //   });
+  //   SetWishlistids(pIds);
+  //   setWishlistDetails(getWishlistIdsFromLocalStorage());
+  // }, [isWishlist, Wishlistids]);
+
   useEffect(() => {
-    var data = getWishlistIdsFromLocalStorage();
-    var pIds = [];
+    var data = getWishlistIdsFromLocalStorage()
+    var pIds = []
     data.map((item) => {
-      pIds.push(item._id);
-    });
-    SetWishlistids(pIds);
-    setWishlistDetails(getWishlistIdsFromLocalStorage());
-  }, [isWishlist, Wishlistids]);
+      pIds.push(item._id)
+    })
+    SetWishlistids(pIds)
+    setWishlistDetails(data);
+  }, [isWishlist]);
+
+
   const handlePagination = (page) => {
     // Validate the page number to make sure it's within bounds
     if (page >= 1 && page <= products.totalPages) {
@@ -155,7 +168,7 @@ export default function Trade() {
       <Pagination
         handlePagination={handlePagination}
         currentPage={currentPage}
-        totalPages={products?.totalPages??0}
+        totalPages={products?.totalPages ?? 0}
       />
       <GetInTouch />
       <Affiliates />

@@ -7,3 +7,14 @@
     font-family: Futura;
     src: url('./../public/fonts/Futura\ Light\ font.ttf');
 }
+
+.spin-button-none {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.spin-button-none::-webkit-inner-spin-button,
+.spin-button-none::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

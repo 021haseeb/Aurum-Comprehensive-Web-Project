@@ -58,7 +58,7 @@ function Footer() {
           </div>
 
           <div className="lg:w-[24%] w-full text-sm flex flex-col items-center lg:items-baseline justify-start lg:justify-normal lg:flex ">
-            <p className="font-bold transform uppercase text-lg text-white pb-3">Have a Questions?</p>
+            <p className="font-bold transform uppercase text-lg text-white pb-3">Have Questions?</p>
             <span className="flex items-center ">
               <GrLocationPin className="h-6 w-6 mr-2 text-[#FEBA00] flex-shrink-0" />
               <a className="py-2 text-white" href="">

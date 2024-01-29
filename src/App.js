@@ -43,23 +43,26 @@ import Aos from "aos";
 import "aos/dist/aos.css";
 import IntroVedio from "./components/IntroVedio/IntroVedio";
 import ShowPopup from "./components/PopupInitial/showPopup";
+import ScrollToTop from "./utils/ScrollToTop";
+import VerificationCAndE from "./components/VerificationCAndE/VerificationCAndE";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
   const [isShowPopup, setShowPopup] = useState(true);
   var userSubscribed = false;
-  useEffect(() => {
+  // useEffect(() => {
 
+
+  // }, []);
+
+  useEffect(() => {
+    Aos.init({ duration: 2000 });
     if (!userSubscribed) {
       setShowPopup(true);
     }
     else {
       setShowPopup(false);
     }
-  }, []);
-
-  useEffect(() => {
-    Aos.init({ duration: 2000 });
   }, []);
 
   useEffect(() => {
@@ -100,6 +103,7 @@ function App() {
         <Router>
           <Header />
           <Navbar />
+          <ScrollToTop />
           <ToastContainer autoClose={2000} />
           {isShowPopup && <ShowPopup />}
           <Routes>
@@ -108,6 +112,7 @@ function App() {
               element={
                 <div>
                   <>
+
                     <DashboardCarosul />
                     <div data-aos="fade-up"><Section2 /></div>
                     <div className="relative z-10" data-aos="fade-up"><Section3 /></div>
@@ -135,7 +140,7 @@ function App() {
             <Route path="/IntroVedio" element={<IntroVedio />} />
             <Route path="/shoppingCartAurum" element={<AurumCart />} />
             <Route path="/TermAndCondition" element={<TermAndCondition />} />
-
+            <Route path="/VerificationCAndE" element={<VerificationCAndE />} />
             <Route path="/OrderConfirmationAurum" element={<OrderConfirmationAurum />} />
             <Route path="/checkout" element={<StripePro />} />
             <Route

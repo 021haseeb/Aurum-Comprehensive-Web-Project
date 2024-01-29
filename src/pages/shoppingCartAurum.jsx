@@ -51,7 +51,7 @@ const AurumCart = () => {
     const currentMonth = new Date().getMonth() + 1; // Month is zero-based, so we add 1
 
     // Check if the card number is valid
-    if (cardnumber.length === 16) {
+    if (cardnumber?.length === 16) {
 
       // Check if the expiration year is greater than or equal to the last two digits of the current year
       if (parseInt(expyear, 10) >= currentYear % 100) {
@@ -60,7 +60,7 @@ const AurumCart = () => {
         if (parseInt(expyear, 10) > currentYear || parseInt(expmonth, 10) > currentMonth) {
 
           // Check if the CVV length is less than or equal to 3
-          if (cvv.length <= 3) {
+          if (cvv?.length <= 3) {
             try {
               const response = await axios.post('Api_Goes_Here', userData);
 
@@ -291,7 +291,7 @@ const AurumCart = () => {
 
               </div>
               <div className="md:mt-10 lg:mt-8">
-                <AddToCart text={"Pay $ " + total} onClick={handleAddToCart} bgColor="#FEBA12" />
+               { <AddToCart text={"Pay $ " + total} onClick={handleAddToCart} bgColor="#FEBA12"  />}
                 {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (
                   <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md flex items-center justify-center z-50">

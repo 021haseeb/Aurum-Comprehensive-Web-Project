@@ -1,13 +1,9 @@
-import { Fragment, useEffect } from 'react'
+import { Fragment } from 'react'
 import { Dialog, Transition } from '@headlessui/react'
 import AddToCart from '../button/AddToCart'
 import { IoIosCloseCircleOutline } from 'react-icons/io'
 import { getWishlistIdsFromLocalStorage } from '../../utils/localStorageUtils'
 
-const products = [
-
-    // More products...
-]
 
 
 export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, setWishlistDetails }) {
@@ -23,18 +19,15 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
 
         setWishlistDetails(currentItem)
     };
-    // useEffect(){}
+    
     const handleRemoveFromWishlist = (id) => {
         debugger
         const updatedWishlist = wishlistDatils.filter(item => item !== id);
         localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
-
-        // Update the state for reactivity
         setWishlistDetails(updatedWishlist);
     };
 
-    // const [isWishlist, SetIsWishlist] = useState(true)
-
+    
     return (
         <Transition.Root show={isWishlist} as={Fragment}>
             <Dialog as="div" className="relative z-10" onClose={SetIsWishlist}>
@@ -66,7 +59,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
                                     <div className="flex h-full flex-col overflow-y-scroll bg-black shadow-xl">
                                         <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6">
                                             <div className="flex items-start justify-between">
-                                                <Dialog.Title className="text-xl  font-semibold text-yellow-500 ">WhishList Cart</Dialog.Title>
+                                                <Dialog.Title className="text-xl  font-semibold text-yellow-500 ">WishList Cart</Dialog.Title>
                                                 <div className=" ml-3 flex h-7 items-center">
                                                     <button
                                                         type="button"
