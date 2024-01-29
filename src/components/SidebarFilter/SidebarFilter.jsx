@@ -53,7 +53,7 @@ const filters = [
             { value: 'baseball', label: 'Baseball', checked: false },
             { value: 'basketball', label: 'Basketball', checked: false },
             { value: 'football', label: 'Football', checked: true },
-            { value: 'pakemon', label: 'Pakemon', checked: false },
+            { value: 'pokemon', label: 'Pokemon', checked: false },
             { value: 'soccer', label: 'Soccer', checked: false },
             { value: 'marvel', label: 'Marvel', checked: false },
             { value: 'hockey', label: 'Hockey', checked: false },
