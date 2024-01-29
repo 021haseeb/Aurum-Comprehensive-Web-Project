@@ -50,7 +50,7 @@ const sideNaveBarList = [
       { value: "coins&currency", label: "Coins & Currency", checked: false },
       { value: "photos", label: "Photos", checked: false },
       { value: "F1", label: "F 1", checked: false },
-      { value: "UPC", label: "UPC", checked: false },
+      { value: "UFC", label: "UFC", checked: false },
       { value: "", label: "All", checked: false },
       { value: "others", label: "Others", checked: false },
     ],
@@ -62,7 +62,7 @@ const sideNaveBarList = [
       { value: "baseball", label: "Baseball", checked: false },
       { value: "basketball", label: "Basketball", checked: false },
       { value: "football", label: "Football", checked: false },
-      { value: "pakemon", label: "Pakemon", checked: false },
+      { value: "pokemon", label: "Pokemon", checked: false },
       { value: "marvel", label: "Marvel", checked: false },
       {
         value: "popculture/entertainment",
