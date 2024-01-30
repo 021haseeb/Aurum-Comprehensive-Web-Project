@@ -36,7 +36,7 @@ function SmsVerification({ phoneOtp, setPhoneOtp }) {
 
     return (
         <div> <div className='flex justify-center gap-5 items-center mt-5'>
-            <p className='text-[#778190] text-lg text-center'>Please Enter the <span className='text-white'> Phone Number phoneOtp</span></p>
+            <p className='text-[#778190] text-lg text-center'>Please Enter the <span className='text-white'> Phone Number OTP</span></p>
             <img src={Potp} alt="" className='w-8' />
         </div>
             <div className=" flex justify-center items-center space-x-2 my-5">

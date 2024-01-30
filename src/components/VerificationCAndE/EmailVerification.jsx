@@ -38,7 +38,7 @@ function EmailVerification({emailOtp, setEmailOtp}) {
 
     return (
         <div><div className='flex justify-center gap-5 items-center '>
-            <p className='text-[#778190] text-lg text-center'>Please Enter the <span className='text-white'> E-mail emailOtp</span></p>
+            <p className='text-[#778190] text-lg text-center'>Please Enter the <span className='text-white'> E-mail OTP</span></p>
             <img src={Motp} alt="" className='w-8' />
         </div>
             <div className=" flex justify-center items-center space-x-2 my-5">
