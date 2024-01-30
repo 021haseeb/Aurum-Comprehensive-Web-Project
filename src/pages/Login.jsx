@@ -31,20 +31,20 @@ function Login() {
   //     console.log("prevLocation?.state?.from:", prevLocation?.state?.from);
   //     debugger
   //     toast.success("Successfully Login", () => {
-        
-  //       const redirectPath = prevLocation?.state?.from || "/";
-  //       console.log("Redirecting to:", redirectPath);
-  //       navigate(redirectPath);
+  //       // const redirectPath = prevLocation?.state?.from || "/VerificationCAndE";
+  //       // console.log("Redirecting to:", redirectPath);
+  //       navigate("/VerificationCAndE");
   //     });
   //   }
-  // }, [user, isError,isLoading, isSuccess, message, prevLocation, navigate, dispatch])
-useEffect(()=>{
+  // }, [user, isError, isLoading, isSuccess, message, prevLocation, navigate, dispatch])
+  useEffect(() => {
 
 
-  if(localStorage.getItem('user')){
-    navigate('/');
-  }
-},[])
+    if (localStorage.getItem('user')) {
+      navigate('/');
+    }
+  }, [])
+  
   const onChange = (e) => {
     setFormData((prevState) => ({
       ...prevState,
@@ -67,11 +67,13 @@ useEffect(()=>{
         debugger
         localStorage.setItem("user", JSON.stringify(res));
       }
-      toast.success("Successfully Login");
-      setFormData({email: "",
-      password: ""})
-      navigate('/');
-    }else{
+      toast.success("Enter OTP");
+      setFormData({
+        email: "",
+        password: ""
+      })
+      navigate('/VerificationCAndE');
+    } else {
       toast.error(res.payload);
     }
   };

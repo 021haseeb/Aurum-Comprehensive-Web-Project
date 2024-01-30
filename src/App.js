@@ -44,6 +44,7 @@ import "aos/dist/aos.css";
 import IntroVedio from "./components/IntroVedio/IntroVedio";
 import ShowPopup from "./components/PopupInitial/showPopup";
 import ScrollToTop from "./utils/ScrollToTop";
+import VerificationCAndE from "./components/VerificationCAndE/VerificationCAndE";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -51,7 +52,7 @@ function App() {
   var userSubscribed = false;
   // useEffect(() => {
 
-   
+
   // }, []);
 
   useEffect(() => {
@@ -111,6 +112,7 @@ function App() {
               element={
                 <div>
                   <>
+
                     <DashboardCarosul />
                     <div data-aos="fade-up"><Section2 /></div>
                     <div className="relative z-10" data-aos="fade-up"><Section3 /></div>
@@ -138,7 +140,7 @@ function App() {
             <Route path="/IntroVedio" element={<IntroVedio />} />
             <Route path="/shoppingCartAurum" element={<AurumCart />} />
             <Route path="/TermAndCondition" element={<TermAndCondition />} />
-
+            <Route path="/VerificationCAndE" element={<VerificationCAndE />} />
             <Route path="/OrderConfirmationAurum" element={<OrderConfirmationAurum />} />
             <Route path="/checkout" element={<StripePro />} />
             <Route
