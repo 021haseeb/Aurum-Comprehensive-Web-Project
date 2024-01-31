@@ -8,9 +8,16 @@ const register = async (data) => {
   debugger
   const response = await axios.post(API_URL, data);
   debugger
-  // if (response.data) {
-  //   localStorage.setItem('user', JSON.stringify(response.data))
-  // }
+
+
+  return response.data;
+};
+// Register user
+const confirmRegOTP = async (data) => {
+  debugger
+  const response = await axios.post(API_URL_authentication + "confirmRegOTP", data);
+  debugger
+
 
   return response.data;
 };
@@ -36,6 +43,7 @@ const fetchAllUser = async () => {
 
 const authService = {
   register,
+  confirmRegOTP,
   logout,
   login,
   fetchAllUser,

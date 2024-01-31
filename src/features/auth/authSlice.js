@@ -50,6 +50,25 @@ export const register = createAsyncThunk(
     }
   }
 );
+// Register user
+export const confirmRegOTP = createAsyncThunk(
+  "auth/register",
+  async (user, thunkAPI) => {
+    debugger
+    try {
+      return await authService.confirmRegOTP(user);
+    } catch (error) {
+      debugger
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 
 // Login user
 export const login = createAsyncThunk("auth/login", async (user, thunkAPI) => {

@@ -31,15 +31,15 @@ function Register() {
   );
 
   useEffect(() => {
-    // if (isError) {
-    //   toast.error(message);
-    // }
+    if (isError) {
+      toast.error(message);
+      dispatch(reset());
+    }
 
-    // if (isSuccess || user) {
-    //   navigate("/login");
-    // }
-
-    // dispatch(reset());
+    if (isSuccess) {
+      debugger
+      navigate("/VerificationCAndE", { state: user.userId });
+    }
   }, [user, isError, isSuccess, message, navigate, dispatch]);
 
   const onChange = (e) => {
@@ -51,6 +51,8 @@ function Register() {
 
   const onSubmit = (e) => {
     e.preventDefault();
+
+    // navigate('/VerificationCAndE' ,{ state: "test"});
     if (password !== password2) {
       toast.error("Passwords do not match");
     } else {
@@ -61,26 +63,22 @@ function Register() {
         password,
         phone,
       };
+      dispatch(register(userData));
 
-   const res = dispatch(register(userData));
-  //  if(!res.error){
-  //  }
+      // if (!res.error) {
+      //   if (res) {
+      //     localStorage.setItem("user", JSON.stringify(res));
+      //   }
+      //   toast.success(res.message);
+      //   navigate('/VerificationCAndE',{ state:res.userId});
 
-  if (!res.error) {
-    if (res) {
-      localStorage.setItem("user", JSON.stringify(res));
-    }
-    toast.success("Successfully Registered and LogedIn");
-    navigate('/');
-  }else{
-    toast.error(res.payload);
-  }
+      // }else{
+      //   toast.error(res.payload);
+      // }
     }
   };
 
-  if (isLoading) {
-    return <Spinner />;
-  }
+
 
   return (
     <>
@@ -102,7 +100,7 @@ function Register() {
               </p>
             </div>
             <hr className=" border border-[#FEBA12]" />
-
+{ isLoading ?<Spinner/>:
             <form className="space-y-2" onSubmit={onSubmit}>
               <InputField
                 name="firstName"
@@ -148,7 +146,7 @@ function Register() {
               />
               <LoginAndSign Text="Sign Up" />
               <p className="text-center text-sm text-white pt-2">OR</p>
-            </form>
+            </form>}
             <div className="flex justify-between items-center gap-10 xl:flex-row flex-col">
               <ButtonIcon LoginWith="Login with Google" Img={google} />
               <ButtonIcon LoginWith="Login with Apple" Img={apple} />
