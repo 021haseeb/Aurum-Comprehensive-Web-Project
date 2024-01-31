@@ -7,7 +7,7 @@ function LoginAndSign({ Text }) {
 
             <button
                 type="submit"
-                className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-full text-sm px-5 py-2 text-center hover:scale-105 duration-300 ">
+                className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 ">
                 {Text}
             </button>
 

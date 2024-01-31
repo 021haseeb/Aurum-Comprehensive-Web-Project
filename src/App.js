@@ -45,6 +45,7 @@ import IntroVedio from "./components/IntroVedio/IntroVedio";
 import ShowPopup from "./components/PopupInitial/showPopup";
 import ScrollToTop from "./utils/ScrollToTop";
 import VerificationCAndE from "./components/VerificationCAndE/VerificationCAndE";
+import KYC from "./components/KYC/KYC";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -153,6 +154,7 @@ function App() {
             {/* <Route path="/WishList/:productId" element={<WishList />} /> */}
             {/* <Route path="/WishList" element={<WishList />} /> */}
             <Route path="/login" element={<Login />} />
+            <Route path="/KYC" element={<KYC/>} />
             <Route path="/Trade" element={<Trade />} />
             <Route path="/register" element={<Register />} />
             <Route path="/catalog" element={<Catalog />} />

@@ -1,32 +1,36 @@
 import React, { useEffect, useState } from "react";
 import Logo from "../../assets/logo1.png";
-import OnOff from "../../assets/OnOff.svg";
+// import OnOff from "../../assets/OnOff.svg";
 import { Link, useNavigate } from "react-router-dom";
 // import { Switch } from "antd";
 import useDarkMode from "../../customHook/useDarkMode";
 import LoginAndSell from "../button/LoginAndSell";
 import LogoutAndLogin from "../button/LogoutAndLogin";
-import { useDispatch,useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { logout, reset } from "./../../features/auth/authSlice";
 import { toast } from "react-toastify";
+import ProfileDropdown from "../ProfileDropdown/ProfileDropdown";
+import Profile from '../../assets/Profile.png'
+
 const Navbar = () => {
-  const { toggleMode, textColor, bgColor } = useDarkMode();
+  const [openProfile, setOpenProfile] = useState(false);
+  const { textColor, bgColor } = useDarkMode();
   const [isOpen, setIsOpen] = useState(false);
   const [login, setIsLogin] = useState(false);
-  const {  isSuccess } = useSelector(
+  const { isSuccess } = useSelector(
     (state) => state.auth
   );
   const dispatch = useDispatch();
   const navigate = useNavigate();
-useEffect(()=>{
-if(isSuccess){
-  setIsLogin(true)
-}else{
-  setIsLogin(false)
-}
+  useEffect(() => {
+    if (isSuccess) {
+      setIsLogin(true)
+    } else {
+      setIsLogin(false)
+    }
 
 
-},[isSuccess])
+  }, [isSuccess])
   const toggleNavbar = () => {
     setIsOpen(!isOpen);
   };
@@ -95,20 +99,33 @@ if(isSuccess){
             </Link>
           </div>
           <div className="hidden md:flex justify-center gap-5 items-center ">
-            {localStorage.getItem("user") ? (
+            {/* {localStorage.getItem("user") ? (
               <div onClick={logOut} >
                 <LogoutAndLogin text=" Logout" />
               </div>
             ) : (
               <LogoutAndLogin PageLink="/Login" text="Login" />
-            )}
-            <LoginAndSell name="Sell" bgColor="#FEBA12" textColor="#262626" PageLink="/SellItem" />
-            <img
+            )} */}
+            {/* <LoginAndSell name="Sell" bgColor="#FEBA12" textColor="#262626" PageLink="/SellItem" /> */}
+            {/* <img
               src={OnOff}
-              alt="Logo"
-              className="w-[36px] h-[36px] cursor-pointer"
-              onClick={toggleMode}
-            />
+              alt="profile"
+              className="w-[40px] h-[40px] bg-gray-600 rounded-full cursor-pointer"
+              // onClick={toggleMode}
+            /> */}
+            <button className=" rounded flex items-center cursor-pointer" onClick={() => setOpenProfile
+              ((prev) => !prev)}>
+              <img
+                src={Profile}
+                alt="profile"
+                className="w-[40px] h-[40px] rounded-full"
+              />
+              <svg className="fill-yellow-500 ml-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /> </svg>
+            </button>
+            {
+              openProfile && (<ProfileDropdown />)
+            }
+
           </div>
           <div className="lg:hidden">
             <button

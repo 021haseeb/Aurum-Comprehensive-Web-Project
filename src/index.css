@@ -1,6 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
 
 
+.ant-picker .ant-picker-suffix {
+  color: #797979;
+}
+:where(.css-dev-only-do-not-override-dkbvqv).ant-picker .ant-picker-input >input {
+  color: #797979;
+}
 
 .grayscale {
   filter: grayscale(100%);
@@ -10,7 +16,8 @@
 /* Add this to your Tailwind CSS stylesheet or use inline styles */
 .scrollbar-hide {
   scrollbar-width: thin;
-  scrollbar-color: transparent transparent; /* For Firefox */
+  scrollbar-color: transparent transparent;
+  /* For Firefox */
 }
 
 /* For WebKit browsers (Chrome, Safari) */
@@ -21,17 +28,20 @@
 .scrollbar-hide::-webkit-scrollbar-thumb {
   background-color: transparent;
 }
+
 /* Scroll bar hidden End */
 
 /*  */
 
 #main {
   opacity: 1;
-  transition: opacity 1s ease-in-out; /* Add a transition effect for opacity */
+  transition: opacity 1s ease-in-out;
+  /* Add a transition effect for opacity */
 }
 
 #videotop {
-  transition: opacity 1s ease-in-out; /* Add a transition effect for opacity */
+  transition: opacity 1s ease-in-out;
+  /* Add a transition effect for opacity */
 }
 
 body {
