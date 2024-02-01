@@ -1,5 +1,5 @@
 import * as React from "react";
-import { GrFormPrevious, GrFormPreviousLink } from "react-icons/gr";
+import { GrFormPrevious } from "react-icons/gr";
 import { MdNavigateNext } from "react-icons/md";
 
 const CustomLeftArrow = ({ onClick }) => (
@@ -9,8 +9,8 @@ const CustomRightArrow = ({ onClick }) => {
   return <i className="custom-right-arrow" onClick={() => onClick()} />;
 };
 
-const CustomButtonGroup = ({ next, previous, goToSlide, carouselState }) => {
-  const { totalItems, currentSlide } = carouselState;
+const CustomButtonGroup = ({ next, previous,   }) => {
+  // const { totalItems, currentSlide } = carouselState;
   return (
     <div className="custom-button-group justify-between hidden md:flex w-full px-auto  absolute">
 

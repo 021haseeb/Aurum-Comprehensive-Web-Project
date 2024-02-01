@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-import LoginAndSign from '../button/LoginAndSign';
-import tick from '../../assets/tick.svg';
 import ReactFlagsSelect from "react-flags-select";
 import HeadingDesc from './KycComponents/HeadingDesc';
 import BarWithButton from "./KycComponents/BarWithButton";

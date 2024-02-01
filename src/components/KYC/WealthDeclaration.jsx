@@ -1,7 +1,7 @@
 import React from 'react'
 import HeadingDesc from './KycComponents/HeadingDesc'
 import KycSelector from './KycComponents/KycSelector'
-import Requriment from './KycComponents/Requriment'
+// import Requriment from './KycComponents/Requriment'
 import LoginAndSign from '../button/LoginAndSign'
 
 function WealthDeclaration() {
