@@ -60,14 +60,14 @@ const Navbar = () => {
                 Home
               </Link> */}
               <Link
-                to="/AboutUs"
+                to="/OurEssence"
                 className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm  ${textColor}`}
               >
                 Our Essence
               </Link>
             </div>
             <Link
-              to="/Trade"
+              to="/Marketplace"
               className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
             >
               Marketplace
@@ -79,7 +79,7 @@ const Navbar = () => {
               Verification
             </Link>
             <Link
-              to="/blog"
+              to="/News"
               className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
             >
               News
@@ -92,36 +92,36 @@ const Navbar = () => {
               Virtual Tour
             </Link>
             <Link
-              to="/ContactUs"
+              to="/ReachUs"
               className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
             >
               Reach Us
             </Link>
           </div>
-          <div className="hidden md:flex justify-center gap-5 items-center ">
-          
-          
-            {/* <img
+          {/* <img
               src={OnOff}
               alt="profile"
               className="w-[40px] h-[40px] bg-gray-600 rounded-full cursor-pointer"
               // onClick={toggleMode}
             /> */}
-
-            <div className="relative flex items-center gap-4  cursor-pointer" onClick={() => setOpenProfile((prev) => !prev)}>
+          <div className="hidden md:flex justify-center gap-5 items-center py-3"
+            onMouseEnter={() => setOpenProfile(true)}
+            onMouseLeave={() => setOpenProfile(false)}>
+            <div className="relative flex items-center gap-4  cursor-pointer"
+            >
               <img
                 src={Profile}
                 alt="profile"
                 className="w-[50px] h-[50px] rounded-full border-2 border-yellow-500 p-1"
               />
-              <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span>
+              {/* <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span> */}
               <div className="font-medium text-white">
-                <div>Yaseen Javaid</div>
-                <div className="text-sm text-gray-500 ">Yaseen@gmail.com</div>
+                {/* <div>Yaseen Javaid</div> */}
+                {/* <div className="text-sm text-gray-500 ">Yaseen@gmail.com</div> */}
               </div>
             </div>
             {
-              
+
               openProfile && (<ProfileDropdown2 />)
             }
 
@@ -150,7 +150,7 @@ const Navbar = () => {
           <div className="absolute bg-[#121212] -ml-4 z-50 w-full">
             <div className="lg:hidden p-3 ">
               <Link
-                to="/AboutUs"
+                to="/OurEssence"
                 onClick={() => setIsOpen(!isOpen)}
                 className="block text-white hover:text-[#FEBA12] py-2"
               >
@@ -158,7 +158,7 @@ const Navbar = () => {
               </Link>
 
               <Link
-                to="/Trade"
+                to="/Marketplace"
                 onClick={() => setIsOpen(!isOpen)}
                 className="block text-white hover:text-[#FEBA12] py-2"
               >
@@ -172,7 +172,7 @@ const Navbar = () => {
                 Verification
               </Link>
               <Link
-                to="/blog"
+                to="/News"
                 onClick={() => setIsOpen(!isOpen)}
                 className="block text-white hover:text-[#FEBA12] py-2"
               >
@@ -185,7 +185,7 @@ const Navbar = () => {
                 Virtual Tour
               </Link>
               <Link
-                to="/ContactUs"
+                to="/ReachUs"
                 onClick={() => setIsOpen(!isOpen)}
                 className="block text-white hover:text-[#FEBA12] py-2"
               >

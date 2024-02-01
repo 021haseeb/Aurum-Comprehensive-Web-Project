@@ -1,6 +1,5 @@
 import React from 'react'
 import ContactHeading from './ContactHeading'
-import backgroundimage from '../assets/bgcontact.png';
 import backgroundimage1 from '../assets/bgaboout.png';
 import AboutUsCollection from './aboutusCollection/AboutUsCollection';
 import GetInTouch from './getInTouch/GetInTouch';

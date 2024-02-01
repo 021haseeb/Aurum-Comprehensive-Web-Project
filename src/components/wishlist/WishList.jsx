@@ -131,7 +131,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
                                                 <AddToCart text="Checkout" boderColor="#FEBA12" textColor="#FEBA12" pageLink="/shoppingCartAurum" />
                                             </div>
                                             <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
-                                                {/* <SimpleButton Text="continue Shopping" pageLink="/Trade" /> */}
+                                                {/* <SimpleButton Text="continue Shopping" pageLink="/Marketplace" /> */}
                                                 {/* <button text="Checkout" boderColor="#FEBA12" textColor="#FEBA12" pageLink="/shoppingCartAurum" >
                                 continue Shopping
                           </button> */}

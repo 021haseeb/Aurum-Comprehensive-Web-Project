@@ -118,7 +118,7 @@ function SingleProductPage() {
                 {/* <AddToCart text="Add to cart" pageLink="/shoppingCartAurum" */}
                 <AddToCart
                   text="Add to cart"
-                  pageLink="/Trade"
+                  pageLink="/Marketplace"
                   CartImg={CartBag}
                   bgColor="#FEBA12"
                   onClick={handleAddToCart}

@@ -42,7 +42,7 @@ function SwiperCard2() {
                             are the latest chapters in the ongoing narrative of cultural history. Explore now and be among
                             the first to claim these exceptional pieces for your collection.'
                         />
-                        <Button btnLabel="More Products" bgColor="#FEBA12" arrowColor="black" pageLink="/Trade" />
+                        <Button btnLabel="More Products" bgColor="#FEBA12" arrowColor="black" pageLink="/Marketplace" />
                     </div>
                 </div>
                 <div className="w-[50%]">

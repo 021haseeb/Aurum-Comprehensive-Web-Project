@@ -29,7 +29,7 @@ const OrderConfirmationAurum = () => {
           </p>
 
           <div className=" pt-2 lg:pt-5">
-            <Link to="/Trade">
+            <Link to="/Marketplace">
               <LoginAndSign Text="Continue shopping" />
             </Link>
           </div>

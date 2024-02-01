@@ -24,7 +24,7 @@ export default function ExploreProducts() {
                 bgColor="black"
                 arrowColor="white"
                 textColor="white"
-                pageLink="/Trade"
+                pageLink="/Marketplace"
               />
             </div>
           </div>

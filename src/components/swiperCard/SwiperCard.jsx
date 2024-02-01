@@ -100,7 +100,7 @@ function SwiperCard() {
               btnLabel="More Products"
               bgColor="#FEBA12"
               arrowColor="black"
-              pageLink="/Trade"
+              pageLink="/Marketplace"
             />
           </div>
         </div>

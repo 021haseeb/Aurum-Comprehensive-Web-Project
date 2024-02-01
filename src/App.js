@@ -154,16 +154,16 @@ function App() {
             {/* <Route path="/WishList/:productId" element={<WishList />} /> */}
             {/* <Route path="/WishList" element={<WishList />} /> */}
             <Route path="/login" element={<Login />} />
-            <Route path="/KYC" element={<KYC/>} />
-            <Route path="/Trade" element={<Trade />} />
+            <Route path="/KYC" element={<KYC />} />
+            <Route path="/Marketplace" element={<Trade />} />
             <Route path="/register" element={<Register />} />
             <Route path="/catalog" element={<Catalog />} />
-            <Route path="/AboutUs" element={<AboutUs />} />
-            <Route path="/ContactUs" element={<ContactUs />} />
+            <Route path="/OurEssence" element={<AboutUs />} />
+            <Route path="/ReachUs" element={<ContactUs />} />
             <Route path="/Verification" element={<Verification />} />
             <Route path="/AM-Admin" element={<CustomizationPage />} />
             <Route path="/whyUs" element={<PostHeading />} />
-            <Route path="/blog" element={<Blog />} />
+            <Route path="/News" element={<Blog />} />
             <Route path="/SellItem" element={<SellItem />} />
             <Route path="/PostHeading" element={<PostHeading />} />
             <Route path="/Banner" element={<Banner />} />
