@@ -5,6 +5,14 @@ import Residence from './Residence';
 import EnterPh from './EnterPh';
 import PersonlInformation from './PersonlInformation';
 import Identity from './Identity';
+import UploadPassport from './UploadPassport';
+import UploadIDCard from './UploadIDCard';
+import Recogniton from './Recogniton';
+import FaceRecogniationUpload from './FaceRecogniationUpload';
+import ProofAddress from './ProofAddress';
+import ProofAddressDoc from './ProofAddressDoc';
+import WealthDeclaration from './WealthDeclaration';
+import UnderReview from './UnderReview';
 
 function KYC() {
     const [formStep, setFormStep] = React.useState(0);
@@ -23,6 +31,14 @@ function KYC() {
             {formStep === 3 && <EnterPh />}
             {formStep === 4 && <PersonlInformation />}
             {formStep === 5 && <Identity />}
+            {formStep === 6 && <UploadPassport />}
+            {formStep === 7 && <UploadIDCard />}
+            {formStep === 8 && <Recogniton />}
+            {formStep === 9 && <FaceRecogniationUpload />}
+            {formStep === 10 && <ProofAddress />}
+            {formStep === 11 && <ProofAddressDoc />}
+            {formStep === 12 && <WealthDeclaration />}
+            {formStep === 13 && <UnderReview />}
 
             <div className='flex justify-between gap-36 sticky'>
                 <button

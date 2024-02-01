@@ -9,8 +9,8 @@ import LogoutAndLogin from "../button/LogoutAndLogin";
 import { useDispatch, useSelector } from "react-redux";
 import { logout, reset } from "./../../features/auth/authSlice";
 import { toast } from "react-toastify";
-import ProfileDropdown from "../ProfileDropdown/ProfileDropdown";
 import Profile from '../../assets/Profile.png'
+import ProfileDropdown2 from "../ProfileDropdown/ProfileDropdown2";
 
 const Navbar = () => {
   const [openProfile, setOpenProfile] = useState(false);
@@ -99,31 +99,30 @@ const Navbar = () => {
             </Link>
           </div>
           <div className="hidden md:flex justify-center gap-5 items-center ">
-            {/* {localStorage.getItem("user") ? (
-              <div onClick={logOut} >
-                <LogoutAndLogin text=" Logout" />
-              </div>
-            ) : (
-              <LogoutAndLogin PageLink="/Login" text="Login" />
-            )} */}
-            {/* <LoginAndSell name="Sell" bgColor="#FEBA12" textColor="#262626" PageLink="/SellItem" /> */}
+          
+          
             {/* <img
               src={OnOff}
               alt="profile"
               className="w-[40px] h-[40px] bg-gray-600 rounded-full cursor-pointer"
               // onClick={toggleMode}
             /> */}
-            <button className=" rounded flex items-center cursor-pointer" onClick={() => setOpenProfile
-              ((prev) => !prev)}>
+
+            <div class="relative flex items-center gap-4  cursor-pointer" onClick={() => setOpenProfile((prev) => !prev)}>
               <img
                 src={Profile}
                 alt="profile"
-                className="w-[40px] h-[40px] rounded-full"
+                className="w-[50px] h-[50px] rounded-full border-2 border-yellow-500 p-1"
               />
-              <svg className="fill-yellow-500 ml-2 h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /> </svg>
-            </button>
+              <span class="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span>
+              <div className="font-medium text-white">
+                <div>Yaseen Javaid</div>
+                <div className="text-sm text-gray-500 ">Yaseen@gmail.com</div>
+              </div>
+            </div>
             {
-              openProfile && (<ProfileDropdown />)
+              
+              openProfile && (<ProfileDropdown2 />)
             }
 
           </div>

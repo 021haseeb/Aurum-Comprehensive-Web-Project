@@ -10,9 +10,10 @@ import Slider2Image from '../../assets/2022 Azerbaijan GP Gloves Lewis Hamilton-
 import Slider3Image from '../../assets/CASEMIRO BRAZIL VS PERU COPA AMERICA 2021 MATCH WORN SHIRT.jpg';
 import STDB from '../sTDB/STDB';
 import Button from '../button/button';
-import CardPlayer from '../cardPlayer/CardPlayer';
+import CardForMainPage from "../cardPlayer/CardForMainPage";
 
 function SwiperCard2() {
+
     const swiperRef = useRef(null);
     useEffect(() => {
         if (swiperRef.current) {
@@ -41,29 +42,56 @@ function SwiperCard2() {
                             are the latest chapters in the ongoing narrative of cultural history. Explore now and be among
                             the first to claim these exceptional pieces for your collection.'
                         />
-                        <Button btnLabel="More Products" bgColor="#FEBA12" arrowColor="black"  pageLink="/Trade"/>
+                        <Button btnLabel="More Products" bgColor="#FEBA12" arrowColor="black" pageLink="/Trade" />
                     </div>
                 </div>
                 <div className="w-[50%]">
                     <div className="swiper people__slide" ref={swiperRef}>
                         <div className="swiper-wrapper">
                             <div className="swiper-slide">
-                                <CardPlayer
-                                    PlayerImg={Slider1Image}
-                                    Heading='Spalding Official NBA Game Ball Basketball 1989 - 1990_V2'
-                                    Sales='' />
+                                <React.Fragment >
+                                    <CardForMainPage
+                                        Status="Available"
+                                        PlayerImg={Slider1Image}
+                                        Heading="Spalding Official NBA Game Ball Basketball 1989 - 1990_V2"
+                                        price={""}
+                                        PricetextColor="#FEBA12"
+                                        cardBgColor="#1E1E1E"
+                                        starColor="GoStar"
+                                    // ProductId={id}
+                                    // ProductDetail={card}
+                                    />
+                                </React.Fragment>
                             </div>
                             <div className="swiper-slide">
-                                <CardPlayer
-                                    PlayerImg={Slider2Image}
-                                    Heading='2022 Azerbaijan GP Gloves Lewis Hamilton-'
-                                    Sales='' />
+                                <React.Fragment >
+                                    <CardForMainPage
+                                        Status="Available"
+                                        PlayerImg={Slider2Image}
+                                        Heading="2022 Azerbaijan GP Gloves Lewis Hamilton."
+                                        price={""}
+                                        PricetextColor="#FEBA12"
+                                        cardBgColor="#1E1E1E"
+                                        starColor="GoStar"
+                                    // ProductId={id}
+                                    // ProductDetail={card}
+                                    />
+                                </React.Fragment>
                             </div>
                             <div className="swiper-slide">
-                                <CardPlayer
-                                    PlayerImg={Slider3Image}
-                                    Heading='CASEMIRO BRAZIL VS PERU COPA AMERICA 2021 MATCH WORN SHIRT'
-                                    Sales='' />
+                                <React.Fragment >
+                                    <CardForMainPage
+                                        Status="Available"
+                                        PlayerImg={Slider3Image}
+                                        Heading="CASEMIRO BRAZIL VS PERU COPA AMERICA 2021 MATCH WORN SHIRT"
+                                        price={""}
+                                        PricetextColor="#FEBA12"
+                                        cardBgColor="#1E1E1E"
+                                        starColor="GoStar"
+                                    // ProductId={id}
+                                    // ProductDetail={card}
+                                    />
+                                </React.Fragment>
                             </div>
                         </div>
                     </div>

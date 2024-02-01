@@ -3,12 +3,15 @@ import LoginAndSell from '../button/LoginAndSell'
 import LogoutAndLogin from '../button/LogoutAndLogin'
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { logout, reset } from "./../../features/auth/authSlice";
+import { logout, reset } from "../../features/auth/authSlice";
 import { toast } from "react-toastify";
 import './index.css'
 import Profile from '../../assets/Profile.png'
 
 function ProfileDropdown() {
+
+
+    
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const logOut = () => {

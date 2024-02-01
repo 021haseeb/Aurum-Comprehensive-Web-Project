@@ -9,8 +9,8 @@ function PersonlInformation() {
 
     // Custom styles for the DatePicker input
     const datePickerStyle = {
-        background: '#262626', // Background color
-        border: 'none', // Remove the border
+        background: 'transparent', // Background color
+        border: 'thin solid #FEBA12',
         color: 'white', // Text color
         height: '40px'
     };
@@ -20,7 +20,7 @@ function PersonlInformation() {
     return (
         <section className="">
             <div className="flex justify-center items-center my-10">
-                <div className="rounded-lg shadow bg-[#1B1B1B] w-[550px]  h-[39rem]">
+                <div className="rounded-lg shadow bg-[#1B1B1B] w-[550px]   h-[40rem]">
                     <div className="p-10 space-y-2 md:space-y-2 sm:p-8">
                         <div className="px-10 my-10">
                             <HeadingDesc
@@ -35,6 +35,7 @@ function PersonlInformation() {
                                         searchable
                                         searchPlaceholder="Select Nationality"
                                         className="menu-flags"
+                                        style={{ border: '1px solid #FEBA12' }}
                                     />
                                 </div>
                                 <div className="">
@@ -42,7 +43,7 @@ function PersonlInformation() {
                                     <input
                                         type="text"
                                         id="text"
-                                        className="bg-[#262626] text-white text-sm rounded-md focus:ring-yellow-500 focus:border-yellow-500 block w-full p-2.5"
+                                        className="bg-transparent border border-yellow-500 text-white text-sm rounded-md  block w-full p-2.5"
                                         placeholder="Enter Full Name"
                                         required
                                     />

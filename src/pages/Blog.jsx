@@ -33,25 +33,22 @@ export const LeftDLA = () => {
 
 
 const Blog = () => {
-    // const videoUrl = "https://www.youtube.com/watch?v=Wlz2cy33bMU&ab_channel=AustinShelby";
+
     return (
         <div>
 
-            <div className="relative  mb-12 overflow-hidden h-64 lg:h-[450px] 2xl:h-[600px] flex items-center justify-center">
+            <div className="relative  mb-12 overflow-hidden h-64 lg:h-[500px] 2xl:h-[800px] flex items-center justify-center">
                 <video autoPlay loop muted="muted" className="absolute z-10 w-auto min-w-full min-h-full max-w-none">
                     <source src={blog} type="video/mp4" />
                     Your browser does not support the video tag.
                 </video>
-                {/* <div>
-                    <iframe
-                        width="560" // Adjust the width as needed
-                        height="315" // Adjust the height as needed
-                        src={videoUrl}
-                        title="Embedded Video"
-                        frameBorder="0"
-                        allowFullScreen
-                    ></iframe>
-                </div> */}
+                {/* <iframe
+                    className="w-full aspect-video ..."
+                    src="https://www.youtube.com/embed/scQl2meEjI0?autoplay=1&mute=1&loop=1"
+                    allowFullScreen
+                    title="YouTube Video"
+                ></iframe> */}
+
             </div>
             <div className="flex justify-between gap-4 2xl:gap-20 2xl:px-20 my-12 lg:my-[70px] lg:px-10 ">
                 {/* Left Side */}

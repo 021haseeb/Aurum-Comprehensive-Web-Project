@@ -29,7 +29,6 @@ export default function Trade() {
     soldItem: [],
     limit: 12,
     page: 1,
-    // productId: "", categoryName: "", subCategoryName: "", itemType: "", certification: "", soldItem: ""
   });
   const [wishlistDatils, setWishlistDetails] = useState(
     getWishlistIdsFromLocalStorage()
@@ -44,16 +43,6 @@ export default function Trade() {
     fetchData();
   }, [filters]);
   const { products } = useSelector((state) => state.products);
-
-  // useEffect(() => {
-  //   var data = getWishlistIdsFromLocalStorage();
-  //   var pIds = [];
-  //   data.map((item) => {
-  //     pIds.push(item._id);
-  //   });
-  //   SetWishlistids(pIds);
-  //   setWishlistDetails(getWishlistIdsFromLocalStorage());
-  // }, [isWishlist, Wishlistids]);
 
   useEffect(() => {
     var data = getWishlistIdsFromLocalStorage()

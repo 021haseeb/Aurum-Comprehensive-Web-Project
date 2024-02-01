@@ -10,9 +10,10 @@ import Player2 from "../../assets/KYLIAN MBAPPE GERMAIN CHAMP LEA MATCH WORNSHIR
 import Player3 from "../../assets/Messi3.jpg";
 import STDB from "../sTDB/STDB";
 import Button from "../button/button";
-import CardPlayer from "../cardPlayer/CardPlayer";
+import CardForMainPage from "../cardPlayer/CardForMainPage";
 
 function SwiperCard() {
+
   const swiperRef = useRef(null);
   useEffect(() => {
     if (swiperRef.current) {
@@ -34,25 +35,49 @@ function SwiperCard() {
           <div className="swiper people__slide" ref={swiperRef}>
             <div className="swiper-wrapper">
               <div className="swiper-slide">
-                <CardPlayer
-                  PlayerImg={Player1}
-                  Heading="Ronaldo match-worn Carling Cup Final 2004 shirt"
-                  Sales=""
-                />
+                <React.Fragment >
+                  <CardForMainPage
+                    Status="Available"
+                    PlayerImg={Player1}
+                    Heading="Ronaldo match-worn Carling Cup Final 2004 shirt"
+                    price={""}
+                    PricetextColor="#FEBA12"
+                    cardBgColor="#1E1E1E"
+                    starColor="GoStar"
+                  // ProductId={id}
+                  // ProductDetail={card}
+                  />
+                </React.Fragment>
               </div>
               <div className="swiper-slide">
-                <CardPlayer
-                  PlayerImg={Player2}
-                  Heading="KYLIAN MBAPPE GERMAIN CHAMP LEA MATCH WORNSHIRT VS BARCELONA 2021"
-                  Sales=""
-                />
+                <React.Fragment >
+                  <CardForMainPage
+                    Status="Available"
+                    PlayerImg={Player2}
+                    Heading="KYLIAN MBAPPE GERMAIN CHAMP LEA MATCH WORNSHIRT VS BARCELONA 2021"
+                    price={""}
+                    PricetextColor="#FEBA12"
+                    cardBgColor="#1E1E1E"
+                    starColor="GoStar"
+                  // ProductId={id}
+                  // ProductDetail={card}
+                  />
+                </React.Fragment>
               </div>
               <div className="swiper-slide">
-                <CardPlayer
-                  PlayerImg={Player3}
-                  Heading="_MESSI ITALY VS ARGENTINA MESSI RARE MATCH ISSUED SHIRT"
-                  Sales=""
-                />
+                <React.Fragment >
+                  <CardForMainPage
+                    Status="Available"
+                    PlayerImg={Player3}
+                    Heading="_MESSI ITALY VS ARGENTINA MESSI RARE MATCH ISSUED SHIRT"
+                    price={""}
+                    PricetextColor="#FEBA12"
+                    cardBgColor="#1E1E1E"
+                    starColor="GoStar"
+                  // ProductId={id}
+                  // ProductDetail={card}
+                  />
+                </React.Fragment>
               </div>
             </div>
           </div>
