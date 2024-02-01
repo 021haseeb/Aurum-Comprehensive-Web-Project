@@ -94,7 +94,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
                                                                         {item.price}
                                                                     </p>
                                                                 </div>
-                                                                <p class="mt-1 text-sm text-[#8E8E8E]">{item.categoryName}</p>
+                                                                <p className="mt-1 text-sm text-[#8E8E8E]">{item.categoryName}</p>
                                                                 <div className="flex flex-1 items-end justify-between text-sm">
                                                                     <p className="text-[#8E8E8E]">Qty {item.soldItem === 'no' ? '1' : '0'}</p>
                                                                     <div className="flex">

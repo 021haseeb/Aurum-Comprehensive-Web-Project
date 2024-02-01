@@ -64,7 +64,7 @@ function App() {
     else {
       setShowPopup(false);
     }
-  }, []);
+  }, [userSubscribed]);
 
   useEffect(() => {
     const chalja = () => {

@@ -6,7 +6,7 @@ import SmsVerification from "./SmsVerification";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { confirmRegOTP, reset } from "../../features/auth/authSlice";
+import { confirmRegOTP, reset,confirmLoginOTP } from "../../features/auth/authSlice";
 import Spinner from "../Spinner";
 function VerificationCAndE() {
   const [phoneOtp, setPhoneOtp] = useState(new Array(4).fill(""));
@@ -26,9 +26,11 @@ function VerificationCAndE() {
       toast.error(message);
       dispatch(reset());
     }
-    if (isSuccess && user?.token) {
+    debugger
+    if (isSuccess && user.token) {
       toast.success("Confirm and login Successfully");
-      localStorage.setItem("user", JSON.stringify(user));
+      localStorage.setItem("user", JSON.stringify(user.user));
+      localStorage.setItem("token", JSON.stringify(user.token));
       dispatch(reset());
       navigate("/");
     }
@@ -46,10 +48,16 @@ function VerificationCAndE() {
       const userData = {
         phoneOTP,
         emailOTP,
-        userId: location.state,
+        userId: location.state.userId,
         // userId:"65b8dddb4f3317c205f5c9e3"
       };
-      dispatch(confirmRegOTP(userData));
+      if (location.state.lastPage === "Register") {
+        dispatch(confirmRegOTP(userData));
+      } else if (location.state.lastPage === "Login") {
+        dispatch(confirmLoginOTP(userData));
+      }else{
+        toast.error("Did not follow actual flow to Signup or Login");
+      }
     } else {
       toast.error("OPTs are Required");
     }
@@ -57,7 +65,10 @@ function VerificationCAndE() {
   const reSendOTPs = () => {
     console.log(location.state);
   };
-
+if(isLoading){
+   
+            <Spinner />
+}
   return (
     <div className="flex justify-center items-center my-10 ">
       <div className="rounded-lg shadow  bg-[#1B1B1B] p-10 w-[550px] ">
@@ -66,9 +77,8 @@ function VerificationCAndE() {
           Please enter the OTP's to verify your Account
         </h1>
         <div className="">
-          {isLoading ? (
-            <Spinner />
-          ) : (
+          {
+         
             <form action="" onSubmit={handleSubmit}>
               <div className="flex flex-col ">
                 <div>
@@ -99,7 +109,7 @@ function VerificationCAndE() {
                 </div>
               </div>
             </form>
-          )}
+          }
         </div>
       </div>
     </div>

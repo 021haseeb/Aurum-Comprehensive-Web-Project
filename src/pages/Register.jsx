@@ -37,8 +37,7 @@ function Register() {
     }
 
     if (isSuccess) {
-      debugger
-      navigate("/VerificationCAndE", { state: user.userId });
+      navigate("/VerificationCAndE", { state: {userId:user.userId,lastPage:"Register" }});
     }
   }, [user, isError, isSuccess, message, navigate, dispatch]);
 

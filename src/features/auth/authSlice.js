@@ -50,13 +50,32 @@ export const register = createAsyncThunk(
     }
   }
 );
-// Register user
+// confirmRegOTP user
 export const confirmRegOTP = createAsyncThunk(
-  "auth/register",
+  "auth/confirmRegOTP",
   async (user, thunkAPI) => {
     debugger
     try {
       return await authService.confirmRegOTP(user);
+    } catch (error) {
+      debugger
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
+// confirmLoginOTP user
+export const confirmLoginOTP = createAsyncThunk(
+  "auth/confirmLoginOTP",
+  async (user, thunkAPI) => {
+    debugger
+    try {
+      return await authService.confirmLoginOTP(user);
     } catch (error) {
       debugger
       const message =
@@ -135,6 +154,21 @@ export const authSlice = createSlice({
         state.message = action.payload;
         state.user = null;
       })
+      .addCase(confirmRegOTP.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(confirmRegOTP.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.user = action.payload;
+      })
+      .addCase(confirmRegOTP.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.isSuccess = false;
+        state.message = action.payload;
+        state.user = null;
+      })
       .addCase(login.pending, (state) => {
         state.isLoading = true;
       })
@@ -145,6 +179,22 @@ export const authSlice = createSlice({
         state.user = action.payload;
       })
       .addCase(login.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.isLogin = false;
+        state.message = action.payload;
+        state.user = null;
+      })
+      .addCase(confirmLoginOTP.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(confirmLoginOTP.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.isLogin = true;
+        state.user = action.payload;
+      })
+      .addCase(confirmLoginOTP.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.isLogin = false;

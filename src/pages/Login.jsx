@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react";
-// import { FaSignInAlt } from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { login } from "../features/auth/authSlice";
+import { login, reset } from "../features/auth/authSlice";
 import Spinner from "../components/Spinner";
 import { Checkbox } from "antd";
 import InputField from "../components/sellItem/inputFieldWithlabel";
@@ -19,32 +18,23 @@ function Login() {
   });
 
   const { email, password } = formData;
-  const prevLocation = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.auth
   );
-  
-  // useEffect(() => {
-  //   if (isSuccess || user) {
-  //     console.log("prevLocation:", prevLocation);
-  //     console.log("prevLocation?.state?.from:", prevLocation?.state?.from);
-  //     debugger
-  //     toast.success("Successfully Login", () => {
-  //       // const redirectPath = prevLocation?.state?.from || "/VerificationCAndE";
-  //       // console.log("Redirecting to:", redirectPath);
-  //       navigate("/VerificationCAndE");
-  //     });
-  //   }
-  // }, [user, isError, isLoading, isSuccess, message, prevLocation, navigate, dispatch])
   useEffect(() => {
-
-
-    if (localStorage.getItem('user')) {
-      navigate('/');
+    if (isError) {
+      toast.error(message);
+      dispatch(reset());
     }
-  }, [])
+
+    if (isSuccess) {
+      toast.success(user.message);
+      navigate("/VerificationCAndE", { state: {userId:user.userId,lastPage:"Login" }});
+      dispatch(reset());
+    }
+  }, [user, isError, isSuccess, message, navigate, dispatch]);
   
   const onChange = (e) => {
     setFormData((prevState) => ({
@@ -55,29 +45,12 @@ function Login() {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-
     const userData = {
       email,
       password,
     };
-
-    var res = await dispatch(login(userData));
-    debugger
-    if (!res.error) {
-      if (res) {
-        debugger
-        localStorage.setItem("user", JSON.stringify(res));
-      }
-      toast.success("Enter OTP");
-      setFormData({
-        email: "",
-        password: ""
-      })
-      navigate('/VerificationCAndE');
-    } else {
-      toast.error(res.payload);
-    }
-  };
+ dispatch(login(userData));
+      };
 
   if (isLoading) {
     return <Spinner />;
