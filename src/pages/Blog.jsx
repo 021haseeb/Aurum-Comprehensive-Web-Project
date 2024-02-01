@@ -33,7 +33,7 @@ const Blog = () => {
     return (
         <div>
 
-            <div className="relative  mb-12 overflow-hidden h-64 lg:h-[500px] 2xl:h-[800px] flex items-center justify-center">
+            <div className="relative  mb-12 overflow-hidden h-64 lg:h-[500px] 2xl:h-[760px] flex items-center justify-center">
                 <iframe
                     className="w-full aspect-video ..."
                     src="https://www.youtube.com/embed/scQl2meEjI0?autoplay=1&mute=1&loop=1&playlist=scQl2meEjI0&controls=0&disablekb=1"
