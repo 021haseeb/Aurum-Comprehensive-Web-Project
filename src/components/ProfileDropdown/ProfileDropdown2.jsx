@@ -21,7 +21,7 @@ function ProfileDropdown2() {
 
     return (
 
-        <div className="z-50 bg-yellow-500 h-1 w-60  shadow flex justify-center items-cente absolute mt-20 ">
+        <div className="z-50 bg-yellow-500 h-1 w-60  shadow flex justify-center items-cente absolute mt-20 lg:mr-10">
             <div className="absolute w-60 px-5 py-3 bg-[#1B1B1B]  rounded-b-xl shadow mt-1">
                 <ul className="space-y-3 text-white">
                     <li className="font-medium">

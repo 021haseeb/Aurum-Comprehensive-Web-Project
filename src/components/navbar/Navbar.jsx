@@ -104,7 +104,7 @@ const Navbar = () => {
               className="w-[40px] h-[40px] bg-gray-600 rounded-full cursor-pointer"
               // onClick={toggleMode}
             /> */}
-          <div className="hidden md:flex justify-center gap-5 items-center py-3"
+          <div className="hidden md:flex justify-center gap-5 items-center py-3 lg:mr-5 2xl:mr-0"
             onMouseEnter={() => setOpenProfile(true)}
             onMouseLeave={() => setOpenProfile(false)}>
             <div className="relative flex items-center gap-4  cursor-pointer"
