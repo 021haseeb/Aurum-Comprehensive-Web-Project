@@ -8,9 +8,9 @@ import { getWishlistIdsFromLocalStorage } from '../../utils/localStorageUtils'
 
 export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, setWishlistDetails }) {
 
-    const handleClose = () => {
-        SetIsWishlist(false);
-    };
+    // const handleClose = () => {
+    //     SetIsWishlist(false);
+    // };
     const handleRemoveItem = (id) => {
         debugger
         var wishlist = getWishlistIdsFromLocalStorage();
@@ -20,12 +20,12 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
         setWishlistDetails(currentItem)
     };
     
-    const handleRemoveFromWishlist = (id) => {
-        debugger
-        const updatedWishlist = wishlistDatils.filter(item => item !== id);
-        localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
-        setWishlistDetails(updatedWishlist);
-    };
+    // const handleRemoveFromWishlist = (id) => {
+    //     debugger
+    //     const updatedWishlist = wishlistDatils.filter(item => item !== id);
+    //     localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
+    //     setWishlistDetails(updatedWishlist);
+    // };
 
     
     return (
@@ -74,7 +74,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
                                             </div>
                                             {/* <div className="mt-10  bg-[#404040]/30 rounded-lg"> */}
                                             <div className="flex mt-8 justify-center items-center ">
-                                                <ul role="list" className=" overflow-y-scroll h-[370px] lg:h-[360px] 2xl:h-[680px] scrollbar-hide">
+                                                <ul className=" overflow-y-scroll h-[370px] lg:h-[360px] 2xl:h-[680px] scrollbar-hide">
                                                     {wishlistDatils.map((item) => (
                                                         <li key={item._id} className="flex my-3 p-2  bg-[#404040]/30 border-b border-yellow-500 rounded-lg">
                                                             <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md">

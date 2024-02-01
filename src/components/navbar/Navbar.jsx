@@ -12,7 +12,8 @@ import { toast } from "react-toastify";
 import Profile from '../../assets/Profile.png'
 import ProfileDropdown2 from "../ProfileDropdown/ProfileDropdown2";
 
-const Navbar = () => {
+const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
+  
   const [openProfile, setOpenProfile] = useState(false);
   const { textColor, bgColor } = useDarkMode();
   const [isOpen, setIsOpen] = useState(false);
@@ -53,12 +54,6 @@ const Navbar = () => {
 
           <div className="hidden lg:flex space-x-8 items-center">
             <div className="relative">
-              {/* <Link
-                to="/"
-                className={`block text hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg relative lg:text-sm  ${textColor} `}
-              >
-                Home
-              </Link> */}
               <Link
                 to="/OurEssence"
                 className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm  ${textColor}`}
@@ -114,10 +109,10 @@ const Navbar = () => {
                 alt="profile"
                 className="w-[50px] h-[50px] rounded-full border-2 border-yellow-500 p-1"
               />
-              {/* <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span> */}
+              <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span>
               <div className="font-medium text-white">
-                {/* <div>Yaseen Javaid</div> */}
-                {/* <div className="text-sm text-gray-500 ">Yaseen@gmail.com</div> */}
+                <div>Yaseen Javaid</div>
+                <div className="text-sm text-gray-500 ">Yaseen@gmail.com</div>
               </div>
             </div>
             {

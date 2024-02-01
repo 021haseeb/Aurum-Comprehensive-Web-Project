@@ -47,6 +47,7 @@ const Banner = () => {
   }, [dispatch]);
 
   console.log(banners);
+  
 
   useEffect(() => {
     const totalQuantity = variationArray.reduce((accumulator, item) => {

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const Button = ({ btnLabel, bgColor, textColor, arrowColor, pageLink, boderColor }) => (
   <Link to={pageLink}>
     <button className="px-[1.5rem] flex justify-center items-center gap-3  
- mt-5 mb-auto py-[0.2rem] text-[18px] leading-[35px] h-[50px] font-semibold rounded-full
+ mt-5 lg:mt-0 xl:mt-5 mb-auto py-[0.2rem] text-[18px] leading-[35px] h-[50px] lg:h-11 xl:h-[50px] font-semibold rounded-full
  text-[#262626] hover:scale-105 duration-200"  style={{ backgroundColor: `${bgColor}`, color: `${textColor}`, border: `2px solid ${boderColor}` }}>
       <svg
         width="24"
