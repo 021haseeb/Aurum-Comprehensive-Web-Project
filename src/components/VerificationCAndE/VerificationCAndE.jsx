@@ -6,7 +6,12 @@ import SmsVerification from "./SmsVerification";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { confirmRegOTP, reset,confirmLoginOTP } from "../../features/auth/authSlice";
+import {
+  confirmRegOTP,
+  reset,
+  confirmLoginOTP,
+  resendLoginOTP,
+} from "../../features/auth/authSlice";
 import Spinner from "../Spinner";
 function VerificationCAndE() {
   const [phoneOtp, setPhoneOtp] = useState(new Array(4).fill(""));
@@ -26,13 +31,18 @@ function VerificationCAndE() {
       toast.error(message);
       dispatch(reset());
     }
-    debugger
-    if (isSuccess && user.token) {
-      toast.success("Confirm and login Successfully");
+    debugger;
+    if (isSuccess && user?.token) {
+      toast.success(user.message);
       localStorage.setItem("user", JSON.stringify(user.user));
       localStorage.setItem("token", JSON.stringify(user.token));
       dispatch(reset());
       navigate("/");
+    }
+    if (isSuccess && user.message && !user?.token) {
+      toast.success(user.message);
+      dispatch(reset());
+      
     }
   }, [dispatch, isError, isSuccess, message, navigate, user]);
 
@@ -55,7 +65,7 @@ function VerificationCAndE() {
         dispatch(confirmRegOTP(userData));
       } else if (location.state.lastPage === "Login") {
         dispatch(confirmLoginOTP(userData));
-      }else{
+      } else {
         toast.error("Did not follow actual flow to Signup or Login");
       }
     } else {
@@ -63,12 +73,18 @@ function VerificationCAndE() {
     }
   };
   const reSendOTPs = () => {
-    console.log(location.state);
+    console.log(location.state.userId);
+    if (location.state.userId) {
+      dispatch(
+        resendLoginOTP({
+          userId: location.state.userId,
+        })
+      );
+    }
   };
-if(isLoading){
-   
-            <Spinner />
-}
+  if (isLoading) {
+    <Spinner />;
+  }
   return (
     <div className="flex justify-center items-center my-10 ">
       <div className="rounded-lg shadow  bg-[#1B1B1B] p-10 w-[550px] ">
@@ -78,7 +94,6 @@ if(isLoading){
         </h1>
         <div className="">
           {
-         
             <form action="" onSubmit={handleSubmit}>
               <div className="flex flex-col ">
                 <div>

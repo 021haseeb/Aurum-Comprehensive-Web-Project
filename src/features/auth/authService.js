@@ -26,8 +26,13 @@ const confirmLoginOTP = async (data) => {
   debugger
   const response = await axios.post(API_URL_authentication + "confirmLoginOTP", data);
   debugger
-
-
+  return response.data;
+};
+// resendLoginOTP user
+const resendLoginOTP = async (data) => {
+  debugger
+  const response = await axios.post(API_URL_authentication + "resendLoginOTP", data);
+  debugger
   return response.data;
 };
 
@@ -56,6 +61,7 @@ const authService = {
   logout,
   login,
   confirmLoginOTP,
+  resendLoginOTP,
   fetchAllUser,
 };
 
