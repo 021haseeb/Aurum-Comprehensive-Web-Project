@@ -96,8 +96,8 @@ export default function Trade() {
           </h1>
         </div>
       </div>
-      <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center 2xl:mx-[48px] gap-4 2xl:gap-0 mt-8">
-        <div className=" w-full lg:flex lg:justify-start lg:items-start justify-center  space-y-5 lg:space-y-0 items-center lg:mx-[1rem] 2xl:mx-[3rem] lg:gap-0 2xl:gap-0 mt-8">
+      <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center 2xl:mx-[48px] gap-4  2xl:gap-0 mt-8">
+        <div className=" w-full lg:flex lg:justify-start lg:items-start justify-center  space-y-5 lg:space-y-0 items-center lg:mx-[1rem] 2xl:mx-[2.8rem] lg:gap-0 2xl:gap-9 mt-8">
           {/* Left side start */}
           <div className="lg:w-[35%] 2xl:w-[25%] w-full">
             <div className=" flex-col lg:w-full  lg:space-y-3 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
