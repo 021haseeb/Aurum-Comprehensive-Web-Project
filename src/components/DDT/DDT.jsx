@@ -3,20 +3,19 @@ import React from 'react'
 function DDT({total}) {
   return (
     <div className="  space-y-4">
-    <div className='flex w-full justify-between items-center text-white'>
+    {/* <div className='flex w-full justify-between items-center text-white'>
       <p className=" text-start text-lg">Delivery</p>
       <div className="flex gap-0.5 justify-center">
       <p className="text-start text-xl font-semibold">20% </p>
       <span className="text-lg font-normal">Express</span>
       </div>
-    </div>
+    </div> 
     <div className='flex w-full justify-between items-center text-white'>
       <p className=" text-start text-lg ">Discount</p>
       <div className="flex gap-0.5 justify-center">
       <p className="text-start text-xl font-semibold">10% </p>
-      {/* <span className="text-lg font-normal">Express</span> */}
       </div>
-    </div>
+    </div> */}
     <div className='flex w-full justify-between items-center text-white'>
       <p className=" text-start text-lg ">Total</p>
       <div className="flex gap-0.5 justify-center">

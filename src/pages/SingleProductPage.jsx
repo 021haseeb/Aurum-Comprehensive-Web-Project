@@ -5,7 +5,7 @@ import GetInTouch from "../components/getInTouch/GetInTouch";
 import Affiliates from "../components/affiliates/Affiliates";
 import CrousalProduct from "../components/singlepagecrousal/CrousalProduct";
 import AddToCart from "../components/button/AddToCart";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate} from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/product/productSlice";
 import "react-multi-carousel/lib/styles.css";
@@ -17,6 +17,7 @@ function SingleProductPage() {
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
 
   const { productId } = useParams();
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const { products } = useSelector((state) => state.products);
 
@@ -39,6 +40,7 @@ function SingleProductPage() {
 
 
   const handleAddToCart = () => {
+    if (isLoggedIn) {
     var NewcCrtArray = [];
     var cartData = localStorage.getItem("cartData");
 
@@ -50,6 +52,13 @@ function SingleProductPage() {
     }
 
     localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
+
+    navigate('/Marketplace')
+
+  }else{
+    setShowLoginPrompt(true);
+}
+
   };
 
   const handleStarClick = (Key) => {
@@ -71,7 +80,6 @@ function SingleProductPage() {
 
     
     }else{
-        // Show login prompt modal if not logged in
         setShowLoginPrompt(true);
     }
   };
@@ -118,7 +126,7 @@ function SingleProductPage() {
                 {/* <AddToCart text="Add to cart" pageLink="/shoppingCartAurum" */}
                 <AddToCart
                   text="Add to cart"
-                  pageLink="/Marketplace"
+                
                   CartImg={CartBag}
                   bgColor="#FEBA12"
                   onClick={handleAddToCart}

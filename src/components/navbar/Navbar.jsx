@@ -13,7 +13,8 @@ import Profile from '../../assets/Profile.png'
 import ProfileDropdown2 from "../ProfileDropdown/ProfileDropdown2";
 
 const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
-  
+  const [currentUser, setCurrentUser] = useState(
+    JSON.parse(localStorage.getItem("user")));
   const [openProfile, setOpenProfile] = useState(false);
   const { textColor, bgColor } = useDarkMode();
   const [isOpen, setIsOpen] = useState(false);
@@ -24,14 +25,16 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   useEffect(() => {
-    if (isSuccess) {
+    debugger
+    if (currentUser?._id) {
       setIsLogin(true)
     } else {
       setIsLogin(false)
     }
+    setCurrentUser(JSON.parse(localStorage.getItem("user")))
 
 
-  }, [isSuccess])
+  }, [currentUser,isSuccess])
   const toggleNavbar = () => {
     setIsOpen(!isOpen);
   };
@@ -110,10 +113,10 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
                 className="w-[50px] h-[50px] rounded-full border-2 border-yellow-500 p-1"
               />
               <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span>
-              <div className="font-medium text-white">
-                <div>Yaseen Javaid</div>
-                <div className="text-sm text-gray-500 ">Yaseen@gmail.com</div>
-              </div>
+             {currentUser && <div className="font-medium text-white">
+                <div className="uppercase">{currentUser.firstName} {currentUser.lastName}</div>
+                <div className="text-sm text-gray-500 ">{currentUser.email}</div>
+              </div>}
             </div>
             {
 
