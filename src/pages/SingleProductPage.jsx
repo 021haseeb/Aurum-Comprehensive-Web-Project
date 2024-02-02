@@ -14,14 +14,15 @@ import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import LoginPromptModal from "../components/LoginPromptModal ";
 import { FaCaretDown } from "react-icons/fa6";
 import { FaArrowRightArrowLeft } from "react-icons/fa6";
+import grphtitlesvg from '../assets/graph.svg'
 import {
   LineChart,
   Line,
   XAxis,
   YAxis,
-  CartesianGrid,
+  // CartesianGrid,
   Tooltip,
-  Legend
+  // Legend
 } from "recharts";
 
 const data = [
