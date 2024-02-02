@@ -4,9 +4,8 @@ import { useDispatch } from "react-redux";
 import { logout, reset } from "../../features/auth/authSlice";
 import { toast } from "react-toastify";
 import './index.css'
-import { UserOutlined, SettingOutlined, LogoutOutlined, DeploymentUnitOutlined, InsuranceOutlined, LoginOutlined } from '@ant-design/icons';
+import { UserOutlined, LogoutOutlined, DeploymentUnitOutlined, InsuranceOutlined, LoginOutlined, OrderedListOutlined, FileProtectOutlined, UserAddOutlined } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import OnOff from "../../assets/OnOff.svg";
 
 function ProfileDropdown2() {
     const dispatch = useDispatch();
@@ -21,17 +20,29 @@ function ProfileDropdown2() {
 
     return (
 
-        <div className="z-50 bg-yellow-500 h-1 w-60  shadow flex justify-center items-cente absolute mt-20 ">
-            <div className="absolute w-60 px-5 py-3 bg-[#1B1B1B]  rounded-b-xl shadow mt-1">
+        <div className="z-50 bg-yellow-500 h-1 w-[18rem] shadow flex justify-center items-cente absolute mt-20 ">
+            <div className="absolute w-[18rem] px-5 py-3 bg-[#1B1B1B]  rounded-b-xl shadow mt-1">
+                <div className='w-full flex justify-between items-center gap-1 my-4'>
+                    <button className='bg-yellow-500 rounded-full  flex justify-center items-center px-2 py-1'>
+                        <FileProtectOutlined className="w-5 h-5" />
+                        <p className='text-sm'>Unverified</p>
+                    </button>
+                    <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
+                        <InsuranceOutlined className="w-5 h-5" />
+                        <p className='text-sm'>Regular User</p>
+                    </button>
+                </div>
+                <hr className="border-gray-700 mb-2" />
                 <ul className="space-y-3 text-white">
                     <li className="font-medium">
-                        <Link to="/KYC"
+                        <Link to="/DashboadProfile"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                         >
                             <div className="mr-3">
-                                <InsuranceOutlined className="w-6 h-6" />
+                                <UserOutlined className="w-6 h-6" />
+                                {/* <InsuranceOutlined className="w-6 h-6" /> */}
                             </div>
-                            KYC
+                            Dashboard
                         </Link>
                     </li>
                     <li className="font-medium">
@@ -41,7 +52,7 @@ function ProfileDropdown2() {
                             <div className="mr-3">
                                 <DeploymentUnitOutlined className="w-6 h-6" />
                             </div>
-                            Sell
+                            Assets
                         </Link>
                     </li>
                     <li className="font-medium">
@@ -49,22 +60,22 @@ function ProfileDropdown2() {
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                         >
                             <div className="mr-3">
-                                <UserOutlined className="w-6 h-6" />
+                                <OrderedListOutlined className="w-6 h-6" />
+                            </div>
+                            Orders
+                        </Link>
+                    </li>
+                    <li className="font-medium">
+                        <Link to="/DashboadIdentification"
+                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                        >
+                            <div className="mr-3">
+                                <UserAddOutlined className="w-6 h-6" />
                             </div>
                             Account
                         </Link>
                     </li>
-                    <li className="font-medium">
-                        <Link to="#"
-                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                        >
-                            <div className="mr-3">
-                                <SettingOutlined className="w-6 h-6" />
-                            </div>
-                            Setting
-                        </Link>
-                    </li>
-                    <li className="font-medium">
+                    {/* <li className="font-medium">
 
                         <Link to="#"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
@@ -79,7 +90,7 @@ function ProfileDropdown2() {
                             </div>
                             Theme
                         </Link>
-                    </li>
+                    </li> */}
                     <hr className="dark:border-gray-700" />
                     {/*  */}
 

@@ -1,0 +1,73 @@
+import React from 'react'
+import DefaultLayout from '../../../layout/DefaultLayout'
+import Profile from '../../../assets/Profile.png'
+import Flag from '../../../assets/Flag.svg'
+import { FileProtectOutlined } from '@ant-design/icons'
+import { Link } from 'react-router-dom'
+
+function DashboadIdentification() {
+    return (
+        <DefaultLayout>
+            <div className='text-white flex justify-between items-center'>
+                <h1 className="lg:text-[50px] text-[36px] font-semibold text-white capitalize">
+                    Identification
+                </h1>
+
+                <div className='flex justify-between gap-2  w-[18rem]'>
+                    <div className="relative flex items-center gap-4  cursor-pointer">
+                        <img
+                            src={Profile}
+                            alt="profile"
+                            className="w-16 h-16 rounded-full" />
+                        <span className="-top-2 left-11 absolute  w-6 h-6   rounded-full">
+                            <img src={Flag} alt="" className="rounded-full" />
+                        </span>
+                    </div>
+                    <div className='flex flex-col gap-2'>
+                        <h4 className="text-base font-semibold text-white">
+                            Anonymous-User-e734d
+                        </h4>
+                        <div className='text-sm  text-red-600 font-bold'>Rejected</div>
+                    </div>
+                </div>
+            </div>
+            <hr className="border-gray-700 lg:my-10 " />
+            <div className='flex justify-between gap-10 '>
+                <div className='w-[70%] rounded-xl bg-[#272727] h-[15rem] grid'>
+                    <div className=' flex flex-col justify-center  gap-8 mx-10'>
+                        <h1 className="text-xl font-semibold text-white capitalize">Rejected</h1>
+
+                        <div>
+                            <div className='text-sm text-red-600 font-semibold'>Rejected</div>
+                            <div className='text-sm text-red-500 '>The document/photo you have provided appears to be edited. Please only submit original documents/photos.</div>
+                        </div>
+
+
+                        <div className='w-full flex justify-between items-center gap-5 '>
+                            <Link to="/KYC" className='w-full'>
+                                <button className='bg-yellow-500 rounded-lg w-[50%]  flex justify-center items-center p-2'>
+                                    <p className='text-lg'>Retry Step</p>
+                                </button>
+                            </Link>
+                            <button className='bg-gray-700 text-white rounded-lg w-[50%]  flex justify-center items-center p-2'>
+                                <p className='text-lg'>Start from Begning</p>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+                <div className='w-[30%] rounded-xl bg-[#272727] h-[15rem]'>
+
+
+
+                </div>
+
+
+
+            </div>
+
+        </DefaultLayout >
+    )
+}
+
+export default DashboadIdentification
