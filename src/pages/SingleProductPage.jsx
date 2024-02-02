@@ -5,6 +5,7 @@ import GetInTouch from "../components/getInTouch/GetInTouch";
 import Affiliates from "../components/affiliates/Affiliates";
 import CrousalProduct from "../components/singlepagecrousal/CrousalProduct";
 import AddToCart from "../components/button/AddToCart";
+import grphtitlesvg from '../assets/graph.svg'
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/product/productSlice";
@@ -12,9 +13,42 @@ import "react-multi-carousel/lib/styles.css";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import LoginPromptModal from "../components/LoginPromptModal ";
+import { FaCaretDown } from "react-icons/fa6";
+import { FaArrowRightArrowLeft } from "react-icons/fa6";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend
+} from "recharts";
+
+const data = [
+  { name: 'Jan', Volume: 4000 ,price:580 },
+  { name: 'Feb', Volume: 3000 },
+  { name: 'Mar', Volume: 2000 },
+  { name: 'Apr', Volume: 2780,price:1500 },
+  { name: 'May', Volume: 1890 },
+  { name: 'Jun', Volume: 2390 },
+  { name: 'Jul', Volume: 3880 },
+  { name: 'Aug', Volume: 200 },
+  { name: 'Sep', Volume: 2780 },
+  { name: 'Oct', Volume: 1890,price:780},
+  { name: 'Nov', Volume: 2390 },
+  { name: 'Dec', Volume: 3490,price:25 },
+];
 function SingleProductPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+  const [showgraph, setShowgrapg] = useState(true)
+
+  const handlegraph = (event) => {
+    event.stopPropagation(); // This prevents the click from affecting parent elements
+    setShowgrapg(!showgraph); // Toggles the visibility of the graph
+  };
+
 
   const { productId } = useParams();
   const dispatch = useDispatch();
@@ -36,7 +70,12 @@ function SingleProductPage() {
     }
   }, [productId, dispatch]);
 
-
+  // Inline style for the graph container
+  const graphContainerStyle = {
+    overflow: 'hidden',
+    transition: 'max-height 0.5s ease-out',
+    maxHeight: showgraph ? '1000px' : '0', // Adjust this value based on your content's actual height
+  };
 
   const handleAddToCart = () => {
     var NewcCrtArray = [];
@@ -69,10 +108,10 @@ function SingleProductPage() {
       }
       localStorage.setItem("wishlist", JSON.stringify(wishlist));
 
-    
-    }else{
-        // Show login prompt modal if not logged in
-        setShowLoginPrompt(true);
+
+    } else {
+      // Show login prompt modal if not logged in
+      setShowLoginPrompt(true);
     }
   };
   return (
@@ -127,6 +166,76 @@ function SingleProductPage() {
             </div>
           </div>
         </div>
+        <div className=" text-white space-x-9 lg:flex  mt-28 ">
+          <div className="lg:w-1/2  bg-[#1B1B1B] rounded-lg ">
+            <div className="flex justify-start items-center gap-5 p-5">
+              <div>
+                <FaArrowRightArrowLeft className="w-5 h-5 rotate-90" />
+              </div>
+              <div>
+                <p>item activity</p>
+              </div>
+            </div>
+          </div>
+          <div className="lg:w-1/2 bg-[#1B1B1B] rounded-lg ">
+            <div className="flex justify-between items-center p-5">
+              <div className="flex justify-center gap-3 ">
+                <img src={grphtitlesvg} alt="" />
+                <p className=" capitalize">Price history</p>
+              </div>
+              <div onClick={(event) => handlegraph(event)}> {/* Pass the event here */}
+                <FaCaretDown className={`w-6 h-6 ${showgraph ? "" : "rotate-[180deg]"}`} />
+              </div>
+            </div>
+            <div style={graphContainerStyle}>
+              {showgraph && <>
+                <hr className="h-1.5 bg-[#1B1B1B]" />
+                <div className="flex justify-center items-center">
+
+                  <LineChart
+                    width={630}
+                    height={320}
+                    data={data}
+                    margin={{ top: 25, right: 40, left: 10, bottom: 35 }}>
+                    {/* <CartesianGrid strokeDasharray="3 3" /> */}
+                    <XAxis
+                      dataKey="name"
+                      label={{
+                        value: "Volume",
+                        position: 'insideBottom',
+                        offset: -5,
+                        style: { fill: 'white', fontSize: '15px' }
+                      }}
+                      height={40} // Adjust height to make room for the custom label
+                    />
+                    {/* Apply custom label and remove default tick labels for YAxis */}
+                    <YAxis
+                      label={{
+                        value: "Average Price",
+                        angle: -90, // Rotate label for horizontal reading
+                        position: 'insideLeft',
+                        // Use insideRight for positioning within the newly created space
+                        style: {
+                          textAnchor: 'middle', // Ensures the text is centered on its position
+                          fill: 'white', fontSize: '15px'
+                        },
+                        offset: 600, // Adjust the offset to move the label closer or further from the axis
+                      }}
+                    />
+
+                    <Tooltip
+                      contentStyle={{ backgroundColor: 'black', color: 'white' }}
+                    />
+
+                    {/* <Legend /> */}
+                    <Line type="monotone" dataKey="Volume" stroke="#FFFF00" />
+                    {/* <Line type="monotone" dataKey="price" stroke="#FFFF00" /> */}
+                  </LineChart>
+                </div>
+              </>}
+            </div>
+          </div>
+        </div>
         <div>
           <RCarousel />
         </div>
@@ -141,3 +250,6 @@ function SingleProductPage() {
 }
 
 export default SingleProductPage;
+<style>
+
+</style>
