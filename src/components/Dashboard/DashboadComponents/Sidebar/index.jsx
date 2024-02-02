@@ -58,7 +58,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
   return (
     <aside
       ref={sidebar}
-      className={`shadow-sm shadow-black  text-white absolute left-0 top-0 z-10 flex h-screen w-[20%] pl-[5.5rem] flex-col overflow-y-hidden bg-[#121212] duration-300 ease-linear dark:bg-boxdark lg:static lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+      className={`shadow-sm shadow-black  text-white absolute left-0 top-0 z-10 flex h-screen w-[20%]  2xl:pl-[5.5rem] flex-col overflow-y-hidden bg-[#121212] duration-300 ease-linear dark:bg-boxdark lg:static lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
     >
       <div className="no-scrollbar flex flex-col overflow-y-auto duration-300 ease-linear">
