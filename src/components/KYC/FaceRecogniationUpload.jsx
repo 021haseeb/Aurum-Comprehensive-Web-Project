@@ -1,9 +1,9 @@
 import React from 'react'
 import HeadingDesc from './KycComponents/HeadingDesc'
-import LoginAndSign from '../button/LoginAndSign'
 import { message, Upload } from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import tick from '../../assets/tick.svg';
+import LoginAndSign from '../button/LoginAndSign';
 
 function FaceRecogniationUpload() {
     const { Dragger } = Upload;
@@ -28,16 +28,16 @@ function FaceRecogniationUpload() {
     };
     return (
         <section className="">
-            <div className="flex justify-center items-center my-10">
-                <div className="rounded-lg shadow bg-[#1B1B1B] w-[550px]   h-[40rem]">
-                    <div className="p-10 space-y-2 md:space-y-2 sm:p-8">
-                        <div className="px-10 my-5">
+            <div className="flex justify-center items-center">
+                <div className="rounded-lg  w-[550px] ">
+                    <div className="px-5 py-2">
+                        <div className=''>
                             <HeadingDesc
                                 heading="Facial Recognition"
                             />
-                            <div className='my-[6.5rem]'>
+                            <div className='my-8'>
                                 <h1 className="text-base leading-8 tracking-tight text-center text-white">Upload your passport Size picture</h1>
-                                <div className='py-5'>
+                                <div className='py-2'>
                                     <Dragger {...props}
                                         style={{ border: '1px dashed #FEBA12', marginTop: '10px' }}>
                                         <p className="ant-upload-drag-icon">
@@ -49,16 +49,6 @@ function FaceRecogniationUpload() {
                                         {/* <p className="ant-upload-hint text-yellow-500 font-semibold underline mt-5" style={{ color: '#FEBA12' }}>Use Camera</p> */}
                                     </Dragger>
                                 </div>
-                            </div>
-
-
-                            <LoginAndSign Text="Continue" />
-                            <div className="flex items-start gap-3 mt-3">
-                                <img src={tick} alt="" className="w-4 h-4 rounded-full mt-2" />
-                                <p className="text-xs text-[#797979]">
-                                    This information is used for personal verification only, and is kept
-                                    private and confidential by Aurum.
-                                </p>
                             </div>
                         </div>
                     </div>

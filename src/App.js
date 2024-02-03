@@ -49,6 +49,7 @@ import KYC from "./components/KYC/KYC";
 import MainPage from "./components/Dashboard/MainPage";
 import DashboadProfile from "./components/Dashboard/DashboadComponents/DashboadProfile";
 import DashboadIdentification from "./components/Dashboard/DashboadComponents/DashboadIdentification";
+import AccountCreated from "./components/KYC/AccountCreated";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -153,6 +154,7 @@ function App() {
             <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
             <Route path="/login" element={<Login />} />
             <Route path="/KYC" element={<KYC />} />
+            <Route path="/AccountCreated" element={<AccountCreated/>} />
             <Route path="/Marketplace" element={<Trade />} />
             <Route path="/register" element={<Register />} />
             <Route path="/catalog" element={<Catalog />} />

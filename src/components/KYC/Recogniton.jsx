@@ -10,16 +10,16 @@ import Face4 from '../../assets/Face4.svg'
 function Recogniton() {
     return (
         <section className="">
-            <div className="flex justify-center items-center my-10">
-                <div className="rounded-lg shadow bg-[#1B1B1B] w-[550px]  h-[40rem] ">
-                    <div className="p-10 space-y-2 md:space-y-2 sm:p-8">
-                        <div className="px-10 ">
+            <div className="flex justify-center items-center">
+                <div className="rounded-lg  w-[550px] ">
+                    <div className="px-5 py-2">
+                        <div className=''>
                             <HeadingDesc
                                 heading="Facial Recognition"
                                 desc="We will now confirm your identity. Face the camera and fellow the 
                                 on-screen instruction to begin."
                             />
-                            <div className='my-10 '>
+                            <div className='m-7'>
                                 <div className='flex justify-between'>
                                     <RecognitionImageOrText img={Face1} text="Avoid wearing hats" />
                                     <RecognitionImageOrText img={Face2} text="Avoid wearing glasses" />
@@ -28,12 +28,12 @@ function Recogniton() {
                                     <RecognitionImageOrText img={Face3} text="Avoid using filter" />
                                     <RecognitionImageOrText img={Face4} text="Use enough lighting" />
                                 </div>
-                                <p className='text-end mt-10'>
+                                <p className='text-end mt-5'>
                                     <a href='#' className="text-sm  text-yellow-500  ">I have completed this on my phone</a>
                                 </p>
 
                             </div>
-                            <BarWithButton />
+                            {/* <BarWithButton /> */}
                         </div>
                     </div>
                 </div>

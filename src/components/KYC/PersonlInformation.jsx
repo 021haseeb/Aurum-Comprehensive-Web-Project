@@ -10,7 +10,7 @@ function PersonlInformation() {
     // Custom styles for the DatePicker input
     const datePickerStyle = {
         background: 'transparent', // Background color
-        border: 'thin solid #FEBA12',
+        border: 'thin solid #262626',
         color: 'white', // Text color
         height: '40px'
     };
@@ -19,15 +19,15 @@ function PersonlInformation() {
 
     return (
         <section className="">
-            <div className="flex justify-center items-center my-10">
-                <div className="rounded-lg shadow bg-[#1B1B1B] w-[550px]   h-[40rem]">
-                    <div className="p-10 space-y-2 md:space-y-2 sm:p-8">
-                        <div className="px-10 my-10">
+            <div className="flex justify-center items-center">
+                <div className="rounded-lg  w-[550px] ">
+                    <div className="px-5 py-2">
+                        <div className=''>
                             <HeadingDesc
                                 heading="Personal Information"
                                 desc="Identity Information"
                             />
-                            <form className=" my-10 flex flex-col justify-between  gap-10">
+                            <form className=" my-5 flex flex-col justify-between  gap-5">
                                 <div className="">
                                     <ReactFlagsSelect
                                         selected={selected}
@@ -43,7 +43,7 @@ function PersonlInformation() {
                                     <input
                                         type="text"
                                         id="text"
-                                        className="bg-transparent border border-yellow-500 text-white text-sm rounded-md  block w-full p-2.5"
+                                        className="bg-transparent border border-[#262626] text-white text-sm rounded-md  block w-full p-2.5"
                                         placeholder="Enter Full Name"
                                         required
                                     />
@@ -57,7 +57,7 @@ function PersonlInformation() {
                                     />
                                 </div>
                             </form>
-                            <LoginAndSign Text="Continue" />
+                            {/* <LoginAndSign Text="Continue" /> */}
                         </div>
                     </div>
                 </div>

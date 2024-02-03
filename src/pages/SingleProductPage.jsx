@@ -174,7 +174,7 @@ function SingleProductPage() {
             </div>
           </div>
         </div>
-        <div className=" text-white space-x-9 lg:flex  mt-28 ">
+        {/* <div className=" text-white space-x-9 lg:flex  mt-28 border">
           <div className="lg:w-1/2  bg-[#1B1B1B] rounded-lg ">
             <div className="flex justify-start items-center gap-5 p-5">
               <div>
@@ -185,13 +185,13 @@ function SingleProductPage() {
               </div>
             </div>
           </div>
-          <div className="lg:w-1/2 bg-[#1B1B1B] rounded-lg ">
+          <div className="lg:w-1/2 bg-[#1B1B1B] rounded-lg border">
             <div className="flex justify-between items-center p-5">
               <div className="flex justify-center gap-3 ">
                 <img src={grphtitlesvg} alt="" />
                 <p className=" capitalize">Price history</p>
               </div>
-              <div onClick={(event) => handlegraph(event)}> {/* Pass the event here */}
+              <div onClick={(event) => handlegraph(event)}> 
                 <FaCaretDown className={`w-6 h-6 ${showgraph ? "" : "rotate-[180deg]"}`} />
               </div>
             </div>
@@ -199,14 +199,12 @@ function SingleProductPage() {
               {showgraph && <>
                 <hr className="h-1.5 bg-[#1B1B1B]" />
                 <div className="flex justify-center items-center">
-
                   <LineChart
                     width={630}
                     height={320}
                     data={data}
                     margin={{ top: 25, right: 40, left: 10, bottom: 35 }}>
-                    {/* <CartesianGrid strokeDasharray="3 3" /> */}
-                    <XAxis
+                                      <XAxis
                       dataKey="name"
                       label={{
                         value: "Volume",
@@ -214,36 +212,30 @@ function SingleProductPage() {
                         offset: -5,
                         style: { fill: 'white', fontSize: '15px' }
                       }}
-                      height={40} // Adjust height to make room for the custom label
+                      height={40} 
                     />
-                    {/* Apply custom label and remove default tick labels for YAxis */}
-                    <YAxis
+                              <YAxis
                       label={{
                         value: "Average Price",
-                        angle: -90, // Rotate label for horizontal reading
+                        angle: -90, 
                         position: 'insideLeft',
-                        // Use insideRight for positioning within the newly created space
-                        style: {
-                          textAnchor: 'middle', // Ensures the text is centered on its position
+                                               style: {
+                          textAnchor: 'middle',
                           fill: 'white', fontSize: '15px'
                         },
-                        offset: 600, // Adjust the offset to move the label closer or further from the axis
+                        offset: 600, 
                       }}
                     />
-
                     <Tooltip
                       contentStyle={{ backgroundColor: 'black', color: 'white' }}
                     />
-
-                    {/* <Legend /> */}
                     <Line type="monotone" dataKey="Volume" stroke="#FFFF00" />
-                    {/* <Line type="monotone" dataKey="price" stroke="#FFFF00" /> */}
-                  </LineChart>
+                                     </LineChart>
                 </div>
               </>}
             </div>
           </div>
-        </div>
+        </div> */}
         <div>
           <RCarousel />
         </div>

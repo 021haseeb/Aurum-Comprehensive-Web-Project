@@ -21,7 +21,7 @@ function SwiperCard() {
         loop: true,
         slidesPerView: "auto",
         centeredSlides: true,
-        // initialSlide: 2,
+        initialSlide: 0,
       });
       console.log(swiper);
     }

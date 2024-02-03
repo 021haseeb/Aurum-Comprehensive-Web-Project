@@ -8,7 +8,7 @@ function KycInputField({ id, Label, Name, placeholder }) {
                 type="text"
                 id={id}
                 name={Name}
-                className="bg-transparent  text-white text-sm border border-yellow-500 rounded-md block w-full p-2.5"
+                className="bg-transparent  text-white text-sm border-2 border-[#262626] rounded-md block w-full p-2.5"
                 placeholder={placeholder}
                 required
             />

@@ -2,24 +2,23 @@ import React from 'react'
 import DefaultLayout from '../../../layout/DefaultLayout'
 import Profile from '../../../assets/Profile.png'
 import Flag from '../../../assets/Flag.svg'
-import { FileProtectOutlined } from '@ant-design/icons'
 import { Link } from 'react-router-dom'
 
 function DashboadIdentification() {
     return (
         <DefaultLayout>
-            <div className='text-white flex justify-between items-center'>
-                <h1 className="lg:text-[50px] text-[36px] font-semibold text-white capitalize">
+            <div className='text-white flex justify-between items-center '>
+                <h1 className="lg:text-2xl text-[36px] font-semibold text-white capitalize">
                     Identification
                 </h1>
 
-                <div className='flex justify-between gap-2  w-[18rem]'>
-                    <div className="relative flex items-center gap-4  cursor-pointer">
+                <div className='flex justify-between gap-2 w-[17rem]'>
+                    <div className="relative flex items-center   cursor-pointer">
                         <img
                             src={Profile}
                             alt="profile"
-                            className="w-16 h-16 rounded-full" />
-                        <span className="-top-2 left-11 absolute  w-6 h-6   rounded-full">
+                            className="w-14 h-14 rounded-full" />
+                        <span className="-top-2 left-9 absolute  w-6 h-6   rounded-full">
                             <img src={Flag} alt="" className="rounded-full" />
                         </span>
                     </div>
@@ -46,11 +45,11 @@ function DashboadIdentification() {
                         <div className='w-full flex justify-between items-center gap-5 '>
                             <Link to="/KYC" className='w-full'>
                                 <button className='bg-yellow-500 rounded-lg w-[50%]  flex justify-center items-center p-2'>
-                                    <p className='text-lg'>Retry Step</p>
+                                    <p className='text-base'>Retry Step</p>
                                 </button>
                             </Link>
                             <button className='bg-gray-700 text-white rounded-lg w-[50%]  flex justify-center items-center p-2'>
-                                <p className='text-lg'>Start from Begning</p>
+                                <p className='text-base'>Start from Begning</p>
                             </button>
                         </div>
                     </div>

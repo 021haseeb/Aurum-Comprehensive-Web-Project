@@ -59,18 +59,10 @@ function CardForMainPage({
         }
     };
 
-
-
-
-
-
-
-
-
     return (
         <>
             <div
-                className={`mr-0 p-4 hover:cursor-pointer  hover:shadow-amber-400 relative w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md`}
+                className={`my-2 mr-0 p-4 hover:cursor-pointer  hover:shadow-amber-400 relative w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md`}
                 key={ProductId}
                 style={cardStyle}
             >
@@ -108,7 +100,7 @@ function CardForMainPage({
 
 
                 <div className="mt-3 w-full" key={ProductId}>
-                    <Link to={`/Trade`}>
+                    <Link to={`/Marketplace`}>
                         <button
                             className={`w-full hover:scale-105 duration-200 flex justify-center items-center gap-10 rounded-lg 
                             border-2 border-[#FEBA12] px-6 py-3 text-center text-lg text-white font-semibold

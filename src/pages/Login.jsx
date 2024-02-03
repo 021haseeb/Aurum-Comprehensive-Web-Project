@@ -9,7 +9,7 @@ import InputField from "../components/sellItem/inputFieldWithlabel";
 import google from "../assets/google.svg";
 import apple from "../assets/apple.svg";
 import ButtonIcon from "../components/button/ButtonIcon";
-import LoginAndSign from "../components/button/LoginAndSign";
+import  LoginAndSign  from "../components/button/LoginAndSign";
 
 function Login() {
   const [formData, setFormData] = useState({
@@ -31,11 +31,11 @@ function Login() {
 
     if (isSuccess) {
       toast.success(user.message);
-      navigate("/VerificationCAndE", { state: {userId:user.userId,lastPage:"Login" }});
+      navigate("/VerificationCAndE", { state: { userId: user.userId, lastPage: "Login" } });
       dispatch(reset());
     }
   }, [user, isError, isSuccess, message, navigate, dispatch]);
-  
+
   const onChange = (e) => {
     setFormData((prevState) => ({
       ...prevState,
@@ -49,8 +49,8 @@ function Login() {
       email,
       password,
     };
- dispatch(login(userData));
-      };
+    dispatch(login(userData));
+  };
 
   if (isLoading) {
     return <Spinner />;

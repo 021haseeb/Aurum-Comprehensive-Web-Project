@@ -32,10 +32,10 @@ function UploadIDCard() {
 
     return (
         <section className="">
-            <div className="flex justify-center items-center my-10">
-                <div className="rounded-lg shadow bg-[#1B1B1B] w-[550px]  h-[40rem] overflow-y-auto scrollbar-hide ">
-                    <div className="p-10 space-y-2 md:space-y-2 sm:p-8">
-                        <div className="px-10 my-5">
+            <div className="flex justify-center items-center">
+                <div className="rounded-lg  w-[550px] ">
+                    <div className="px-5 py-2">
+                        <div className=''>
                             <HeadingDesc
                                 heading="Identity Verification"
                                 desc="Upload your passport information page"
@@ -70,7 +70,7 @@ function UploadIDCard() {
                                 </div>
                             </div>
 
-                            <div className='my-10'>
+                            <div className='my-7'>
                                 <h1 className="text-base leading-8 tracking-tight  text-white">Ensure that the document meet all the standard below:</h1>
                                 <Requriment text="Readable, clear and well-lit." />
                                 <Requriment text="Not reflective, not blurry." />
@@ -78,7 +78,7 @@ function UploadIDCard() {
                                 <Requriment text="Place documents against a solid-colored background." />
 
                             </div>
-                            <LoginAndSign Text="Continue" />
+                            {/* <LoginAndSign Text="Continue" /> */}
                         </div>
                     </div>
                 </div>

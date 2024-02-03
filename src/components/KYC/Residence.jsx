@@ -1,4 +1,3 @@
-import LoginAndSign from '../button/LoginAndSign';
 import personal from '../../assets/personal.png';
 import ID from '../../assets/ID.png';
 import Facial from '../../assets/Facial.png';
@@ -12,17 +11,17 @@ function Residence() {
   const [selected, setSelected] = useState("");
   return (
     <section className="">
-      <div className="flex justify-center items-center my-10">
-        <div className="rounded-lg shadow bg-[#1B1B1B] w-[550px]   h-[40rem]">
-          <div className="p-10 space-y-2 md:space-y-2 sm:p-8">
-            <div className="px-10 my-10">
+      <div className="flex justify-center items-center">
+        <div className="rounded-lg w-[550px] ">
+        <div className="px-5 py-2">
+            <div className="">
               <HeadingDesc
                 heading="Country of Residence"
                 desc=" Please ensure your country of residence matches your valid ID. Your
                 privileges could changes based on the selection."
               />
-              
-              <div className="my-8 mb-10">
+
+              <div className="my-5">
                 <ReactFlagsSelect
                   selected={selected}
                   onSelect={(code) => setSelected(code)}
@@ -31,7 +30,7 @@ function Residence() {
                 />
               </div>
 
-              <div className='my-10'>
+              <div className='my-5'>
                 <h1 className="text-base font-semibold leading-8 tracking-tight md:text-lg text-white">Requirements</h1>
                 <Requriment image={personal} text="Personal Information" />
                 <Requriment image={ID} text="Government-issued ID" />
@@ -40,7 +39,7 @@ function Residence() {
 
               </div>
 
-              <LoginAndSign Text="Continue" />
+              {/* <LoginAndSign Text="Continue" /> */}
             </div>
           </div>
         </div>

@@ -11,6 +11,7 @@ import { logout, reset } from "./../../features/auth/authSlice";
 import { toast } from "react-toastify";
 import Profile from '../../assets/Profile.png'
 import ProfileDropdown2 from "../ProfileDropdown/ProfileDropdown2";
+import { FaUserTie } from "react-icons/fa";
 
 const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
   const [currentUser, setCurrentUser] = useState(
@@ -107,12 +108,13 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
             onMouseLeave={() => setOpenProfile(false)}>
             <div className="relative flex items-center gap-4  cursor-pointer"
             >
-              <img
+              {/* <img
                 src={Profile}
                 alt="profile"
                 className="w-[50px] h-[50px] rounded-full border-2 border-yellow-500 p-1"
-              />
-              <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span>
+              /> */}
+              <FaUserTie className="w-[50px] h-[50px] rounded-full text-white border-2 p-1" />
+              {/* <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span> */}
              {currentUser && <div className="font-medium text-white">
                 <div className="uppercase">{currentUser.firstName} {currentUser.lastName}</div>
                 <div className="text-sm text-gray-500 ">{currentUser.email}</div>

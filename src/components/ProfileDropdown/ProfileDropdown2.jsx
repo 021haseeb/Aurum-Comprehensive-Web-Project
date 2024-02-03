@@ -20,9 +20,9 @@ function ProfileDropdown2() {
 
     return (
 
-        <div className="z-50 bg-yellow-500 h-1 w-[18rem] shadow flex justify-center items-cente absolute mt-20 ">
-            <div className="absolute w-[18rem] px-5 py-3 bg-[#1B1B1B]  rounded-b-xl shadow mt-1">
-                <div className='w-full flex justify-between items-center gap-1 my-4'>
+        <div className="z-50 bg-yellow-500 h-1 w-[15rem] shadow flex justify-center items-cente absolute mt-20 ">
+            <div className="absolute w-[15rem] px-5 py-3 bg-[#1B1B1B]  rounded-b-xl shadow mt-1">
+                {/* <div className='w-full flex justify-between items-center gap-1 my-4'>
                     <button className='bg-yellow-500 rounded-full  flex justify-center items-center px-2 py-1'>
                         <FileProtectOutlined className="w-5 h-5" />
                         <p className='text-sm'>Unverified</p>
@@ -31,20 +31,21 @@ function ProfileDropdown2() {
                         <InsuranceOutlined className="w-5 h-5" />
                         <p className='text-sm'>Regular User</p>
                     </button>
-                </div>
-                <hr className="border-gray-700 mb-2" />
+                </div> */}
+                {/* <hr className="border-gray-700 mb-2" /> */}
                 <ul className="space-y-3 text-white">
-                    <li className="font-medium">
+                    {/*  */}
+                    {/* <li className="font-medium">
                         <Link to="/DashboadProfile"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                         >
                             <div className="mr-3">
                                 <UserOutlined className="w-6 h-6" />
-                                {/* <InsuranceOutlined className="w-6 h-6" /> */}
                             </div>
                             Dashboard
                         </Link>
-                    </li>
+                    </li> */}
+                    {/*  */}
                     <li className="font-medium">
                         <Link to="/SellItem"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
@@ -52,10 +53,10 @@ function ProfileDropdown2() {
                             <div className="mr-3">
                                 <DeploymentUnitOutlined className="w-6 h-6" />
                             </div>
-                            Assets
+                            Sell
                         </Link>
                     </li>
-                    <li className="font-medium">
+                    {/* <li className="font-medium">
                         <Link to="#"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                         >
@@ -64,8 +65,8 @@ function ProfileDropdown2() {
                             </div>
                             Orders
                         </Link>
-                    </li>
-                    <li className="font-medium">
+                    </li> */}
+                    {/* <li className="font-medium">
                         <Link to="/DashboadIdentification"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                         >
@@ -74,7 +75,7 @@ function ProfileDropdown2() {
                             </div>
                             Account
                         </Link>
-                    </li>
+                    </li> */}
                     {/* <li className="font-medium">
 
                         <Link to="#"

@@ -11,8 +11,6 @@ export default function RCarousel() {
     const [isWishlist, SetIsWishlist] = useState(false)
     const [Wishlistids, SetWishlistids] = useState([])
     const [wishlistDatils, setWishlistDetails] = useState(getWishlistIdsFromLocalStorage());
-  
-
 
     useEffect(() => {
         var data = getWishlistIdsFromLocalStorage()

@@ -14,6 +14,7 @@ import ProofAddressDoc from './ProofAddressDoc';
 import WealthDeclaration from './WealthDeclaration';
 import UnderReview from './UnderReview';
 import DefaultLayout from '../../layout/DefaultLayout';
+import CountinueAndBack from '../button/CountinueAndBack';
 
 function KYC() {
     const [formStep, setFormStep] = React.useState(0);
@@ -26,38 +27,49 @@ function KYC() {
 
     return (
         <DefaultLayout>
-            <div className=' flex-col flex justify-center items-center '>
-                {formStep === 0 && <AccountCreated />}
-                {formStep === 1 && <SelectCountry />}
-                {formStep === 2 && <Residence />}
-                {formStep === 3 && <EnterPh />}
-                {formStep === 4 && <PersonlInformation />}
-                {formStep === 5 && <Identity />}
-                {formStep === 6 && <UploadPassport />}
-                {formStep === 7 && <UploadIDCard />}
-                {formStep === 8 && <Recogniton />}
-                {formStep === 9 && <FaceRecogniationUpload />}
-                {formStep === 10 && <ProofAddress />}
-                {formStep === 11 && <ProofAddressDoc />}
-                {formStep === 12 && <WealthDeclaration />}
-                {formStep === 13 && <UnderReview />}
+            <section className="">
+                <div className="flex justify-center items-center ">
+                    <div className="rounded-lg shadow bg-[#1B1B1B]  ">
+                        <div className="p-5">
+                            <div className='flex-col flex justify-center items-center'>
+                                {formStep === 0 && <AccountCreated />}
+                                {formStep === 1 && <SelectCountry />}
+                                {formStep === 2 && <Residence />}
+                                {formStep === 3 && <EnterPh />}
+                                {formStep === 4 && <PersonlInformation />}
+                                {formStep === 5 && <Identity />}
+                                {formStep === 6 && <UploadPassport />}
+                                {formStep === 7 && <UploadIDCard />}
+                                {formStep === 8 && <Recogniton />}
+                                {formStep === 9 && <FaceRecogniationUpload />}
+                                {formStep === 10 && <ProofAddress />}
+                                {formStep === 11 && <ProofAddressDoc />}
+                                {formStep === 12 && <WealthDeclaration />}
+                                {formStep === 13 && <UnderReview />}
+                                <div className='flex justify-between w-full gap-10 md:px-6'>
+                                    <button
+                                        onClick={PrevFormStep}
+                                        type="button"
+                                        className="w-full  font-semibold capitalize  border-2 border-[#262626] text-[#262626] hover:text-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 ">
+                                        Prev
+                                    </button>
+                                    <button
+                                        onClick={NextFormStep}
+                                        type="button"
+                                        className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 ">
+                                        Continue
+                                    </button>
+                                </div>
 
-                <div className='flex justify-between gap-36 sticky'>
-                    <button
-                        onClick={PrevFormStep}
-                        type="button"
-                        className="font-semibold capitalize  text-[#FEBA12] underline text-sm px-5 py-2 text-center  ">
-                        Prev
-                    </button>
-                    <button
-                        onClick={NextFormStep}
-                        type="button"
-                        className="font-semibold capitalize text-[#FEBA12] underline rounded-lg text-sm px-5 py-2 text-center  ">
-                        Next
-                    </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </DefaultLayout>
+            </section>
+
+
+
+        </DefaultLayout >
     );
 }
 
