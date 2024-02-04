@@ -20,9 +20,9 @@ const OrderConfirmationAurum = () => {
           </p>
           <div className="text-center"><span className="text-white text-xl font-bold  leading-relaxed">Your Order No. </span><span className="text-yellow-400 text-xl font-bold  leading-relaxed">QRT23456789703</span></div>
           <p className=" lg:w-[593.53px] text-white  text-xl leading-relaxed">
-            If you have questions about your order, you can email us at{" "}
+            We kindly request you to make the payment through this Bank account.{" "}
             <a href="mailto:info@aurum.com" className="text-yellow-400 text-xl font-bold leading-relaxed">
-              info@aurummt.com
+              BH69ALSA00255866100100
             </a>{" "}
             or
             call us at <a href="tel:1231231234" className="text-yellow-400 text-xl font-bold leading-relaxed">(+973) 38838136</a>.

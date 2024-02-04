@@ -37,14 +37,14 @@ function Footer() {
               {/* <FooterLinks title='Why Us' linkpage="/DetailTestimonial" /> */}
               <FooterLinks title='Reach Us' linkpage="/ReachUs" />
               <FooterLinks title='Verification' linkpage="/Verification" />
-              <FooterLinks title='Media Kit' linkpage="/#" />
+              <FooterLinks title='News' linkpage="/News" />
             </nav>
           </div>
           <div className="lg:w-[15%] w-full text-sm pb-5 lg:pb-0 flex-col justify-start items-center ">
             <p className="font-bold transform uppercase text-xl text-white pb-3">Help</p>
             <nav className="flex flex-col items-center lg:items-baseline justify-center lg:justify-normal">
               <FooterLinks title='Our Values' />
-              <FooterLinks title='Grading Terms' />
+              <FooterLinks title='Grading Terms' linkpage="/GradingTerms" />
               <FooterLinks title='Terms & Condition' linkpage="/TermAndCondition" />
               <FooterLinks title='Privacy Policy' />
             </nav>

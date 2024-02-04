@@ -50,6 +50,7 @@ import MainPage from "./components/Dashboard/MainPage";
 import DashboadProfile from "./components/Dashboard/DashboadComponents/DashboadProfile";
 import DashboadIdentification from "./components/Dashboard/DashboadComponents/DashboadIdentification";
 import AccountCreated from "./components/KYC/AccountCreated";
+import GradingTerms from "./pages/GradingTerms";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -143,6 +144,7 @@ function App() {
 
             <Route path="/IntroVedio" element={<IntroVedio />} />
             <Route path="/shoppingCartAurum" element={<AurumCart />} />
+            <Route path="/GradingTerms" element={<GradingTerms />} />
             <Route path="/TermAndCondition" element={<TermAndCondition />} />
             <Route path="/VerificationCAndE" element={<VerificationCAndE />} />
             <Route path="/OrderConfirmationAurum" element={<OrderConfirmationAurum />} />

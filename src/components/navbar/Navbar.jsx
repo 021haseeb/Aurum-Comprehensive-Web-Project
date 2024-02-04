@@ -113,7 +113,7 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
                 alt="profile"
                 className="w-[50px] h-[50px] rounded-full border-2 border-yellow-500 p-1"
               /> */}
-              <FaUserTie className="w-[50px] h-[50px] rounded-full text-white border-2 p-1" />
+              <FaUserTie className="w-[40px] h-[40px] rounded-full text-white border-2 p-1" />
               {/* <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span> */}
              {currentUser && <div className="font-medium text-white">
                 <div className="uppercase">{currentUser.firstName} {currentUser.lastName}</div>
