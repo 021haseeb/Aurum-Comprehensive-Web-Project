@@ -21,16 +21,40 @@ import { toast } from "react-toastify";
 import AddToCartBar from "../components/AddToCartBar/AddToCartBar";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import WishList from "../components/wishlist/WishList";
-
+import { useSelector, useDispatch } from "react-redux";
+import { placeOrder } from "../features/order/orderSlice";
+import Spinner from "../components/Spinner";
+const orderNumber = "123456789";
 const AurumCart = () => {
+  const dispatch = useDispatch();
+  const { orders, isLoading, isError, isSuccess, message } = useSelector(
+    (state) => state.orders
+  );
+
+  useEffect(() => {
+    
+    if (isSuccess && orders?.length) {
+        window.Checkout.configure({
+          session: {
+            id: orders[0].sessionRes.session.id,
+          },
+        });
+        window.Checkout.showPaymentPage()
+    }
+    if (isError) {
+      toast.error(message);
+    }
+  }, [orders, isLoading, isError, isSuccess, message,dispatch]);
   const [order, setorder] = useState(
     JSON.parse(localStorage.getItem("cartData")) ?? []
   );
   const [total, settotal] = useState("");
   const [isWishlist, SetIsWishlist] = useState(false);
- 
+  const [orderforPay, setOrderForPay] = useState({});
+
   const [currentUser, setCurrentUser] = useState(
-    JSON.parse(localStorage.getItem("user")));
+    JSON.parse(localStorage.getItem("user"))
+  );
 
   const [cardData, setCardData] = useState({
     cardnumber: "",
@@ -141,7 +165,56 @@ const AurumCart = () => {
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] =
     useState(false);
   const handleAddToCart = () => {
-    setOrderConfirmationVisibility(true);
+    // var productIds = [];
+    // var userId = "";
+    // if (order.length > 0) {
+    //   order.forEach((item) => productIds.push(item._id));
+    // }
+    // // Check if user is logged in
+    // if (localStorage.getItem("user")) {
+    //   userId = JSON.parse(localStorage.getItem("user"))._id || "";
+    // }
+    // debugger;
+    // // Check if userId and productIds are not empty before dispatching the action
+    // if (userId && productIds.length > 0) {
+    //   const orderData = {
+    //     productIds,
+    //     userId,
+    //     price: total, // Assuming 'total' is defined somewhere in your code
+    //   };
+    //   dispatch(placeOrder(orderData));
+    // } else {
+    //   console.error("Invalid userId or empty productIds");
+    // }
+  };
+  const submitOrder = () => {
+    var productIds = [];
+    var userId = "";
+    if (order.length > 0) {
+      order.forEach((item) => productIds.push(item._id));
+    }
+
+    // Check if user is logged in
+    if (localStorage.getItem("user")) {
+      userId = JSON.parse(localStorage.getItem("user"))._id || "";
+    }
+    
+    // Check if userId and productIds are not empty before dispatching the action
+    if (userId && productIds.length > 0) {
+      const orderData = {
+        productIds,
+        userId,
+        price: "400", // Assuming 'total' is defined somewhere in your code
+        currency: "BHD",
+        amount: "",
+        description: "",
+        reference: "",
+      };
+
+      dispatch(placeOrder(orderData));
+    } else {
+      console.error("Invalid userId or empty productIds");
+    }
   };
   const handleCloseModal = () => {
     setOrderConfirmationVisibility(false);
@@ -167,7 +240,8 @@ const AurumCart = () => {
   return (
     <>
       <AddToCartBar Wishlist="Wishlist" handleWishList={SetIsWishlist} />
-
+      {isLoading ? <Spinner />:<></>}
+      <div id="embed-target"></div>
       <div className="px-4 md:px-10 2xl:px-28">
         <div className="">
           <h1 className="text-[24px] md:text-[40px] font-semibold text-white mt-5 mb-10 text-center capitalize">
@@ -175,87 +249,92 @@ const AurumCart = () => {
           </h1>
           <div className="flex  flex-col-reverse md:flex md:flex-row justify-between gap-5 xl:gap-10 ">
             {/* LEft Side */}
-            {currentUser && currentUser?.email &&  <div className="md:w-[50%] hidden md:flex flex-col gap-4   ">
-             {currentUser && currentUser?.email && <ShopingCartLogin
-                text="Login"
-                Change=""
-                Email={currentUser.email}
-                user="Aurum User"
-              />}
-             {currentUser && currentUser?.address &&  <ShopingCartAddress
-                text="Address"
-                Change="Change"
-                desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum."
-              />}
-              <ShoppingCartImgs />
-              <div className="flex justify-start items-start">
-                <CheckBox
-                  Img={COD2}
-                  Text="Cash on Card"
-                  onChange={handleCashOnCardChange}
-                  checked={isCashOnCardSelected}
-                  value={isCashOnCardSelected}
-                />
-              </div>
+            {currentUser && currentUser?.email && (
+              <div className="md:w-[50%] hidden md:flex flex-col gap-4   ">
+                {currentUser && currentUser?.email && (
+                  <ShopingCartLogin
+                    text="Login"
+                    Change=""
+                    Email={currentUser.email}
+                    user="Aurum User"
+                  />
+                )}
+                {currentUser && currentUser?.address && (
+                  <ShopingCartAddress
+                    text="Address"
+                    Change="Change"
+                    desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum."
+                  />
+                )}
+                <ShoppingCartImgs />
+                <div className="flex justify-start items-start">
+                  <CheckBox
+                    Img={COD2}
+                    Text="Cash on Card"
+                    onChange={handleCashOnCardChange}
+                    checked={isCashOnCardSelected}
+                    value={isCashOnCardSelected}
+                  />
+                </div>
 
-              <div
-                className={`rounded-xl bg-transparent h-auto ${
-                  isCashOnCardSelected ? "md:h-[225px]" : ""
-                }`}
-              >
-                {isCashOnCardSelected && (
-                  <div className="rounded-xl bg-[#191919] md:h-[225px] p-5">
-                    <form action="submit" onSubmit={onSubmit}>
-                      <h1 className="text-lg text-white">Card Number *</h1>
-                      {/* <InputField Name="Card Number" onChange={onChange} name="cardnumber" /> */}
-                      <InputField
-                        name="cardnumber"
-                        label="cardnumber"
-                        onChange={onChange}
-                        type={"cardnumber"}
-                        errorMessage="cardnumber is Required"
-                      />
+                <div
+                  className={`rounded-xl bg-transparent h-auto ${
+                    isCashOnCardSelected ? "md:h-[225px]" : ""
+                  }`}
+                >
+                  {isCashOnCardSelected && (
+                    <div className="rounded-xl bg-[#191919] md:h-[225px] p-5">
+                      <form action="submit" onSubmit={onSubmit}>
+                        <h1 className="text-lg text-white">Card Number *</h1>
+                        {/* <InputField Name="Card Number" onChange={onChange} name="cardnumber" /> */}
+                        <InputField
+                          name="cardnumber"
+                          label="cardnumber"
+                          onChange={onChange}
+                          type={"cardnumber"}
+                          errorMessage="cardnumber is Required"
+                        />
 
-                      <div className="md:flex justify-between mt-5">
-                        <div className="">
-                          {/* <h1 className="text-lg text-white">Valid Date *</h1> */}
-                          <div className="flex gap-11">
-                            {/* <InputField Name="Month" name="month" onChange={onChange} /> */}
+                        <div className="md:flex justify-between mt-5">
+                          <div className="">
+                            {/* <h1 className="text-lg text-white">Valid Date *</h1> */}
+                            <div className="flex gap-11">
+                              {/* <InputField Name="Month" name="month" onChange={onChange} /> */}
+                              <InputField
+                                name="expmonth"
+                                label="exp month"
+                                onChange={onChange}
+                                type={"text"}
+                                errorMessage="month is Required"
+                              />
+                              <InputField
+                                name="expyear"
+                                label="exp year"
+                                onChange={onChange}
+                                type={"text"}
+                                errorMessage="year is Required"
+                              />
+                              {/* <InputField Name="Year" name="year" onChange={onChange} /> */}
+                            </div>
+                          </div>
+                          <div>
+                            {/* <h1 className="text-lg text-white">CVV *</h1> */}
+                            {/* <InputField Name="Enter CVV" onChange={onChange} /> */}
                             <InputField
-                              name="expmonth"
-                              label="exp month"
+                              name="cvv"
+                              label="CVV"
                               onChange={onChange}
-                              type={"text"}
-                              errorMessage="month is Required"
-                            />
-                            <InputField
-                              name="expyear"
-                              label="exp year"
-                              onChange={onChange}
-                              type={"text"}
+                              type={"tel"}
                               errorMessage="year is Required"
                             />
-                            {/* <InputField Name="Year" name="year" onChange={onChange} /> */}
                           </div>
                         </div>
-                        <div>
-                          {/* <h1 className="text-lg text-white">CVV *</h1> */}
-                          {/* <InputField Name="Enter CVV" onChange={onChange} /> */}
-                          <InputField
-                            name="cvv"
-                            label="CVV"
-                            onChange={onChange}
-                            type={"tel"}
-                            errorMessage="year is Required"
-                          />
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                )}
+                      </form>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-}
+            )}
             {/* Right Side */}
             <div className="w-full  md:w-[50%]  flex-col justify-between ">
               <div className="w-full  flex-col justify-between">
@@ -327,13 +406,17 @@ const AurumCart = () => {
                 </div>
               </div>
               <div className="md:mt-10 lg:mt-8">
-                {
-                  <AddToCart
-                    text={"Pay $ " + total}
-                    onClick={handleAddToCart}
-                    bgColor="#FEBA12"
-                  />
-                }
+                <AddToCart
+                  text={"Submit Order"}
+                  onClick={submitOrder}
+                  bgColor="#FEBA12"
+                />
+                <AddToCart
+                  text={"Pay $ " + total}
+                  onClick={handleAddToCart}
+                  bgColor="#FEBA12"
+                />
+
                 {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (
                   <div className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-md flex items-center justify-center z-50">
@@ -347,7 +430,7 @@ const AurumCart = () => {
                           className="cursor-pointer text-gray-500 hover:text-white"
                         />
                       </button>
-                      <OrderConfirmationAurum />
+                      <OrderConfirmationAurum orderNumber={orderNumber} />
                     </div>
                   </div>
                 )}

@@ -21,7 +21,7 @@ export default function RCarousel() {
         SetWishlistids(pIds)
         setWishlistDetails(getWishlistIdsFromLocalStorage());
 
-    }, [isWishlist, Wishlistids]);
+    }, [isWishlist]);
 
 
 

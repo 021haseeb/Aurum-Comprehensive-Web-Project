@@ -6,7 +6,7 @@ const initialState = {
   isLoading: false,
   isSuccess: false,
   isError: false,
-  errorMessage: "",
+  message: "",
 };
 
 export const deleteOrder = createAsyncThunk(
@@ -16,13 +16,13 @@ export const deleteOrder = createAsyncThunk(
       await orderService.deleteOrderById(orderId);
       return orderId; // Return the orderId for use in reducers
     } catch (error) {
-      const errorMessage =
+      const message =
         (error.response &&
           error.response.data &&
           error.response.data.message) ||
         error.message ||
         error.toString();
-      return thunkAPI.rejectWithValue(errorMessage);
+      return thunkAPI.rejectWithValue(message);
     }
   }
 );
@@ -33,13 +33,13 @@ export const updateOrderStatus = createAsyncThunk(
     try {
       return await orderService.updateOrderStatus(orderId, status);
     } catch (error) {
-      const errorMessage =
+      const message =
         (error.response &&
           error.response.data &&
           error.response.data.message) ||
         error.message ||
         error.toString();
-      return thunkAPI.rejectWithValue(errorMessage);
+      return thunkAPI.rejectWithValue(message);
     }
   }
 );
@@ -47,17 +47,17 @@ export const updateOrderStatus = createAsyncThunk(
 // Place an order
 export const placeOrder = createAsyncThunk(
   "orders/placeOrder",
-  async (orderData, thunkAPI) => {
+  async (data, thunkAPI) => {
     try {
-      return await orderService.placeOrder(orderData);
+      return await orderService.placeOrder(data);
     } catch (error) {
-      const errorMessage =
+      const message =
         (error.response &&
           error.response.data &&
           error.response.data.message) ||
         error.message ||
         error.toString();
-      return thunkAPI.rejectWithValue(errorMessage);
+      return thunkAPI.rejectWithValue(message);
     }
   }
 );
@@ -69,13 +69,13 @@ export const fetchOrders = createAsyncThunk(
     try {
       return await orderService.fetchAllOrders();
     } catch (error) {
-      const errorMessage =
+      const message =
         (error.response &&
           error.response.data &&
           error.response.data.message) ||
         error.message ||
         error.toString();
-      return thunkAPI.rejectWithValue(errorMessage);
+      return thunkAPI.rejectWithValue(message);
     }
   }
 );
@@ -87,13 +87,13 @@ export const fetchOrderById = createAsyncThunk(
     try {
       return await orderService.getOrderById(orderId);
     } catch (error) {
-      const errorMessage =
+      const message =
         (error.response &&
           error.response.data &&
           error.response.data.message) ||
         error.message ||
         error.toString();
-      return thunkAPI.rejectWithValue(errorMessage);
+      return thunkAPI.rejectWithValue(message);
     }
   }
 );
@@ -105,13 +105,13 @@ export const fetchOrdersByUser = createAsyncThunk(
     try {
       return await orderService.getOrdersByUser(userId);
     } catch (error) {
-      const errorMessage =
+      const message =
         (error.response &&
           error.response.data &&
           error.response.data.message) ||
         error.message ||
         error.toString();
-      return thunkAPI.rejectWithValue(errorMessage);
+      return thunkAPI.rejectWithValue(message);
     }
   }
 );
@@ -134,7 +134,7 @@ const orderSlice = createSlice({
       .addCase(fetchOrders.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload;
+        state.message = action.payload;
       })
 
       .addCase(fetchOrderById.pending, (state) => {
@@ -150,7 +150,7 @@ const orderSlice = createSlice({
       .addCase(fetchOrderById.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload;
+        state.message = action.payload;
       })
 
       .addCase(fetchOrdersByUser.pending, (state) => {
@@ -166,7 +166,7 @@ const orderSlice = createSlice({
       .addCase(fetchOrdersByUser.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload;
+        state.message = action.payload;
       })
 
       .addCase(placeOrder.pending, (state) => {
@@ -183,7 +183,7 @@ const orderSlice = createSlice({
       .addCase(placeOrder.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload;
+        state.message = action.payload;
       })
 
       .addCase(updateOrderStatus.pending, (state) => {
@@ -208,7 +208,7 @@ const orderSlice = createSlice({
       .addCase(updateOrderStatus.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload;
+        state.message = action.payload;
       })
 
       .addCase(deleteOrder.pending, (state) => {
@@ -225,7 +225,7 @@ const orderSlice = createSlice({
       .addCase(deleteOrder.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
-        state.errorMessage = action.payload;
+        state.message = action.payload;
       });
   },
 });

@@ -26,7 +26,6 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   useEffect(() => {
-    debugger
     if (currentUser?._id) {
       setIsLogin(true)
     } else {
@@ -35,7 +34,7 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
     setCurrentUser(JSON.parse(localStorage.getItem("user")))
 
 
-  }, [currentUser,isSuccess])
+  }, [isSuccess])
   const toggleNavbar = () => {
     setIsOpen(!isOpen);
   };

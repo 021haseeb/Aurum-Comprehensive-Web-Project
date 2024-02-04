@@ -12,7 +12,7 @@ function AddToCart({ CartImg, pageLink, text, onClick, bgColor, textColor, boder
             hover:scale-105 duration-200`} type="button" onClick={onClick}
                 style={{ backgroundColor: `${bgColor}`, color: `${textColor}`,
                  border: `2px solid ${boderColor}`}}
-                 
+                 id="pay-with-embedded"
             >
                 {text}
                 <img src={CartImg} alt="" />

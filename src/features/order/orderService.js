@@ -1,7 +1,7 @@
 import axios from "axios";
 import { HOST } from "../../appConsts";
 
-const API_URL = `${HOST}/api/orders/`;
+const API_URL = `${HOST}/Order/`;
 
 const deleteOrderById = async (orderId) => {
   const response = await axios.delete(API_URL + orderId);
@@ -14,8 +14,10 @@ const updateOrderStatus = async (orderId, status) => {
 };
 
 // Place an order
-const placeOrder = async (orderData) => {
-  const response = await axios.post(API_URL + "place-order", orderData);
+const placeOrder = async (data) => {
+  
+  const response = await axios.post(API_URL,data);
+  
   return response.data;
 };
 

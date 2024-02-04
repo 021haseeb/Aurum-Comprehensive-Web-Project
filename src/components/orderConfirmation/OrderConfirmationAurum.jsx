@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import confirmtick from '../../assets/ConfirmProduct.svg'
 import LoginAndSign from "../button/LoginAndSign";
 
-const OrderConfirmationAurum = () => {
+const OrderConfirmationAurum = ({orderNumber}) => {
   // const location = useLocation();
   // // const orderDetails = location.state;
 
