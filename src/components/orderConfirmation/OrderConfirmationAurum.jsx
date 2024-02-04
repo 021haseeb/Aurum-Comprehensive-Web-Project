@@ -25,7 +25,7 @@ const OrderConfirmationAurum = ({orderNumber}) => {
               BH69ALSA00255866100100
             </a>{" "}
             or
-            call us at <a href="tel:1231231234" className="text-yellow-400 text-xl font-bold leading-relaxed">(+973) 38838136</a>.
+            call us at <a href="tel:1231231234" className="text-yellow-400 text-xl font-bold leading-relaxed">(+973) 33105240</a>.
           </p>
 
           <div className=" pt-2 lg:pt-5">

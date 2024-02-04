@@ -71,7 +71,7 @@ function Footer() {
                 className="py-2 text-white"
                 href="tel:+9733883813"
               >
-                (+973) 38838136
+                  (+973) 33105240
               </a>
             </span>
 
@@ -81,7 +81,7 @@ function Footer() {
                 className="py-2 text-white"
                 href="mailto:sales@rushordertees.com"
               >
-                info@aurummemorabilia.com
+                info@aurummt.com
               </a>
             </span>
             <div className="flex justify-center lg:justify-start pt-3">
