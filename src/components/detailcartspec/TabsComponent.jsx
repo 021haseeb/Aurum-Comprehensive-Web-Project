@@ -68,7 +68,7 @@ const TabsComponent = ({ description, details }) => {
               <p className="text-start">{material}</p>
             </div>
             <div className="flex text-white gap-16">
-              <p className=" text-start text-lg w-[26%]">Color</p>
+              <p className=" text-start text-lg w-[26%]">BarCode</p>
               <p className="text-start">{color}</p>
             </div>
             {/* <div className="flex text-white gap-16">

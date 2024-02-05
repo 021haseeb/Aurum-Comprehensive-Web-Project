@@ -19,7 +19,7 @@ function TermAndCondition() {
                 These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Aurum Memorabilia Trading W.L.L, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
                 <br />
                 <br />
-                We will provide you with prior notice of any scheduled changes to the Services you are using. The modified Legal Terms will become effective upon posting or notifying you by info@aurummemorabilia.com, as stated in the email message. By continuing to use the Services after the effective date of any changes, you agree to be bound by the modified terms.
+                We will provide you with prior notice of any scheduled changes to the Services you are using. The modified Legal Terms will become effective upon posting or notifying you by info@aurummt.com, as stated in the email message. By continuing to use the Services after the effective date of any changes, you agree to be bound by the modified terms.
                 <br />
                 <br />
                 The Services are intended for users who are at least 18 years old. Persons under the age of 18 are not permitted to use or register for the Services.
@@ -409,7 +409,7 @@ function TermAndCondition() {
                 Level 5, Units 506, 507 & 508, Harbour Tower East, Bldg. 1398, Road 4626, Manama Sea Front 346, Kingdom of Bahrain Seafront, Capital Governance Bahrain
                 <br />
                 <br />
-                Phone: +973 17826469
+                Phone: (+973) 33105240
                 <br />
                 <br />
                 info@aurummt.com
