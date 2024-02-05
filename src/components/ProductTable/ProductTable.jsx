@@ -189,7 +189,7 @@ const ProductTable = () => {
   };
 
   const handleUpdate = async (updatedData) => {
-    debugger;
+    
     let arr = [];
     variationArray.map((item) =>
       arr.push({
@@ -238,7 +238,7 @@ const ProductTable = () => {
 
   const handleCreate = (newData) => {
     const isFormValid = createForm.validateFields();
-    debugger;
+    
 
     if (isFormValid) {
       let arr = [];

@@ -31,7 +31,7 @@ function VerificationCAndE() {
       toast.error(message);
       dispatch(reset());
     }
-    debugger;
+    
     if (isSuccess && user?.token) {
       toast.success(user.message);
       localStorage.setItem("user", JSON.stringify(user.user));
@@ -50,7 +50,7 @@ function VerificationCAndE() {
     console.log(location.state);
 
     e.preventDefault();
-    debugger;
+    
     const phoneOTP = phoneOtp.join("");
     const emailOTP = emailOtp.join("");
     console.log(phoneOTP, emailOTP);

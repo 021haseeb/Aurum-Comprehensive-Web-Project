@@ -174,7 +174,7 @@ const AurumCart = () => {
     // if (localStorage.getItem("user")) {
     //   userId = JSON.parse(localStorage.getItem("user"))._id || "";
     // }
-    // debugger;
+    // 
     // // Check if userId and productIds are not empty before dispatching the action
     // if (userId && productIds.length > 0) {
     //   const orderData = {
@@ -224,7 +224,7 @@ const AurumCart = () => {
     setCashOnCardSelected(!isCashOnCardSelected);
   };
   const handleRemoveItem = (id) => {
-    debugger;
+    
     var remainingOrder = order.filter((item) => item._id !== id);
     localStorage.setItem("cartData", JSON.stringify(remainingOrder));
     setorder(remainingOrder);
@@ -406,14 +406,10 @@ const AurumCart = () => {
                 </div>
               </div>
               <div className="md:mt-10 lg:mt-8">
-                <AddToCart
-                  text={"Submit Order"}
-                  onClick={submitOrder}
-                  bgColor="#FEBA12"
-                />
+              
                 <AddToCart
                   text={"Pay $ " + total}
-                  onClick={handleAddToCart}
+                  onClick={submitOrder}
                   bgColor="#FEBA12"
                 />
 
@@ -452,7 +448,7 @@ const AurumCart = () => {
         />
       )}
       <div className="px-4 md:px-10 2xl:px-28 ">
-        <RCarousel />
+        <RCarousel  selectedProduct={order.lengh?order[order.leng-1]._id:""} />
       </div>
       <GetInTouch />
       <Affiliates />

@@ -31,8 +31,18 @@ const createProduct = async (productData) => {
 
 // Get all products
 const fetchProducts = async (filters) => {
-debugger
+
   const response = await axios.get(API_URL,
+    {
+      params: filters,
+    });
+  
+  return response.data;
+};
+// Get fetchRecommendedProducts products
+const fetchRecommendedProducts = async (filters) => {
+
+  const response = await axios.get(API_URL+"recommended",
     {
       params: filters,
     });
@@ -57,6 +67,7 @@ const updateProduct = async (id, productData) => {
 const productService = {
   createProduct,
   fetchProducts,
+  fetchRecommendedProducts,
   deleteProduct,
   updateProduct,
   fetchProductById,

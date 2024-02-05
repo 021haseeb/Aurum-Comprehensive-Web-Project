@@ -35,11 +35,11 @@ export const getUserById = createAsyncThunk(
 export const register = createAsyncThunk(
   "auth/register",
   async (user, thunkAPI) => {
-    debugger
+    
     try {
       return await authService.register(user);
     } catch (error) {
-      debugger
+      
       const message =
         (error.response &&
           error.response.data &&
@@ -54,11 +54,11 @@ export const register = createAsyncThunk(
 export const confirmRegOTP = createAsyncThunk(
   "auth/confirmRegOTP",
   async (user, thunkAPI) => {
-    debugger
+    
     try {
       return await authService.confirmRegOTP(user);
     } catch (error) {
-      debugger
+      
       const message =
         (error.response &&
           error.response.data &&
@@ -73,11 +73,11 @@ export const confirmRegOTP = createAsyncThunk(
 export const confirmLoginOTP = createAsyncThunk(
   "auth/confirmLoginOTP",
   async (user, thunkAPI) => {
-    debugger
+    
     try {
       return await authService.confirmLoginOTP(user);
     } catch (error) {
-      debugger
+      
       const message =
         (error.response &&
           error.response.data &&
@@ -92,11 +92,11 @@ export const confirmLoginOTP = createAsyncThunk(
 export const resendLoginOTP = createAsyncThunk(
   "auth/resendLoginOTP",
   async (user, thunkAPI) => {
-    debugger
+    
     try {
       return await authService.resendLoginOTP(user);
     } catch (error) {
-      debugger
+      
       const message =
         (error.response &&
           error.response.data &&
@@ -113,7 +113,7 @@ export const login = createAsyncThunk("auth/login", async (user, thunkAPI) => {
   try {
     return await authService.login(user);
   } catch (error) {
-    debugger
+    
     const message =
       (error.response && error.response.data && error.response.data.message) ||
       error.message ||
