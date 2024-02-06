@@ -1,9 +1,5 @@
 import React from 'react'
 import Profile from '../../../assets/Profile.png';
-// import BrandTwo from '../../images/brand/brand-02.svg';
-// import BrandThree from '../../images/brand/brand-03.svg';
-// import BrandFour from '../../images/brand/brand-04.svg';
-// import BrandFive from '../../images/brand/brand-05.svg';
 
 const brandData = [
     {
@@ -43,32 +39,32 @@ function OrderTable() {
             <div className="flex flex-col ">
                 <div className="bg-[#414141] flex justify-between px-1 rounded-md sm:grid-cols-5">
                     <div className="p-2.5 xl:p-5">
-                        <h5 className="font-medium uppercase xsm:text-base">
+                        <h5 className="font-medium uppercase ">
                             Order Image
                         </h5>
                     </div>
                     <div className="p-2.5 text-center xl:p-5">
-                        <h5 className="font-medium uppercase xsm:text-base">
+                        <h5 className="font-medium uppercase ">
                             Product Name
                         </h5>
                     </div>
                     <div className="p-2.5 text-center xl:p-5">
-                        <h5 className="font-medium uppercase xsm:text-base">
+                        <h5 className="font-medium uppercase ">
                             Order ID
                         </h5>
                     </div>
                     <div className="hidden p-2.5 text-center sm:block xl:p-5">
-                        <h5 className="font-medium uppercase xsm:text-base">
+                        <h5 className="font-medium uppercase ">
                             Date
                         </h5>
                     </div>
                     <div className="hidden p-2.5 text-center sm:block xl:p-5">
-                        <h5 className="font-medium uppercase xsm:text-base">
+                        <h5 className="font-medium uppercase ">
                             BarCode
                         </h5>
                     </div>
                     <div className="hidden p-2.5 text-center sm:block xl:p-5">
-                        <h5 className="font-medium uppercase xsm:text-base">
+                        <h5 className="font-medium uppercase ">
                             Status
                         </h5>
                     </div>
@@ -83,11 +79,11 @@ function OrderTable() {
                             }`}
                         key={key}
                     >
-                        <div className="flex items-center gap-3 p-2.5  w-[16%] ">
+                        <div className="flex items-center gap-3 p-2.5  w-[17%] ">
                             <div className="flex-shrink-0">
                                 <img src={brand.logo} alt="" className='bg-gray-700 rounded-full w-10 h-10' />
                             </div>
-                            <p className="hidden text-black text-xs dark:text-white sm:block">
+                            <p className="hidden text-black text-sm dark:text-white sm:block">
                                 {brand.name}
                             </p>
                         </div>
