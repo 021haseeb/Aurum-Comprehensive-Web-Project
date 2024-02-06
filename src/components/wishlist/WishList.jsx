@@ -12,7 +12,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
     //     SetIsWishlist(false);
     // };
     const handleRemoveItem = (id) => {
-        debugger
+        
         var wishlist = getWishlistIdsFromLocalStorage();
         var currentItem = wishlist.filter((items) => items._id !== id)
         localStorage.setItem('wishlist', JSON.stringify(currentItem));
@@ -21,7 +21,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
     };
     
     // const handleRemoveFromWishlist = (id) => {
-    //     debugger
+    //     
     //     const updatedWishlist = wishlistDatils.filter(item => item !== id);
     //     localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
     //     setWishlistDetails(updatedWishlist);

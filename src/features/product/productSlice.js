@@ -85,6 +85,25 @@ export const fetchProducts = createAsyncThunk(
     }
   }
 );
+// get Recommended Products
+export const fetchRecommendedProducts = createAsyncThunk(
+  "products/fetchRecommendedProducts",
+  async (_, thunkAPI) => {
+
+    
+    try {
+      return await productService.fetchRecommendedProducts(_);
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 
 // create product
 export const createProduct = createAsyncThunk(
@@ -157,6 +176,19 @@ const productSlice = createSlice({
         state.products = action.payload;
       })
       .addCase(fetchProducts.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.message = action.payload;
+      })
+      .addCase(fetchRecommendedProducts.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(fetchRecommendedProducts.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.products = action.payload;
+      })
+      .addCase(fetchRecommendedProducts.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.message = action.payload;

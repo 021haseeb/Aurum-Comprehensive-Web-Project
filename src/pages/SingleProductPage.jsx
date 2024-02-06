@@ -57,7 +57,7 @@ function SingleProductPage() {
 
   const [singleProduct, SetSingleProduct] = useState({});
   useEffect(() => {
-    debugger
+    
     if (!products?.products?.length) {
       dispatch(fetchProducts());
     }
@@ -237,7 +237,7 @@ function SingleProductPage() {
           </div>
         </div> */}
         <div>
-          <RCarousel />
+          <RCarousel selectedProduct={productId} />
         </div>
       </div>
       <GetInTouch />
