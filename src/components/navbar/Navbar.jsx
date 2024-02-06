@@ -9,7 +9,6 @@ import LogoutAndLogin from "../button/LogoutAndLogin";
 import { useDispatch, useSelector } from "react-redux";
 import { logout, reset } from "./../../features/auth/authSlice";
 import { toast } from "react-toastify";
-import Profile from '../../assets/Profile.png'
 import ProfileDropdown2 from "../ProfileDropdown/ProfileDropdown2";
 import { FaUserTie } from "react-icons/fa";
 
@@ -102,7 +101,7 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
               className="w-[40px] h-[40px] bg-gray-600 rounded-full cursor-pointer"
               // onClick={toggleMode}
             /> */}
-          <div className="hidden md:flex justify-center gap-5 items-center py-3 lg:mr-10 2xl:mr-0"
+          <div className="hidden md:flex justify-center gap-5 items-center py-4 lg:-mr-10 2xl:-mr-10"
             onMouseEnter={() => setOpenProfile(true)}
             onMouseLeave={() => setOpenProfile(false)}>
             <div className="relative flex items-center gap-4  cursor-pointer"
@@ -114,7 +113,7 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
               /> */}
               <FaUserTie className="w-[40px] h-[40px] rounded-full text-white border-2 p-1" />
               {/* <span className="top-0 left-7 absolute  w-3.5 h-3.5 bg-green-400 border-2 border-white dark:border-gray-800 rounded-full"></span> */}
-             {currentUser && <div className="font-medium text-white">
+              {currentUser && <div className="font-medium text-white">
                 <div className="uppercase">{currentUser.firstName} {currentUser.lastName}</div>
                 <div className="text-sm text-gray-500 ">{currentUser.email}</div>
               </div>}

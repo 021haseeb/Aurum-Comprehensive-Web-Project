@@ -37,7 +37,7 @@ function Register() {
     }
 
     if (isSuccess) {
-      navigate("/VerificationCAndE", { state: {userId:user.userId,lastPage:"Register" }});
+      navigate("/VerificationCAndE", { state: { userId: user.userId, lastPage: "Register" } });
     }
   }, [user, isError, isSuccess, message, navigate, dispatch]);
 
@@ -99,53 +99,60 @@ function Register() {
               </p>
             </div>
             <hr className=" border border-[#FEBA12]" />
-{ isLoading ?<Spinner/>:
-            <form className="space-y-2" onSubmit={onSubmit}>
-              <InputField
-                name="firstName"
-                label="First Name"
-                onChange={onChange}
-                type={"text"}
-                errorMessage="First Name is Required"
-              />
-              <InputField
-                name="lastName"
-                label=" Last Name"
-                onChange={onChange}
-                type={"text"}
-                errorMessage="Last Name is Required"
-              />
-              <InputField
-                name="phone"
-                label="Phone Number"
-                onChange={onChange}
-                type={"text"}
-                errorMessage="Phone Number is Required"
-              />
-              <InputField
-                name="email"
-                label="Email"
-                onChange={onChange}
-                type={"email"}
-                errorMessage="Email is required"
-              />
-              <InputField
-                name="password"
-                label="password"
-                onChange={onChange}
-                type={"password"}
-                errorMessage="Password is Required"
-              />
-              <InputField
-                name="password2"
-                label="Confirm Password"
-                onChange={onChange}
-                type={"password"}
-                errorMessage="Password is Required"
-              />
-              <LoginAndSign Text="Sign Up" />
-              <p className="text-center text-sm text-white pt-2">OR</p>
-            </form>}
+            {isLoading ? <Spinner /> :
+              <form className="space-y-2" onSubmit={onSubmit}>
+                <InputField
+                  name="firstName"
+                  label="First Name"
+                  onChange={onChange}
+                  type={"text"}
+                  errorMessage="First Name is Required"
+                />
+                <InputField
+                  name="lastName"
+                  label=" Last Name"
+                  onChange={onChange}
+                  type={"text"}
+                  errorMessage="Last Name is Required"
+                />
+                <InputField
+                  name="phone"
+                  label="Phone Number"
+                  onChange={onChange}
+                  type={"text"}
+                  errorMessage="Phone Number is Required"
+                />
+                <InputField
+                  name="email"
+                  label="Email"
+                  onChange={onChange}
+                  type={"email"}
+                  errorMessage="Email is required"
+                />
+                <InputField
+                  name="password"
+                  label="password"
+                  onChange={onChange}
+                  type={"password"}
+                  errorMessage="Password is Required"
+                />
+                <InputField
+                  name="password2"
+                  label="Confirm Password"
+                  onChange={onChange}
+                  type={"password"}
+                  errorMessage="Password is Required"
+                />
+                <InputField
+                  name="referralcode"
+                  label="Referral Code"
+                  onChange={onChange}
+                  type={"text"}
+                  errorMessage="Referral Code is Required"
+                />
+                <LoginAndSign Text="Sign Up" />
+                <p className="text-center text-sm text-white pt-2">OR</p>
+              </form>}
             <div className="flex justify-between items-center gap-10 xl:flex-row flex-col">
               <ButtonIcon LoginWith="Login with Google" Img={google} />
               <ButtonIcon LoginWith="Login with Apple" Img={apple} />

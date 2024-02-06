@@ -51,6 +51,7 @@ import DashboadProfile from "./components/Dashboard/DashboadComponents/DashboadP
 import DashboadIdentification from "./components/Dashboard/DashboadComponents/DashboadIdentification";
 import AccountCreated from "./components/KYC/AccountCreated";
 import GradingTerms from "./pages/GradingTerms";
+import OrderHistory from "./components/Dashboard/DashboadComponents/OrderHistory";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -177,6 +178,7 @@ function App() {
             <Route path="/Dashboad" exact element={<MainPage />} />
             <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
             <Route path="/DashboadIdentification" exact element={<DashboadIdentification />} />
+            <Route path="/OrderHistory" exact element={<OrderHistory />} />
 
           </Routes>
 

@@ -32,19 +32,19 @@ const AurumCart = () => {
   );
 
   useEffect(() => {
-    
+
     if (isSuccess && orders?.length) {
-        window.Checkout.configure({
-          session: {
-            id: orders[0].sessionRes.session.id,
-          },
-        });
-        window.Checkout.showPaymentPage()
+      window.Checkout.configure({
+        session: {
+          id: orders[0].sessionRes.session.id,
+        },
+      });
+      window.Checkout.showPaymentPage()
     }
     if (isError) {
       toast.error(message);
     }
-  }, [orders, isLoading, isError, isSuccess, message,dispatch]);
+  }, [orders, isLoading, isError, isSuccess, message, dispatch]);
   const [order, setorder] = useState(
     JSON.parse(localStorage.getItem("cartData")) ?? []
   );
@@ -198,7 +198,7 @@ const AurumCart = () => {
     if (localStorage.getItem("user")) {
       userId = JSON.parse(localStorage.getItem("user"))._id || "";
     }
-    
+
     // Check if userId and productIds are not empty before dispatching the action
     if (userId && productIds.length > 0) {
       const orderData = {
@@ -240,7 +240,7 @@ const AurumCart = () => {
   return (
     <>
       <AddToCartBar Wishlist="Wishlist" handleWishList={SetIsWishlist} />
-      {isLoading ? <Spinner />:<></>}
+      {isLoading ? <Spinner /> : <></>}
       <div id="embed-target"></div>
       <div className="px-4 md:px-10 2xl:px-28">
         <div className="">
@@ -267,7 +267,7 @@ const AurumCart = () => {
                   />
                 )}
                 <ShoppingCartImgs />
-                <div className="flex justify-start items-start">
+                {/* <div className="flex justify-start items-start border">
                   <CheckBox
                     Img={COD2}
                     Text="Cash on Card"
@@ -275,12 +275,11 @@ const AurumCart = () => {
                     checked={isCashOnCardSelected}
                     value={isCashOnCardSelected}
                   />
-                </div>
+                </div> */}
 
                 <div
-                  className={`rounded-xl bg-transparent h-auto ${
-                    isCashOnCardSelected ? "md:h-[225px]" : ""
-                  }`}
+                  className={`rounded-xl bg-transparent h-auto ${isCashOnCardSelected ? "md:h-[225px]" : ""
+                    }`}
                 >
                   {isCashOnCardSelected && (
                     <div className="rounded-xl bg-[#191919] md:h-[225px] p-5">
@@ -373,14 +372,14 @@ const AurumCart = () => {
                   desc="Lorem ipsum dolor sit amet consectetur. Posuere aliquam sapien nulla risus dui cum."
                 />
                 <ShoppingCartImgs />
-                <div className="flex justify-center md:justify-start ">
+                {/* <div className="flex justify-center md:justify-start ">
                   <CheckBox
                     Img={COD2}
                     Text="Cash on Card"
                     onChange={handleCashOnCardChange}
                     value={isCashOnCardSelected}
                   />
-                </div>
+                </div> */}
 
                 <div className="rounded-xl bg-transparent h-auto md:h-[225px] ">
                   {isCashOnCardSelected && (
@@ -405,14 +404,15 @@ const AurumCart = () => {
                   )}
                 </div>
               </div>
-              <div className="md:mt-10 lg:mt-8">
+              <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
+
                 <AddToCart
                   text={"Submit Order"}
                   onClick={submitOrder}
                   bgColor="#FEBA12"
                 />
                 <AddToCart
-                  text={"Pay $ " + total}
+                  text={"Pay " + total}
                   onClick={handleAddToCart}
                   bgColor="#FEBA12"
                 />

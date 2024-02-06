@@ -112,7 +112,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                         <ul className="mt-1 mb-5.5 flex flex-col gap-2.5 pl-7">
                           <li>
                             <NavLink
-                              to="/"
+                              to="#"
                               className={({ isActive }) =>
                                 'hover:bg-[#272727] rounded-lg group relative py-1 flex items-center gap-2.5  px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white ' +
                                 (isActive && '!text-white')
@@ -164,16 +164,16 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                         <ul className="mt-1 mb-5.5 flex flex-col gap-2.5 pl-7">
                           <li>
                             <NavLink
-                              to="/forms/form-elements"
+                              to="/OrderHistory"
                               className={({ isActive }) =>
                                 'hover:bg-[#272727] rounded-lg group relative flex items-center gap-2.5 py-1 px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white ' +
                                 (isActive && '!text-white')
                               }
                             >
-                              Spot Order
+                              All Order History
                             </NavLink>
                           </li>
-                          <li>
+                          {/* <li>
                             <NavLink
                               to="/forms/form-layout"
                               className={({ isActive }) =>
@@ -183,7 +183,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                             >
                               Transaction History
                             </NavLink>
-                          </li>
+                          </li> */}
                         </ul>
                       </div>
                       {/* <!-- Dropdown Menu End --> */}
