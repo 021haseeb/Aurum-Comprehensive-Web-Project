@@ -12,33 +12,33 @@ import "react-multi-carousel/lib/styles.css";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import LoginPromptModal from "../components/LoginPromptModal ";
-import { FaCaretDown } from "react-icons/fa6";
-import { FaArrowRightArrowLeft } from "react-icons/fa6";
-import grphtitlesvg from '../assets/graph.svg'
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  // CartesianGrid,
-  Tooltip,
-  // Legend
-} from "recharts";
+// import { FaCaretDown } from "react-icons/fa6";
+// import { FaArrowRightArrowLeft } from "react-icons/fa6";
+// import grphtitlesvg from '../assets/graph.svg'
+// import {
+//   LineChart,
+//   Line,
+//   XAxis,
+//   YAxis,
+//   CartesianGrid,
+//   Tooltip,
+//   Legend
+// } from "recharts";
 
-const data = [
-  { name: 'Jan', Volume: 4000 ,price:580 },
-  { name: 'Feb', Volume: 3000 },
-  { name: 'Mar', Volume: 2000 },
-  { name: 'Apr', Volume: 2780,price:1500 },
-  { name: 'May', Volume: 1890 },
-  { name: 'Jun', Volume: 2390 },
-  { name: 'Jul', Volume: 3880 },
-  { name: 'Aug', Volume: 200 },
-  { name: 'Sep', Volume: 2780 },
-  { name: 'Oct', Volume: 1890,price:780},
-  { name: 'Nov', Volume: 2390 },
-  { name: 'Dec', Volume: 3490,price:25 },
-];
+// const data = [
+//   { name: 'Jan', Volume: 4000 ,price:580 },
+//   { name: 'Feb', Volume: 3000 },
+//   { name: 'Mar', Volume: 2000 },
+//   { name: 'Apr', Volume: 2780,price:1500 },
+//   { name: 'May', Volume: 1890 },
+//   { name: 'Jun', Volume: 2390 },
+//   { name: 'Jul', Volume: 3880 },
+//   { name: 'Aug', Volume: 200 },
+//   { name: 'Sep', Volume: 2780 },
+//   { name: 'Oct', Volume: 1890,price:780},
+//   { name: 'Nov', Volume: 2390 },
+//   { name: 'Dec', Volume: 3490,price:25 },
+// ];
 function SingleProductPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);

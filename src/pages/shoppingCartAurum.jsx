@@ -1,6 +1,4 @@
 import { React, useState, useEffect } from "react";
-import COD2 from "../assets/COD2.svg";
-import CheckBox from "../components/CheckBox/CheckBox";
 import {
   ShopingCartLogin,
   ShopingCartAddress,
@@ -36,7 +34,7 @@ const AurumCart = () => {
     if (isSuccess && orders?.length) {
       window.Checkout.configure({
         session: {
-          id: orders[0].sessionRes.session.id,
+          id: orders[0]?.sessionRes?.session.id,
         },
       });
       window.Checkout.showPaymentPage()
@@ -48,7 +46,7 @@ const AurumCart = () => {
   const [order, setorder] = useState(
     JSON.parse(localStorage.getItem("cartData")) ?? []
   );
-  const [total, settotal] = useState("");
+  const [productTotal, setProductTotal] = useState("");
   const [isWishlist, SetIsWishlist] = useState(false);
   const [orderforPay, setOrderForPay] = useState({});
 
@@ -147,46 +145,27 @@ const AurumCart = () => {
   };
 
   useEffect(() => {
-    if (JSON.parse(localStorage.getItem("cartData"))?.lengh) {
+
+    debugger
+    console.log(JSON.parse(localStorage.getItem("cartData"))?.length)
+    if (JSON.parse(localStorage.getItem("cartData"))?.length) {
       setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
       // var total = 0;
       const total = order?.reduce((accumulator, item) => {
         // Assuming the "price" property is a string like "$100", you may need to parse it to a number
-        const price = parseFloat(item.price.replace("$", "")) || 0;
+        const price = parseFloat(item.price) || 0;
         return accumulator + price;
       }, 0);
 
-      // console.log("Total Price:", total);
-      settotal(total);
+      console.log("Total Price:", total);
+      setProductTotal(total);
     }
-  }, [order, total]);
+  }, [order, productTotal]);
 
   const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] =
     useState(false);
-  const handleAddToCart = () => {
-    // var productIds = [];
-    // var userId = "";
-    // if (order.length > 0) {
-    //   order.forEach((item) => productIds.push(item._id));
-    // }
-    // // Check if user is logged in
-    // if (localStorage.getItem("user")) {
-    //   userId = JSON.parse(localStorage.getItem("user"))._id || "";
-    // }
-    // 
-    // // Check if userId and productIds are not empty before dispatching the action
-    // if (userId && productIds.length > 0) {
-    //   const orderData = {
-    //     productIds,
-    //     userId,
-    //     price: total, // Assuming 'total' is defined somewhere in your code
-    //   };
-    //   dispatch(placeOrder(orderData));
-    // } else {
-    //   console.error("Invalid userId or empty productIds");
-    // }
-  };
+
   const submitOrder = () => {
     var productIds = [];
     var userId = "";
@@ -204,7 +183,7 @@ const AurumCart = () => {
       const orderData = {
         productIds,
         userId,
-        price: "400", // Assuming 'total' is defined somewhere in your code
+        price: productTotal, // Assuming 'total' is defined somewhere in your code
         currency: "BHD",
         amount: "",
         description: "",
@@ -212,6 +191,7 @@ const AurumCart = () => {
       };
 
       dispatch(placeOrder(orderData));
+      localStorage.removeItem("cartData")
     } else {
       console.error("Invalid userId or empty productIds");
     }
@@ -353,7 +333,7 @@ const AurumCart = () => {
                       ))}
                     </div>
                     <hr className=" border-[#FEBA12] my-5" />
-                    <DDT total={total} />
+                    <DDT total={"BHD " + productTotal} />
                   </div>
                 </div>
               </div>
@@ -407,15 +387,11 @@ const AurumCart = () => {
               <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
 
                 <AddToCart
-                  text={"Submit Order"}
+                    text={"Pay BHD " + productTotal}
                   onClick={submitOrder}
                   bgColor="#FEBA12"
                 />
-                <AddToCart
-                  text={"Pay " + total}
-                  onClick={handleAddToCart}
-                  bgColor="#FEBA12"
-                />
+              
 
                 {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (

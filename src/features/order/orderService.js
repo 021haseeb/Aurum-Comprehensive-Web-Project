@@ -35,6 +35,7 @@ const getOrdersByUser = async (userId) => {
 
 // Get all orders
 const fetchAllOrders = async () => {
+  debugger
   const response = await axios.get(API_URL);
   return response.data;
 };
