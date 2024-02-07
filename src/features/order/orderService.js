@@ -40,6 +40,15 @@ const fetchAllOrders = async (filters) => {
     {
       params: filters,
     });
+  return response.data;
+};
+// Get all orders
+const checkPaymentStatus = async (filters) => {
+
+  const response = await axios.get(API_URL+"checkPaymentStatus",
+    {
+      params: filters,
+    });
   debugger
   return response.data;
 };
@@ -57,6 +66,7 @@ const orderService = {
   getOrderById,
   getOrdersByUser,
   fetchAllOrders,
+  checkPaymentStatus,
   updateOrderStatus,
   deleteOrderById
 };

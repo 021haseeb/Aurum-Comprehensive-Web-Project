@@ -79,6 +79,23 @@ export const fetchOrders = createAsyncThunk(
     }
   }
 );
+// checkPaymentStatus  orders
+export const checkPaymentStatus = createAsyncThunk(
+  "orders/checkPaymentStatus",
+  async (_, thunkAPI) => {
+    try {
+      return await orderService.checkPaymentStatus(_);
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 
 // Fetch order by ID
 export const fetchOrderById = createAsyncThunk(
@@ -132,6 +149,21 @@ const orderSlice = createSlice({
         state.orders = action.payload;
       })
       .addCase(fetchOrders.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.message = action.payload;
+      })
+      .addCase(checkPaymentStatus.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(checkPaymentStatus.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.orders = action.payload;
+      })
+      .addCase(checkPaymentStatus.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.message = action.payload;
