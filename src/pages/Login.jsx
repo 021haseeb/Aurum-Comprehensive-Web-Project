@@ -31,7 +31,7 @@ function Login() {
 
     if (isSuccess) {
       toast.success(user.message);
-      navigate("/VerificationCAndE", { state: { userId: user.userId, lastPage: "Login" } });
+      navigate("/OtpVerification", { state: { userId: user.userId, lastPage: "Login" } });
       dispatch(reset());
     }
   }, [user, isError, isSuccess, message, navigate, dispatch]);

@@ -44,7 +44,6 @@ import "aos/dist/aos.css";
 import IntroVedio from "./components/IntroVedio/IntroVedio";
 import ShowPopup from "./components/PopupInitial/showPopup";
 import ScrollToTop from "./utils/ScrollToTop";
-import VerificationCAndE from "./components/VerificationCAndE/VerificationCAndE";
 import KYC from "./components/KYC/KYC";
 import MainPage from "./components/Dashboard/MainPage";
 import DashboadProfile from "./components/Dashboard/DashboadComponents/DashboadProfile";
@@ -52,6 +51,7 @@ import DashboadIdentification from "./components/Dashboard/DashboadComponents/Da
 import AccountCreated from "./components/KYC/AccountCreated";
 import GradingTerms from "./pages/GradingTerms";
 import OrderHistory from "./components/Dashboard/DashboadComponents/OrderHistory";
+import OtpVerification from "./components/VerificationCAndE/OtpVerification";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -108,7 +108,7 @@ function App() {
       </video>
       <div id="main" className="hidden">
         <Router>
-          <Header /> 
+          <Header />
           <Navbar />
           <ScrollToTop />
           <ToastContainer autoClose={2000} />
@@ -147,17 +147,15 @@ function App() {
             <Route path="/shoppingCartAurum" element={<AurumCart />} />
             <Route path="/GradingTerms" element={<GradingTerms />} />
             <Route path="/TermAndCondition" element={<TermAndCondition />} />
-            <Route path="/VerificationCAndE" element={<VerificationCAndE />} />
+            <Route path="/OtpVerification" element={<OtpVerification />} />
             <Route path="/OrderConfirmationAurum" element={<OrderConfirmationAurum />} />
             <Route path="/checkout" element={<StripePro />} />
-            <Route
-              path="/category/:categoryName/:categoryId"
-              element={<CategoryPage />} />
+            <Route path="/category/:categoryName/:categoryId" element={<CategoryPage />} />
             <Route path="/SingleProductPage/:productId" element={<SingleProductPage />} />
             <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
             <Route path="/login" element={<Login />} />
             <Route path="/KYC" element={<KYC />} />
-            <Route path="/AccountCreated" element={<AccountCreated/>} />
+            <Route path="/AccountCreated" element={<AccountCreated />} />
             <Route path="/Marketplace" element={<Trade />} />
             <Route path="/register" element={<Register />} />
             <Route path="/register/:referralId" element={<Register />} />

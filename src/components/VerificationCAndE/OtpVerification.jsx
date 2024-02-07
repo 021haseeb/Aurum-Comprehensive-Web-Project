@@ -13,7 +13,7 @@ import {
   resendLoginOTP,
 } from "../../features/auth/authSlice";
 import Spinner from "../Spinner";
-function VerificationCAndE() {
+function OtpVerification() {
   const [phoneOtp, setPhoneOtp] = useState(new Array(4).fill(""));
   const [emailOtp, setEmailOtp] = useState(new Array(4).fill(""));
   const { user, isLoading, isError, isSuccess, message } = useSelector(
@@ -31,18 +31,18 @@ function VerificationCAndE() {
       toast.error(message);
       dispatch(reset());
     }
-    
+
     if (isSuccess && user?.token) {
       toast.success(user.message);
       localStorage.setItem("user", JSON.stringify(user.user));
       localStorage.setItem("token", JSON.stringify(user.token));
       dispatch(reset());
-      navigate("/");
+      window.location.href = "/"
     }
     if (isSuccess && user.message && !user?.token) {
       toast.success(user.message);
       dispatch(reset());
-      
+
     }
   }, [dispatch, isError, isSuccess, message, navigate, user]);
 
@@ -50,7 +50,7 @@ function VerificationCAndE() {
     console.log(location.state);
 
     e.preventDefault();
-    
+
     const phoneOTP = phoneOtp.join("");
     const emailOTP = emailOtp.join("");
     console.log(phoneOTP, emailOTP);
@@ -131,4 +131,4 @@ function VerificationCAndE() {
   );
 }
 
-export default VerificationCAndE;
+export default OtpVerification;

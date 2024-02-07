@@ -11,86 +11,90 @@ import {
 } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 
-function ProfileDropdown2() {
+function ProfileDropdown2({ login }) {
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const logOut = () => {
         dispatch(logout());
         dispatch(reset());
-        navigate("/");
+
         localStorage.removeItem("user");
         toast.success("Successfully Logout")
+        window.location.href = "/"
     };
 
     return (
 
         <div className="z-50 bg-yellow-500 h-1 w-[17rem] shadow flex justify-center items-cente absolute mt-20 ">
             <div className="absolute w-[17rem] px-5 py-3 bg-[#1B1B1B]  rounded-b-xl shadow mt-1">
-                <div className='w-full flex justify-between items-center gap-1 my-4'>
-                    <button className='bg-yellow-500 rounded-full  flex justify-center items-center px-2 py-1'>
-                        <FileProtectOutlined className="w-5 h-5" />
-                        <p className='text-sm'>Unverified</p>
-                    </button>
-                    <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
-                        <InsuranceOutlined className="w-5 h-5" />
-                        <p className='text-sm'>User</p>
-                    </button>
-                </div>
-                <hr className="border-gray-700 mb-2" />
                 <ul className="space-y-3 text-white">
-                    {/*  */}
+                    {login &&
+                        <>
+                            <div className='w-full flex justify-between items-center gap-1 my-4'>
+                                <button className='bg-yellow-500 rounded-full  flex justify-center items-center px-2 py-1'>
+                                    <FileProtectOutlined className="w-5 h-5" />
+                                    <p className='text-sm'>Unverified</p>
+                                </button>
+                                <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
+                                    <InsuranceOutlined className="w-5 h-5" />
+                                    <p className='text-sm'>User</p>
+                                </button>
+                            </div>
+                            <hr className="border-gray-700 mb-2" />
+                            <li className="font-medium">
+                                <Link to="/SellItem"
+                                    className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                >
+                                    <div className="mr-3">
+                                        <SwapOutlined className="w-6 h-6" />
+                                    </div>
+                                    Sell
+                                </Link>
+                            </li>
 
-                    <li className="font-medium">
-                        <Link to="/SellItem"
-                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                        >
-                            <div className="mr-3">
-                                <SwapOutlined className="w-6 h-6" />
-                            </div>
-                            Sell
-                        </Link>
-                    </li>
-                    {/*  */}
-                    <li className="font-medium">
-                        <Link to="/DashboadProfile"
-                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                        >
-                            <div className="mr-3">
-                                <UserOutlined className="w-6 h-6" />
-                            </div>
-                            Dashboard
-                        </Link>
-                    </li>
-                    <li className="font-medium">
-                        <Link to="#"
-                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                        >
-                            <div className="mr-3">
-                                <DeploymentUnitOutlined className="w-6 h-6" />
-                            </div>
-                            Assets
-                        </Link>
-                    </li>
-                    <li className="font-medium">
-                        <Link to="/OrderHistory"
-                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                        >
-                            <div className="mr-3">
-                                <OrderedListOutlined className="w-6 h-6" />
-                            </div>
-                            Orders
-                        </Link>
-                    </li>
-                    <li className="font-medium">
-                        <Link to="/Identification"
-                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                        >
-                            <div className="mr-3">
-                                <UserAddOutlined className="w-6 h-6" />
-                            </div>
-                            Account
-                        </Link>
-                    </li>
+                            <li className="font-medium">
+                                <Link to="/DashboadProfile"
+                                    className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                >
+                                    <div className="mr-3">
+                                        <UserOutlined className="w-6 h-6" />
+                                    </div>
+                                    Dashboard
+                                </Link>
+                            </li>
+                            <li className="font-medium">
+                                <Link to="#"
+                                    className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                >
+                                    <div className="mr-3">
+                                        <DeploymentUnitOutlined className="w-6 h-6" />
+                                    </div>
+                                    Assets
+                                </Link>
+                            </li>
+                            <li className="font-medium">
+                                <Link to="/OrderHistory"
+                                    className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                >
+                                    <div className="mr-3">
+                                        <OrderedListOutlined className="w-6 h-6" />
+                                    </div>
+                                    Orders
+                                </Link>
+                            </li>
+                            <li className="font-medium">
+                                <Link to="/Identification"
+                                    className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                >
+                                    <div className="mr-3">
+                                        <UserAddOutlined className="w-6 h-6" />
+                                    </div>
+                                    Account
+                                </Link>
+                            </li>
+                        </>
+
+                    }
                     {/* <li className="font-medium">
 
                         <Link to="#"

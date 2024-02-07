@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link, useNavigate,useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { register, reset } from "../features/auth/authSlice";
 import Spinner from "../components/Spinner";
@@ -10,6 +10,7 @@ import apple from "../assets/apple.svg";
 import InputField from "../components/sellItem/inputFieldWithlabel";
 import LoginAndSign from "../components/button/LoginAndSign";
 import PhoneInput from "react-phone-input-2";
+import InputFieldWithoutValidation from "../components/sellItem/InputFieldWithoutValidation";
 
 function Register() {
   const [Number, setNumber] = useState("Pk");
@@ -20,11 +21,11 @@ function Register() {
     password: "",
     password2: "",
     phone: "",
-    referralCode:"",
+    referralCode: "",
   });
   // firstName,
   // lastName,
-  const { firstName, lastName, email, password, password2, phone,referralCode } = formData;
+  const { firstName, lastName, email, password, password2, phone, referralCode } = formData;
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -40,10 +41,10 @@ function Register() {
     }
 
     if (isSuccess) {
-      navigate("/VerificationCAndE", { state: { userId: user.userId, lastPage: "Register" } });
+      navigate("/OtpVerification", { state: { userId: user.userId, lastPage: "Register" } });
     }
 
-    if(referralId){
+    if (referralId) {
 
       setFormData((prevState) => ({
         ...prevState,
@@ -51,7 +52,7 @@ function Register() {
       }));
       // setFormData({referralCode:referralId})
     }
-  }, [user, isError, isSuccess, message, navigate, dispatch,referralId]);
+  }, [user, isError, isSuccess, message, navigate, dispatch, referralId]);
 
   const onChangePhoneNumber = (e) => {
     debugger
@@ -71,7 +72,7 @@ function Register() {
   const onSubmit = (e) => {
     e.preventDefault();
 
-    // navigate('/VerificationCAndE' ,{ state: "test"});
+    // navigate('/OtpVerification' ,{ state: "test"});
     if (password !== password2) {
       toast.error("Passwords do not match");
     } else {
@@ -80,8 +81,8 @@ function Register() {
         lastName,
         email,
         password,
-        phone:"+"+phone,
-        referralCode:referralCode,
+        phone: "+" + phone,
+        referralCode: referralCode,
       };
       debugger
       dispatch(register(userData));
@@ -176,7 +177,7 @@ function Register() {
                   type={"password"}
                   errorMessage="Password is Required"
                 />
-                <InputField
+                <InputFieldWithoutValidation
                   name="referralCode"
                   label="Referral Code"
                   onChange={onChange}
