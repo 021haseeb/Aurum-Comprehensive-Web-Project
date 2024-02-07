@@ -160,6 +160,7 @@ function App() {
             <Route path="/AccountCreated" element={<AccountCreated/>} />
             <Route path="/Marketplace" element={<Trade />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/register/:referralId" element={<Register />} />
             <Route path="/catalog" element={<Catalog />} />
             <Route path="/OurEssence" element={<AboutUs />} />
             <Route path="/ReachUs" element={<ContactUs />} />

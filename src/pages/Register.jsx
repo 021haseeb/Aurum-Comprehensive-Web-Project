@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate,useParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { register, reset } from "../features/auth/authSlice";
 import Spinner from "../components/Spinner";
@@ -20,14 +20,15 @@ function Register() {
     password: "",
     password2: "",
     phone: "",
+    referralCode:"",
   });
   // firstName,
   // lastName,
-  const { firstName, lastName, email, password, password2, phone } = formData;
+  const { firstName, lastName, email, password, password2, phone,referralCode } = formData;
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
+  const { referralId } = useParams();
   const { user, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.auth
   );
@@ -41,9 +42,26 @@ function Register() {
     if (isSuccess) {
       navigate("/VerificationCAndE", { state: { userId: user.userId, lastPage: "Register" } });
     }
-  }, [user, isError, isSuccess, message, navigate, dispatch]);
 
+    if(referralId){
+
+      setFormData((prevState) => ({
+        ...prevState,
+        referralCode: referralId,
+      }));
+      // setFormData({referralCode:referralId})
+    }
+  }, [user, isError, isSuccess, message, navigate, dispatch,referralId]);
+
+  const onChangePhoneNumber = (e) => {
+    debugger
+    setFormData((prevState) => ({
+      ...prevState,
+      phone: e,
+    }));
+  };
   const onChange = (e) => {
+    debugger
     setFormData((prevState) => ({
       ...prevState,
       [e.target.name]: e.target.value,
@@ -62,8 +80,10 @@ function Register() {
         lastName,
         email,
         password,
-        phone,
+        phone:"+"+phone,
+        referralCode:referralCode,
       };
+      debugger
       dispatch(register(userData));
 
     }
@@ -118,19 +138,20 @@ function Register() {
                   <PhoneInput
                     country={Number}
                     placeholder="Enter Phone Number"
-                    onChange={onChange}
+                    onChange={onChangePhoneNumber}
                     inputStyle={{
                       background: 'rgba(0, 0, 0, 0)',
-                      border: '1px solid #4d4d4d', // Light gray border
+                      // border: '1px solid #4d4d4d', // Light gray border
                       fontFamily: 'Poppins, sans-serif', // Use Poppins font or your preferred font
                       fontSize: '14px', // Adjust the font size to your preference
                       width: '100%', // Make it full width
                       height: '50px', // Adjust the height as needed
                       color: 'white',
                       // Add the :focus style
-                      ':focus': {
-                        border: '1px solid yellow', // Yellow border when active
-                      },
+                      // ':focus': {
+                      //   border: '1px solid yellow', // Yellow border when active
+                      //   // background: 'rgba(0, 0, 0, 0)',
+                      // },
                     }}
                   />
                 </div>
@@ -160,6 +181,7 @@ function Register() {
                   label="Referral Code"
                   onChange={onChange}
                   type={"text"}
+                  value={formData.referralCode}
                   errorMessage="Referral Code is Required"
                 />
                 <LoginAndSign Text="Sign Up" />
