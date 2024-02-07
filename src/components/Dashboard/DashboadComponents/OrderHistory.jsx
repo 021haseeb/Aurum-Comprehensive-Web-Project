@@ -1,6 +1,5 @@
 import React from 'react'
 import DefaultLayout from '../../../layout/DefaultLayout'
-import OrderTable from '../OrderHistoryComponent/OrderTable'
 import Tab from '../OrderHistoryComponent/Tab'
 
 function OrderHistory() {
@@ -12,7 +11,7 @@ function OrderHistory() {
             <div className='lg:mt-5'>
                 <Tab />
             </div>
-
+    
 
         </DefaultLayout>
     )

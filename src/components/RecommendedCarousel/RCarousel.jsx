@@ -4,7 +4,6 @@ import "react-multi-carousel/lib/styles.css";
 import CardPlayerPrice from "../cardPlayer/CardPlayerPrice";
 import { CustomButtonGroup } from "../CustomArrows";
 import { getWishlistIdsFromLocalStorage } from "../../utils/localStorageUtils";
-import CardData from "../../CardData.json";
 import WishList from "../wishlist/WishList";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchRecommendedProducts } from "../../features/product/productSlice";

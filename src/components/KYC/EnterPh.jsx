@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import HeadingDesc from './KycComponents/HeadingDesc';
-import LoginAndSign from "../button/LoginAndSign";
 
 function EnterPh() {
   const [Number, setNumber] = useState("Us");
@@ -15,7 +14,6 @@ function EnterPh() {
               <HeadingDesc
                 heading="Enter Phone Number"
                 desc="Enter your phone number to be used for your account."
-
               />
 
               <div className="my-10">

@@ -48,7 +48,7 @@ const AurumCart = () => {
   );
   const [productTotal, setProductTotal] = useState("");
   const [isWishlist, SetIsWishlist] = useState(false);
-  const [orderforPay, setOrderForPay] = useState({});
+  // const [orderforPay, setOrderForPay] = useState({});
 
   const [currentUser, setCurrentUser] = useState(
     JSON.parse(localStorage.getItem("user"))

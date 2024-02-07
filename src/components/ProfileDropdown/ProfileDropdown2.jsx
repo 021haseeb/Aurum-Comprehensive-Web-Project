@@ -82,7 +82,7 @@ function ProfileDropdown2() {
                         </Link>
                     </li>
                     <li className="font-medium">
-                        <Link to="/DashboadIdentification"
+                        <Link to="/Identification"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                         >
                             <div className="mr-3">

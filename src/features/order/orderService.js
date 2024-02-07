@@ -9,15 +9,15 @@ const deleteOrderById = async (orderId) => {
 };
 
 const updateOrderStatus = async (orderId, status) => {
-  const response = await axios.put(API_URL +'status', { orderId, status });
+  const response = await axios.put(API_URL + 'status', { orderId, status });
   return response.data;
 };
 
 // Place an order
 const placeOrder = async (data) => {
-  
-  const response = await axios.post(API_URL,data);
-  
+
+  const response = await axios.post(API_URL, data);
+
   return response.data;
 };
 
@@ -34,11 +34,23 @@ const getOrdersByUser = async (userId) => {
 };
 
 // Get all orders
-const fetchAllOrders = async () => {
+const fetchAllOrders = async (filters) => {
+
+  const response = await axios.get(API_URL,
+    {
+      params: filters,
+    });
   debugger
-  const response = await axios.get(API_URL);
   return response.data;
 };
+
+
+// Get all orders
+// const fetchAllOrders = async () => {
+//   debugger
+//   const response = await axios.get(API_URL);
+//   return response.data;
+// };
 
 const orderService = {
   placeOrder,

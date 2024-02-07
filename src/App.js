@@ -177,7 +177,7 @@ function App() {
             />
             <Route path="/Dashboad" exact element={<MainPage />} />
             <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
-            <Route path="/DashboadIdentification" exact element={<DashboadIdentification />} />
+            <Route path="/Identification" exact element={<DashboadIdentification />} />
             <Route path="/OrderHistory" exact element={<OrderHistory />} />
 
           </Routes>

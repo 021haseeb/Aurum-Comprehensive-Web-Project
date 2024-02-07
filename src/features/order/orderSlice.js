@@ -67,7 +67,7 @@ export const fetchOrders = createAsyncThunk(
   "orders/fetchOrders",
   async (_, thunkAPI) => {
     try {
-      return await orderService.fetchAllOrders();
+      return await orderService.fetchAllOrders(_);
     } catch (error) {
       const message =
         (error.response &&

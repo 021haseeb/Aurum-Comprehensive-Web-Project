@@ -9,8 +9,10 @@ import google from "../assets/google.svg";
 import apple from "../assets/apple.svg";
 import InputField from "../components/sellItem/inputFieldWithlabel";
 import LoginAndSign from "../components/button/LoginAndSign";
+import PhoneInput from "react-phone-input-2";
 
 function Register() {
+  const [Number, setNumber] = useState("Pk");
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -64,16 +66,6 @@ function Register() {
       };
       dispatch(register(userData));
 
-      // if (!res.error) {
-      //   if (res) {
-      //     localStorage.setItem("user", JSON.stringify(res));
-      //   }
-      //   toast.success(res.message);
-      //   navigate('/VerificationCAndE',{ state:res.userId});
-
-      // }else{
-      //   toast.error(res.payload);
-      // }
     }
   };
 
@@ -115,13 +107,33 @@ function Register() {
                   type={"text"}
                   errorMessage="Last Name is Required"
                 />
-                <InputField
+                {/* <InputField
                   name="phone"
                   label="Phone Number"
                   onChange={onChange}
                   type={"text"}
                   errorMessage="Phone Number is Required"
-                />
+                /> */}
+                <div className="pb-2">
+                  <PhoneInput
+                    country={Number}
+                    placeholder="Enter Phone Number"
+                    onChange={onChange}
+                    inputStyle={{
+                      background: 'rgba(0, 0, 0, 0)',
+                      border: '1px solid #4d4d4d', // Light gray border
+                      fontFamily: 'Poppins, sans-serif', // Use Poppins font or your preferred font
+                      fontSize: '14px', // Adjust the font size to your preference
+                      width: '100%', // Make it full width
+                      height: '50px', // Adjust the height as needed
+                      color: 'white',
+                      // Add the :focus style
+                      ':focus': {
+                        border: '1px solid yellow', // Yellow border when active
+                      },
+                    }}
+                  />
+                </div>
                 <InputField
                   name="email"
                   label="Email"
@@ -144,7 +156,7 @@ function Register() {
                   errorMessage="Password is Required"
                 />
                 <InputField
-                  name="referralcode"
+                  name="referralCode"
                   label="Referral Code"
                   onChange={onChange}
                   type={"text"}

@@ -2,7 +2,6 @@ import React from 'react';
 import { Tabs, Badge } from 'antd';
 import OrderTable from './OrderTable';
 
-
 const onChange = (key) => {
     console.log(key);
 };
@@ -15,7 +14,7 @@ const items = [
                 All
             </span>
         ),
-        children: <OrderTable  title="All"/>,
+        children: <OrderTable title="All" />,
     },
     // {
     //     key: '2',
@@ -56,18 +55,22 @@ const items = [
 ];
 
 const Tab = () => (
+    <Tabs
+        defaultActiveKey="1"
+        tabBarStyle={{ color: '#fff' }}
+        onChange={onChange}
 
-
-    <>
-    
-    <Tabs defaultActiveKey="1" tabBarStyle={{ color: '#fff' }} onChange={onChange}>
+    >
         {items.map((item) => (
-            <Tabs.TabPane key={item.key} tab={item.label}>
+            <Tabs.TabPane
+                key={item.key}
+                tab={item.label} >
                 {item.children}
+
             </Tabs.TabPane>
         ))}
     </Tabs>
-    </>
+  
 );
 
 export default Tab;

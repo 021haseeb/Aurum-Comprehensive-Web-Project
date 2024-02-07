@@ -80,9 +80,7 @@ const Accordion = () => {
             </div>
             <div data-aos="fade-up">
               <AccordionItem
-                header="How can I contact Aurum Memorabilia for further assistance?
-
-                "
+                header="How can I contact Aurum Memorabilia for further assistance?"
                 text='For any inquiries or assistance, you can reach out to our customer support team through the "Contact Us" page on our website. We are here to help and
                 ensure your experience with Aurum is exceptional.'
               />
