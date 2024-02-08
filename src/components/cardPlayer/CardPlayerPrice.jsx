@@ -63,12 +63,14 @@ export default function CardPlayerPrice(
   return (
     <>
       <div
-        className={`mr-0 p-4 hover:cursor-pointer  hover:shadow-amber-400 relative w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md`}
+        className={`mr-0 p-4 hover:cursor-pointer  hover:shadow-amber-400 relative  w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md`}
         key={ProductId}
         style={cardStyle}
       >
         <div className="relative">
-          <img src={PlayerImg} alt="card-image" className="h-[228px] w-[307px] rounded-lg shadow-2xl object-center" />
+          <Link to={`/SingleProductPage/${ProductId}`}>
+            <img src={PlayerImg} alt="card-image" className="h-[240px] w-[307px] rounded-lg shadow-2xl object-center" />
+          </Link>
           <div className="absolute top-2 right-2.5 text-yellow-400">
             {starIcon === 'FaStar' ? (
               <FaStar

@@ -56,14 +56,14 @@ function OrderTable({ title }) {
                     </div>
                 </div>
 
-                <div className="overflow-y-scroll overflow-x-scroll scrollbar-hide 2xl:h-[35rem] md:h-[21rem]">
+                <div className="overflow-y-scroll overflow-x-scroll w-full scrollbar-hide 2xl:h-[32rem] md:h-[21rem]">
                     {tableData?.map((brand, key) => (
                         <div
-                            className={`cursor-pointer hover:bg-[#414141]/80 rounded-md my-2 flex justify-between   sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
+                            className={`cursor-pointer border hover:bg-[#414141]/80 rounded-md my-2 flex justify-between  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
                                 }`}
                             key={key}
                         >
-                            <div className="flex items-center gap-2 p-2.5  w-[17%] ">
+                            <div className="flex items-center gap-2 p-2.5  w-[20%] ">
                                 <div className="flex-shrink-0">
                                     <img
                                         src={Profile}
@@ -80,11 +80,11 @@ function OrderTable({ title }) {
                                 <p className="text-white ">{brand.price}</p>
                             </div>
 
-                            <div className="flex items-center justify-center  py-2  w-[23%]">
+                            <div className="flex items-center justify-center  py-2  w-[25%]">
                                 <p className="text-white ">{brand._id}</p>
                             </div>
 
-                            <div className="flex items-center justify-center py-2  w-[20%]">
+                            <div className="flex items-center justify-center py-2  w-[23%]">
                                 {/* <p className="text-white ">{Date(brand.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}</p> */}
                                 <p className="text-white">
                                     {new Date(brand.createdAt).toLocaleDateString("en-US", {
@@ -101,7 +101,7 @@ function OrderTable({ title }) {
                             <div className="flex items-center justify-center  py-2   w-[10%]">
                                 <p className="text-white ">{brand.orderStatus}</p>
                             </div>
-                            <div className="flex items-center justify-center p-2  w-[7%]">
+                            <div className="flex items-center justify-center p-2 border w-[10%]">
                                 <p
                                     className={`inline-flex rounded-full bg-opacity-10 py-1 px-3 text-sm font-medium ${brand.paymentStatus === "Paid"
                                         ? "bg-green-700 text-green-500"

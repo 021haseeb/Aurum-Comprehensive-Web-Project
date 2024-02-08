@@ -7,7 +7,7 @@ import './index.css'
 import {
     UserOutlined, LogoutOutlined, DeploymentUnitOutlined,
     InsuranceOutlined, LoginOutlined, OrderedListOutlined,
-    FileProtectOutlined, UserAddOutlined, SwapOutlined
+    FileProtectOutlined, UserAddOutlined, SwapOutlined, UsergroupAddOutlined, RetweetOutlined
 } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 
@@ -19,7 +19,7 @@ function ProfileDropdown2({ login }) {
         dispatch(reset());
 
         localStorage.removeItem("user");
-        toast.success("Successfully Logout")
+        toast.success("Successfully Logged Out")
         window.location.href = "/"
     };
 
@@ -51,7 +51,6 @@ function ProfileDropdown2({ login }) {
                                     Sell
                                 </Link>
                             </li>
-
                             <li className="font-medium">
                                 <Link to="/DashboadProfile"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
@@ -92,6 +91,16 @@ function ProfileDropdown2({ login }) {
                                     Account
                                 </Link>
                             </li>
+                            <li className="font-medium">
+                                <Link to="/Referral"
+                                    className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                >
+                                    <div className="mr-3">
+                                        <RetweetOutlined className="w-6 h-6" />
+                                    </div>
+                                    Referral
+                                </Link>
+                            </li>
                         </>
 
                     }
@@ -111,6 +120,16 @@ function ProfileDropdown2({ login }) {
                             Theme
                         </Link>
                     </li> */}
+                    <li className="font-medium">
+                        <Link to="/SignUp"
+                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                        >
+                            <div className="mr-3">
+                                <UsergroupAddOutlined className="w-6 h-6" />
+                            </div>
+                            SignUp
+                        </Link>
+                    </li>
                     <hr className="dark:border-gray-700" />
                     {/*  */}
 
@@ -137,6 +156,7 @@ function ProfileDropdown2({ login }) {
                                 Login
                             </Link>
                         )}
+
                     </div>
                 </ul>
             </div>

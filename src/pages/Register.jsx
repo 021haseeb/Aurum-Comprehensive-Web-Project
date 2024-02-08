@@ -99,7 +99,7 @@ function Register() {
           <div className="p-6 space-y-4 md:space-y-6 sm:p-8 rounded-lg shadow  bg-[#1B1B1B]  w-[550px]">
             <div className="flex justify-between items-center">
               <h1 className="text-xl font-bold leading-tight tracking-tight text-white md:text-2xl ">
-                Sign up
+                Sign Up
               </h1>
               <p className="text-sm font-light text-white">
                 Already a User ?{" "}
@@ -179,7 +179,7 @@ function Register() {
                 />
                 <InputFieldWithoutValidation
                   name="referralCode"
-                  label="Referral Code"
+                  label="Referral"
                   onChange={onChange}
                   type={"text"}
                   value={formData.referralCode}

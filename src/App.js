@@ -52,6 +52,7 @@ import AccountCreated from "./components/KYC/AccountCreated";
 import GradingTerms from "./pages/GradingTerms";
 import OrderHistory from "./components/Dashboard/DashboadComponents/OrderHistory";
 import OtpVerification from "./components/VerificationCAndE/OtpVerification";
+import Referral from "./components/Dashboard/DashboadComponents/Referral";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -157,7 +158,7 @@ function App() {
             <Route path="/KYC" element={<KYC />} />
             <Route path="/AccountCreated" element={<AccountCreated />} />
             <Route path="/Marketplace" element={<Trade />} />
-            <Route path="/register" element={<Register />} />
+            <Route path="/SignUp" element={<Register />} />
             <Route path="/register/:referralId" element={<Register />} />
             <Route path="/catalog" element={<Catalog />} />
             <Route path="/OurEssence" element={<AboutUs />} />
@@ -178,6 +179,7 @@ function App() {
             <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
             <Route path="/Identification" exact element={<DashboadIdentification />} />
             <Route path="/OrderHistory" exact element={<OrderHistory />} />
+            <Route path="/Referral" exact element={<Referral />} />
 
           </Routes>
 
