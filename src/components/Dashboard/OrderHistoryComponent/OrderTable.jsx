@@ -20,15 +20,19 @@ function OrderTable({ title }) {
 
     useEffect(() => {
         debugger
-        if(orderId){
-            var filter={OrderId:orderId}
+
+       var currentUser=  JSON.parse(localStorage.getItem('user'))?._id
+
+        if(orderId && currentUser){
+            var filter={OrderId:orderId,
+                userId:currentUser}
             dispatch(checkPaymentStatus(filter));
         }
-        if (JSON.parse(localStorage.getItem('user'))?._id) {
-            var currentUser = {
-                userId: JSON.parse(localStorage.getItem('user'))._id
+        if (currentUser) {
+            var currentUserId = {
+                userId: currentUser
             }
-            dispatch(fetchOrders(currentUser));
+            dispatch(fetchOrders(currentUserId));
         }
 
 
@@ -39,8 +43,8 @@ function OrderTable({ title }) {
     useEffect(() => {
         debugger
 
-if(isSuccess){
-    setTableData(orders)
+if(isSuccess && orders?.orders ){
+    setTableData(orders?.orders??[])
 }
 
         

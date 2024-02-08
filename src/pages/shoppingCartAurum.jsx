@@ -167,6 +167,7 @@ const AurumCart = () => {
     useState(false);
 
   const submitOrder = () => {
+  if(productTotal>0){
     var productIds = [];
     var userId = "";
     if (order.length > 0) {
@@ -195,6 +196,9 @@ const AurumCart = () => {
     } else {
       console.error("Invalid userId or empty productIds");
     }
+  }else{
+    toast.warning("Total Can Not Be Zero")
+  }
   };
   const handleCloseModal = () => {
     setOrderConfirmationVisibility(false);

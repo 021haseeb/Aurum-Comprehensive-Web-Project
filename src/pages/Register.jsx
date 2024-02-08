@@ -177,7 +177,7 @@ function Register() {
                   type={"password"}
                   errorMessage="Password is Required"
                 />
-                <InputFieldWithoutValidation
+                <InputField
                   name="referralCode"
                   label="Referral"
                   onChange={onChange}
