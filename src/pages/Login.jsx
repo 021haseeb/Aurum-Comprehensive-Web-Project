@@ -6,9 +6,9 @@ import { login, reset } from "../features/auth/authSlice";
 import Spinner from "../components/Spinner";
 import { Checkbox } from "antd";
 import InputField from "../components/sellItem/inputFieldWithlabel";
-import google from "../assets/google.svg";
-import apple from "../assets/apple.svg";
-import ButtonIcon from "../components/button/ButtonIcon";
+// import google from "../assets/google.svg";
+// import apple from "../assets/apple.svg";
+// import ButtonIcon from "../components/button/ButtonIcon";
 import  LoginAndSign  from "../components/button/LoginAndSign";
 
 function Login() {
@@ -89,10 +89,10 @@ function Login() {
                 <LoginAndSign Text="Login" />
                 <p className="text-center text-sm text-white pt-2">OR</p>
               </form>
-              <div className="flex justify-between  items-center lg:gap-10 2xl:gap-10 gap-2 ">
+              {/* <div className="flex justify-between  items-center lg:gap-10 2xl:gap-10 gap-2 ">
                 <ButtonIcon LoginWith="Login with Google" Img={google} />
                 <ButtonIcon LoginWith="Login with Apple" Img={apple} />
-              </div>
+              </div> */}
               <div className="pt-5 flex justify-between items-center">
                 <Link to="/" className="text-sm text-white underline">
                   Forgot Password?
