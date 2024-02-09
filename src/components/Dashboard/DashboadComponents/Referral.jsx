@@ -23,8 +23,8 @@ function Referral() {
                     </div>
                     <div className=" lg:w-[50%]  p-10  rounded-lg bg-black flex items-center justify-center  ">
                         <div className='flex flex-col gap-3  w-full'>
-                            <ReferralClipboard text="CPA_0026IE93IZ" />
-                            <ReferralClipboard text="https://ww...93IZ" />
+                            <ReferralClipboard text={JSON.parse(localStorage.getItem('user'))?.referralCode} onClick/>
+                            <ReferralClipboard text={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem('user'))?.referralCode} `} />
                             <LoginAndSign Text="Invite Friends" />
                         </div>
                     </div>

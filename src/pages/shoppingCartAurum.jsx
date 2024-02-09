@@ -167,6 +167,7 @@ const AurumCart = () => {
     useState(false);
 
   const submitOrder = () => {
+  if(productTotal>0){
     var productIds = [];
     var userId = "";
     if (order.length > 0) {
@@ -195,6 +196,13 @@ const AurumCart = () => {
     } else {
       console.error("Invalid userId or empty productIds");
     }
+  }else{
+    toast.warning("Total Can Not Be Zero")
+  }
+  };
+  const showBankDetails = () => {
+
+   setOrderConfirmationVisibility(true);
   };
   const handleCloseModal = () => {
     setOrderConfirmationVisibility(false);
@@ -387,8 +395,14 @@ const AurumCart = () => {
               <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
 
                 <AddToCart
-                    text={"Pay BHD " + productTotal}
+                    text={" Pay  With Credit Card " + productTotal}
                   onClick={submitOrder}
+                  bgColor="#FEBA12"
+                />
+                <h1>Or</h1>
+                <AddToCart
+                    text={" Click Here to Bank Transfer"}
+                  onClick={showBankDetails}
                   bgColor="#FEBA12"
                 />
               
@@ -428,7 +442,7 @@ const AurumCart = () => {
         />
       )}
       <div className="px-4 md:px-10 2xl:px-28 ">
-        <RCarousel  selectedProduct={order.lengh?order[order.leng-1]._id:""} />
+        <RCarousel  selectedProduct={order.length?order[order.length-1]._id:""} />
       </div>
       <GetInTouch />
       <Affiliates />

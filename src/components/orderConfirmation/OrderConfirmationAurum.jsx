@@ -16,9 +16,9 @@ const OrderConfirmationAurum = ({ orderNumber }) => {
           <img src={confirmtick} alt="" className="lg:w-[80px] lg:h-[80px] w-[50px] h-[50px]" />
 
           <p className="text-white text-2xl  lg:text-[40px] font-medium leading-normal lg:leading-[51.20px]">
-            Order Successfully Placed
+            Want To Order ...?
           </p>
-          <div className="text-center"><span className="text-white text-xl font-bold  leading-relaxed">Your Order No. </span><span className="text-yellow-400 text-xl font-bold  leading-relaxed">QRT23456789703</span></div>
+          {/* <div className="text-center"><span className="text-white text-xl font-bold  leading-relaxed">Your Order No. </span><span className="text-yellow-400 text-xl font-bold  leading-relaxed">QRT23456789703</span></div> */}
           <p className=" lg:w-[593.53px] text-white  text-xl leading-relaxed">
             We kindly request you to make the payment through this Bank account.{" "}
             <a href="mailto:info@aurum.com" className="text-yellow-400 text-xl font-bold leading-relaxed">

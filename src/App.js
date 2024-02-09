@@ -180,6 +180,7 @@ function App() {
             <Route path="/Identification" exact element={<DashboadIdentification />} />
             <Route path="/OrderHistory" exact element={<OrderHistory />} />
             <Route path="/Referral" exact element={<Referral />} />
+            <Route path="/OrderHistory/:orderId" exact element={<OrderHistory />} />
 
           </Routes>
 

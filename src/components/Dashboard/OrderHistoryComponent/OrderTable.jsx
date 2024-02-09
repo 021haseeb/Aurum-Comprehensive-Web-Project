@@ -2,32 +2,54 @@ import React from "react";
 import Profile from "../../../assets/Profile.png";
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { fetchOrders } from "../../../features/order/orderSlice";
+import { fetchOrders,checkPaymentStatus } from "../../../features/order/orderSlice";
 import SearchBar from '../OrderHistoryComponent/SearchBar'
-
+import { useParams} from "react-router-dom";
 import { useState } from "react";
 
 
 function OrderTable({ title }) {
     const dispatch = useDispatch();
-
+    const { orderId } = useParams();
     const [tableData, setTableData] = useState([]);
     const { orders, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.orders
     );
+    console.log(orderId)
+
+
     useEffect(() => {
         debugger
-        if (JSON.parse(localStorage.getItem('user'))?._id) {
-            var currentUser = {
-                userId: JSON.parse(localStorage.getItem('user'))._id
-            }
-            dispatch(fetchOrders(currentUser));
+
+       var currentUser=  JSON.parse(localStorage.getItem('user'))?._id
+
+        if(orderId && currentUser){
+            var filter={OrderId:orderId,
+                userId:currentUser}
+            dispatch(checkPaymentStatus(filter));
         }
-    }, [dispatch, title]);
+        if (currentUser) {
+            var currentUserId = {
+                userId: currentUser
+            }
+            dispatch(fetchOrders(currentUserId));
+        }
+
+
+        
+    }, [dispatch, title,orderId])
+
+
     useEffect(() => {
-        setTableData(orders);
+        debugger
+
+if(isSuccess && orders?.orders ){
+    setTableData(orders?.orders??[])
+}
+
+        
     }, [orders, isLoading, isError, isSuccess, message, dispatch]);
-    console.log(tableData);
+    console.log(tableData)
 
     return (
         <div className="rounded-md bg-[#272727] text-white px-5 py-5 shadow-default  sm:px-7.5 ">

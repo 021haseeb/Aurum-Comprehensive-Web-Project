@@ -240,7 +240,6 @@ export default function Sidebar({ setFilters, filters }) {
                                   <div
                                     key={option.value}
                                     className="flex items-center"
-
                                   >
                                     <input
                                       id={`filter-mobile-${section.id}-${optionIdx}`}
@@ -249,13 +248,14 @@ export default function Sidebar({ setFilters, filters }) {
                                       type="checkbox"
                                       defaultChecked={option.checked}
                                       className="h-4 w-4 rounded  border-[#404040] text-[#FEBA12]  focus:ring-[#FEBA12]"
+                                      onClick={() =>
+                                        handleFilterClick(section, option)
+                                      }
                                     />
                                     <label
                                       htmlFor={`filter-mobile-${section.id}-${optionIdx}`}
                                       className="ml-3 min-w-0 flex-1 text-gray-500"
-                                      onClick={() =>
-                                        handleFilterClick(section, option)
-                                      }
+                                      
                                     >
                                       {option.label}
                                     </label>
@@ -380,7 +380,6 @@ export default function Sidebar({ setFilters, filters }) {
                               <div
                                 key={option.value}
                                 className="flex items-center"
-
                               >
                                 <input
                                   id={`filter-${section.id}-${optionIdx}`}
@@ -389,13 +388,14 @@ export default function Sidebar({ setFilters, filters }) {
                                   type="checkbox"
                                   defaultChecked={option.checked}
                                   className="h-4 w-4 rounded border-[#404040] text-[#FEBA12]  focus:ring-[#FEBA12] "
+                                  onClick={() =>
+                                    handleFilterClick(section, option)
+                                  }
                                 />
                                 <label
                                   htmlFor={`filter-${section.id}-${optionIdx}`}
                                   className="ml-3 text-sm text-gray-400"
-                                  onClick={() =>
-                                    handleFilterClick(section, option)
-                                  }
+                                 
                                 >
                                   {option.label}
                                 </label>
