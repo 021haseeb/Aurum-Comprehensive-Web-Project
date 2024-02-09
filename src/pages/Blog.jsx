@@ -45,30 +45,30 @@ const Blog = () => {
                 ></iframe>
 
             </div>
-            <div className="flex justify-between gap-4 2xl:gap-20 2xl:px-20 my-12 lg:my-[70px] lg:px-10 ">
+            <div className=" flex justify-between gap-4 2xl:gap-20 2xl:px-20 my-12 lg:my-[70px] lg:px-10 ">
                 {/* Left Side */}
                 <LeftDLA />
                 {/* Right Side */}
-                <div className="flex flex-wrap items-center justify-center lg:justify-normal gap-8 xl:gap-10 lg:w-full lg:mx-auto">
+                <div className="mb-20 flex flex-wrap items-center justify-center lg:justify-normal gap-8 xl:gap-10 lg:w-full lg:mx-auto">
                     <Link to="/PostHeading">
-                        <CardBlog image={img1} title="UFC" heading="Amazes at Bahrain Jewellery Arabia"
-                            description="Lorem ipsum dolor sit amet consectetur. Orci tellus consectetur" />
+                        <CardBlog image={img1} title="" heading="Amazes at Bahrain Jewellery Arabia"
+                            description="Aurum Memorabilia, first of its kind memorabilia company in the GCC" />
                     </Link>
                     <Link to="/PostHeading">
-                        <CardBlog image={img2} title="UFC" heading="Amazes at Bahrain Jewellery Arabia"
-                            description="Lorem ipsum dolor sit amet consectetur. Orci tellus consectetur" />
+                        <CardBlog image={img2} title="" heading="Amazes at Bahrain Jewellery Arabia"
+                            description="Aurum Memorabilia, first of its kind memorabilia company in the GCC" />
                     </Link>
                     <Link to="/PostHeading">
-                        <CardBlog image={img3} title="UFC" heading="Amazes at Bahrain Jewellery Arabia"
-                            description="Lorem ipsum dolor sit amet consectetur. Orci tellus consectetur" />
+                        <CardBlog image={img3} title="" heading="Amazes at Bahrain Jewellery Arabia"
+                            description="Aurum Memorabilia, first of its kind memorabilia company in the GCC" />
                     </Link>
                     <Link to="/PostHeading">
-                        <CardBlog image={img4} title="UFC" heading="Amazes at Bahrain Jewellery Arabia"
-                            description="Lorem ipsum dolor sit amet consectetur. Orci tellus consectetur" />
+                        <CardBlog image={img4} title="" heading="Amazes at Bahrain Jewellery Arabia"
+                            description="Aurum Memorabilia, first of its kind memorabilia company in the GCC" />
                     </Link>
                 </div>
             </div>
-            <Pagination />
+            {/* <Pagination /> */}
             <GetInTouch />
             <Affiliates />
         </div>

@@ -24,6 +24,7 @@ function ReferralClipboard({ text }) {
         </div>
     )
 }
+<script src="./node_modules/clipboard/dist/clipboard.min.js"></script>
 
 
 export default ReferralClipboard

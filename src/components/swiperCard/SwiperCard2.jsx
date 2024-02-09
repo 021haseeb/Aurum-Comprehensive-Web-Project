@@ -53,7 +53,7 @@ function SwiperCard2() {
                                     <CardForMainPage
                                         Status="Available"
                                         PlayerImg={Slider1Image}
-                                        Heading="Spalding Official NBA Game Ball Basketball 1989 - 1990_V2"
+                                        Heading="Spalding Official NBA Game Ball Basketball 1989 - 1990"
                                         price={""}
                                         PricetextColor="#FEBA12"
                                         cardBgColor="#1E1E1E"

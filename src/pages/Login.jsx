@@ -9,7 +9,7 @@ import InputField from "../components/sellItem/inputFieldWithlabel";
 // import google from "../assets/google.svg";
 // import apple from "../assets/apple.svg";
 // import ButtonIcon from "../components/button/ButtonIcon";
-import  LoginAndSign  from "../components/button/LoginAndSign";
+import LoginAndSign from "../components/button/LoginAndSign";
 
 function Login() {
   const [formData, setFormData] = useState({
@@ -87,16 +87,16 @@ function Login() {
                   Remember me
                 </Checkbox>
                 <LoginAndSign Text="Login" />
-                <p className="text-center text-sm text-white pt-2">OR</p>
+                {/* <p className="text-center text-sm text-white pt-2">OR</p> */}
               </form>
               {/* <div className="flex justify-between  items-center lg:gap-10 2xl:gap-10 gap-2 ">
                 <ButtonIcon LoginWith="Login with Google" Img={google} />
                 <ButtonIcon LoginWith="Login with Apple" Img={apple} />
               </div> */}
-              <div className="pt-5 flex justify-between items-center">
-                <Link to="/" className="text-sm text-white underline">
+              <div className=" flex justify-between items-center">
+                {/* <Link to="/" className="text-sm text-white underline">
                   Forgot Password?
-                </Link>
+                </Link> */}
                 <p className="text-sm text-white">
                   New to Our Platform ?{" "}
                   <Link

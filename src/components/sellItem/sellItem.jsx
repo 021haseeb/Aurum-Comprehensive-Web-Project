@@ -27,6 +27,7 @@ function SellItem() {
     if (e.target.files[0]) {
       setImage(e.target.files[0]);
     }
+
   };
   const reSetImage = () => {
     setImage(null);
@@ -97,12 +98,14 @@ dispatch(createSellItem(values))
             Sell an item
           </h1>
           <hr className=" border border-[#FEBA12]" />
+
           <form action="" onSubmit={handleSubmit}>
             <InputField name="fullName" label="Full Name"  onChange={onChange}/>
             <InputField name="phoneNumber" label="PhoneNumber"  onChange={onChange}/>
             <InputField name="email" label="Email" onChange={onChange}/>
             <InputField name="category" label="Enter Category" onChange={onChange}/>
             <InputField name="value" label="Enter value"  onChange={onChange}/>
+
 
             <input type="file" onChange={handleChange} />
             { loder && <div>uploading...</div>}
