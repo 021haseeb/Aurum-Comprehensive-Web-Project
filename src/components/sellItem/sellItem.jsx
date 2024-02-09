@@ -1,34 +1,94 @@
-import React from "react";
-import { InboxOutlined } from "@ant-design/icons";
-import { message, Upload } from "antd";
+import React, { useState } from "react";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import firebaseApp from "./../../firebaseConfigFile/firebaseConfig";
 import InputField from "./inputFieldWithlabel";
+import { useEffect } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { createSellItem ,reset} from "../../features/sellItem/sellItemSlice";
+import { toast } from "react-toastify";
 function SellItem() {
-
-  // const [formData, setFormData] = React.useState({
-  //   email: "",
-  //   password: "",
-  // });
-  
-  const { Dragger } = Upload;
-  const props = {
-    name: "file",
-    multiple: true,
-    action: "https://run.mocky.io/v3/435e224c-44fb-4773-9faf-380c5e6a2188",
-    onChange(info) {
-      const { status } = info.file;
-      if (status !== "uploading") {
-        console.log(info.file, info.fileList);
-      }
-      if (status === "done") {
-        message.success(`${info.file.name} file uploaded successfully.`);
-      } else if (status === "error") {
-        message.error(`${info.file.name} file upload failed.`);
-      }
-    },
-    onDrop(e) {
-      console.log("Dropped files", e.dataTransfer.files);
-    },
+  const dispatch = useDispatch();
+  const {sellItem,isLoading, isError, isSuccess, message} = useSelector(
+    (state) => state.sellItem
+);
+  const [image, setImage] = useState(null);
+  const [imageUrl, setImageUrl] = useState("");
+  const [loder, setloder] = useState(false);
+  const [formData, setFormData] = useState({
+    fullName: "",
+    phoneNumber: "",
+    email: "",
+    category: "",
+    value: "",
+  });
+  // console.log( data)
+  console.log( sellItem,isLoading, isError, isSuccess, message)
+  const handleChange = (e) => {
+    if (e.target.files[0]) {
+      setImage(e.target.files[0]);
+    }
   };
+  const reSetImage = () => {
+    setImage(null);
+    setImageUrl("");
+  };
+
+  useEffect(() => {
+    debugger;
+    console.log(imageUrl);
+    if (image) {
+      handleUpload();
+    }
+  }, [image, imageUrl]);
+  useEffect(() => {
+   if(isError){
+    toast.error(message)
+    reset()
+   }
+   if(isSuccess && sellItem.length){
+    debugger
+    toast.success("Item Add Successfully")
+    window.location.href="/" ;
+   }
+   
+  }, [sellItem,isLoading, isError, isSuccess, message]);
+
+  const handleSubmit =(e)=>{
+    e.preventDefault()
+debugger
+   
+var values ={
+  ...formData,
+  images:[imageUrl]
+
+}
+console.log(values)
+
+dispatch(createSellItem(values))
+  }
+
+  const onChange = (e) => {
+    debugger
+    setFormData((prevState) => ({
+      ...prevState,
+      [e.target.name]: e.target.value,
+    }));
+  };
+  const handleUpload = () => {
+    debugger;
+    setloder(true)
+    const storage = getStorage();
+    const storageRef = ref(storage, `images/${image.name}`);
+    uploadBytes(storageRef, image).then((snapshot) => {
+      console.log("Uploaded a blob or file!");
+      getDownloadURL(snapshot.ref).then((downloadURL) => {
+        setImage("");
+        setImageUrl(downloadURL);
+        setloder(false)
+      });
+    });
+  };
+
   return (
     <div className="flex justify-center items-center my-20 ">
       <div className="rounded-lg shadow  bg-[#1B1B1B]  w-[550px]">
@@ -37,43 +97,34 @@ function SellItem() {
             Sell an item
           </h1>
           <hr className=" border border-[#FEBA12]" />
-          <form action="">
-            <InputField
-              name="fullName"
-              label="Full Name"
-            />
-            <InputField
-              name="phoneNumber"
-              label="PhoneNumber"
-            />
-            <InputField
-              name="email"
-              label="Email"
-            />
-            <InputField
-              name="category"
-              label="Enter Category"
-            />
-            <InputField
-              name="value"
-              label="Enter value"
-            />
+          <form action="" onSubmit={handleSubmit}>
+            <InputField name="fullName" label="Full Name"  onChange={onChange}/>
+            <InputField name="phoneNumber" label="PhoneNumber"  onChange={onChange}/>
+            <InputField name="email" label="Email" onChange={onChange}/>
+            <InputField name="category" label="Enter Category" onChange={onChange}/>
+            <InputField name="value" label="Enter value"  onChange={onChange}/>
 
-            <Dragger {...props}>
-              <p className="ant-upload-drag-icon">
-                <InboxOutlined />
-              </p>
-              <p className="ant-upload-text" style={{ color: 'white' }}>
-                Click or drag file to this area to upload
-              </p>
-              <p className="ant-upload-hint" style={{ color: 'white' }}>
-                Support for a single or bulk upload. Strictly prohibited from
-                uploading company data or other banned files.
-              </p>
-            </Dragger>
+            <input type="file" onChange={handleChange} />
+            { loder && <div>uploading...</div>}
+            {imageUrl && (
+             <div
+             onClick={reSetImage}>
+
+               <img
+                src={imageUrl}
+                alt="Uploaded"
+                style={{ maxWidth: "300px",Height: "300px",marginTop: "20px" }}
+              />
+             </div>
+
+            )}
             <div className="flex justify-center items-center mt-6 bg-yellow-500 rounded-full">
-              <button className="h-10 w-full font-semibold text-[#262626] bg-[#FEBA12]  
-                  rounded-full text-sm px-5 py-2 text-center hover:scale-105 duration-300  ">Submit</button>
+              <button
+                className="h-10 w-full font-semibold text-[#262626] bg-[#FEBA12]  
+                  rounded-full text-sm px-5 py-2 text-center hover:scale-105 duration-300  "
+              >
+                Submit
+              </button>
             </div>
           </form>
         </div>

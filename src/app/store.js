@@ -1,5 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/auth/authSlice";
+import sellItemReducer from "../features/sellItem/sellItemSlice";
 import goalReducer from "../features/goals/goalSlice";
 import cartReducer from "../features/cart/cartSlice";
 import productReducer from "../features/product/productSlice";
@@ -16,6 +17,7 @@ import darkModeReducer from "../features/darkMod/darkModeSlice";
 export const store = configureStore({ 
   reducer: {
     auth: authReducer,
+    sellItem: sellItemReducer,
     goals: goalReducer,
     cart: cartReducer,
     products: productReducer,
