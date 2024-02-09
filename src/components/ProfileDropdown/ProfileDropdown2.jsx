@@ -35,10 +35,10 @@ function ProfileDropdown2({ login }) {
                                     <FileProtectOutlined className="w-5 h-5" />
                                     <p className='text-sm'>Unverified</p>
                                 </button>
-                                <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
+                                {/* <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
                                     <InsuranceOutlined className="w-5 h-5" />
                                     <p className='text-sm'>User</p>
-                                </button>
+                                </button> */}
                             </div>
                             <hr className="border-gray-700 mb-2" />
                             <li className="font-medium">

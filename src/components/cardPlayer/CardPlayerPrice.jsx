@@ -98,7 +98,7 @@ export default function CardPlayerPrice(
         </h5>
         <div className="flex  justify-between items-center  w-full">
           <p className={`rounded-full text-black text-center text-sm font-semibold px-2 bg-[#FEBA12]`}>{Status}</p>
-          {price && <p className={`text-xl text-white font-semibold leading-relaxed ${PricetextColor}`}>{price}</p>}
+          {price && <p className={`text-xl text-white font-semibold leading-relaxed ${PricetextColor}`}>BHD {price}</p>}
         </div>
 
 

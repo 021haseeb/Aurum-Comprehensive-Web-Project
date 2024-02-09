@@ -63,9 +63,9 @@ function Referral() {
                         <CardDataStats UserId="Total Referrals" IdNumber="0" />
                         <CardDataStats UserId="Successful Referrals" IdNumber="0" />
                     </div>
-                    <h1 className="lg:text-md pl-20 text-zinc-400 flex justify-start  items-center capitalize h-10 mt-5 ">
+                    {/* <h1 className="lg:text-md pl-20 text-zinc-400 flex justify-start  items-center capitalize h-10 mt-5 ">
                         Your account has not been verified yet.{' '} <span className='text-sm ml-5 text-red-600 font-semibold bg-black/80 rounded py-1 px-2'> Rejected</span>
-                    </h1>
+                    </h1> */}
 
                 </div>
 

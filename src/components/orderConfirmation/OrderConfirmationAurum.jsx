@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import confirmtick from '../../assets/ConfirmProduct.svg'
 import LoginAndSign from "../button/LoginAndSign";
 
-const OrderConfirmationAurum = ({orderNumber}) => {
+const OrderConfirmationAurum = ({ orderNumber }) => {
   // const location = useLocation();
   // // const orderDetails = location.state;
 
@@ -25,7 +25,7 @@ const OrderConfirmationAurum = ({orderNumber}) => {
               BH69ALSA00255866100100
             </a>{" "}
             or
-            call us at <a href="tel:1231231234" className="text-yellow-400 text-xl font-bold leading-relaxed">(+973) 33105240</a>.
+            email us at <a href="mailto:acquisitions009@gmail.com" className="text-yellow-400 text-xl font-bold leading-relaxed">acquisitions009@gmail.com</a>.
           </p>
 
           <div className=" pt-2 lg:pt-5">
