@@ -1,8 +1,8 @@
 import React from 'react'
 import AccountCreated from './AccountCreated';
-import SelectCountry from './SelectCountry';
+// import SelectCountry from './SelectCountry';
 import Residence from './Residence';
-import EnterPh from './EnterPh';
+// import EnterPh from './EnterPh';
 import PersonlInformation from './PersonlInformation';
 import Identity from './Identity';
 import UploadPassport from './UploadPassport';
@@ -10,13 +10,13 @@ import UploadIDCard from './UploadIDCard';
 import Recogniton from './Recogniton';
 import FaceRecogniationUpload from './FaceRecogniationUpload';
 import ProofAddress from './ProofAddress';
-import ProofAddressDoc from './ProofAddressDoc';
-import WealthDeclaration from './WealthDeclaration';
+// import ProofAddressDoc from './ProofAddressDoc';
+// import WealthDeclaration from './WealthDeclaration';
 import UnderReview from './UnderReview';
 import DefaultLayout from '../../layout/DefaultLayout';
-import CountinueAndBack from '../button/CountinueAndBack';
 
 function KYC() {
+    
     const [formStep, setFormStep] = React.useState(0);
     const NextFormStep = () => {
         setFormStep(cur => cur + 1)
@@ -38,7 +38,7 @@ function KYC() {
                                 {/* {formStep === 2 && <EnterPh />} */}
                                 {formStep === 2 && <PersonlInformation />}
                                 {formStep === 3 && <Identity />}
-                                {formStep === 4 && <UploadPassport />}
+                                {formStep === 4 &&  <UploadPassport />}
                                 {formStep === 5 && <UploadIDCard />}
                                 {formStep === 6 && <Recogniton />}
                                 {formStep === 7 && <FaceRecogniationUpload />}
