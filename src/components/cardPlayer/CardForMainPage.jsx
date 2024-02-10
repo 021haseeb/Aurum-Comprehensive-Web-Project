@@ -109,7 +109,7 @@ function CardForMainPage({
                              capitalize  hover:bg-[#FEBA12] hover:text-black transition-all`}
                             type="button"
                         >
-                            View Products
+                            View Product
                         </button>
                     </Link>
                 </div>

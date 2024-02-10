@@ -5,7 +5,7 @@ import GetInTouch from "../components/getInTouch/GetInTouch";
 import Affiliates from "../components/affiliates/Affiliates";
 import CrousalProduct from "../components/singlepagecrousal/CrousalProduct";
 import AddToCart from "../components/button/AddToCart";
-import { useParams, useNavigate} from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/product/productSlice";
 import "react-multi-carousel/lib/styles.css";
@@ -57,7 +57,7 @@ function SingleProductPage() {
 
   const [singleProduct, SetSingleProduct] = useState({});
   useEffect(() => {
-    
+
     if (!products?.products?.length) {
       dispatch(fetchProducts());
     }
@@ -80,23 +80,23 @@ function SingleProductPage() {
 
   const handleAddToCart = () => {
     if (isLoggedIn) {
-    var NewcCrtArray = [];
-    var cartData = localStorage.getItem("cartData");
+      var NewcCrtArray = [];
+      var cartData = localStorage.getItem("cartData");
 
-    if (!cartData) {
-      NewcCrtArray.push(singleProduct);
+      if (!cartData) {
+        NewcCrtArray.push(singleProduct);
+      } else {
+        NewcCrtArray = JSON.parse(cartData);
+        NewcCrtArray.push(singleProduct);
+      }
+
+      localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
+
+      navigate('/Marketplace')
+
     } else {
-      NewcCrtArray = JSON.parse(cartData);
-      NewcCrtArray.push(singleProduct);
+      setShowLoginPrompt(true);
     }
-
-    localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
-
-    navigate('/Marketplace')
-
-  }else{
-    setShowLoginPrompt(true);
-}
 
   };
 
@@ -117,9 +117,9 @@ function SingleProductPage() {
       }
       localStorage.setItem("wishlist", JSON.stringify(wishlist));
 
-    
-    }else{
-        setShowLoginPrompt(true);
+
+    } else {
+      setShowLoginPrompt(true);
     }
   };
   return (
@@ -140,8 +140,8 @@ function SingleProductPage() {
                 <span className=" text-white text-start font-semibold   capitalize text-lg">
                   price
                 </span>
-                <p className="text-yellow-500 font-semibold  text-4xl lg:text-5xl ">
-                  {singleProduct?.price}
+                <p className="text-yellow-500 font-semibold  text-4xl lg:text-4xl ">
+                  BHD {singleProduct?.price}
                 </p>
               </div>
             </div>
@@ -165,7 +165,7 @@ function SingleProductPage() {
                 {/* <AddToCart text="Add to cart" pageLink="/shoppingCartAurum" */}
                 <AddToCart
                   text="Add to cart"
-                
+
                   CartImg={CartBag}
                   bgColor="#FEBA12"
                   onClick={handleAddToCart}

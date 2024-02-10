@@ -8,7 +8,7 @@ function SellItem() {
   //   email: "",
   //   password: "",
   // });
-  
+
   const { Dragger } = Upload;
   const props = {
     name: "file",
@@ -44,7 +44,7 @@ function SellItem() {
             />
             <InputField
               name="phoneNumber"
-              label="PhoneNumber"
+              label="Phone Number"
             />
             <InputField
               name="email"

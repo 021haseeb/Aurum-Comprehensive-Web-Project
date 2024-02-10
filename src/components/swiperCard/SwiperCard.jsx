@@ -69,7 +69,7 @@ function SwiperCard() {
                   <CardForMainPage
                     Status="Available"
                     PlayerImg={Player3}
-                    Heading="_MESSI ITALY VS ARGENTINA MESSI RARE MATCH ISSUED SHIRT"
+                    Heading="MESSI ITALY VS ARGENTINA MESSI RARE MATCH ISSUED SHIRT"
                     price={""}
                     PricetextColor="#FEBA12"
                     cardBgColor="#1E1E1E"
