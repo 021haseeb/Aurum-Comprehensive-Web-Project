@@ -63,7 +63,7 @@ function SellItem() {
 
     var values = {
       ...formData,
-      images: [imageUrl]
+      imageUrl: imageUrl
 
     }
     console.log(values)
