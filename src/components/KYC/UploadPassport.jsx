@@ -1,32 +1,47 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Requriment from './KycComponents/Requriment'
 import HeadingDesc from './KycComponents/HeadingDesc'
-import LoginAndSign from '../button/LoginAndSign'
-import { message, Upload } from "antd";
-import { UploadOutlined } from "@ant-design/icons";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
 function UploadPassport() {
 
-    const { Dragger } = Upload;
-    const props = {
-        name: "file",
-        multiple: true,
-        action: "https://run.mocky.io/v3/435e224c-44fb-4773-9faf-380c5e6a2188",
-        onChange(info) {
-            const { status } = info.file;
-            if (status !== "uploading") {
-                console.log(info.file, info.fileList);
-            }
-            if (status === "done") {
-                message.success(`${info.file.name} file uploaded successfully.`);
-            } else if (status === "error") {
-                message.error(`${info.file.name} file upload failed.`);
-            }
-        },
-        onDrop(e) {
-            console.log("Dropped files", e.dataTransfer.files);
-        },
+    // upload image
+    const [image, setImage] = useState(null);
+    const [imageUrl, setImageUrl] = useState("");
+    const [loder, setloder] = useState(false);
+
+    const handleChange = (e) => {
+        if (e.target.files[0]) {
+            setImage(e.target.files[0]);
+        }
     };
+    const reSetImage = () => {
+        setImage(null);
+        setImageUrl("");
+    };
+    useEffect(() => {
+        debugger;
+        console.log(imageUrl);
+        if (image) {
+            handleUpload();
+        }
+    }, [image, imageUrl]);
+
+    const handleUpload = () => {
+        debugger;
+        setloder(true)
+        const storage = getStorage();
+        const storageRef = ref(storage, `images/${image.name}`);
+        uploadBytes(storageRef, image).then((snapshot) => {
+            console.log("Uploaded a blob or file!");
+            getDownloadURL(snapshot.ref).then((downloadURL) => {
+                setImage("");
+                setImageUrl(downloadURL);
+                setloder(false)
+            });
+        });
+    };
+    // upload image
 
     return (
         <section className="">
@@ -41,16 +56,21 @@ function UploadPassport() {
 
                             <div className='my-5'>
                                 <h1 className="text-base leading-8 tracking-tight  text-white">Information page of passport</h1>
-                                <Dragger {...props}
-                                    style={{ border: '1px dashed #FEBA12', marginTop: '10px' }}>
-                                    <p className="ant-upload-drag-icon">
-                                        <UploadOutlined style={{ color: '#FEBA12', fontSize: '35px' }} />
-                                    </p>
-                                    <p className="ant-upload-text" style={{ color: '#797979', fontSize: '12px' }}>
-                                        Max 10 MB in .jpg/.jpeg/png formate
-                                    </p>
-                                    {/* <p className="ant-upload-hint text-yellow-500 font-semibold underline mt-5" style={{ color: '#FEBA12' }}>Use Camera</p> */}
-                                </Dragger>
+                                <div className="text-white  my-5">
+                                    <input type="file" className="rounded-full w-full " onChange={handleChange} />
+                                    {loder && <div >uploading...</div>}
+                                    {imageUrl && (
+                                        <div
+                                            onClick={reSetImage}>
+                                            <img
+                                                src={imageUrl}
+                                                alt="Uploaded"
+                                                style={{ maxWidth: "300px", Height: "300px", marginTop: "20px" }}
+                                            />
+                                        </div>
+
+                                    )}
+                                </div>
                             </div>
                             <div className='my-5'>
                                 <h1 className="text-base leading-8 tracking-tight  text-white">Ensure that the document meet all the standard below:</h1>

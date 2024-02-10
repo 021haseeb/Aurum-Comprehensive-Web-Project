@@ -33,19 +33,19 @@ function KYC() {
                         <div className="p-5">
                             <div className='flex-col flex justify-center items-center'>
                                 {formStep === 0 && <AccountCreated />}
-                                {formStep === 1 && <SelectCountry />}
-                                {formStep === 2 && <Residence />}
-                                {formStep === 3 && <EnterPh />}
-                                {formStep === 4 && <PersonlInformation />}
-                                {formStep === 5 && <Identity />}
-                                {formStep === 6 && <UploadPassport />}
-                                {formStep === 7 && <UploadIDCard />}
-                                {formStep === 8 && <Recogniton />}
-                                {formStep === 9 && <FaceRecogniationUpload />}
-                                {formStep === 10 && <ProofAddress />}
-                                {formStep === 11 && <ProofAddressDoc />}
-                                {formStep === 12 && <WealthDeclaration />}
-                                {formStep === 13 && <UnderReview />}
+                                {/* {formStep === 1 && <SelectCountry />} */}
+                                {formStep === 1 && <Residence />}
+                                {/* {formStep === 2 && <EnterPh />} */}
+                                {formStep === 2 && <PersonlInformation />}
+                                {formStep === 3 && <Identity />}
+                                {formStep === 4 && <UploadPassport />}
+                                {formStep === 5 && <UploadIDCard />}
+                                {formStep === 6 && <Recogniton />}
+                                {formStep === 7 && <FaceRecogniationUpload />}
+                                {formStep === 8 && <ProofAddress />}
+                                {/* {formStep === 8 && <ProofAddressDoc />} */}
+                                {/* {formStep === 12 && <WealthDeclaration />} */}
+                                {formStep === 9 && <UnderReview />}
                                 <div className='flex justify-between w-full gap-10 md:px-6'>
                                     <button
                                         onClick={PrevFormStep}

@@ -1,17 +1,20 @@
 import React, { useState } from "react";
-import LoginAndSign from '../button/LoginAndSign';
 import HeadingDesc from './KycComponents/HeadingDesc'
 import ReactFlagsSelect from "react-flags-select";
 import { DatePicker } from "antd";
+import PhoneInput from "react-phone-input-2";
+import './KycComponents/Kyc.css'
+
 
 function PersonlInformation() {
     const [selected, setSelected] = useState("");
+    const [Number, setNumber] = useState("Us");
 
     // Custom styles for the DatePicker input
     const datePickerStyle = {
         background: 'transparent', // Background color
         border: 'thin solid #262626',
-        color: 'white', // Text color
+        color: '    #4e4e4e', // Text color
         height: '40px'
     };
 
@@ -43,9 +46,27 @@ function PersonlInformation() {
                                     <input
                                         type="text"
                                         id="text"
-                                        className="bg-transparent border border-[#262626] text-white text-sm rounded-md  block w-full p-2.5"
+                                        className="bg-transparent border border-[#262626] text-white text-sm rounded-md  block w-full p-2.5 placeholder:text-[#4e4e4e]"
                                         placeholder="Enter Full Name"
                                         required
+                                    />
+                                </div>
+                                <div className="placeholder:text-[#4e4e4e]">
+                                    <PhoneInput
+                                        country={Number}
+                                        placeholder="Enter Phone Number"
+                                        onChange={(value) => { setNumber(value) }}
+                                        inputStyle={{
+                                            background: 'rgba(0, 0, 0, 0)',
+                                            border: '0.5px solid #262626', // Light gray border
+                                            fontFamily: 'Poppins,', // Use Poppins font or your preferred font
+                                            fontSize: '16px', // Adjust the font size to your preference
+                                            width: '100%', // Make it full width
+                                            height: '50px', // Adjust the height as needed
+                                            color: 'white'
+
+                                        }}
+
                                     />
                                 </div>
                                 <div>

@@ -7,6 +7,7 @@ import CardDataStats from './CardDataStats'
 import { RiMedal2Line } from "react-icons/ri";
 import ReferalInvite from './ReferralComponent/ReferalInvite'
 
+
 const data = [
     { id: '42****24', amount: '5.86810494 BHD' },
     { id: '42****24', amount: '5.86810494 BHD' },
@@ -24,6 +25,7 @@ const data = [
 
 function Referral() {
     const [modal, setModal] = useState(false);
+
     const [inviteModal, setInviteModal] = useState(false);
     return (
         <div className='flex flex-col justify-center items-center gap-10 '>
@@ -46,10 +48,10 @@ function Referral() {
                             <ReferralClipboard text={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem('user'))?.referralCode} `} />
 
                             <LoginAndSign Text="Invite Friends" onClick={() => setInviteModal(true)} />
-
+                            <ReferalInvite inviteModal={inviteModal} />
                         </div>
 
-                       
+
                     </div>
                 </div>
             </div>
@@ -75,7 +77,7 @@ function Referral() {
 
                     {/* View top Refreal Model */}
                     <button className="btn lg:text-md  text-yellow-500 capitalize" onClick={() => setModal(true)}> View Top Referrers</button>
-                    <dialog id="my_modal_3" className={`rounded-lg modal inset-0 z-10 flex 
+                    <dialog id="my_modal_3" className={`fixed rounded-lg modal inset-0 z-10 flex 
                     flex-col items-center justify-center  
                     shadow-lg  transform transition-all bg-[#272727] 
                     sm:justify-start ${modal ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 sm:translate-y-0'} 

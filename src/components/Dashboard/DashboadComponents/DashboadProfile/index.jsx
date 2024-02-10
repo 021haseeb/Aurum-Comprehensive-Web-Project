@@ -28,11 +28,11 @@ function DashboadProfile() {
                 </div>
                 <div className="rounded-xl bg-[#272727] grid  lg:w-[70%] lg:h-[9rem] px-5">
                     <div className='flex justify-around items-center' >
-                        <CardDataStats UserId="User Id" IdNumber="836971062" />
-                        <CardDataStats UserId="VIP Level" IdNumber="Regular User" />
-                        <CardDataStats UserId="User Type" IdNumber="Personal" />
-                        <CardDataStats UserId="Following" IdNumber="10" />
-                        <CardDataStats UserId="Followers" IdNumber="10" />
+                        {/* <CardDataStats UserId="User Id" IdNumber="836971062" />
+                        <CardDataStats UserId="VIP Level" IdNumber="Regular User" /> */}
+                        {/* <CardDataStats UserId="User Type" IdNumber="Personal" /> */}
+                        {/* <CardDataStats UserId="Following" IdNumber="10" /> */}
+                        {/* <CardDataStats UserId="Followers" IdNumber="10" /> */}
                     </div>
                 </div>
             </div>
