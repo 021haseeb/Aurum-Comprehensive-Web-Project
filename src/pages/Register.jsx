@@ -10,7 +10,7 @@ import Spinner from "../components/Spinner";
 import InputField from "../components/sellItem/inputFieldWithlabel";
 import LoginAndSign from "../components/button/LoginAndSign";
 import PhoneInput from "react-phone-input-2";
-import InputFieldWithoutValidation from "../components/sellItem/InputFieldWithoutValidation";
+import '../index.css';
 
 function Register() {
   const [Number, setNumber] = useState("Pk");
@@ -135,14 +135,14 @@ function Register() {
                   type={"text"}
                   errorMessage="Phone Number is Required"
                 /> */}
-                <div className="pb-2">
+                <div className="pb-1">
                   <PhoneInput
                     country={Number}
                     placeholder="Enter Phone Number"
                     onChange={onChangePhoneNumber}
                     inputStyle={{
                       background: 'rgba(0, 0, 0, 0)',
-                      // border: '1px solid #4d4d4d', // Light gray border
+                      border: '0.5px solid #262626', // Light gray border
                       fontFamily: 'Poppins, sans-serif', // Use Poppins font or your preferred font
                       fontSize: '14px', // Adjust the font size to your preference
                       width: '100%', // Make it full width

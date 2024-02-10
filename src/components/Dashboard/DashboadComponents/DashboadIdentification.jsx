@@ -36,10 +36,11 @@ function DashboadIdentification() {
                     <div className=' flex flex-col justify-center  gap-8 mx-10'>
                         <h1 className="text-xl font-semibold text-white capitalize">Rejected</h1>
 
-                        <div>
-                            <div className='text-sm text-red-600 font-semibold'>Rejected</div>
-                            <div className='text-sm text-red-500 '>The document/photo you have provided appears to be edited. Please only submit original documents/photos.</div>
+                        <div className='mt-2'>
+                            {/* <div className='text-sm text-red-600 font-semibold'>Rejected</div>
+                            <div className='text-sm text-red-500 '>The document/photo you have provided appears to be edited. Please only submit original documents/photos.</div> */}
                         </div>
+                        <div className='text-sm text-white '>You must complete your KYC (Know Your Customer) process for your account before you are able to trade.</div>
 
 
                         <div className='w-full flex justify-between items-center gap-5 '>
