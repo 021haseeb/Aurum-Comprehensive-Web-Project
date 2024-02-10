@@ -2,10 +2,12 @@ import React from "react";
 import Profile from "../../../assets/Profile.png";
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { fetchOrders,checkPaymentStatus } from "../../../features/order/orderSlice";
+import { fetchOrders, checkPaymentStatus } from "../../../features/order/orderSlice";
 import SearchBar from '../OrderHistoryComponent/SearchBar'
-import { useParams} from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useState } from "react";
+
+import ActionModel from "./ActionModel";
 
 
 function OrderTable({ title }) {
@@ -21,11 +23,13 @@ function OrderTable({ title }) {
     useEffect(() => {
         debugger
 
-       var currentUser=  JSON.parse(localStorage.getItem('user'))?._id
+        var currentUser = JSON.parse(localStorage.getItem('user'))?._id
 
-        if(orderId && currentUser){
-            var filter={OrderId:orderId,
-                userId:currentUser}
+        if (orderId && currentUser) {
+            var filter = {
+                OrderId: orderId,
+                userId: currentUser
+            }
             dispatch(checkPaymentStatus(filter));
         }
         if (currentUser) {
@@ -36,18 +40,18 @@ function OrderTable({ title }) {
         }
 
 
-        
-    }, [dispatch, title,orderId])
+
+    }, [dispatch, title, orderId])
 
 
     useEffect(() => {
         debugger
 
-if(isSuccess && orders?.orders ){
-    setTableData(orders?.orders??[])
-}
+        if (isSuccess && orders?.orders) {
+            setTableData(orders?.orders ?? [])
+        }
 
-        
+
     }, [orders, isLoading, isError, isSuccess, message, dispatch]);
     console.log(tableData)
 
@@ -58,10 +62,11 @@ if(isSuccess && orders?.orders ){
             </div>
             <div className="flex flex-col ">
                 <div className="bg-[#414141] flex justify-between rounded-md sm:grid-cols-5">
-                    <div className="p-2.5 xl:p-5 w-[17%]">
+
+                    <div className="p-2.5 xl:p-5  w-[17%]">
                         <h5 className="font-medium uppercase ">Profile</h5>
                     </div>
-                    <div className="p-2.5 text-center xl:p-5  w-[5%]">
+                    <div className="p-2.5 text-center xl:p-5   w-[5%]">
                         <h5 className="font-medium uppercase ">Price</h5>
                     </div>
                     <div className="p-2.5 text-center xl:p-5  w-[23%]">
@@ -76,16 +81,19 @@ if(isSuccess && orders?.orders ){
                     <div className="hidden p-2.5 text-center sm:block xl:p-5  w-[9%]">
                         <h5 className="font-medium uppercase ">Status</h5>
                     </div>
+                    <div className="hidden p-2.5 text-center sm:block xl:p-5  w-[9%]">
+                        <h5 className="font-medium uppercase ">Action</h5>
+                    </div>
                 </div>
 
                 <div className="overflow-y-scroll overflow-x-scroll w-full scrollbar-hide 2xl:h-[32rem] md:h-[21rem]">
                     {tableData?.map((brand, key) => (
                         <div
-                            className={`cursor-pointer  hover:bg-[#414141]/80 rounded-md my-2 flex justify-between  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
+                            className={`cursor-pointer w-full justify-between hover:bg-[#414141]/80 rounded-md my-2 flex  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
                                 }`}
                             key={key}
                         >
-                            <div className="flex items-center gap-2 p-2.5  w-[20%] ">
+                            <div className="flex  items-center gap-2 p-2.5  w-[17%] ">
                                 <div className="flex-shrink-0">
                                     <img
                                         src={Profile}
@@ -102,11 +110,11 @@ if(isSuccess && orders?.orders ){
                                 <p className="text-white ">{brand.price}</p>
                             </div>
 
-                            <div className="flex items-center justify-center  py-2  w-[25%]">
+                            <div className="flex items-center justify-center  py-2  w-[23%]">
                                 <p className="text-white ">{brand._id}</p>
                             </div>
 
-                            <div className="flex items-center justify-center py-2  w-[23%]">
+                            <div className="flex items-center justify-center py-2  w-[20%]">
                                 {/* <p className="text-white ">{Date(brand.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}</p> */}
                                 <p className="text-white">
                                     {new Date(brand.createdAt).toLocaleDateString("en-US", {
@@ -120,7 +128,7 @@ if(isSuccess && orders?.orders ){
                                     })}
                                 </p>
                             </div>
-                            <div className="flex items-center justify-center  py-2   w-[10%]">
+                            <div className="flex items-center justify-center  py-2   w-[15%]">
                                 <p className="text-white ">{brand.orderStatus}</p>
                             </div>
                             <div className="flex items-center justify-center p-2  w-[10%]">
@@ -134,6 +142,9 @@ if(isSuccess && orders?.orders ){
                                 >
                                     {brand.paymentStatus}
                                 </p>
+                            </div>
+                            <div className="flex items-center justify-center  py-2   w-[5%]">
+                                <ActionModel />
                             </div>
                         </div>
                     ))}
