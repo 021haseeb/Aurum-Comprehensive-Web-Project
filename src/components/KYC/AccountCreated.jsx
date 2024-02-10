@@ -22,9 +22,9 @@ function AccountCreated() {
               />
               <div className='flex flex-col justify-between gap-6 ml-10 py-6 '>
                 <Created img={Account} heading="Created Account" detail="Enter your account details." />
-                <CVU img={verfication} heading="Verification Identity"
-                  detail="Verify your identity to protect your account."
-                  vediolink="How to verify my identity" VideoIcon={VideoPlay} vediotext="How to verify my identity" ComingSoon="(Coming Soon)" />
+                <Created img={verfication} heading="Verification Identity" detail="Verify your identity to protect your account." />
+                {/* <CVU img={verfication} heading="Verification Identity"
+                  detail="Verify your identity to protect your account." /> */}
                 <Created img={Prize} heading="Unlock Prize" detail="View Unloack Prize Comming Soon." />
               </div>
               {/* <Link to="/KYC">

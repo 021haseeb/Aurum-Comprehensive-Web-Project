@@ -81,7 +81,7 @@ if(isSuccess && orders?.orders ){
                 <div className="overflow-y-scroll overflow-x-scroll w-full scrollbar-hide 2xl:h-[32rem] md:h-[21rem]">
                     {tableData?.map((brand, key) => (
                         <div
-                            className={`cursor-pointer border hover:bg-[#414141]/80 rounded-md my-2 flex justify-between  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
+                            className={`cursor-pointer  hover:bg-[#414141]/80 rounded-md my-2 flex justify-between  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
                                 }`}
                             key={key}
                         >
@@ -123,7 +123,7 @@ if(isSuccess && orders?.orders ){
                             <div className="flex items-center justify-center  py-2   w-[10%]">
                                 <p className="text-white ">{brand.orderStatus}</p>
                             </div>
-                            <div className="flex items-center justify-center p-2 border w-[10%]">
+                            <div className="flex items-center justify-center p-2  w-[10%]">
                                 <p
                                     className={`inline-flex rounded-full bg-opacity-10 py-1 px-3 text-sm font-medium ${brand.paymentStatus === "Paid"
                                         ? "bg-green-700 text-green-500"

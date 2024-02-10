@@ -1,6 +1,5 @@
 import React from 'react'
 import HeadingDesc from './KycComponents/HeadingDesc'
-import LoginAndSign from '../button/LoginAndSign'
 import Requriment from './KycComponents/Requriment'
 import { message, Upload } from "antd";
 import { UploadOutlined } from "@ant-design/icons";

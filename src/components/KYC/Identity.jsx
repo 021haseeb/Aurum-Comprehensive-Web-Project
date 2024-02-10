@@ -1,7 +1,6 @@
 import React from 'react'
 import Requriment from './KycComponents/Requriment';
 import HeadingDesc from './KycComponents/HeadingDesc';
-import LoginAndSign from '../button/LoginAndSign';
 import file from '../../assets/file.png';
 
 

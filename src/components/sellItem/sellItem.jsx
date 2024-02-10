@@ -1,16 +1,16 @@
 import React, { useState } from "react";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import firebaseApp from "./../../firebaseConfigFile/firebaseConfig";
+// import firebaseApp from "./../../firebaseConfigFile/firebaseConfig";
 import InputField from "./inputFieldWithlabel";
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { createSellItem ,reset} from "../../features/sellItem/sellItemSlice";
+import { createSellItem, reset } from "../../features/sellItem/sellItemSlice";
 import { toast } from "react-toastify";
 function SellItem() {
   const dispatch = useDispatch();
-  const {sellItem,isLoading, isError, isSuccess, message} = useSelector(
+  const { sellItem, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.sellItem
-);
+  );
   const [image, setImage] = useState(null);
   const [imageUrl, setImageUrl] = useState("");
   const [loder, setloder] = useState(false);
@@ -22,7 +22,8 @@ function SellItem() {
     value: "",
   });
   // console.log( data)
-  console.log( sellItem,isLoading, isError, isSuccess, message)
+  console.log(sellItem, isLoading, isError, isSuccess, message)
+  // upload image
   const handleChange = (e) => {
     if (e.target.files[0]) {
       setImage(e.target.files[0]);
@@ -33,7 +34,6 @@ function SellItem() {
     setImage(null);
     setImageUrl("");
   };
-
   useEffect(() => {
     debugger;
     console.log(imageUrl);
@@ -41,31 +41,34 @@ function SellItem() {
       handleUpload();
     }
   }, [image, imageUrl]);
+  
+  // upload image
+
   useEffect(() => {
-   if(isError){
-    toast.error(message)
-    reset()
-   }
-   if(isSuccess && sellItem.length){
-    debugger
-    toast.success("Item Add Successfully")
-    window.location.href="/" ;
-   }
-   
-  }, [sellItem,isLoading, isError, isSuccess, message]);
+    if (isError) {
+      toast.error(message)
+      reset()
+    }
+    if (isSuccess && sellItem.length) {
+      debugger
+      toast.success("Item Add Successfully")
+      window.location.href = "/";
+    }
 
-  const handleSubmit =(e)=>{
+  }, [sellItem, isLoading, isError, isSuccess, message]);
+
+  const handleSubmit = (e) => {
     e.preventDefault()
-debugger
-   
-var values ={
-  ...formData,
-  images:[imageUrl]
+    debugger
 
-}
-console.log(values)
+    var values = {
+      ...formData,
+      images: [imageUrl]
 
-dispatch(createSellItem(values))
+    }
+    console.log(values)
+
+    dispatch(createSellItem(values))
   }
 
   const onChange = (e) => {
@@ -100,27 +103,27 @@ dispatch(createSellItem(values))
           <hr className=" border border-[#FEBA12]" />
 
           <form action="" onSubmit={handleSubmit}>
-            <InputField name="fullName" label="Full Name"  onChange={onChange}/>
-            <InputField name="phoneNumber" label="PhoneNumber"  onChange={onChange}/>
-            <InputField name="email" label="Email" onChange={onChange}/>
-            <InputField name="category" label="Enter Category" onChange={onChange}/>
-            <InputField name="value" label="Enter value"  onChange={onChange}/>
+            <InputField name="fullName" label="Full Name" onChange={onChange} />
+            <InputField name="phoneNumber" label="PhoneNumber" onChange={onChange} />
+            <InputField name="email" label="Email" onChange={onChange} />
+            <InputField name="category" label="Enter Category" onChange={onChange} />
+            <InputField name="value" label="Enter value" onChange={onChange} />
 
+            <div className="text-white  my-2">
+              <input type="file" className="rounded-full w-full " onChange={handleChange} />
+              {loder && <div >uploading...</div>}
+              {imageUrl && (
+                <div
+                  onClick={reSetImage}>
+                  <img
+                    src={imageUrl}
+                    alt="Uploaded"
+                    style={{ maxWidth: "300px", Height: "300px", marginTop: "20px" }}
+                  />
+                </div>
 
-            <input type="file" onChange={handleChange} />
-            { loder && <div>uploading...</div>}
-            {imageUrl && (
-             <div
-             onClick={reSetImage}>
-
-               <img
-                src={imageUrl}
-                alt="Uploaded"
-                style={{ maxWidth: "300px",Height: "300px",marginTop: "20px" }}
-              />
-             </div>
-
-            )}
+              )}
+            </div>
             <div className="flex justify-center items-center mt-6 bg-yellow-500 rounded-full">
               <button
                 className="h-10 w-full font-semibold text-[#262626] bg-[#FEBA12]  

@@ -1,0 +1,13 @@
+.my-input::placeholder {
+    color: #4e4e4e;
+}
+
+.react-tel-input .flag-dropdown {
+    background-color: rgba(53, 53, 53, 0.137);
+    border: none;
+}
+
+/* .react-tel-input .flag-dropdown :hover {
+    background-color: rgba(253, 253, 253, 0);
+    border: none;
+} */

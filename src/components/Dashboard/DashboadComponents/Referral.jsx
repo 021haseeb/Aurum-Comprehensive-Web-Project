@@ -9,6 +9,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { getReferrals } from "../../../features/auth/authSlice";
 import ReferalInvite from "./ReferralComponent/ReferalInvite";
 
+
 const data = [
   { id: "42****24", amount: "5.86810494 BHD" },
   { id: "42****24", amount: "5.86810494 BHD" },
@@ -52,6 +53,7 @@ function Referral() {
   const [logedUser, setLogedUser] = useState({});
   const [inviteModal, setInviteModal] = useState(false);
 
+
   const { users, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.auth
 );
@@ -74,9 +76,6 @@ console.log(users, isLoading, isError, isSuccess, message)
             userId:currentUser}
         dispatch(getReferrals(filter));
     }
-
-   
-    
 }, [])
   return (
     <div className="flex flex-col justify-center items-center gap-10 ">
@@ -113,6 +112,7 @@ console.log(users, isLoading, isError, isSuccess, message)
                 Text="Invite Friends"
                 onClick={() => setInviteModal(true)}
               />
+
             </div>
           </div>
         </div>
@@ -154,6 +154,7 @@ console.log(users, isLoading, isError, isSuccess, message)
             </h1>
           </div>
 
+
           {/* View top Refreal Model */}
           <button
             className="btn lg:text-md  text-yellow-500 capitalize"
@@ -165,6 +166,7 @@ console.log(users, isLoading, isError, isSuccess, message)
           <dialog
             id="my_modal_3"
             className={`rounded-lg modal inset-0 z-10 flex 
+
                     flex-col items-center justify-center  
                     shadow-lg  transform transition-all bg-[#272727] 
                     sm:justify-start ${
