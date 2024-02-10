@@ -138,6 +138,22 @@ export const fetchAllUser = createAsyncThunk(
     }
   }
 );
+export const getReferrals = createAsyncThunk(
+  "users/getReferrals",
+  async (_, thunkAPI) => {
+    try {
+      return await authService.getReferrals(_);
+    } catch (error) {
+      const errorMessage =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(errorMessage);
+    }
+  }
+);
 
 export const logout = createAsyncThunk("auth/logout", async () => {
   await authService.logout();
@@ -268,7 +284,22 @@ export const authSlice = createSlice({
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.payload;
-      });
+      })
+      .addCase(getReferrals.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(getReferrals.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.users = action.payload;
+      })
+      .addCase(getReferrals.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload;
+      })
   },
 });
 

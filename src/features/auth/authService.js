@@ -54,6 +54,16 @@ const fetchAllUser = async () => {
   const response = await axios.get(API_URL);
   return response.data;
 };
+// Get all products
+const getReferrals = async (filters) => {
+  debugger
+  const response = await axios.get(API_URL+"referrals",
+    {
+      params: filters,
+    });
+  debugger
+  return response.data;
+};
 
 const authService = {
   register,
@@ -63,6 +73,7 @@ const authService = {
   confirmLoginOTP,
   resendLoginOTP,
   fetchAllUser,
+  getReferrals,
 };
 
 export default authService;
