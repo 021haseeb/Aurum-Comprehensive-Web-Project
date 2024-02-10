@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from "react";
 import DefaultLayout from '../../../../layout/DefaultLayout';
 import { FaXTwitter } from 'react-icons/fa6';
 import { AiOutlineVerified } from "react-icons/ai";
@@ -6,6 +6,14 @@ import Profile from '../../../../assets/Profile.png'
 import CardDataStats from '../CardDataStats';
 
 function DashboadProfile() {
+    const [logedUser, setLogedUser] = useState({});
+    useEffect(() => {
+        
+        var data =JSON.parse(localStorage.getItem('user'))
+        debugger
+        setLogedUser(JSON.parse(localStorage.getItem('user')))
+        
+      }, [])
     return (
         <DefaultLayout>
             <div className='flex items-center justify-between gap-10'>
@@ -14,8 +22,8 @@ function DashboadProfile() {
                         <div className='flex justify-between gap-5'>
                             <img src={Profile} alt="" className='w-24 h-24 rounded-full' />
                             <div className='flex flex-col gap-5'>
-                                <h4 className="text-base font-semibold text-white">
-                                    Anonymous-User-e734d
+                                <h4 className="text-base font-semibold text-white capitalize">
+                                {logedUser?.firstName}
                                 </h4>
                                 <div className='flex gap-2'>
                                     <AiOutlineVerified className='text-yellow-500 bg-[#121212] p-1 rounded-full w-6 h-6' />

@@ -11,20 +11,7 @@ import ReferalInvite from '../ReferralComponent/ReferalInvite'
 import ViewTopReferral from '../ReferralComponent/ViewTopReferral'
 
 
-const data = [
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-];
+
 
 function Referral() {
   const dispatch = useDispatch();
@@ -84,8 +71,7 @@ function Referral() {
                   } `}
               />
               <ReferralClipboard
-                text={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode
-                  } `}
+                text={`${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
               />
 
               <LoginAndSign
@@ -198,9 +184,9 @@ function Referral() {
                             <RiMedal2Line className="w-6 h-6" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p>ID {item._id}</p>
+                            <p>ID {item.email}</p>
                           </div>
-                          <div>{item?.totalReferralsCount ?? 0}</div>
+                          <div>{item.totalInvestment ?? 0}</div>
                         </div>
                       </li>
                     ))}
@@ -214,7 +200,7 @@ function Referral() {
         </div>
         <div className="rounded-lg  bg-[#272727] grid  lg:w-full p-5 ">
           <div className="flex justify-around items-cente ">
-            <CardDataStats UserId="User Id" IdNumber={logedUser?._id} />
+            <CardDataStats UserId="User Id" IdNumber={logedUser?.email} />
             <CardDataStats UserId="Total Referrals" IdNumber={refCount} />
             {/* <CardDataStats UserId="Successful Referrals" IdNumber="0" /> */}
           </div>

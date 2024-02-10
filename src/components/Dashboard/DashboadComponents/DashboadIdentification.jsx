@@ -1,10 +1,15 @@
-import React from 'react'
+import React, { useState, useEffect } from "react";
 import DefaultLayout from '../../../layout/DefaultLayout'
 import Profile from '../../../assets/Profile.png'
 import Flag from '../../../assets/Flag.svg'
 import { Link } from 'react-router-dom'
 
 function DashboadIdentification() {
+    const [logedUser, setLogedUser] = useState({});
+    useEffect(() => {
+        setLogedUser(JSON.parse(localStorage.getItem('user')))
+        
+      }, [])
     return (
         <DefaultLayout>
             <div className='text-white flex justify-between items-center '>
@@ -23,9 +28,9 @@ function DashboadIdentification() {
                         </span>
                     </div>
                     <div className='flex flex-col gap-2'>
-                        <h4 className="text-base font-semibold text-white">
-                            Anonymous-User-e734d
-                        </h4>
+                    <h4 className="text-base font-semibold text-white capitalize">
+                                {logedUser?.firstName}
+                                </h4>
                         <div className='text-sm  text-red-600 font-bold'>Rejected</div>
                     </div>
                 </div>
