@@ -1,4 +1,4 @@
-import React, { useState ,useEffect} from "react";
+import React, { useState, useEffect } from "react";
 import Bgreferal from "../../../assets/Bgreferal.png";
 import bgModel from "../../../assets/bg-Model.png";
 import LoginAndSign from "../../button/LoginAndSign";
@@ -7,7 +7,8 @@ import CardDataStats from "./CardDataStats";
 import { RiMedal2Line } from "react-icons/ri";
 import { useSelector, useDispatch } from "react-redux";
 import { getReferrals } from "../../../features/auth/authSlice";
-import ReferalInvite from "./ReferralComponent/ReferalInvite";
+import ReferalInvite from '../ReferralComponent/ReferalInvite'
+import ViewTopReferral from '../ReferralComponent/ViewTopReferral'
 
 
 const data = [
@@ -25,28 +26,8 @@ const data = [
   { id: "42****24", amount: "5.86810494 BHD" },
 ];
 
-
-// 
-
-
-// [
-//     {
-//         "_id": "65c3109e5f3f4a29577be606",
-//         "firstName": "q",
-//         "lastName": "q",
-//         "email": "qurban.ali@averlabz.com",
-//         "phone": "+923474747737",
-//         "OTPsVerified": true,
-//         "referralCode": "1707282590965",
-//         "referredBy": "65ba67a2475990d1de0cbb26",
-//         "createdAt": "2024-02-07T05:09:50.966Z",
-//         "updatedAt": "2024-02-07T05:10:55.631Z",
-//         "__v": 0
-//     }
-// ]
-// 
 function Referral() {
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const [modal, setModal] = useState(false);
   const [accountRef, setAccountRef] = useState([]);
   const [refCount, setRefCount] = useState(0);
@@ -56,27 +37,28 @@ function Referral() {
 
   const { users, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.auth
-);
-console.log(users, isLoading, isError, isSuccess, message)
+  );
+  console.log(users, isLoading, isError, isSuccess, message)
   useEffect(() => {
-  
+
     debugger
-    if(isSuccess && users){
-        debugger
-        setAccountRef(users.referrals)
-        setRefCount(users.totalReferralsCount)
+    if (isSuccess && users) {
+      debugger
+      setAccountRef(users.referrals)
+      setRefCount(users.totalReferralsCount)
     }
-    
-}, [dispatch ,users, isLoading, isError, isSuccess, message])
+
+  }, [dispatch, users, isLoading, isError, isSuccess, message])
   useEffect(() => {
     setLogedUser(JSON.parse(localStorage.getItem('user')))
-   var currentUser=  JSON.parse(localStorage.getItem('user'))?._id
-    if(currentUser && !users.length){
-        var filter={
-            userId:currentUser}
-        dispatch(getReferrals(filter));
+    var currentUser = JSON.parse(localStorage.getItem('user'))?._id
+    if (currentUser && !users.length) {
+      var filter = {
+        userId: currentUser
+      }
+      dispatch(getReferrals(filter));
     }
-}, [])
+  }, [])
   return (
     <div className="flex flex-col justify-center items-center gap-10 ">
       <div
@@ -98,20 +80,19 @@ console.log(users, isLoading, isError, isSuccess, message)
             <div className="flex flex-col gap-3  w-full">
               {/* <ReferralClipboard text={JSON.parse(localStorage.getItem('user'))?.referralCode} onClick /> */}
               <ReferralClipboard
-                text={`https://aurummt.com/Register/${
-                  JSON.parse(localStorage.getItem("user"))?.referralCode
-                } `}
+                text={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode
+                  } `}
               />
               <ReferralClipboard
-                text={`https://aurummt.com/Register/${
-                  JSON.parse(localStorage.getItem("user"))?.referralCode
-                } `}
+                text={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode
+                  } `}
               />
 
               <LoginAndSign
                 Text="Invite Friends"
                 onClick={() => setInviteModal(true)}
               />
+              <ReferalInvite />
 
             </div>
           </div>
@@ -163,18 +144,18 @@ console.log(users, isLoading, isError, isSuccess, message)
             {" "}
             View Top Referrers
           </button>
+          
           <dialog
             id="my_modal_3"
             className={`rounded-lg modal inset-0 z-10 flex 
 
                     flex-col items-center justify-center  
                     shadow-lg  transform transition-all bg-[#272727] 
-                    sm:justify-start ${
-                      modal
-                        ? "opacity-100 translate-y-0"
-                        : "opacity-0 -translate-y-4 sm:translate-y-0"
-                    } 
-                    transition-all duration-300 top-[15%] left-[35%]`}
+                    sm:justify-start ${modal
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 -translate-y-4 sm:translate-y-0"
+              } 
+                    transition-all duration-300 top-[15%] lg:left-[25%] 2xl:left-[35%]`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-headline"
@@ -190,7 +171,7 @@ console.log(users, isLoading, isError, isSuccess, message)
                   </button>
                 </form>
                 <div
-                  className={`lg:w-[35rem] lg:h-[17rem] hidden lg:flex justify-center items-center`}
+                  className={`lg:w-[35rem] lg:h-[15rem] 2xl:h-[17rem]  hidden lg:flex justify-center items-center`}
                   style={{
                     backgroundImage: `url(${bgModel})`,
                     backgroundSize: "100% ",
@@ -203,12 +184,12 @@ console.log(users, isLoading, isError, isSuccess, message)
                       Ranking List
                     </h1>
                     <h1 className="text-white text-lg ">
-                    Over All Ranking on Investment.
+                      Over All Ranking on Investment.
                     </h1>
                   </div>
                 </div>
                 {/* data */}
-                <div className="bg-[#1b1b1b] my-5 lg:h-[30rem] w-[90%] -mt-10 rounded-md overflow-y-scroll scrollbar-hide">
+                <div className="bg-[#1b1b1b] my-5 lg:h-[20rem] 2xl:h-[30rem] w-[90%] -mt-10 rounded-md overflow-y-scroll scrollbar-hide">
                   <ol className="m-5 divide-y divide-gray-700 text-white font-mono">
                     {accountRef?.map((item, index) => (
                       <li key={index} className="py-1">
@@ -219,7 +200,7 @@ console.log(users, isLoading, isError, isSuccess, message)
                           <div className="flex-1 min-w-0">
                             <p>ID {item._id}</p>
                           </div>
-                          <div>{item?.totalReferralsCount??0}</div>
+                          <div>{item?.totalReferralsCount ?? 0}</div>
                         </div>
                       </li>
                     ))}
@@ -242,7 +223,7 @@ console.log(users, isLoading, isError, isSuccess, message)
                     </h1> */}
         </div>
 
-        {/* <ReferalInvite /> */}
+        {/* <ViewTopReferral visible /> */}
       </div>
     </div>
   );

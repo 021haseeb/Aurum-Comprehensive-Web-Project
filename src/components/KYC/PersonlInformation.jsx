@@ -36,7 +36,7 @@ function PersonlInformation() {
                                         selected={selected}
                                         onSelect={(code) => setSelected(code)}
                                         searchable
-                                        searchPlaceholder="Select Nationality"
+                                        placeholder="Select Nationality"
                                         className="menu-flags"
                                         style={{ border: '1px solid #FEBA12' }}
                                     />
