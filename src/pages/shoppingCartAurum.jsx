@@ -395,7 +395,7 @@ const AurumCart = () => {
               <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
 
                 <AddToCart
-                    text={" Pay  With Credit Card " + productTotal}
+                    text={" Pay  With Credit Card "}
                   onClick={submitOrder}
                   bgColor="#FEBA12"
                 />

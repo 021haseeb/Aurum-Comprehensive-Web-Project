@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
-// import firebaseApp from "./../../firebaseConfigFile/firebaseConfig";
+import firebaseApp from "./../../firebaseConfigFile/firebaseConfig";
 import InputField from "./inputFieldWithlabel";
 import { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
@@ -63,7 +63,7 @@ function SellItem() {
 
     var values = {
       ...formData,
-      images: [imageUrl]
+      imageUrl: imageUrl
 
     }
     console.log(values)

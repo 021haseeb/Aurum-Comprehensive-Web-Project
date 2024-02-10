@@ -13,20 +13,7 @@ import ReferalLink from "../ReferralComponent/ReferalLink";
 import ReferralCode from "../ReferralComponent/ReferralCode";
 
 
-const data = [
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-  { id: "42****24", amount: "5.86810494 BHD" },
-];
+
 
 function Referral() {
   const dispatch = useDispatch();
@@ -103,9 +90,9 @@ function Referral() {
         </div>
       </div>
       {/*  */}
-      <div className="lg:px-[8rem] 2xl:px-[13rem] w-full">
+      <div className="lg:px-[8rem] 2xl:px-[13rem] w-full  mb-[10rem]">
         <div className="flex justify-between items-center  mb-3 px-1">
-          <div className="flex gap-3">
+          <div className="flex gap-3 ">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -139,85 +126,85 @@ function Referral() {
             </h1>
           </div>
 
-         
-            <button
-              className="btn lg:text-md  text-yellow-500 capitalize"
-              onClick={() => setModal(true)}
-            >
-              {" "}
-              View Top Referrers
-            </button>
 
-          
-            <dialog
-              id="my_modal_3"
-              className={`rounded-lg modal inset-0 z-10 flex 
+          <button
+            className="btn lg:text-md  text-yellow-500 capitalize"
+            onClick={() => setModal(true)}
+          >
+            {" "}
+            View Top Referrers
+          </button>
+
+
+          <dialog
+            id="my_modal_3"
+            className={`rounded-lg modal inset-0 z-10 flex  shadow-yellow-600
                     flex-col items-center justify-center  
                     shadow-lg  transform transition-all bg-[#272727] 
                     sm:justify-start ${modal
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 -translate-y-4 sm:translate-y-0"
-                } 
-                    transition-all duration-300 top-[15%] lg:left-[25%] 2xl:left-[35%]`}
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="modal-headline"
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 -translate-y-4 sm:translate-y-0"
+              } 
+                    transition-all duration-300 top-[15%] lg:left-[26%] 2xl:left-[35%]`}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-headline"
 
-            >
-              <div className="w-full  transition-all transform sm:max-w-2xl">
-                <div className="modal-box rounded-md flex flex-col justify-center items-center">
-                  <form method="dialog">
-                    <button
-                      className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
-                      onClick={() => setModal(false)}
-                    >
-                      ✕
-                    </button>
-                  </form>
-                  <div
-                    className={`lg:w-[35rem] lg:h-[15rem] 2xl:h-[17rem]  hidden lg:flex justify-center items-center`}
-                    style={{
-                      backgroundImage: `url(${bgModel})`,
-                      backgroundSize: "100% ",
-                      backgroundRepeat: "no-repeat",
-                      backgroundPosition: "cover",
-                    }}
+          >
+            <div className="w-full  transition-all transform sm:max-w-2xl">
+              <div className="modal-box rounded-md flex flex-col justify-center items-center">
+                <form method="dialog">
+                  <button
+                    className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
+                    onClick={() => setModal(false)}
                   >
-                    <div className="w-full px-9 mt-2 flex-col justify-center items-center">
-                      <h1 className="text-white text-3xl font-semibold mb-3">
-                        Ranking List
-                      </h1>
-                      <h1 className="text-white text-lg ">
-                        Over All Ranking on Investment.
-                      </h1>
-                    </div>
-                  </div>
-                  <div className="bg-[#1b1b1b] my-5 lg:h-[20rem] 2xl:h-[30rem] w-[90%] -mt-10 rounded-md overflow-y-scroll scrollbar-hide">
-                    <ol className="m-5 divide-y divide-gray-700 text-white font-mono">
-                      {accountRef?.map((item, index) => (
-                        <li key={index} className="py-1">
-                          <div className="flex items-center space-x-4 ">
-                            <div className="flex-shrink-0">
-                              <RiMedal2Line className="w-6 h-6" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <p>ID {item._id}</p>
-                            </div>
-                            <div>{item?.totalReferralsCount ?? 0}</div>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
+                    ✕
+                  </button>
+                </form>
+                <div
+                  className={`lg:w-[35rem] lg:h-[15rem] 2xl:h-[17rem]  hidden lg:flex justify-center items-center`}
+                  style={{
+                    backgroundImage: `url(${bgModel})`,
+                    backgroundSize: "100% ",
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "cover",
+                  }}
+                >
+                  <div className="w-full px-9 mt-2 flex-col justify-center items-center">
+                    <h1 className="text-white text-3xl font-semibold mb-3">
+                      Ranking List
+                    </h1>
+                    <h1 className="text-white text-lg ">
+                      Over All Ranking on Investment.
+                    </h1>
                   </div>
                 </div>
+                <div className="bg-[#1b1b1b] my-5 lg:h-[20rem] 2xl:h-[30rem] w-[90%] -mt-10 rounded-md overflow-y-scroll scrollbar-hide">
+                  <ol className="m-5 divide-y divide-gray-700 text-white font-mono">
+                    {accountRef?.map((item, index) => (
+                      <li key={index} className="py-1">
+                        <div className="flex items-center space-x-4 ">
+                          <div className="flex-shrink-0">
+                            <RiMedal2Line className="w-6 h-6" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p>ID {item._id}</p>
+                          </div>
+                          <div>{item?.totalReferralsCount ?? 0}</div>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </div>
-            </dialog>
-          
-         
+            </div>
+          </dialog>
+
+
         </div>
-        <div className="rounded-lg  bg-[#272727] grid  lg:w-full p-5 ">
+        <div className="rounded-lg  bg-[#272727] grid  lg:w-full p-5  ">
           <div className="flex justify-around items-cente ">
-            <CardDataStats UserId="User Id" IdNumber={logedUser?._id} />
+            <CardDataStats UserId="User Id" IdNumber={logedUser?.email} />
             <CardDataStats UserId="Total Referrals" IdNumber={refCount} />
             {/* <CardDataStats UserId="Successful Referrals" IdNumber="0" /> */}
           </div>
@@ -228,8 +215,8 @@ function Referral() {
 
         {/* <ViewTopReferral visible /> */}
       </div>
-      </div>
-   
+    </div>
+
   );
 }
 
