@@ -47,11 +47,12 @@ function SellItem() {
   useEffect(() => {
     if (isError) {
       toast.error(message)
-      reset()
+      dispatch(reset())
     }
-    if (isSuccess && sellItem.length) {
+    if (isSuccess && sellItem) {
       debugger
-      toast.success("Item Add Successfully")
+      toast.success(sellItem.message)
+      dispatch(reset())
       window.location.href = "/";
     }
 
