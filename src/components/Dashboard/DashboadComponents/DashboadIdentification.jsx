@@ -17,7 +17,7 @@ function DashboadIdentification() {
                     Identification
                 </h1>
 
-                <div className='flex justify-between gap-2 w-[17rem]'>
+                <div className='flex justify-center gap-5 w-[17rem]'>
                     <div className="relative flex items-center   cursor-pointer">
                         <img
                             src={Profile}
@@ -27,7 +27,7 @@ function DashboadIdentification() {
                             <img src={Flag} alt="" className="rounded-full" />
                         </span>
                     </div>
-                    <div className='flex flex-col gap-2'>
+                    <div className='flex flex-col  gap-2'>
                         <h4 className="text-base font-semibold text-white capitalize">
                             {logedUser?.firstName}
                         </h4>

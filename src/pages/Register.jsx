@@ -198,7 +198,7 @@ function Register() {
                     onChange={() => setIsChecked(!isChecked)}
                   />
                   <label htmlFor="link-checkbox1" className="ms-2 flex gap-2 text-sm font-medium text-white " onClick={() => setModal(true)}>
-                    I agree with the  {''}<p className="text-blue-500 hover:underline">terms and conditions.</p>
+                    I agree with the  {''}<p className="text-blue-500 hover:underline">terms and conditions .</p>
                   </label>
 
                   {modal && (
@@ -249,8 +249,8 @@ function Register() {
                     className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
                     onChange={() => setIsChecked(!isChecked)}
                   />
-                  <label htmlFor="link-checkbox" className="ms-2 flex gap-2 text-sm font-medium text-white " onClick={() => setUserModal(true)}>
-                    User {''}<p className="text-blue-500 hover:underline">Guidelines and Agreement</p>.
+                  <label htmlFor="link-checkbox" className="ms-2 text-sm font-medium text-white " onClick={() => setUserModal(true)}>
+                    By creating this account, I hereby certify that I Agree to the User {''}<p className="text-blue-500 hover:underline">Guidelines and Agreement .</p>
                   </label>
 
                   {userModal && (
@@ -300,7 +300,7 @@ function Register() {
                     value=""
                     className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
 
-                  />I am not Aurum Memorabilia Trading Employee
+                  />I am not Aurum Memorabilia Trading Employee.
                 </div>
                 {/*  */}
 
