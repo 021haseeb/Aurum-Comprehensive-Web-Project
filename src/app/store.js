@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/auth/authSlice";
 import sellItemReducer from "../features/sellItem/sellItemSlice";
+import kycReducer from "../features/kyc/kycSlice";
 import goalReducer from "../features/goals/goalSlice";
 import cartReducer from "../features/cart/cartSlice";
 import productReducer from "../features/product/productSlice";
@@ -18,6 +19,7 @@ export const store = configureStore({
   reducer: {
     auth: authReducer,
     sellItem: sellItemReducer,
+    kyc: kycReducer,
     goals: goalReducer,
     cart: cartReducer,
     products: productReducer,

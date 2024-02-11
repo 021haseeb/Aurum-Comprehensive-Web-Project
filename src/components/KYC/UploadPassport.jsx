@@ -3,11 +3,16 @@ import Requriment from './KycComponents/Requriment'
 import HeadingDesc from './KycComponents/HeadingDesc'
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
-function UploadPassport() {
-
+function UploadPassport({kycDetails,setKycDetails}) {
+    const handlePassportImage =(passportURL)=>{
+        setKycDetails((prevState) => ({
+          ...prevState,
+          passport:passportURL ,
+        }));
+      }
     // upload image
     const [image, setImage] = useState(null);
-    const [imageUrl, setImageUrl] = useState("");
+    const [imageUrl, setImageUrl] = useState(kycDetails.passport);
     const [loder, setloder] = useState(false);
 
     const handleChange = (e) => {
@@ -18,6 +23,7 @@ function UploadPassport() {
     const reSetImage = () => {
         setImage(null);
         setImageUrl("");
+        handlePassportImage("")
     };
     useEffect(() => {
         debugger;
@@ -28,15 +34,15 @@ function UploadPassport() {
     }, [image, imageUrl]);
 
     const handleUpload = () => {
-        debugger;
         setloder(true)
         const storage = getStorage();
-        const storageRef = ref(storage, `images/${image.name}`);
+        const storageRef = ref(storage, `KYCimages/${image.name}`);
         uploadBytes(storageRef, image).then((snapshot) => {
             console.log("Uploaded a blob or file!");
             getDownloadURL(snapshot.ref).then((downloadURL) => {
                 setImage("");
                 setImageUrl(downloadURL);
+                handlePassportImage(downloadURL)
                 setloder(false)
             });
         });

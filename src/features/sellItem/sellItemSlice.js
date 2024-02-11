@@ -47,7 +47,7 @@ export const sellItemSlice = createSlice({
       state.isError = false;
       state.isLogin = false;
       state.message = "";
-      state.user = null;
+      state.sellItem = null;
     },
   },
   extraReducers: (builder) => {
@@ -58,14 +58,14 @@ export const sellItemSlice = createSlice({
       .addCase(createSellItem.fulfilled, (state, action) => {
         state.isLoading = false;
         state.isSuccess = true;
-        state.user = action.payload;
+        state.sellItem = action.payload;
       })
       .addCase(createSellItem.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.isSuccess = false;
         state.message = action.payload;
-        state.user = null;
+        state.sellItem = null;
       })
       
   },

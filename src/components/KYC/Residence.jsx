@@ -7,8 +7,16 @@ import ReactFlagsSelect from "react-flags-select";
 import Requriment from './KycComponents/Requriment';
 import HeadingDesc from './KycComponents/HeadingDesc';
 
-function Residence() {
-  const [selected, setSelected] = useState("");
+function Residence({kycDetails,setKycDetails}) {
+  const [selected, setSelected] = useState(kycDetails.countryOfResidence);
+  const handleResidence =(code)=>{
+    setSelected(code)
+    setKycDetails((prevState) => ({
+      ...prevState,
+      countryOfResidence:code ,
+    }));
+  }
+console.log(kycDetails)
   return (
     <section className="">
       <div className="flex justify-center items-center">
@@ -24,7 +32,7 @@ function Residence() {
               <div className="my-5">
                 <ReactFlagsSelect
                   selected={selected}
-                  onSelect={(code) => setSelected(code)}
+                  onSelect={(code) => handleResidence(code)}
                   searchable
                   searchPlaceholder="Search Countries"
                 />

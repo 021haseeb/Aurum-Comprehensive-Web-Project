@@ -7,10 +7,43 @@ import 'react-phone-input-2/lib/style.css'
 import './KycComponents/Kyc.css'
 
 
-function PersonlInformation() {
-    const [selected, setSelected] = useState("");
-    const [Number, setNumber] = useState("Us");
+function PersonlInformation({kycDetails,setKycDetails}) {
+    const [selected, setSelected] = useState(kycDetails.nationality);
+    // const [Number, setNumber] = useState(kycDetails.phoneNumber);
+    const [Number, setNumber] = useState('us'+kycDetails.phoneNumber);
 
+    const handleChangeNationality =(code)=>{
+        setSelected(code)
+        setKycDetails((prevState) => ({
+          ...prevState,
+          nationality:code ,
+        }));
+      }
+    const handleChangePhoneNumber =(code)=>{
+        setNumber(code)
+        setKycDetails((prevState) => ({
+          ...prevState,
+          phoneNumber:code ,
+        }));
+      }
+    const handleChangeFullName =(event)=>{
+        // setNumber(code)
+        debugger
+        setKycDetails((prevState) => ({
+          ...prevState,
+          fullName:event.target.value ,
+        }));
+      }
+    const handleDateChange =(event)=>{
+        // setNumber(code)
+        debugger
+        setKycDetails((prevState) => ({
+          ...prevState,
+          dateOfBirth:event.target.value ,
+        }));
+      }
+    
+console.log(kycDetails)
     // Custom styles for the DatePicker input
     const datePickerStyle = {
         background: 'transparent', // Background color
@@ -35,7 +68,7 @@ function PersonlInformation() {
                                 <div className="">
                                     <ReactFlagsSelect
                                         selected={selected}
-                                        onSelect={(code) => setSelected(code)}
+                                        onSelect={(code) => handleChangeNationality(code)}
                                         searchable
                                         placeholder="Select Nationality"
                                         className="menu-flags"
@@ -45,12 +78,15 @@ function PersonlInformation() {
                                 <div className="">
                                     <label htmlFor="text" className="block mb-2 text-sm font-medium text-white">Full Name</label>
                                     <input
+                                    onChange={handleChangeFullName}
                                         type="text"
                                         id="text"
                                         className="bg-transparent border border-[#262626] text-white text-sm rounded-md  
                                         block w-full p-2.5 placeholder:text-[#4e4e4e]"
                                         placeholder="Enter Full Name"
                                         required
+                                        name="fullName"
+                                        value={kycDetails.fullName}
                                     />
                                 </div>
                                 <div className="">
@@ -58,7 +94,7 @@ function PersonlInformation() {
                                     <PhoneInput
                                         country={Number}
                                         placeholder="Enter Phone Number"
-                                        onChange={(value) => { setNumber(value) }}
+                                        onChange={(value) =>handleChangePhoneNumber(value)}
                                         inputStyle={{
                                             background: 'rgba(0, 0, 0, 0)',
                                             border: '0.5px solid #262626', // Light gray border
@@ -79,6 +115,8 @@ function PersonlInformation() {
                                         placeholder="Select date"
                                         onFocus={(e) => e.target.type = 'date'}
                                         onBlur={(e) => e.target.type = 'text'}
+                                        onChange={handleDateChange}
+                                        value={kycDetails.dateOfBirth}
                                     />
                                 </div>
 
