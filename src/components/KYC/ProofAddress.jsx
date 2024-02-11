@@ -61,23 +61,23 @@ function ProofAddress() {
                                 </div>
                                 <KycInputField id="CountryOrRegion" Label="Country / Region" placeholder="Enter Country / Region" Name="CountryOrRegion" />
                                 <KycSelector Label="Document" />
-                                <div className=''>
-                                    <div className="text-white  my-5">
-                                        <input type="file" className="rounded-full w-full " onChange={handleChange} />
-                                        {loder && <div >uploading...</div>}
-                                        {imageUrl && (
-                                            <div
-                                                onClick={reSetImage}>
-                                                <img
-                                                    src={imageUrl}
-                                                    alt="Uploaded"
-                                                    style={{ maxWidth: "300px", Height: "300px", marginTop: "20px" }}
-                                                />
-                                            </div>
 
-                                        )}
-                                    </div>
+                                <div className="text-white  my-2">
+                                    <input type="file" className="rounded-full w-full " onChange={handleChange} />
+                                    {loder && <div >uploading...</div>}
+                                    {imageUrl && (
+                                        <div
+                                            onClick={reSetImage}>
+                                            <img
+                                                src={imageUrl}
+                                                alt="Uploaded"
+                                                style={{ maxWidth: "300px", Height: "300px", marginTop: "20px" }}
+                                            />
+                                        </div>
+
+                                    )}
                                 </div>
+
                                 <div className=''>
                                     <h1 className="text-base leading-8 tracking-tight  text-white">The following criteria have to be met:</h1>
                                     <Requriment text="Name on document must be same as submitted ID" />

@@ -138,14 +138,15 @@ function Register() {
                   type={"text"}
                   errorMessage="Phone Number is Required"
                 /> */}
-                <div className="pb-1 text-gray-500">
+                <div className="pb-1 text-gray-500 border-0 border-b-2 border-gray-300">
                   <PhoneInput
                     country={Number}
                     placeholder="Enter Phone Number"
                     onChange={onChangePhoneNumber}
                     inputStyle={{
                       background: 'rgba(0, 0, 0, 0)',
-                      borderBottom: '0.5px solid white', // Add this line
+                      border: '0.5px solid #262626', // Light gray border
+                      borderBottom: '2px solid white', // Add this line
                       borderRadius: '5px', // Add this line
                       fontFamily: 'Poppins, sans-serif',
                       fontSize: '14px',

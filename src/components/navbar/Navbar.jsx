@@ -11,6 +11,9 @@ import { logout, reset } from "./../../features/auth/authSlice";
 import { toast } from "react-toastify";
 import ProfileDropdown2 from "../ProfileDropdown/ProfileDropdown2";
 import { FaUserTie } from "react-icons/fa";
+import {
+  SwapOutlined, UsergroupAddOutlined, LogoutOutlined, LoginOutlined
+} from '@ant-design/icons';
 
 const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
   const [currentUser, setCurrentUser] = useState(
@@ -127,26 +130,23 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
           <div className="lg:hidden">
             <button
               onClick={toggleNavbar}
-              className="text-[#FEBA12] focus:outline-none"
+              className="text-[#FEBA12]  focus:outline-none"
             >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path d="M4 6h16M4 12h16m-7 6h7"></path>
-              </svg>
+              <div className="flex gap-2 py-2 justify-center items-center">
+                <FaUserTie className="w-8 h-8 rounded-full text-white border-2 p-1" />
+                {currentUser && <div className="font-sm text-white text-start">
+                  <div className="text-[10px]  uppercase">{currentUser.firstName} {currentUser.lastName}</div>
+                  <div className="text-[10px] text-gray-500 ">{currentUser.email}</div>
+                </div>
+                }
+              </div>
             </button>
           </div>
         </div>
         {/* Mobile menu start*/}
         {isOpen && (
-          <div className="absolute bg-[#121212] -ml-4 z-50 w-full">
-            <div className="lg:hidden p-3 ">
+          <div className="absolute bg-[#1B1B1B]  shadow-lg shadow-yellow-500 -ml-4 z-50 w-full">
+            <div className="lg:hidden  p-3 ">
               <Link
                 to="/OurEssence"
                 onClick={() => setIsOpen(!isOpen)}
@@ -189,8 +189,8 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
               >
                 Reach Us
               </Link>
-              <div className="flex justify-around md:hidden py-3" onClick={() => setIsOpen(!isOpen)}>
-                {/* {localStorage.getItem("user") ? ( */}
+              {/* <div className="flex justify-around md:hidden py-3" onClick={() => setIsOpen(!isOpen)}>
+       
                 {login ? (
                   <div onClick={logOut} >
                     <LogoutAndLogin text=" Logout" />
@@ -201,7 +201,59 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
 
 
                 <LoginAndSell name="Sell" bgColor="#FEBA12" textColor="#262626" PageLink="/SellItem" />
+
+              </div> */}
+              <hr className="border-gray-700 mb-2" />
+              <div className=" text-white text-md">
+                <Link to="/SellItem"
+                  onClick={() => setIsOpen(!isOpen)}
+                  className="flex py-2 items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                >
+                  <div className="mr-3">
+                    <SwapOutlined className="w-6 h-6" />
+                  </div>
+                  Sell
+                </Link>
+                <Link to="/SignUp"
+                  onClick={() => setIsOpen(!isOpen)}
+                  className="flex py-2 items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                >
+                  <div className="mr-3">
+                    <UsergroupAddOutlined className="w-6 h-6" />
+                  </div>
+                  SignUp
+                </Link>
+                <hr className="border-gray-700 my-3" />
+                <div   onClick={() => setIsOpen(!isOpen)}>
+                  {localStorage.getItem("user") ? (
+                    <div onClick={logOut} >
+
+                      <Link
+                        to="#"
+                       
+                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600"
+                      >
+                        <div className="mr-3 text-red-600">
+                          <LogoutOutlined className="w-6 h-6" />
+                        </div>
+                        Logout
+                      </Link>
+
+                    </div>
+                  ) : (
+                    <Link to="/Login" 
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600">
+                      <div className="mr-3 text-yellow-600">
+                        <LoginOutlined className="w-6 h-6" />
+                      </div>
+                      Login
+                    </Link>
+                  )}
+
+                </div>
               </div>
+
 
             </div>
           </div>

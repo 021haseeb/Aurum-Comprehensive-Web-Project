@@ -16,7 +16,7 @@ import UnderReview from './UnderReview';
 import DefaultLayout from '../../layout/DefaultLayout';
 
 function KYC() {
-    
+
     const [formStep, setFormStep] = React.useState(0);
     const NextFormStep = () => {
         setFormStep(cur => cur + 1)
@@ -24,6 +24,34 @@ function KYC() {
     const PrevFormStep = () => {
         setFormStep(cur => cur - 1)
     }
+
+    const renderButton = () => {
+        if (formStep > 8) {
+            return undefined
+        } else {
+            return (
+                <div className='flex justify-between w-full gap-10'>
+                    {formStep >= 1 && (
+                        <button
+                            onClick={PrevFormStep}
+                            type="button"
+                            className="w-full  font-semibold capitalize  border-2 border-[#262626] text-[#262626] hover:text-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
+                        >
+                            Prev
+                        </button>
+                    )}
+                    <button
+                        onClick={NextFormStep}
+                        type="button"
+                        className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
+                    >
+                        Continue
+                    </button>
+                </div>
+            )
+        }
+    }
+
 
     return (
         <DefaultLayout>
@@ -38,7 +66,7 @@ function KYC() {
                                 {/* {formStep === 2 && <EnterPh />} */}
                                 {formStep === 2 && <PersonlInformation />}
                                 {formStep === 3 && <Identity />}
-                                {formStep === 4 &&  <UploadPassport />}
+                                {formStep === 4 && <UploadPassport />}
                                 {formStep === 5 && <UploadIDCard />}
                                 {formStep === 6 && <Recogniton />}
                                 {formStep === 7 && <FaceRecogniationUpload />}
@@ -47,18 +75,8 @@ function KYC() {
                                 {/* {formStep === 12 && <WealthDeclaration />} */}
                                 {formStep === 9 && <UnderReview />}
                                 <div className='flex justify-between w-full gap-10 md:px-6'>
-                                    <button
-                                        onClick={PrevFormStep}
-                                        type="button"
-                                        className="w-full  font-semibold capitalize  border-2 border-[#262626] text-[#262626] hover:text-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 ">
-                                        Prev
-                                    </button>
-                                    <button
-                                        onClick={NextFormStep}
-                                        type="button"
-                                        className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 ">
-                                        Continue
-                                    </button>
+
+                                    {renderButton()}
                                 </div>
 
                             </div>

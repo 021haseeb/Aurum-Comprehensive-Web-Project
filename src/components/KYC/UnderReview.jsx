@@ -2,6 +2,7 @@ import React from 'react'
 import HeadingDesc from './KycComponents/HeadingDesc'
 import timmer from '../../assets/timmer.svg'
 import LoginAndSign from '../button/LoginAndSign'
+import { Link } from 'react-router-dom'
 
 function UnderReview() {
     return (
@@ -16,10 +17,13 @@ function UnderReview() {
                                 desc="You will received an email once review is completed."
                             />
                         </div>
-                        
+
 
 
                     </div>
+            <Link to='/' className='text-yellow-500 underline text-sm text-center mt-10'>
+                Go Back to Home
+            </Link>
                 </div>
             </div>
 

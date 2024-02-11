@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import HeadingDesc from './KycComponents/HeadingDesc'
 import ReactFlagsSelect from "react-flags-select";
 import { DatePicker } from "antd";
-import PhoneInput from "react-phone-input-2";
+import PhoneInput from 'react-phone-input-2'
+import 'react-phone-input-2/lib/style.css'
 import './KycComponents/Kyc.css'
 
 
@@ -14,7 +15,7 @@ function PersonlInformation() {
     const datePickerStyle = {
         background: 'transparent', // Background color
         border: 'thin solid #262626',
-        color: '    #4e4e4e', // Text color
+        color: 'white', // Text color
         height: '40px'
     };
 
@@ -46,12 +47,14 @@ function PersonlInformation() {
                                     <input
                                         type="text"
                                         id="text"
-                                        className="bg-transparent border border-[#262626] text-white text-sm rounded-md  block w-full p-2.5 placeholder:text-[#4e4e4e]"
+                                        className="bg-transparent border border-[#262626] text-white text-sm rounded-md  
+                                        block w-full p-2.5 placeholder:text-[#4e4e4e]"
                                         placeholder="Enter Full Name"
                                         required
                                     />
                                 </div>
-                                <div className="placeholder:text-[#4e4e4e]">
+                                <div className="">
+                                    <label htmlFor="text" className="block mb-2 text-sm font-medium text-white">Phone Number</label>
                                     <PhoneInput
                                         country={Number}
                                         placeholder="Enter Phone Number"
@@ -64,19 +67,24 @@ function PersonlInformation() {
                                             width: '100%', // Make it full width
                                             height: '50px', // Adjust the height as needed
                                             color: 'white'
-
                                         }}
-
-                                    />
+                                        className="  text-sm placeholder:text-[#4e4e4e] " />
                                 </div>
                                 <div>
                                     <label htmlFor="dob" className="block mb-2 text-sm font-medium text-white">Date of Birth</label>
-                                    <DatePicker
+                                    <input
+                                        type="text"
                                         id="dob"
-                                        style={datePickerStyle}
-
+                                        className="bg-transparent border border-[#262626] placeholder:text-[#4e4e4e] text-sm rounded-md block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500 ps-10 text-white"
+                                        placeholder="Select date"
+                                        onFocus={(e) => e.target.type = 'date'}
+                                        onBlur={(e) => e.target.type = 'text'}
                                     />
                                 </div>
+
+
+
+
                             </form>
                             {/* <LoginAndSign Text="Continue" /> */}
                         </div>

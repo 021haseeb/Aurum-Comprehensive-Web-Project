@@ -25,7 +25,7 @@ function AccountCreated() {
                 <Created img={verfication} heading="Verification Identity" detail="Verify your identity to protect your account." />
                 {/* <CVU img={verfication} heading="Verification Identity"
                   detail="Verify your identity to protect your account." /> */}
-                <Created img={Prize} heading="Unlock Prize" detail="View Unloack Prize Comming Soon." />
+                <Created img={Prize} heading="Unlock Prize" detail="View Unloack Prize Coming Soon." />
               </div>
               {/* <Link to="/KYC">
                 <div className='sticky'>

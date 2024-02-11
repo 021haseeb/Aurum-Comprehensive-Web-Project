@@ -8,8 +8,8 @@ function DashboadIdentification() {
     const [logedUser, setLogedUser] = useState({});
     useEffect(() => {
         setLogedUser(JSON.parse(localStorage.getItem('user')))
-        
-      }, [])
+
+    }, [])
     return (
         <DefaultLayout>
             <div className='text-white flex justify-between items-center '>
@@ -28,9 +28,9 @@ function DashboadIdentification() {
                         </span>
                     </div>
                     <div className='flex flex-col gap-2'>
-                    <h4 className="text-base font-semibold text-white capitalize">
-                                {logedUser?.firstName}
-                                </h4>
+                        <h4 className="text-base font-semibold text-white capitalize">
+                            {logedUser?.firstName}
+                        </h4>
                         <div className='text-sm  text-red-600 font-bold'>Rejected</div>
                     </div>
                 </div>
@@ -38,10 +38,10 @@ function DashboadIdentification() {
             <hr className="border-gray-700 lg:my-10 " />
             <div className='flex justify-between gap-10 '>
                 <div className='w-[70%] rounded-xl bg-[#272727] h-[15rem] grid'>
-                    <div className=' flex flex-col justify-center  gap-8 mx-10'>
+                    <div className=' flex flex-col justify-center  gap-5 mx-10'>
                         <h1 className="text-xl font-semibold text-white capitalize">Rejected</h1>
 
-                        <div className='mt-2'>
+                        <div className=''>
                             {/* <div className='text-sm text-red-600 font-semibold'>Rejected</div>
                             <div className='text-sm text-red-500 '>The document/photo you have provided appears to be edited. Please only submit original documents/photos.</div> */}
                         </div>
@@ -50,13 +50,13 @@ function DashboadIdentification() {
 
                         <div className='w-full flex justify-between items-center gap-5 '>
                             <Link to="/KYC" className='w-full'>
-                                <button className='bg-yellow-500 rounded-lg w-[50%]  flex justify-center items-center p-2'>
-                                    <p className='text-base'>Retry Step</p>
+                                <button className='bg-yellow-500 rounded-lg w-full  flex justify-center items-center p-2'>
+                                    <p className='text-base'>Start For Begning</p>
                                 </button>
                             </Link>
-                            <button className='bg-gray-700 text-white rounded-lg w-[50%]  flex justify-center items-center p-2'>
+                            {/* <button className='bg-gray-700 text-white rounded-lg w-[50%]  flex justify-center items-center p-2'>
                                 <p className='text-base'>Start from Begning</p>
-                            </button>
+                            </button> */}
                         </div>
                     </div>
 
