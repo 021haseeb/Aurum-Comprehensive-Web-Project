@@ -3,12 +3,12 @@ import React, { useState, useEffect } from "react";
 
 function UserAgreementModel() {
     return (
-        <div className="px-4 lg:px-28 2xl:px-32  py-8">
-            <h1 className="text-[40px]  font-semibold text-[#FEBA12] my-5 text-center capitalize">
+        <div className="px-10  py-5">
+            <h1 className="text-[25px]  font-semibold text-[#FEBA12] my-5 text-center capitalize">
                 User Guidelines and Agreement
             </h1>
 
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 1.	General Guidelines:
             </h1>
             <p>
@@ -18,7 +18,7 @@ function UserAgreementModel() {
                 </ul>
             </p>
 
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 2.	Representation of Aurum Memorabilia:
             </h1>
             <p>
@@ -28,7 +28,7 @@ function UserAgreementModel() {
                 </ul>
             </p>
 
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 3.	Transaction Responsibility:
             </h1>
             <p>
@@ -38,7 +38,7 @@ function UserAgreementModel() {
                 </ul>
             </p>
 
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 4.	Risk Disclosure:
             </h1>
             <p>
@@ -48,7 +48,7 @@ function UserAgreementModel() {
 
                 </ul>
             </p>
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 5.	Dispute Resolution:
             </h1>
             <p>
@@ -58,7 +58,7 @@ function UserAgreementModel() {
                 </ul>
             </p>
 
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 6.	Compliance with Laws:
             </h1>
             <p>
@@ -68,7 +68,7 @@ function UserAgreementModel() {
                 </ul>
             </p>
 
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 7.	Modification of Guidelines:
             </h1>
             <p>
@@ -78,7 +78,7 @@ function UserAgreementModel() {
                 </ul>
             </p>
 
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 8.	By creating an account on Aurum Memorabilia Trading W.L.L., you, the User, hereby agree to abide by all applicable local, state, national, and international laws and regulations in your use of this platform. You guarantee that you will not engage in, facilitate, or further any actions that are illegal, fraudulent,
                 or otherwise prohibited by these laws or our Terms of Service. You commit to:
             </h1>
@@ -92,7 +92,7 @@ function UserAgreementModel() {
                 </ul>
             </p>
 
-            <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
+            <h1 className="text-[18px] font-medium text-[#FEBA12] mt-5  capitalize">
                 9.	Limitation of Liability:
             </h1>
             <p>

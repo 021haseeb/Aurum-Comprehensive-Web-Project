@@ -4,15 +4,15 @@ import React, { useState, useEffect } from "react";
 function TermAndConditionModel() {
 
     return (
-        <div className="p-5">
-            <h1 className="text-lg font-semibold text-[#FEBA12] mb-5 text-center capitalize">
+        <div className="px-10  py-5">
+            <h1 className="text-[25px] font-semibold text-[#FEBA12] mb-5 text-center capitalize">
                 Privacy Policy of Aurum Memorabilia
             </h1>
             <p className='text-white text-sm'>
                 This Privacy Policy outlines how Aurum Memorabilia ("Aurum," "we," "our," or "us") collects, uses, shares, and protects the personal information of users who access our platform. By accessing or using our platform, you agree to the terms of this Privacy Policy.
             </p>
 
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 Information We Collect:
             </h1>
             <p>
@@ -22,7 +22,7 @@ function TermAndConditionModel() {
                     <li >Transaction Data: We may collect information related to users' transactions on the platform, including buying and selling activities.</li>
                 </ul>
             </p>
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 Use of Information
             </h1>
             <p>
@@ -35,7 +35,7 @@ function TermAndConditionModel() {
                     <li >We may also use aggregated and anonymized data for analytical and statistical purposes.</li>
                 </ul>
             </p>
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 Sharing of Information
             </h1>
             <p>
@@ -45,7 +45,7 @@ function TermAndConditionModel() {
                     <li >Users' personal information may be shared within Aurum's affiliated companies for business purposes.</li>
                 </ul>
             </p>
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 Data Security
             </h1>
             <p>
@@ -55,7 +55,7 @@ function TermAndConditionModel() {
 
                 </ul>
             </p>
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 Retention of Information
             </h1>
             <p>
@@ -65,7 +65,7 @@ function TermAndConditionModel() {
 
                 </ul>
             </p>
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 User Rights
             </h1>
             <p>
@@ -76,7 +76,7 @@ function TermAndConditionModel() {
 
                 </ul>
             </p>
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 Third-Party Links:
             </h1>
             <p>
@@ -86,7 +86,7 @@ function TermAndConditionModel() {
 
                 </ul>
             </p>
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 Updates to Privacy Policy:
             </h1>
             <p>
@@ -96,7 +96,7 @@ function TermAndConditionModel() {
 
                 </ul>
             </p>
-            <h1 className="text-sm  text-[#FEBA12] my-3  capitalize">
+            <h1 className="text-[18px]  text-[#FEBA12] my-3  capitalize">
                 Contact Us:
             </h1>
             <p>
