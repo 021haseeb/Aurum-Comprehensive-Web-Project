@@ -20,6 +20,13 @@ const placeOrder = async (data) => {
 
   return response.data;
 };
+// place Order ForEmail
+const placeOrderForEmail = async (data) => {
+
+  const response = await axios.post(API_URL+"forEmail", data);
+
+  return response.data;
+};
 
 // Get order by ID
 const getOrderById = async (orderId) => {
@@ -63,6 +70,7 @@ const checkPaymentStatus = async (filters) => {
 
 const orderService = {
   placeOrder,
+  placeOrderForEmail,
   getOrderById,
   getOrdersByUser,
   fetchAllOrders,

@@ -61,6 +61,23 @@ export const placeOrder = createAsyncThunk(
     }
   }
 );
+// placeOrderForEmail
+export const placeOrderForEmail = createAsyncThunk(
+  "orders/placeOrderForEmail",
+  async (data, thunkAPI) => {
+    try {
+      return await orderService.placeOrder(data);
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 
 // Fetch all orders
 export const fetchOrders = createAsyncThunk(
@@ -213,6 +230,22 @@ const orderSlice = createSlice({
         // Handle the fulfilled order, if needed
       })
       .addCase(placeOrder.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.message = action.payload;
+      })
+      .addCase(placeOrderForEmail.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(placeOrderForEmail.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.orders.push(action.payload);
+        // Handle the fulfilled order, if needed
+      })
+      .addCase(placeOrderForEmail.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.message = action.payload;

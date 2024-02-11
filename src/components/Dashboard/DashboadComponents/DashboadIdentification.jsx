@@ -16,7 +16,6 @@ function DashboadIdentification() {
                 <h1 className="lg:text-2xl text-[36px] font-semibold text-white capitalize">
                     Identification
                 </h1>
-
                 <div className='flex justify-center gap-5 w-[17rem]'>
                     <div className="relative flex items-center   cursor-pointer">
                         <img
@@ -31,7 +30,9 @@ function DashboadIdentification() {
                         <h4 className="text-base font-semibold text-white capitalize">
                             {logedUser?.firstName}
                         </h4>
-                        <div className='text-sm  text-red-600 font-bold'>Rejected</div>
+                        {logedUser?.kycVerified === "Rejected"&& <div className='text-sm  text-red-600 font-bold'>Rejected</div>}
+                        {logedUser?.kycVerified === "Approved"&&  <div className='text-sm  text-green-600 font-bold'>Approved</div>}
+                        {logedUser?.kycVerified === "in Review"&&  <div className='text-sm  text-green-600 font-bold'>in Review</div>}
                     </div>
                 </div>
             </div>
@@ -40,14 +41,11 @@ function DashboadIdentification() {
                 <div className='w-[70%] rounded-xl bg-[#272727] h-[15rem] grid'>
                     <div className=' flex flex-col justify-center  gap-5 mx-10'>
                         <h1 className="text-xl font-semibold text-white capitalize">Rejected</h1>
-
                         <div className=''>
                             {/* <div className='text-sm text-red-600 font-semibold'>Rejected</div>
                             <div className='text-sm text-red-500 '>The document/photo you have provided appears to be edited. Please only submit original documents/photos.</div> */}
                         </div>
                         <div className='text-sm text-white '>You must complete your KYC (Know Your Customer) process for your account before you are able to trade.</div>
-
-
                         <div className='w-full flex justify-between items-center gap-5 '>
                             <Link to="/KYC" className='w-full'>
                                 <button className='bg-yellow-500 rounded-lg w-full  flex justify-center items-center p-2'>
@@ -59,16 +57,9 @@ function DashboadIdentification() {
                             </button> */}
                         </div>
                     </div>
-
                 </div>
                 <div className='w-[30%] rounded-xl bg-[#272727] h-[15rem]'>
-
-
-
                 </div>
-
-
-
             </div>
 
         </DefaultLayout >

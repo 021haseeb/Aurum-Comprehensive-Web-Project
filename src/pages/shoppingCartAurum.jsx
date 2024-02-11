@@ -20,7 +20,7 @@ import AddToCartBar from "../components/AddToCartBar/AddToCartBar";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import WishList from "../components/wishlist/WishList";
 import { useSelector, useDispatch } from "react-redux";
-import { placeOrder } from "../features/order/orderSlice";
+import { placeOrder,placeOrderForEmail } from "../features/order/orderSlice";
 import Spinner from "../components/Spinner";
 const orderNumber = "123456789";
 const AurumCart = () => {
@@ -31,14 +31,19 @@ const AurumCart = () => {
 
   useEffect(() => {
 
+    // if (isSuccess && orders?.length) {
+    //   window.Checkout.configure({
+    //     session: {
+    //       id: orders[0]?.sessionRes?.session.id,
+    //     },
+    //   });
+    //   window.Checkout.showPaymentPage()
+    // }
     if (isSuccess && orders?.length) {
-      window.Checkout.configure({
-        session: {
-          id: orders[0]?.sessionRes?.session.id,
-        },
-      });
-      window.Checkout.showPaymentPage()
+      localStorage.removeItem("cartData")
+      setOrderConfirmationVisibility(true);
     }
+
     if (isError) {
       toast.error(message);
     }
@@ -192,7 +197,43 @@ const AurumCart = () => {
       };
 
       dispatch(placeOrder(orderData));
+      // dispatch(placeOrderForEmail(orderData));
       localStorage.removeItem("cartData")
+    } else {
+      console.error("Invalid userId or empty productIds");
+    }
+  }else{
+    toast.warning("Total Can Not Be Zero")
+  }
+  };
+  const submitOrderForEmail = () => {
+  if(productTotal>0){
+    var productIds = [];
+    var userId = "";
+    if (order.length > 0) {
+      order.forEach((item) => productIds.push(item._id));
+    }
+
+    // Check if user is logged in
+    if (localStorage.getItem("user")) {
+      userId = JSON.parse(localStorage.getItem("user"))._id || "";
+    }
+
+    // Check if userId and productIds are not empty before dispatching the action
+    if (userId && productIds.length > 0) {
+      const orderData = {
+        productIds,
+        userId,
+        price: productTotal, // Assuming 'total' is defined somewhere in your code
+        currency: "BHD",
+        amount: "",
+        description: "",
+        reference: "",
+      };
+
+      // dispatch(placeOrder(orderData));
+      dispatch(placeOrderForEmail(orderData));
+      
     } else {
       console.error("Invalid userId or empty productIds");
     }
@@ -402,7 +443,8 @@ const AurumCart = () => {
                 <h1>Or</h1> */}
                 <AddToCart
                     text={" Click Here to Bank Transfer"}
-                  onClick={showBankDetails}
+                  onClick={submitOrderForEmail}
+                  // onClick={showBankDetails}
                   bgColor="#FEBA12"
                 />
               
