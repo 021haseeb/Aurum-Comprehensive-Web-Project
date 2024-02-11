@@ -66,7 +66,7 @@ export const placeOrderForEmail = createAsyncThunk(
   "orders/placeOrderForEmail",
   async (data, thunkAPI) => {
     try {
-      return await orderService.placeOrder(data);
+      return await orderService.placeOrderForEmail(data);
     } catch (error) {
       const message =
         (error.response &&
