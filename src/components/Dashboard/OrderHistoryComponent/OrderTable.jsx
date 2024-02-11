@@ -8,58 +8,75 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 
 import ActionModel from "./ActionModel";
+import { toast } from "react-toastify";
+import Spinner from "../../Spinner";
 
 
 function OrderTable({ title }) {
     const dispatch = useDispatch();
     const { orderId } = useParams();
+    const [seletedOrer, setSelectedOrder] = useState(null);
     const [tableData, setTableData] = useState([]);
     const { orders, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.orders
     );
-    console.log(orderId)
-
-
     useEffect(() => {
         debugger
-
         var currentUser = JSON.parse(localStorage.getItem('user'))?._id
-
-        if (orderId && currentUser) {
+        if (orderId && currentUser && seletedOrer===null) {
             var filter = {
                 OrderId: orderId,
                 userId: currentUser
             }
             dispatch(checkPaymentStatus(filter));
         }
-        if (currentUser) {
+        if (currentUser && seletedOrer===null) {
             var currentUserId = {
                 userId: currentUser
             }
             dispatch(fetchOrders(currentUserId));
         }
-
-
-
-    }, [dispatch, title, orderId])
+    }, [dispatch, title, orderId, seletedOrer])
 
 
     useEffect(() => {
         debugger
 
         if (isSuccess && orders?.orders) {
+           if(seletedOrer){
+            toast.success(orders?.orders[0].paymentStatus)
+            setSelectedOrder(null)
+           }
             setTableData(orders?.orders ?? [])
+        }
+        if (isError) {
+            toast.error(message)
+        }
+        if (isLoading) {
+            
         }
 
 
-    }, [orders, isLoading, isError, isSuccess, message, dispatch]);
-    console.log(tableData)
+    }, [seletedOrer,orders, isLoading, isError, isSuccess, message, dispatch]);
+
+    const onClichPaymentStatus=(id)=>{
+        var currentUser = JSON.parse(localStorage.getItem('user'))?._id
+        if (id && currentUser) {
+            var filter = {
+                OrderId: id,
+                userId: currentUser
+            }
+            setSelectedOrder(id)
+            dispatch(checkPaymentStatus(filter));
+        }
+    }
 
     return (
         <div className="rounded-md bg-[#272727] text-white px-5 py-5 shadow-default  sm:px-7.5 ">
             <div className='lg:mb-5 w-[40%]'>
                 <SearchBar />
             </div>
+            {isLoading && <Spinner/>}
             <div className="flex flex-col ">
                 <div className="bg-[#414141] flex justify-between rounded-md sm:grid-cols-5">
 
@@ -131,7 +148,8 @@ function OrderTable({ title }) {
                             <div className="flex items-center justify-center  py-2   w-[15%]">
                                 <p className="text-white ">{brand.orderStatus}</p>
                             </div>
-                            <div className="flex items-center justify-center p-2  w-[10%]">
+                            {/* */}
+                            <div className="flex items-center justify-center p-2  w-[10%]" >
                                 <p
                                     className={`inline-flex rounded-full bg-opacity-10 py-1 px-3 text-sm font-medium ${brand.paymentStatus === "Paid"
                                         ? "bg-green-700 text-green-500"
@@ -139,6 +157,7 @@ function OrderTable({ title }) {
                                             ? "bg-red-700 text-red-500"
                                             : "bg-yellow-700 text-yellow-500"
                                         }`}
+                                        onClick={()=>onClichPaymentStatus(brand._id)} 
                                 >
                                     {brand.paymentStatus}
                                 </p>
