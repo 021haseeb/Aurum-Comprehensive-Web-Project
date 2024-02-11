@@ -10,9 +10,11 @@ import Spinner from "../components/Spinner";
 import InputField from "../components/sellItem/inputFieldWithlabel";
 import LoginAndSign from "../components/button/LoginAndSign";
 import PhoneInput from "react-phone-input-2";
-import '../index.css';
+import TermAndConditionModel from "../components/sellItem/TermAndConditionModel";
+// import '../index.css';
 
 function Register() {
+  const [modal, setModal] = useState(false);
   const [Number, setNumber] = useState("Pk");
   const [formData, setFormData] = useState({
     firstName: "",
@@ -135,24 +137,20 @@ function Register() {
                   type={"text"}
                   errorMessage="Phone Number is Required"
                 /> */}
-                <div className="pb-1">
+                <div className="pb-1 text-gray-500">
                   <PhoneInput
                     country={Number}
                     placeholder="Enter Phone Number"
                     onChange={onChangePhoneNumber}
                     inputStyle={{
                       background: 'rgba(0, 0, 0, 0)',
-                      border: '0.5px solid #262626', // Light gray border
-                      fontFamily: 'Poppins, sans-serif', // Use Poppins font or your preferred font
-                      fontSize: '14px', // Adjust the font size to your preference
-                      width: '100%', // Make it full width
-                      height: '50px', // Adjust the height as needed
+                      borderBottom: '0.5px solid white', // Add this line
+                      borderRadius: '5px', // Add this line
+                      fontFamily: 'Poppins, sans-serif',
+                      fontSize: '14px',
+                      width: '100%',
+                      height: '50px',
                       color: 'white',
-                      // Add the :focus style
-                      // ':focus': {
-                      //   border: '1px solid yellow', // Yellow border when active
-                      //   // background: 'rgba(0, 0, 0, 0)',
-                      // },
                     }}
                   />
                 </div>
@@ -185,8 +183,64 @@ function Register() {
                   value={formData.referralCode}
                   errorMessage="Referral Code is Required"
                 />
+
+                {/*  */}
+                <div className="flex items-center">
+                  <input
+                    id="link-checkbox"
+                    type="checkbox"
+                    value=""
+                    className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
+                  // onClick={() => setModal(true)} // Add this line
+                  />
+                  <label htmlFor="link-checkbox" className="ms-2 text-sm font-medium text-white " onClick={() => setModal(true)}>
+                    I agree with the  {''}<a href="#" className="text-blue-500 hover:underline">terms and conditions</a>.
+                  </label>
+
+                  {modal && (
+                    <dialog
+                      id="my_modal_3"
+                      className={`h-[75%] w-[50%] rounded-lg modal inset-0 z-10 flex 
+                   flex-col items-center justify-center  
+                   shadow-lg  transform transition-all bg-[#272727]
+                   sm:justify-start ${modal
+                          ? "opacity-100 translate-y-0"
+                          : "opacity-0 -translate-y-4 sm:translate-y-0"
+                        } 
+                   transition-all duration-300 top-[20%] lg:left-[23%] overflow-y-scroll scrollbar-hide `}
+                      role="dialog"
+                      aria-modal="true"
+                      aria-labelledby="modal-headline"
+                    
+
+                    >
+                      <div className="w-full  transition-all transform sm:max-w-2xl">
+                        <div className="modal-box rounded-md flex flex-col justify-center items-center">
+                          <form method="dialog">
+                            <button
+                              className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
+                              onClick={() => setModal(false)}
+                            >
+                              ✕
+                            </button>
+                          </form>
+                          <div>
+                            <TermAndConditionModel />
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </dialog>
+                  )}
+                </div>
+                {/*  */}
+
+
                 <LoginAndSign Text="Sign Up" />
                 {/* <p className="text-center text-sm text-white pt-2">OR</p> */}
+
+
               </form>}
             {/* <div className="flex justify-between items-center gap-10 xl:flex-row flex-col">
               <ButtonIcon LoginWith="Login with Google" Img={google} />

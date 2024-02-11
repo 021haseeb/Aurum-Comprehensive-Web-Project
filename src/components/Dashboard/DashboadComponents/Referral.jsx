@@ -8,11 +8,8 @@ import { RiMedal2Line } from "react-icons/ri";
 import { useSelector, useDispatch } from "react-redux";
 import { getReferrals } from "../../../features/auth/authSlice";
 import ReferalInvite from '../ReferralComponent/ReferalInvite'
-import ViewTopReferral from '../ReferralComponent/ViewTopReferral'
 import ReferalLink from "../ReferralComponent/ReferalLink";
 import ReferralCode from "../ReferralComponent/ReferralCode";
-
-
 
 
 function Referral() {
