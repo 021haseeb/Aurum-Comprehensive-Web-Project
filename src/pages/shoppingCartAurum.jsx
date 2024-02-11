@@ -394,12 +394,12 @@ const AurumCart = () => {
               </div>
               <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
 
-                <AddToCart
+                {/* <AddToCart
                     text={" Pay  With Credit Card "}
                   onClick={submitOrder}
                   bgColor="#FEBA12"
                 />
-                <h1>Or</h1>
+                <h1>Or</h1> */}
                 <AddToCart
                     text={" Click Here to Bank Transfer"}
                   onClick={showBankDetails}

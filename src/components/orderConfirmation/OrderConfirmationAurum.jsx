@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React from "react";
 import { Link } from "react-router-dom";
-import confirmtick from '../../assets/ConfirmProduct.svg'
+import confirmtick from "../../assets/ConfirmProduct.svg";
 import LoginAndSign from "../button/LoginAndSign";
 
 const OrderConfirmationAurum = ({ orderNumber }) => {
@@ -13,21 +13,33 @@ const OrderConfirmationAurum = ({ orderNumber }) => {
       <div className="p-2 md:p-2 rounded ">
         <div className="flex flex-col items-center space-y-2  p-4 md:p-10">
           {/* Tick SVG for order confirmation */}
-          <img src={confirmtick} alt="" className="lg:w-[80px] lg:h-[80px] w-[50px] h-[50px]" />
-
+          <img
+            src={confirmtick}
+            alt=""
+            className="lg:w-[80px] lg:h-[80px] w-[50px] h-[50px]"
+          />
           <p className="text-white text-2xl  lg:text-[40px] font-medium leading-normal lg:leading-[51.20px]">
             Want To Order ...?
           </p>
           {/* <div className="text-center"><span className="text-white text-xl font-bold  leading-relaxed">Your Order No. </span><span className="text-yellow-400 text-xl font-bold  leading-relaxed">QRT23456789703</span></div> */}
           <p className=" lg:w-[593.53px] text-white  text-xl leading-relaxed">
             We kindly request you to make the payment through this Bank account.{" "}
-            <a href="mailto:info@aurum.com" className="text-yellow-400 text-xl font-bold leading-relaxed">
+            <a
+              href="mailto:info@aurum.com"
+              className="text-yellow-400 text-xl font-bold leading-relaxed"
+            >
               BH69ALSA00255866100100
             </a>{" "}
-            or
-            email us at <a href="mailto:acquisitions009@gmail.com" className="text-yellow-400 text-xl font-bold leading-relaxed">acquisitions009@gmail.com</a>.
+            or email us at{" "}
+            <a
+              href="mailto:acquisitions@aurummt.com"
+              className="text-yellow-400 text-xl font-bold leading-relaxed"
+            >
+              acquisitions@aurummt.com
+            </a>
+            .
           </p>
-
+          acquisitions@aurummt.com
           <div className=" pt-2 lg:pt-5">
             <Link to="/Marketplace">
               <LoginAndSign Text="Continue shopping" />
