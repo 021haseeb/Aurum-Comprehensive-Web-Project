@@ -15,6 +15,7 @@ import TermAndConditionModel from "../components/sellItem/TermAndConditionModel"
 
 function Register() {
   const [modal, setModal] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
   const [Number, setNumber] = useState("Pk");
   const [formData, setFormData] = useState({
     firstName: "",
@@ -191,7 +192,7 @@ function Register() {
                     type="checkbox"
                     value=""
                     className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
-                  // onClick={() => setModal(true)} // Add this line
+                    onChange={() => setIsChecked(!isChecked)}
                   />
                   <label htmlFor="link-checkbox" className="ms-2 text-sm font-medium text-white " onClick={() => setModal(true)}>
                     I agree with the  {''}<a href="#" className="text-blue-500 hover:underline">terms and conditions</a>.
@@ -211,7 +212,7 @@ function Register() {
                       role="dialog"
                       aria-modal="true"
                       aria-labelledby="modal-headline"
-                    
+
 
                     >
                       <div className="w-full  transition-all transform sm:max-w-2xl">
@@ -237,7 +238,7 @@ function Register() {
                 {/*  */}
 
 
-                <LoginAndSign Text="Sign Up" />
+                <LoginAndSign Text="Sign Up" disabled={!isChecked} />
                 {/* <p className="text-center text-sm text-white pt-2">OR</p> */}
 
 
