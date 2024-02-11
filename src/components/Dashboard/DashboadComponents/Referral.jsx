@@ -71,8 +71,8 @@ function Referral() {
                 placeholder='Referral-ID'
               />
               <ReferalLink
-                text={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
-                Value={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
+                text={`https://www.aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
+                Value={`https://www.aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
                 placeholder='Referral-Link'
               />
 
@@ -146,7 +146,6 @@ function Referral() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-headline"
-
           >
             <div className="w-full  transition-all transform sm:max-w-2xl">
               <div className="modal-box rounded-md flex flex-col justify-center items-center">
@@ -196,21 +195,13 @@ function Referral() {
               </div>
             </div>
           </dialog>
-
-
         </div>
         <div className="rounded-lg  bg-[#272727] grid  lg:w-full p-5  ">
           <div className="flex justify-around items-cente ">
             <CardDataStats UserId="User Id" IdNumber={logedUser?.email} />
             <CardDataStats UserId="Total Referrals" IdNumber={refCount} />
-            {/* <CardDataStats UserId="Successful Referrals" IdNumber="0" /> */}
           </div>
-          {/* <h1 className="lg:text-md pl-20 text-zinc-400 flex justify-start  items-center capitalize h-10  ">
-                        Your account has not been verified yet.{' '} <span className='text-sm ml-5 text-red-600 font-semibold bg-black/80 rounded py-1 px-2'> Rejected</span>
-                    </h1> */}
         </div>
-
-        {/* <ViewTopReferral visible /> */}
       </div>
     </div>
 
