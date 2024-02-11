@@ -238,6 +238,72 @@ function Register() {
                 </div>
                 {/*  */}
 
+                {/*  */}
+                <div className="flex items-center">
+                  <input
+                    id="link-checkbox"
+                    type="checkbox"
+                    value=""
+                    className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
+                    onChange={() => setIsChecked(!isChecked)}
+                  />
+                  <label htmlFor="link-checkbox" className="ms-2 text-sm font-medium text-white " onClick={() => setModal(true)}>
+                    User {''}<a href="#" className="text-blue-500 hover:underline">Guidelines and Agreement</a>.
+                  </label>
+
+                  {modal && (
+                    <dialog
+                      id="my_modal_3"
+                      className={`h-[75%] w-[50%] rounded-lg modal inset-0 z-10 flex 
+                   flex-col items-center justify-center  
+                   shadow-lg  transform transition-all bg-[#272727]
+                   sm:justify-start ${modal
+                          ? "opacity-100 translate-y-0"
+                          : "opacity-0 -translate-y-4 sm:translate-y-0"
+                        } 
+                   transition-all duration-300 top-[20%] lg:left-[23%] overflow-y-scroll scrollbar-hide `}
+                      role="dialog"
+                      aria-modal="true"
+                      aria-labelledby="modal-headline"
+
+
+                    >
+                      <div className="w-full  transition-all transform sm:max-w-2xl">
+                        <div className="modal-box rounded-md flex flex-col justify-center items-center">
+                          <form method="dialog">
+                            <button
+                              className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
+                              onClick={() => setModal(false)}
+                            >
+                              ✕
+                            </button>
+                          </form>
+                          <div>
+                            <TermAndConditionModel />
+                          </div>
+
+                        </div>
+
+                      </div>
+                    </dialog>
+                  )}
+                </div>
+                {/*  */}
+
+                {/*  */}
+                <div className="flex items-center text-sm text-white gap-3">
+                  <input
+                    id="link-checkbox"
+                    type="checkbox"
+                    value=""
+                    className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
+
+                  />I am not Aurum Memorabilia Trading Employee
+                </div>
+                {/*  */}
+
+
+
 
                 <LoginAndSign Text="Sign Up" disabled={!isChecked} />
                 {/* <p className="text-center text-sm text-white pt-2">OR</p> */}

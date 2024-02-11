@@ -48,9 +48,9 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
     toast.success("Successfully Logout")
   };
   return (
-    <nav className={`shadow-md shadow-bottom lg:px-0 px-4  ${bgColor}`}>
+    <nav className={` shadow-md shadow-bottom lg:px-0 px-4 py-3 ${bgColor}`}>
       <div className="lg:px-16 2xl:px-32 ">
-        <div className="flex justify-between items-center lg:py-0 py-3">
+        <div className="flex justify-between items-center lg:py-0  py-3">
           <div className="">
             <Link to="/">
               <img src={Logo} alt="Logo" className="w-[125px] h-full" />
@@ -224,13 +224,13 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
                   SignUp
                 </Link>
                 <hr className="border-gray-700 my-3" />
-                <div   onClick={() => setIsOpen(!isOpen)}>
+                <div onClick={() => setIsOpen(!isOpen)}>
                   {localStorage.getItem("user") ? (
                     <div onClick={logOut} >
 
                       <Link
                         to="#"
-                       
+
                         className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600"
                       >
                         <div className="mr-3 text-red-600">
@@ -241,9 +241,9 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
 
                     </div>
                   ) : (
-                    <Link to="/Login" 
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600">
+                    <Link to="/Login"
+                      onClick={() => setIsOpen(!isOpen)}
+                      className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600">
                       <div className="mr-3 text-yellow-600">
                         <LoginOutlined className="w-6 h-6" />
                       </div>

@@ -53,6 +53,8 @@ import GradingTerms from "./pages/GradingTerms";
 import OrderHistory from "./components/Dashboard/DashboadComponents/OrderHistory";
 import OtpVerification from "./components/VerificationCAndE/OtpVerification";
 import Referral from "./components/Dashboard/DashboadComponents/Referral";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import UserGuidence from "./pages/UserGuidence";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -109,7 +111,7 @@ function App() {
       </video>
       <div id="main" className="hidden">
         <Router>
-          <Header />
+          {/* <Header /> */}
           <Navbar />
           <ScrollToTop />
           <ToastContainer autoClose={2000} />
@@ -148,6 +150,8 @@ function App() {
             <Route path="/shoppingCartAurum" element={<AurumCart />} />
             <Route path="/GradingTerms" element={<GradingTerms />} />
             <Route path="/TermAndCondition" element={<TermAndCondition />} />
+            <Route path="/PrivacyPolicy" element={<PrivacyPolicy />} />
+            <Route path="/UserGuidence" element={<UserGuidence />} />
             <Route path="/OtpVerification" element={<OtpVerification />} />
             <Route path="/OrderConfirmationAurum" element={<OrderConfirmationAurum />} />
             <Route path="/checkout" element={<StripePro />} />

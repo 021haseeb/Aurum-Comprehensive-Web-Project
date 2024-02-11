@@ -11,19 +11,16 @@ function UnderReview() {
                 <div className="rounded-lg  w-[550px] flex flex-col justify-center items-center">
                     <div className="px-5 flex flex-col justify-center items-center">
                         <img src={timmer} alt="" className='w-32' />
-                        <div className='text-center mt-5 '>
+                        <div className='text-center mt-5'>
                             <HeadingDesc
                                 heading="Under Review"
-                                desc="You will received an email once review is completed."
+                                desc="You'll receive an email once the review is completed, typically within the next 3-5 business days."
                             />
                         </div>
-
-
-
                     </div>
-            <Link to='/' className='text-yellow-500 underline text-sm text-center mt-10'>
-                Go Back to Home
-            </Link>
+                    <Link to='/' className='text-yellow-500 underline text-sm text-center mt-10'>
+                        Go Back to Home
+                    </Link>
                 </div>
             </div>
 
