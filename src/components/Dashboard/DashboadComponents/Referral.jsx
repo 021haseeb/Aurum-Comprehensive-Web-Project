@@ -66,8 +66,8 @@ function Referral() {
             <div className="flex flex-col gap-3  w-full">
               {/* <ReferralClipboard text={JSON.parse(localStorage.getItem('user'))?.referralCode} onClick /> */}
               <ReferralCode
-                text={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
-                Value={`https://aurummt.com/Register/${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
+                text={`${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
+                Value={`${JSON.parse(localStorage.getItem("user"))?.referralCode} `}
                 placeholder='Referral-ID'
               />
               <ReferalLink
@@ -185,9 +185,9 @@ function Referral() {
                             <RiMedal2Line className="w-6 h-6" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p>ID {item._id}</p>
+                            <p>ID {item.email}</p>
                           </div>
-                          <div>{item?.totalReferralsCount ?? 0}</div>
+                          <div>{item?.totalInvestment??0}</div>
                         </div>
                       </li>
                     ))}
