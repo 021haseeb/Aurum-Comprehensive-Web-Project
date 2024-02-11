@@ -146,7 +146,7 @@ function Register() {
                     inputStyle={{
                       background: 'rgba(0, 0, 0, 0)',
                       border: '0.5px solid #262626', // Light gray border
-                      borderBottom: '2px solid white', // Add this line
+                      // borderBottom: '2px solid white', // Add this line
                       borderRadius: '5px', // Add this line
                       fontFamily: 'Poppins, sans-serif',
                       fontSize: '14px',

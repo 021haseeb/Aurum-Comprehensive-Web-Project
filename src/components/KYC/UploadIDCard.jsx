@@ -70,7 +70,7 @@ function UploadIDCard() {
                                                 <img
                                                     src={imageUrl}
                                                     alt="Uploaded"
-                                                    style={{ maxWidth: "300px", Height: "300px", marginTop: "20px" }}
+                                                    style={{ maxWidth: "200px", Height: "200px", marginTop: "20px" }}
                                                 />
                                             </div>
 
@@ -89,7 +89,7 @@ function UploadIDCard() {
                                                 <img
                                                     src={imageUrl}
                                                     alt="Uploaded"
-                                                    style={{ maxWidth: "300px", Height: "300px", marginTop: "20px" }}
+                                                    style={{ maxWidth: "200px", Height: "200px", marginTop: "20px" }}
                                                 />
                                             </div>
 

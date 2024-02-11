@@ -83,9 +83,15 @@ function Login() {
                   type={"password"}
                   errorMessage="Password is Required"
                 />
-                <Checkbox className="border-[#FEBA12] text-white">
-                  Remember me
-                </Checkbox>
+                <div className="flex items-center text-sm text-white gap-3">
+                  <input
+                    id="link-checkbox"
+                    type="checkbox"
+                    value=""
+                    className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
+
+                  />Remember me
+                </div>
                 <LoginAndSign Text="Login" />
                 {/* <p className="text-center text-sm text-white pt-2">OR</p> */}
               </form>

@@ -142,7 +142,7 @@ function Referral() {
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-4 sm:translate-y-0"
               } 
-                    transition-all duration-300 top-[15%] lg:left-[26%] 2xl:left-[35%]`}
+                    transition-all duration-300 top-[30%] lg:left-[26%] 2xl:left-[35%]`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-headline"
