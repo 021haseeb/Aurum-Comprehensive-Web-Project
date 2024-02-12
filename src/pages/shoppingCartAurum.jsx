@@ -169,7 +169,7 @@ const AurumCart = () => {
 
   const [isCashOnCardSelected, setCashOnCardSelected] = useState(false);
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] =
-    useState(true);
+    useState(false);
 
   const submitOrder = () => {
   if(productTotal>0){
