@@ -22,8 +22,10 @@ import WishList from "../components/wishlist/WishList";
 import { useSelector, useDispatch } from "react-redux";
 import { placeOrder,placeOrderForEmail } from "../features/order/orderSlice";
 import Spinner from "../components/Spinner";
+import { useNavigate } from "react-router-dom";
 const orderNumber = "123456789";
 const AurumCart = () => {
+  const navigate = useNavigate();
   const dispatch = useDispatch();
   const { orders, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.orders
@@ -247,6 +249,8 @@ const AurumCart = () => {
   };
   const handleCloseModal = () => {
     setOrderConfirmationVisibility(false);
+    localStorage.removeItem("cartData")
+    window.location.href="/Marketplace";
   };
 
   const handleCashOnCardChange = () => {
@@ -462,7 +466,7 @@ const AurumCart = () => {
                           className="cursor-pointer text-gray-500 hover:text-white"
                         />
                       </button>
-                      <OrderConfirmationAurum orderNumber={orderNumber} />
+                      <OrderConfirmationAurum orderNumber={orderNumber}  handleCloseModal={handleCloseModal}/>
                     </div>
                   </div>
                 )}

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import confirmtick from "../../assets/ConfirmProduct.svg";
 import LoginAndSign from "../button/LoginAndSign";
 
-const OrderConfirmationAurum = ({ orderNumber }) => {
+const OrderConfirmationAurum = ({ orderNumber,handleCloseModal }) => {
   // const location = useLocation();
   // // const orderDetails = location.state;
 
@@ -48,10 +48,10 @@ const OrderConfirmationAurum = ({ orderNumber }) => {
           </p>
          
           acquisitions@aurummt.com
-          <div className=" pt-2 lg:pt-5">
-            <Link to="/Marketplace">
+          <div className=" pt-2 lg:pt-5" onClick={handleCloseModal}>
+        
               <LoginAndSign Text="Continue shopping" />
-            </Link>
+            
           </div>
         </div>
       </div>
