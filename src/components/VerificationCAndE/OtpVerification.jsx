@@ -51,12 +51,12 @@ function OtpVerification() {
 
     e.preventDefault();
 
-    const phoneOTP = phoneOtp.join("");
+    // const phoneOTP = phoneOtp.join("");
     const emailOTP = emailOtp.join("");
-    console.log(phoneOTP, emailOTP);
-    if (phoneOTP.length && emailOTP.length) {
+    
+    if ( emailOTP.length) {
       const userData = {
-        phoneOTP,
+        
         emailOTP,
         userId: location.state.userId,
         // userId:"65b8dddb4f3317c205f5c9e3"
@@ -90,18 +90,18 @@ function OtpVerification() {
       <div className="rounded-lg shadow  bg-[#1B1B1B] p-10 w-[550px] ">
         <h1 className="text-white font-semibold text-xl">
           {" "}
-          Please enter the OTP's to verify your Account
+          Please enter the OTP to verify your Account
         </h1>
         <div className="">
           {
             <form action="" onSubmit={handleSubmit}>
               <div className="flex flex-col ">
-                <div>
+                {/* <div>
                   <SmsVerification
                     setPhoneOtp={setPhoneOtp}
                     phoneOtp={phoneOtp}
                   />
-                </div>
+                </div> */}
 
                 <hr className="my-10  border-[#404040]" />
                 {/* Email */}
