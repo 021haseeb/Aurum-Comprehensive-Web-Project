@@ -26,7 +26,7 @@ const OrderConfirmationAurum = ({ orderNumber }) => {
           </p>
           {/* <div className="text-center"><span className="text-white text-xl font-bold  leading-relaxed">Your Order No. </span><span className="text-yellow-400 text-xl font-bold  leading-relaxed">QRT23456789703</span></div> */}
           <p className=" lg:w-[593.53px] text-white  text-xl leading-relaxed">
-            Just make your payment to IBAN.{" "}
+            Just make your payment to IBAN{" "}
             <a
               href="mailto:info@aurum.com"
               className="text-yellow-400 text-xl font-bold leading-relaxed"
@@ -34,21 +34,22 @@ const OrderConfirmationAurum = ({ orderNumber }) => {
               BH69ALSA00255866100100
             </a>{" "}
             and email a copy of your transaction receipt alongside the product
-            name to{" "}
+            name to 
+           
             <a
               href="mailto:acquisitions@aurummt.com"
               className="text-yellow-400 text-xl font-bold leading-relaxed"
             >
-              acquisitions@aurummt.com!
+              {" "}acquisitions@aurummt.com!
             </a>
-            .Once your payment has been verified- your dashboard will reflect
-            your purchase.
-            <h5>Thank you!</h5>
+            <p className="mt-4">Once your payment has been verified- your dashboard will reflect
+            your purchase</p>
+            <h5 className="mt-4">Thank you!</h5>
           </p>
+         
           acquisitions@aurummt.com
           <div className=" pt-2 lg:pt-5">
             <Link to="/Marketplace">
-
               <LoginAndSign Text="Continue shopping" />
             </Link>
           </div>
