@@ -90,7 +90,7 @@ function OtpVerification() {
       <div className="rounded-lg shadow  bg-[#1B1B1B] p-10 w-[550px] ">
         <h1 className="text-white font-semibold text-xl">
           {" "}
-          Please enter the OTP's to verify your Account
+          Please enter the OTP to verify your Account
         </h1>
         <div className="">
           {
