@@ -1,10 +1,10 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 import React from "react";
 import { Link } from "react-router-dom";
-import confirmtick from '../../assets/ConfirmProduct.svg'
+import confirmtick from "../../assets/ConfirmProduct.svg";
 import LoginAndSign from "../button/LoginAndSign";
 
-const OrderConfirmationAurum = () => {
+const OrderConfirmationAurum = ({ orderNumber }) => {
   // const location = useLocation();
   // // const orderDetails = location.state;
 
@@ -13,23 +13,42 @@ const OrderConfirmationAurum = () => {
       <div className="p-2 md:p-2 rounded ">
         <div className="flex flex-col items-center space-y-2  p-4 md:p-10">
           {/* Tick SVG for order confirmation */}
-          <img src={confirmtick} alt="" className="lg:w-[80px] lg:h-[80px] w-[50px] h-[50px]" />
-
+          <img
+            src={confirmtick}
+            alt=""
+            className="lg:w-[80px] lg:h-[80px] w-[50px] h-[50px]"
+          />
           <p className="text-white text-2xl  lg:text-[40px] font-medium leading-normal lg:leading-[51.20px]">
-            Order Successfully Placed
+            Prefer a bank transfer?
           </p>
-          <div className="text-center"><span className="text-white text-xl font-bold  leading-relaxed">Your Order No. </span><span className="text-yellow-400 text-xl font-bold  leading-relaxed">QRT23456789703</span></div>
+          <p className="text-white text-2xl  lg:text-[40px] font-medium leading-normal lg:leading-[51.20px]">
+            It's easy!
+          </p>
+          {/* <div className="text-center"><span className="text-white text-xl font-bold  leading-relaxed">Your Order No. </span><span className="text-yellow-400 text-xl font-bold  leading-relaxed">QRT23456789703</span></div> */}
           <p className=" lg:w-[593.53px] text-white  text-xl leading-relaxed">
-            If you have questions about your order, you can email us at{" "}
-            <a href="mailto:info@aurum.com" className="text-yellow-400 text-xl font-bold leading-relaxed">
-              info@aurummt.com
+            Just make your payment to IBAN.{" "}
+            <a
+              href="mailto:info@aurum.com"
+              className="text-yellow-400 text-xl font-bold leading-relaxed"
+            >
+              BH69ALSA00255866100100
             </a>{" "}
-            or
-            call us at <a href="tel:1231231234" className="text-yellow-400 text-xl font-bold leading-relaxed">(+973) 38838136</a>.
+            and email a copy of your transaction receipt alongside the product
+            name to{" "}
+            <a
+              href="mailto:acquisitions@aurummt.com"
+              className="text-yellow-400 text-xl font-bold leading-relaxed"
+            >
+              acquisitions@aurummt.com!
+            </a>
+            .Once your payment has been verified- your dashboard will reflect
+            your purchase.
+            <h5>Thank you!</h5>
           </p>
-
+          acquisitions@aurummt.com
           <div className=" pt-2 lg:pt-5">
-            <Link to="/Trade">
+            <Link to="/Marketplace">
+
               <LoginAndSign Text="Continue shopping" />
             </Link>
           </div>

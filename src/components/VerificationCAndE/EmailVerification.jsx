@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import './index.css';
 import Motp from "../../assets/Motp.png";
 
-function EmailVerification({emailOtp, setEmailOtp}) {
+function EmailVerification({ emailOtp, setEmailOtp }) {
     // const [emailOtp, setEmailOtp] = useState(new Array(4).fill(''));
     const [activeOTPIndex, setActiveOTPIndex] = useState(0);
     const inputRef = useRef(null);
@@ -48,7 +48,7 @@ function EmailVerification({emailOtp, setEmailOtp}) {
                             <input
                                 ref={index === activeOTPIndex ? inputRef : null}
                                 type="number"
-                                className="w-16 h-16 text-lg px-5 bg-transparent
+                                className="Input w-16 h-16 text-lg px-5 bg-transparent
                           border-yellow-500 text-white spin-button-none border-2 rounded outline-none 
                           text-center font-semibold  spin-button-none  focus:border-gray-700
                            focus:text-gray-700  transition" onChange={(e) => handleOnChange(e, index)}

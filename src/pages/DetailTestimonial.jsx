@@ -51,18 +51,18 @@ function DetailTestimonial() {
                 <Star textcolor="text-white" />
               </div>
                 <div className="flex justify-between lg:w-[20%]  gap-10  mb-5 lg:mb-10">
-                    <a href="https://www.facebook.com/Aurummemorabilia" className="flex items-center" target="_blank">
+                    <a href="https://www.facebook.com/Aurummemorabilia" className="flex items-center" target="_blank" rel="noopener noreferrer">
                         <FaFacebook className="h-8 w-8 lg:h-10 lg:w-10 hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
-                    <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank">
+                    <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank" rel="noopener noreferrer">
                         <FaInstagram className="h-8 w-8 lg:h-10 lg:w-10  hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
 
-                    <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank">
+                    <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank" rel="noopener noreferrer">
                         <FaTwitter className="h-8 w-8 lg:h-10 lg:w-10  hover:text-[#FEBA00] hover:scale-110   text-[#545454]" />{" "}
                     </a>
 
-                    <a href="https://www.linkedin.com/company/aurum-memorabilia-w-l-l" className="flex items-center" target="_blank">
+                    <a href="https://www.linkedin.com/company/aurum-memorabilia-w-l-l" className="flex items-center" target="_blank" rel="noopener noreferrer">
                         <FaLinkedin className="h-8 w-8 lg:h-10 lg:w-10 hover:text-[#FEBA00] hover:scale-110  text-[#545454]" />{" "}
                     </a>
                 </div>

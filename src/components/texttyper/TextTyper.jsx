@@ -22,15 +22,15 @@ const typingRender = (text, updater, interval, reverseInterval) => {
     }
   };
 
-  const reverseText = () => {
-    updater((localTyping = localTyping.slice(0, -1)));
-    localTypingIndex -= 1;
-    if (localTypingIndex === 0) {
-      clearInterval(printer);
-      isReversing = false;
-      printer = setInterval(printText, interval);
-    }
-  };
+  // const reverseText = () => {
+  //   updater((localTyping = localTyping.slice(0, -1)));
+  //   localTypingIndex -= 1;
+  //   if (localTypingIndex === 0) {
+  //     clearInterval(printer);
+  //     isReversing = false;
+  //     printer = setInterval(printText, interval);
+  //   }
+  // };
   let printer = setInterval(printText, interval);
   return () => clearInterval(printer);
 };

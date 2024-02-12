@@ -53,8 +53,8 @@ const TabsComponent = ({ description, details }) => {
           role="tabpanel"
           aria-labelledby="profile-tab"
         >
-          <p className="text-2xl text-start text-yellow-500">{title}</p>
-          <p className=" text-white text-start">{descriptionContent}</p>
+          <p className="text-lg text-start text-yellow-500">{title}</p>
+          <p className=" text-white text-start  text-md overflow-y-scroll scrollbar-hide lg:h-36">{descriptionContent}</p>
         </div>
         <div
           className={`py-7 space-y-4 rounded-lg  ${activeTab === 'dashboard' ? '' : 'hidden'}`}
@@ -68,7 +68,7 @@ const TabsComponent = ({ description, details }) => {
               <p className="text-start">{material}</p>
             </div>
             <div className="flex text-white gap-16">
-              <p className=" text-start text-lg w-[26%]">Color</p>
+              <p className=" text-start text-lg w-[26%]">BarCode</p>
               <p className="text-start">{color}</p>
             </div>
             {/* <div className="flex text-white gap-16">

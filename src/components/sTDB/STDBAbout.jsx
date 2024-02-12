@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 export default function STDBAbout({ title, subTitle, description, buttonText, buttonImage, buttonText1 }) {
-  const [isHidden, setIsHidden] = useState(true);
-  const halfLength = Math.ceil(description.length / 2);
+  // const [isHidden, setIsHidden] = useState(true);
+  // const halfLength = Math.ceil(description.length / 2);
 
-  const toggleHidden = () => {
-    setIsHidden(!isHidden);
-  };
+  // const toggleHidden = () => {
+  //   setIsHidden(!isHidden);
+  // };
 
   return (
     <div>
@@ -14,9 +14,7 @@ export default function STDBAbout({ title, subTitle, description, buttonText, bu
         <h1 className="text-yellow-500 text-[40px] font-bold uppercase leading-[51.20px]">{title}</h1>
         <h5 className="text-white text-[40px] font-semibold uppercase leading-[51.20px]">{subTitle}</h5>
         <p
-          className={`text-white text-base font-normal leading-normal py-4 xl:w-[450px] ${
-            isHidden ? 'opacity-80' : 'opacity-100'
-          } transition-opacity duration-500`}
+          className={`text-white text-base font-normal leading-normal py-4 xl:w-[450px] 'opacity-100' transition-opacity duration-500`}
         >
           {/* {isHidden ? `${description.substring(0, halfLength)}...` : description} */}
           {description}

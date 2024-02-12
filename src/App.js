@@ -44,7 +44,17 @@ import "aos/dist/aos.css";
 import IntroVedio from "./components/IntroVedio/IntroVedio";
 import ShowPopup from "./components/PopupInitial/showPopup";
 import ScrollToTop from "./utils/ScrollToTop";
-import VerificationCAndE from "./components/VerificationCAndE/VerificationCAndE";
+import KYC from "./components/KYC/KYC";
+import MainPage from "./components/Dashboard/MainPage";
+import DashboadProfile from "./components/Dashboard/DashboadComponents/DashboadProfile";
+import DashboadIdentification from "./components/Dashboard/DashboadComponents/DashboadIdentification";
+import AccountCreated from "./components/KYC/AccountCreated";
+import GradingTerms from "./pages/GradingTerms";
+import OrderHistory from "./components/Dashboard/DashboadComponents/OrderHistory";
+import OtpVerification from "./components/VerificationCAndE/OtpVerification";
+import Referral from "./components/Dashboard/DashboadComponents/Referral";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import UserGuidence from "./pages/UserGuidence";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -63,7 +73,7 @@ function App() {
     else {
       setShowPopup(false);
     }
-  }, []);
+  }, [userSubscribed]);
 
   useEffect(() => {
     const chalja = () => {
@@ -101,7 +111,7 @@ function App() {
       </video>
       <div id="main" className="hidden">
         <Router>
-          <Header />
+          {/* <Header /> */}
           <Navbar />
           <ScrollToTop />
           <ToastContainer autoClose={2000} />
@@ -112,7 +122,6 @@ function App() {
               element={
                 <div>
                   <>
-
                     <DashboardCarosul />
                     <div data-aos="fade-up"><Section2 /></div>
                     <div className="relative z-10" data-aos="fade-up"><Section3 /></div>
@@ -139,43 +148,44 @@ function App() {
 
             <Route path="/IntroVedio" element={<IntroVedio />} />
             <Route path="/shoppingCartAurum" element={<AurumCart />} />
+            <Route path="/GradingTerms" element={<GradingTerms />} />
             <Route path="/TermAndCondition" element={<TermAndCondition />} />
-            <Route path="/VerificationCAndE" element={<VerificationCAndE />} />
+            <Route path="/PrivacyPolicy" element={<PrivacyPolicy />} />
+            <Route path="/UserGuidence" element={<UserGuidence />} />
+            <Route path="/OtpVerification" element={<OtpVerification />} />
             <Route path="/OrderConfirmationAurum" element={<OrderConfirmationAurum />} />
             <Route path="/checkout" element={<StripePro />} />
-            <Route
-              path="/category/:categoryName/:categoryId"
-              element={<CategoryPage />}
-            />
-            {/* <Route path="/ProductDetailPage" element={<ProductDetailPage />}/> */}
+            <Route path="/category/:categoryName/:categoryId" element={<CategoryPage />} />
             <Route path="/SingleProductPage/:productId" element={<SingleProductPage />} />
             <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
-            {/* <Route path="/WishList/:productId" element={<WishList />} /> */}
-            {/* <Route path="/WishList" element={<WishList />} /> */}
             <Route path="/login" element={<Login />} />
-            <Route path="/Trade" element={<Trade />} />
-            <Route path="/register" element={<Register />} />
+            <Route path="/KYC" element={<KYC />} />
+            <Route path="/AccountCreated" element={<AccountCreated />} />
+            <Route path="/Marketplace" element={<Trade />} />
+            <Route path="/SignUp" element={<Register />} />
+            <Route path="/register/:referralId" element={<Register />} />
             <Route path="/catalog" element={<Catalog />} />
-            <Route path="/AboutUs" element={<AboutUs />} />
-            <Route path="/ContactUs" element={<ContactUs />} />
+            <Route path="/OurEssence" element={<AboutUs />} />
+            <Route path="/ReachUs" element={<ContactUs />} />
             <Route path="/Verification" element={<Verification />} />
             <Route path="/AM-Admin" element={<CustomizationPage />} />
             <Route path="/whyUs" element={<PostHeading />} />
-            <Route path="/blog" element={<Blog />} />
+            <Route path="/News" element={<Blog />} />
             <Route path="/SellItem" element={<SellItem />} />
             <Route path="/PostHeading" element={<PostHeading />} />
             <Route path="/Banner" element={<Banner />} />
-            {/* <Route path="/ProductTable" element={<ProductTable />} /> */}
             <Route
               path="/customerCategory"
               exact
               element={<CustomerCategory />}
             />
-            {/* <Route path="/customerImage" exact element={<CustomerImage />} /> */}
-            {/* <Route path="/orderList" exact element={<OrderList />} /> */}
-            {/* <Route path="/testimonial" exact element={<Testimonial />} /> */}
-            {/* <Route path="/customTshirt" exact element={<CustomTshirt />} /> */}
-            {/* <Route path="/orderDetailPage" exact element={<OrderDetailPage />} /> */}
+            <Route path="/Dashboad" exact element={<MainPage />} />
+            <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
+            <Route path="/Identification" exact element={<DashboadIdentification />} />
+            <Route path="/OrderHistory" exact element={<OrderHistory />} />
+            <Route path="/Referral" exact element={<Referral />} />
+            <Route path="/OrderHistory/:orderId" exact element={<OrderHistory />} />
+
           </Routes>
 
           <Footer />

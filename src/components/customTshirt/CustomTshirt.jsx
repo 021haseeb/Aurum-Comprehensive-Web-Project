@@ -96,7 +96,7 @@ export default class CustomTshirt extends Component {
       textSize,
       tshirtColor,
     };
-    // debugger;
+    // 
     this.setState({ DesignText: TextData });
   };
 

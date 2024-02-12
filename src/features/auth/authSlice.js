@@ -35,11 +35,68 @@ export const getUserById = createAsyncThunk(
 export const register = createAsyncThunk(
   "auth/register",
   async (user, thunkAPI) => {
-    debugger
+    
     try {
       return await authService.register(user);
     } catch (error) {
-      debugger
+      
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
+// confirmRegOTP user
+export const confirmRegOTP = createAsyncThunk(
+  "auth/confirmRegOTP",
+  async (user, thunkAPI) => {
+    
+    try {
+      return await authService.confirmRegOTP(user);
+    } catch (error) {
+      
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
+// confirmLoginOTP user
+export const confirmLoginOTP = createAsyncThunk(
+  "auth/confirmLoginOTP",
+  async (user, thunkAPI) => {
+    
+    try {
+      return await authService.confirmLoginOTP(user);
+    } catch (error) {
+      
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
+// resendLoginOTP user
+export const resendLoginOTP = createAsyncThunk(
+  "auth/resendLoginOTP",
+  async (user, thunkAPI) => {
+    
+    try {
+      return await authService.resendLoginOTP(user);
+    } catch (error) {
+      
       const message =
         (error.response &&
           error.response.data &&
@@ -56,7 +113,7 @@ export const login = createAsyncThunk("auth/login", async (user, thunkAPI) => {
   try {
     return await authService.login(user);
   } catch (error) {
-    debugger
+    
     const message =
       (error.response && error.response.data && error.response.data.message) ||
       error.message ||
@@ -70,6 +127,22 @@ export const fetchAllUser = createAsyncThunk(
   async (_, thunkAPI) => {
     try {
       return await authService.fetchAllUser();
+    } catch (error) {
+      const errorMessage =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(errorMessage);
+    }
+  }
+);
+export const getReferrals = createAsyncThunk(
+  "users/getReferrals",
+  async (_, thunkAPI) => {
+    try {
+      return await authService.getReferrals(_);
     } catch (error) {
       const errorMessage =
         (error.response &&
@@ -116,6 +189,36 @@ export const authSlice = createSlice({
         state.message = action.payload;
         state.user = null;
       })
+      .addCase(confirmRegOTP.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(confirmRegOTP.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.user = action.payload;
+      })
+      .addCase(confirmRegOTP.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.isSuccess = false;
+        state.message = action.payload;
+        state.user = null;
+      })
+      .addCase(resendLoginOTP.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(resendLoginOTP.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.user = action.payload;
+      })
+      .addCase(resendLoginOTP.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.isSuccess = false;
+        state.message = action.payload;
+        state.user = null;
+      })
       .addCase(login.pending, (state) => {
         state.isLoading = true;
       })
@@ -126,6 +229,22 @@ export const authSlice = createSlice({
         state.user = action.payload;
       })
       .addCase(login.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.isLogin = false;
+        state.message = action.payload;
+        state.user = null;
+      })
+      .addCase(confirmLoginOTP.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(confirmLoginOTP.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.isLogin = true;
+        state.user = action.payload;
+      })
+      .addCase(confirmLoginOTP.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.isLogin = false;
@@ -165,7 +284,22 @@ export const authSlice = createSlice({
         state.isLoading = false;
         state.isError = true;
         state.errorMessage = action.payload;
-      });
+      })
+      .addCase(getReferrals.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(getReferrals.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.users = action.payload;
+      })
+      .addCase(getReferrals.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.errorMessage = action.payload;
+      })
   },
 });
 

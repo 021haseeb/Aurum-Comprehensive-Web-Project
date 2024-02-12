@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 function CardPlayer({ Heading, Sales, PlayerImg }) {
     return (
-        <Link to="/Trade">
+        <Link to="/Marketplace">
             <div className="cursor-pointer flex w-[340px] flex-col items-center justify-center rounded-xl bg-white shadow-md">
                 <img src={PlayerImg} alt="cardimage" className="first-letter: mt-5 flex h-[240px] w-[307px] justify-center rounded-xl border-4 shadow-2xl" />
                 <div className="px-6 py-2">

@@ -22,7 +22,7 @@ function Collection() {
                         Discover, collect, and cherish the extraordinary at Aurum.'
                     />
                     <div className="hidden sm:block">
-                    <Button btnLabel="Join Us" bgColor="#FEBA12" arrowColor="black" pageLink="/ContactUs" />
+                    <Button btnLabel="Join Us" bgColor="#FEBA12" arrowColor="black" pageLink="/ReachUs" />
                     </div>
                 </div>
             </div>

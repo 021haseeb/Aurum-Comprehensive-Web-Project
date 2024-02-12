@@ -22,7 +22,7 @@ function PopupInitial({ setIsPopupVisible }) {
         <div className="flex items-center justify-center  lg:mx-0">
             <div className='flex-col justify-center text-center lg:items-start  w-full lg:w-auto'>
                 <h1 className='text-white text-4xl lg:text-[50px] mt-3 font-semibold'>Subscription</h1>
-                <h1 className='text-white lg:text-xl text-lg py-5 capitalize'>NewsLetter & more Updates</h1>
+                <h1 className='text-white lg:text-xl text-lg py-5 capitalize'>Newsletter & more Updates</h1>
                 <div className="xl:w-[550px] ">
                     <form className="items-start">
                         <div className="relative mb-5 flex items-center w-full ">

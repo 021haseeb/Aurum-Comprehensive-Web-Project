@@ -16,13 +16,13 @@ const sortOptions = [
   { name: "Price: Low to High", href: "#", current: false },
   { name: "Price: High to Low", href: "#", current: false },
 ];
-const subCategories = [
-  { name: "Totes", href: "#" },
-  { name: "Backpacks", href: "#" },
-  { name: "Travel Bags", href: "#" },
-  { name: "Hip Bags", href: "#" },
-  { name: "Laptop Sleeves", href: "#" },
-];
+// const subCategories = [
+//   { name: "Totes", href: "#" },
+//   { name: "Backpacks", href: "#" },
+//   { name: "Travel Bags", href: "#" },
+//   { name: "Hip Bags", href: "#" },
+//   { name: "Laptop Sleeves", href: "#" },
+// ];
 const sideNaveBarList = [
   {
     id: "categoryName",
@@ -38,20 +38,16 @@ const sideNaveBarList = [
     options: [
       { value: "singlecards", label: "Single Cards", checked: false },
       { value: "comics", label: "Comics", checked: false },
-      { value: "memorabilia", label: "Memorabilia", checked: false },
-      {
-        value: "photos&videoTapes",
-        label: "Photos & Video Tapes",
-        checked: false,
-      },
+      // { value: "memorabilia", label: "Memorabilia", checked: false },
+      { value: "photos&videoTapes", label: "Photos & Video Tapes", checked: false },
       { value: "videogames", label: "Video Games", checked: false },
       { value: "tickets&passes", label: "Tickets & Passes", checked: false },
       { value: "art", label: "Art", checked: false },
       { value: "coins&currency", label: "Coins & Currency", checked: false },
-      { value: "photos", label: "Photos", checked: false },
-      { value: "F1", label: "F 1", checked: false },
-      { value: "UFC", label: "UFC", checked: false },
-      { value: "", label: "All", checked: false },
+      // { value: "photos", label: "Photos", checked: false },
+      // { value: "F1", label: "F 1", checked: false },
+      // { value: "UFC", label: "UFC", checked: false },
+      // { value: "", label: "All", checked: false },
       { value: "others", label: "Others", checked: false },
     ],
   },
@@ -59,26 +55,26 @@ const sideNaveBarList = [
     id: "subCategoryName",
     name: "Sub Category",
     options: [
+      { value: "americanfootball", label: "American Football", checked: false },
       { value: "baseball", label: "Baseball", checked: false },
       { value: "basketball", label: "Basketball", checked: false },
-      { value: "football", label: "Football", checked: false },
-      { value: "pokemon", label: "Pokemon", checked: false },
-      { value: "marvel", label: "Marvel", checked: false },
-      {
-        value: "popculture/entertainment",
-        label: "Pop Culture/Entertainment",
-        checked: false,
-      },
-      { value: "starwars", label: "Star Wars", checked: false },
-      { value: "racing", label: "Racing", checked: false },
-      { value: "wrestling", label: "Wrestling", checked: false },
       { value: "boxing/MMA", label: "Boxing/MMA", checked: false },
-      { value: "tennis", label: "Tennis", checked: false },
+      { value: "cricket", label: "Cricket", checked: false },
+      { value: "F1", label: "F 1", checked: false },
+      { value: "football", label: "Football", checked: false },
       { value: "golf", label: "Golf", checked: false },
-      { value: "history", label: "History", checked: false },
-      { value: "olympics", label: "Olympics", checked: false },
-      { value: "otherssport", label: "Others Sport", checked: false },
-      { value: "americanfootball", label: "American Football", checked: false },
+      { value: "marvel", label: "Marvel", checked: false },
+      { value: "pokemon", label: "Pokemon", checked: false },
+      { value: "popculture/entertainment", label: "Pop Culture/Entertainment", checked: false },
+      { value: "starwars", label: "Star Wars", checked: false },
+      { value: "tennis", label: "Tennis", checked: false },
+      { value: "ufc", label: "UFC", checked: false },
+      { value: "wwe", label: "WWE", checked: false },
+      // { value: "racing", label: "Racing", checked: false },
+      // { value: "wrestling", label: "Wrestling", checked: false },
+      // { value: "history", label: "History", checked: false },
+      // { value: "olympics", label: "Olympics", checked: false },
+      // { value: "otherssport", label: "Others Sport", checked: false },
       { value: "others", label: "Others", checked: false },
     ],
   },
@@ -123,7 +119,7 @@ function classNames(...classes) {
 
 export default function Sidebar({ setFilters, filters }) {
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
-  
+
 
   const handleFilterClick = (section, option) => {
     // Copy the array using slice or spread operator
@@ -244,7 +240,6 @@ export default function Sidebar({ setFilters, filters }) {
                                   <div
                                     key={option.value}
                                     className="flex items-center"
-                                  
                                   >
                                     <input
                                       id={`filter-mobile-${section.id}-${optionIdx}`}
@@ -253,13 +248,14 @@ export default function Sidebar({ setFilters, filters }) {
                                       type="checkbox"
                                       defaultChecked={option.checked}
                                       className="h-4 w-4 rounded  border-[#404040] text-[#FEBA12]  focus:ring-[#FEBA12]"
+                                      onClick={() =>
+                                        handleFilterClick(section, option)
+                                      }
                                     />
                                     <label
                                       htmlFor={`filter-mobile-${section.id}-${optionIdx}`}
                                       className="ml-3 min-w-0 flex-1 text-gray-500"
-                                      onClick={() =>
-                                        handleFilterClick(section, option)
-                                      }
+                                      
                                     >
                                       {option.label}
                                     </label>
@@ -384,7 +380,6 @@ export default function Sidebar({ setFilters, filters }) {
                               <div
                                 key={option.value}
                                 className="flex items-center"
-                               
                               >
                                 <input
                                   id={`filter-${section.id}-${optionIdx}`}
@@ -393,13 +388,14 @@ export default function Sidebar({ setFilters, filters }) {
                                   type="checkbox"
                                   defaultChecked={option.checked}
                                   className="h-4 w-4 rounded border-[#404040] text-[#FEBA12]  focus:ring-[#FEBA12] "
+                                  onClick={() =>
+                                    handleFilterClick(section, option)
+                                  }
                                 />
                                 <label
                                   htmlFor={`filter-${section.id}-${optionIdx}`}
                                   className="ml-3 text-sm text-gray-400"
-                                  onClick={() =>
-                                    handleFilterClick(section, option)
-                                  }
+                                 
                                 >
                                   {option.label}
                                 </label>

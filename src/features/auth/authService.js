@@ -5,13 +5,34 @@ const API_URL_authentication = `${HOST}/authentication/`;
 
 // Register user
 const register = async (data) => {
-  debugger
+  
   const response = await axios.post(API_URL, data);
-  debugger
-  // if (response.data) {
-  //   localStorage.setItem('user', JSON.stringify(response.data))
-  // }
+  
 
+
+  return response.data;
+};
+// Register user
+const confirmRegOTP = async (data) => {
+  
+  const response = await axios.post(API_URL_authentication + "confirmRegOTP", data);
+  
+
+
+  return response.data;
+};
+// confirmLoginOTP user
+const confirmLoginOTP = async (data) => {
+  
+  const response = await axios.post(API_URL_authentication + "confirmLoginOTP", data);
+  
+  return response.data;
+};
+// resendLoginOTP user
+const resendLoginOTP = async (data) => {
+  
+  const response = await axios.post(API_URL_authentication + "resendLoginOTP", data);
+  
   return response.data;
 };
 
@@ -33,12 +54,26 @@ const fetchAllUser = async () => {
   const response = await axios.get(API_URL);
   return response.data;
 };
+// Get all products
+const getReferrals = async (filters) => {
+  debugger
+  const response = await axios.get(API_URL+"referrals",
+    {
+      params: filters,
+    });
+  debugger
+  return response.data;
+};
 
 const authService = {
   register,
+  confirmRegOTP,
   logout,
   login,
+  confirmLoginOTP,
+  resendLoginOTP,
   fetchAllUser,
+  getReferrals,
 };
 
 export default authService;

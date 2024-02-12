@@ -8,11 +8,11 @@ import { getWishlistIdsFromLocalStorage } from '../../utils/localStorageUtils'
 
 export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, setWishlistDetails }) {
 
-    const handleClose = () => {
-        SetIsWishlist(false);
-    };
+    // const handleClose = () => {
+    //     SetIsWishlist(false);
+    // };
     const handleRemoveItem = (id) => {
-        debugger
+        
         var wishlist = getWishlistIdsFromLocalStorage();
         var currentItem = wishlist.filter((items) => items._id !== id)
         localStorage.setItem('wishlist', JSON.stringify(currentItem));
@@ -20,12 +20,12 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
         setWishlistDetails(currentItem)
     };
     
-    const handleRemoveFromWishlist = (id) => {
-        debugger
-        const updatedWishlist = wishlistDatils.filter(item => item !== id);
-        localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
-        setWishlistDetails(updatedWishlist);
-    };
+    // const handleRemoveFromWishlist = (id) => {
+    //     
+    //     const updatedWishlist = wishlistDatils.filter(item => item !== id);
+    //     localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
+    //     setWishlistDetails(updatedWishlist);
+    // };
 
     
     return (
@@ -74,7 +74,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
                                             </div>
                                             {/* <div className="mt-10  bg-[#404040]/30 rounded-lg"> */}
                                             <div className="flex mt-8 justify-center items-center ">
-                                                <ul role="list" className=" overflow-y-scroll h-[370px] lg:h-[360px] 2xl:h-[680px] scrollbar-hide">
+                                                <ul className=" overflow-y-scroll h-[370px] lg:h-[360px] 2xl:h-[680px] scrollbar-hide">
                                                     {wishlistDatils.map((item) => (
                                                         <li key={item._id} className="flex my-3 p-2  bg-[#404040]/30 border-b border-yellow-500 rounded-lg">
                                                             <div className="h-24 w-24 flex-shrink-0 overflow-hidden rounded-md">
@@ -94,7 +94,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
                                                                         {item.price}
                                                                     </p>
                                                                 </div>
-                                                                <p class="mt-1 text-sm text-[#8E8E8E]">{item.categoryName}</p>
+                                                                <p className="mt-1 text-sm text-[#8E8E8E]">{item.categoryName}</p>
                                                                 <div className="flex flex-1 items-end justify-between text-sm">
                                                                     <p className="text-[#8E8E8E]">Qty {item.soldItem === 'no' ? '1' : '0'}</p>
                                                                     <div className="flex">
@@ -131,7 +131,7 @@ export default function WishList({ isWishlist, SetIsWishlist, wishlistDatils, se
                                                 <AddToCart text="Checkout" boderColor="#FEBA12" textColor="#FEBA12" pageLink="/shoppingCartAurum" />
                                             </div>
                                             <div className="mt-6 flex justify-center text-center text-sm text-gray-500">
-                                                {/* <SimpleButton Text="continue Shopping" pageLink="/Trade" /> */}
+                                                {/* <SimpleButton Text="continue Shopping" pageLink="/Marketplace" /> */}
                                                 {/* <button text="Checkout" boderColor="#FEBA12" textColor="#FEBA12" pageLink="/shoppingCartAurum" >
                                 continue Shopping
                           </button> */}

@@ -1,15 +1,14 @@
 import { useState, useEffect } from "react";
-// import { FaSignInAlt } from "react-icons/fa";
 import { useSelector, useDispatch } from "react-redux";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
-import { login } from "../features/auth/authSlice";
+import { login, reset } from "../features/auth/authSlice";
 import Spinner from "../components/Spinner";
 import { Checkbox } from "antd";
 import InputField from "../components/sellItem/inputFieldWithlabel";
-import google from "../assets/google.svg";
-import apple from "../assets/apple.svg";
-import ButtonIcon from "../components/button/ButtonIcon";
+// import google from "../assets/google.svg";
+// import apple from "../assets/apple.svg";
+// import ButtonIcon from "../components/button/ButtonIcon";
 import LoginAndSign from "../components/button/LoginAndSign";
 
 function Login() {
@@ -19,33 +18,24 @@ function Login() {
   });
 
   const { email, password } = formData;
-  const prevLocation = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { user, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.auth
   );
-  
-  // useEffect(() => {
-  //   if (isSuccess || user) {
-  //     console.log("prevLocation:", prevLocation);
-  //     console.log("prevLocation?.state?.from:", prevLocation?.state?.from);
-  //     debugger
-  //     toast.success("Successfully Login", () => {
-  //       // const redirectPath = prevLocation?.state?.from || "/VerificationCAndE";
-  //       // console.log("Redirecting to:", redirectPath);
-  //       navigate("/VerificationCAndE");
-  //     });
-  //   }
-  // }, [user, isError, isLoading, isSuccess, message, prevLocation, navigate, dispatch])
   useEffect(() => {
-
-
-    if (localStorage.getItem('user')) {
-      navigate('/');
+    if (isError) {
+      toast.error(message);
+      dispatch(reset());
     }
-  }, [])
-  
+
+    if (isSuccess) {
+      toast.success(user.message);
+      navigate("/OtpVerification", { state: { userId: user.userId, lastPage: "Login" } });
+      dispatch(reset());
+    }
+  }, [user, isError, isSuccess, message, navigate, dispatch]);
+
   const onChange = (e) => {
     setFormData((prevState) => ({
       ...prevState,
@@ -55,28 +45,11 @@ function Login() {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-
     const userData = {
       email,
       password,
     };
-
-    var res = await dispatch(login(userData));
-    debugger
-    if (!res.error) {
-      if (res) {
-        debugger
-        localStorage.setItem("user", JSON.stringify(res));
-      }
-      toast.success("Enter OTP");
-      setFormData({
-        email: "",
-        password: ""
-      })
-      navigate('/VerificationCAndE');
-    } else {
-      toast.error(res.payload);
-    }
+    dispatch(login(userData));
   };
 
   if (isLoading) {
@@ -110,22 +83,28 @@ function Login() {
                   type={"password"}
                   errorMessage="Password is Required"
                 />
-                <Checkbox className="border-[#FEBA12] text-white">
-                  Remember me
-                </Checkbox>
+                <div className="flex items-center text-sm text-white gap-3">
+                  <input
+                    id="link-checkbox"
+                    type="checkbox"
+                    value=""
+                    className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
+
+                  />Remember me
+                </div>
                 <LoginAndSign Text="Login" />
-                <p className="text-center text-sm text-white pt-2">OR</p>
+                {/* <p className="text-center text-sm text-white pt-2">OR</p> */}
               </form>
-              <div className="flex justify-between  items-center lg:gap-10 2xl:gap-10 gap-2 ">
+              {/* <div className="flex justify-between  items-center lg:gap-10 2xl:gap-10 gap-2 ">
                 <ButtonIcon LoginWith="Login with Google" Img={google} />
                 <ButtonIcon LoginWith="Login with Apple" Img={apple} />
-              </div>
-              <div className="pt-5 flex justify-between items-center">
-                <Link to="/" className="text-sm text-white underline">
+              </div> */}
+              <div className=" flex justify-between items-center">
+                {/* <Link to="/" className="text-sm text-white underline">
                   Forgot Password?
-                </Link>
+                </Link> */}
                 <p className="text-sm text-white">
-                  New to Your Platform ?{" "}
+                  New to Our Platform ?{" "}
                   <Link
                     to="/register"
                     className="font-medium text-[#FEBA12] hover:underline"

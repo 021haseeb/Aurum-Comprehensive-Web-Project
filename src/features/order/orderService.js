@@ -1,7 +1,7 @@
 import axios from "axios";
 import { HOST } from "../../appConsts";
 
-const API_URL = `${HOST}/api/orders/`;
+const API_URL = `${HOST}/Order/`;
 
 const deleteOrderById = async (orderId) => {
   const response = await axios.delete(API_URL + orderId);
@@ -9,13 +9,22 @@ const deleteOrderById = async (orderId) => {
 };
 
 const updateOrderStatus = async (orderId, status) => {
-  const response = await axios.put(API_URL +'status', { orderId, status });
+  const response = await axios.put(API_URL + 'status', { orderId, status });
   return response.data;
 };
 
 // Place an order
-const placeOrder = async (orderData) => {
-  const response = await axios.post(API_URL + "place-order", orderData);
+const placeOrder = async (data) => {
+
+  const response = await axios.post(API_URL, data);
+
+  return response.data;
+};
+// place Order ForEmail
+const placeOrderForEmail = async (data) => {
+
+  const response = await axios.post(API_URL+"forEmail", data);
+
   return response.data;
 };
 
@@ -32,16 +41,40 @@ const getOrdersByUser = async (userId) => {
 };
 
 // Get all orders
-const fetchAllOrders = async () => {
-  const response = await axios.get(API_URL);
+const fetchAllOrders = async (filters) => {
+
+  const response = await axios.get(API_URL,
+    {
+      params: filters,
+    });
+  return response.data;
+};
+// Get all orders
+const checkPaymentStatus = async (filters) => {
+
+  const response = await axios.get(API_URL+"checkPaymentStatus",
+    {
+      params: filters,
+    });
+  debugger
   return response.data;
 };
 
+
+// Get all orders
+// const fetchAllOrders = async () => {
+//   debugger
+//   const response = await axios.get(API_URL);
+//   return response.data;
+// };
+
 const orderService = {
   placeOrder,
+  placeOrderForEmail,
   getOrderById,
   getOrdersByUser,
   fetchAllOrders,
+  checkPaymentStatus,
   updateOrderStatus,
   deleteOrderById
 };

@@ -9,9 +9,9 @@ import { FaInstagram } from "react-icons/fa";
 import {
   FaLinkedin,
   FaFacebook,
-  FaTwitter,
   FaTiktok,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import FooterLinks from "../FooterLinks/FooterLinks";
 import DLA from "../DLA";
@@ -27,26 +27,26 @@ function Footer() {
                 <img src={FLogo} alt="Logo" className="h-[160px] lg:h-[210px]" />
               </Link>
             </div>
-          
-         
+
+
           </div>
           <div className="lg:w-[15%] w-full text-sm pb-5 lg:pb-0 flex-col justify-start items-center  ">
             <p className="font-bold transform uppercase text-xl text-white pb-3">Company</p>
             <nav className="flex flex-col items-center lg:items-baseline justify-center lg:justify-normal">
-              <FooterLinks title='Our Essence' linkpage="/AboutUs" />
+              <FooterLinks title='Our Essence' linkpage="/OurEssence" />
               {/* <FooterLinks title='Why Us' linkpage="/DetailTestimonial" /> */}
-              <FooterLinks title='Reach Us' linkpage="/ContactUs" />
+              <FooterLinks title='Reach Us' linkpage="/ReachUs" />
               <FooterLinks title='Verification' linkpage="/Verification" />
-              <FooterLinks title='Media Kit' linkpage="/#" />
+              <FooterLinks title='News' linkpage="/News" />
             </nav>
           </div>
           <div className="lg:w-[15%] w-full text-sm pb-5 lg:pb-0 flex-col justify-start items-center ">
             <p className="font-bold transform uppercase text-xl text-white pb-3">Help</p>
             <nav className="flex flex-col items-center lg:items-baseline justify-center lg:justify-normal">
-              <FooterLinks title='Our Values' />
-              <FooterLinks title='Grading Terms' />
-              <FooterLinks title='Terms & Condition' linkpage="/TermAndCondition"  />
-              <FooterLinks title='Privacy Policy' />
+              <FooterLinks title='Grading Terms' linkpage="/GradingTerms" />
+              <FooterLinks title='Terms & Condition' linkpage="/TermAndCondition" />
+              <FooterLinks title='User Guidelines' linkpage="/UserGuidence" />
+              <FooterLinks title='Privacy Policy' linkpage="/PrivacyPolicy" />
             </nav>
           </div>
           <div className="lg:w-[23%] w-full text-sm pb-5 flex-col justify-center  lg:justify-start items-center ">
@@ -71,7 +71,7 @@ function Footer() {
                 className="py-2 text-white"
                 href="tel:+9733883813"
               >
-                (+973) 38838136
+                (+973) 33105240
               </a>
             </span>
 
@@ -81,7 +81,7 @@ function Footer() {
                 className="py-2 text-white"
                 href="mailto:sales@rushordertees.com"
               >
-                info@aurummemorabilia.com
+                info@aurummt.com
               </a>
             </span>
             <div className="flex justify-center lg:justify-start pt-3">
@@ -89,7 +89,7 @@ function Footer() {
                 <FaFacebook className="h-6 w-6 lg:h-8 lg:w-8 mr-5 text-[#FEBA00]" />
               </a>
               <a href="https://twitter.com/Aurum_archives" className="flex items-center" target="_blank" rel="noreferrer">
-                <FaTwitter className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
+                <FaXTwitter className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
               </a>
               <a href="https://www.instagram.com/aurum.memorabilia/?igshid=OGQ5ZDc2ODk2ZA%3D%3D" className="flex items-center" target="_blank" rel="noreferrer">
                 <FaInstagram className="h-6 w-6 lg:h-8 lg:w-8  mr-5  text-[#FEBA00]" />{" "}
