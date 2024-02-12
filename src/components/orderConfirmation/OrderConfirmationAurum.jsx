@@ -48,6 +48,7 @@ const OrderConfirmationAurum = ({ orderNumber }) => {
           acquisitions@aurummt.com
           <div className=" pt-2 lg:pt-5">
             <Link to="/Marketplace">
+
               <LoginAndSign Text="Continue shopping" />
             </Link>
           </div>
