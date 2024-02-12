@@ -23,14 +23,14 @@ function OrderTable({ title }) {
     useEffect(() => {
         debugger
         var currentUser = JSON.parse(localStorage.getItem('user'))?._id
-        if (orderId && currentUser && seletedOrer===null) {
+        if (orderId && currentUser && seletedOrer === null) {
             var filter = {
                 OrderId: orderId,
                 userId: currentUser
             }
             dispatch(checkPaymentStatus(filter));
         }
-        if (currentUser && seletedOrer===null) {
+        if (currentUser && seletedOrer === null) {
             var currentUserId = {
                 userId: currentUser
             }
@@ -43,23 +43,23 @@ function OrderTable({ title }) {
         debugger
 
         if (isSuccess && orders?.orders) {
-           if(seletedOrer){
-            toast.success(orders?.orders[0].paymentStatus)
-            setSelectedOrder(null)
-           }
+            if (seletedOrer) {
+                toast.success(orders?.orders[0].paymentStatus)
+                setSelectedOrder(null)
+            }
             setTableData(orders?.orders ?? [])
         }
         if (isError) {
             toast.error(message)
         }
         if (isLoading) {
-            
+
         }
 
 
-    }, [seletedOrer,orders, isLoading, isError, isSuccess, message, dispatch]);
+    }, [seletedOrer, orders, isLoading, isError, isSuccess, message, dispatch]);
 
-    const onClichPaymentStatus=(id)=>{
+    const onClichPaymentStatus = (id) => {
         var currentUser = JSON.parse(localStorage.getItem('user'))?._id
         if (id && currentUser) {
             var filter = {
@@ -73,13 +73,12 @@ function OrderTable({ title }) {
 
     return (
         <div className="rounded-md bg-[#272727] text-white px-5 py-5 shadow-default  sm:px-7.5 ">
-            <div className='lg:mb-5 w-[40%]'>
+            <div className='lg:mb-5 md:w-[40%]'>
                 <SearchBar />
             </div>
-            {isLoading && <Spinner/>}
+            {isLoading && <Spinner />}
             <div className="flex flex-col ">
                 <div className="bg-[#414141] flex justify-between rounded-md sm:grid-cols-5">
-
                     <div className="p-2.5 xl:p-5  w-[17%]">
                         <h5 className="font-medium uppercase ">Profile</h5>
                     </div>
@@ -103,7 +102,7 @@ function OrderTable({ title }) {
                     </div>
                 </div>
 
-                <div className="overflow-y-scroll overflow-x-scroll w-full scrollbar-hide 2xl:h-[32rem] md:h-[21rem]">
+                <div className=" overflow-y-scroll overflow-x-scroll w-full scrollbar-hide 2xl:h-[32rem] md:h-[21rem]">
                     {tableData?.map((brand, key) => (
                         <div
                             className={`cursor-pointer w-full justify-between hover:bg-[#414141]/80 rounded-md my-2 flex  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
@@ -119,7 +118,7 @@ function OrderTable({ title }) {
                                     />
                                 </div>
                                 <p className="hidden text-black text-sm dark:text-white sm:block">
-                                    {brand.client.firstName.toUpperCase()}
+                                    {brand.client?.firstName.toUpperCase()}
                                 </p>
                             </div>
 
@@ -157,7 +156,7 @@ function OrderTable({ title }) {
                                             ? "bg-red-700 text-red-500"
                                             : "bg-yellow-700 text-yellow-500"
                                         }`}
-                                        // onClick={()=>onClichPaymentStatus(brand._id)} 
+                                // onClick={()=>onClichPaymentStatus(brand._id)} 
                                 >
                                     {brand.paymentStatus}
                                 </p>
