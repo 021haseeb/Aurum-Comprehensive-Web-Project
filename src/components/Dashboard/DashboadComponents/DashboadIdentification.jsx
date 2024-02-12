@@ -32,7 +32,7 @@ function DashboadIdentification() {
                         </h4>
                         {logedUser?.kycVerified === "Rejected"&& <div className='text-sm  text-red-600 font-bold'>Rejected</div>}
                         {logedUser?.kycVerified === "Approved"&&  <div className='text-sm  text-green-600 font-bold'>Approved</div>}
-                        {logedUser?.kycVerified === "in Review"&&  <div className='text-sm  text-green-600 font-bold'>in Review</div>}
+                        {logedUser?.kycVerified === "in Review"&&  <div className='text-sm  text-yellow-600 font-bold'>in Review</div>}
                     </div>
                 </div>
             </div>
@@ -40,7 +40,7 @@ function DashboadIdentification() {
             <div className='flex justify-between gap-10 '>
                 <div className='w-[70%] rounded-xl bg-[#272727] h-[15rem] grid'>
                     <div className=' flex flex-col justify-center  gap-5 mx-10'>
-                        <h1 className="text-xl font-semibold text-white capitalize">Rejected</h1>
+                        <h1 className="text-xl font-semibold text-white capitalize">KYC </h1>
                         <div className=''>
                             {/* <div className='text-sm text-red-600 font-semibold'>Rejected</div>
                             <div className='text-sm text-red-500 '>The document/photo you have provided appears to be edited. Please only submit original documents/photos.</div> */}

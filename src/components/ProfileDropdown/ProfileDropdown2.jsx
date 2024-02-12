@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { logout, reset } from "../../features/auth/authSlice";
@@ -12,6 +12,11 @@ import {
 import { Link } from 'react-router-dom';
 
 function ProfileDropdown2({ login }) {
+    const [profile, setProfile] = useState({});
+    useEffect(() => {
+        setProfile(JSON.parse(localStorage.getItem('user')))
+
+    }, [])
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const logOut = () => {
@@ -33,7 +38,10 @@ function ProfileDropdown2({ login }) {
                             <div className='w-full flex justify-between items-center gap-1 my-4'>
                                 <button className='bg-yellow-500 rounded-full  flex justify-center items-center px-2 py-1'>
                                     <FileProtectOutlined className="w-5 h-5" />
-                                    <p className='text-sm'>Unverified</p>
+                                  {profile.kycVerified==="Approved" &&  <p className='text-sm text-green-600'>{profile.kycVerified}</p>}
+                                  {profile.kycVerified==="Rejected" &&  <p className='text-sm text-red-600'>{profile.kycVerified}</p>}
+                                  {profile.kycVerified==="in Review" &&  <p className='text-sm text-orange-600'>{profile.kycVerified}</p>}
+                                    
                                 </button>
                                 {/* <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
                                     <InsuranceOutlined className="w-5 h-5" />

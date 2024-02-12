@@ -7,7 +7,6 @@ function KycSelector({ Label ,name ,OnChange }) {
             <select name={name} onChange={OnChange} id="countries" className="bg-transparent  text-[#797979] border-2 border-[#262626] text-sm  rounded-md block w-full p-2.5 placeholder:text-[#4e4e4e]">
                 <option  >Select</option>
                 <option value="Utility Bill">Utility Bill</option>
-                <option value="CPR / CNIC Card">CPR / CNIC Card</option>
                 <option value="Driving license">Driving license</option>
                 <option value="Electric Bill">Electric Bill</option>
             </select>

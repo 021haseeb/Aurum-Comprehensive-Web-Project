@@ -157,7 +157,7 @@ function OrderTable({ title }) {
                                             ? "bg-red-700 text-red-500"
                                             : "bg-yellow-700 text-yellow-500"
                                         }`}
-                                        onClick={()=>onClichPaymentStatus(brand._id)} 
+                                        // onClick={()=>onClichPaymentStatus(brand._id)} 
                                 >
                                     {brand.paymentStatus}
                                 </p>

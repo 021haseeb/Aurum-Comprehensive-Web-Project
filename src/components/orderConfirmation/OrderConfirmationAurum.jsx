@@ -19,25 +19,31 @@ const OrderConfirmationAurum = ({ orderNumber }) => {
             className="lg:w-[80px] lg:h-[80px] w-[50px] h-[50px]"
           />
           <p className="text-white text-2xl  lg:text-[40px] font-medium leading-normal lg:leading-[51.20px]">
-          Your Order Successfully Submitted !
+            Prefer a bank transfer?
+          </p>
+          <p className="text-white text-2xl  lg:text-[40px] font-medium leading-normal lg:leading-[51.20px]">
+            It's easy!
           </p>
           {/* <div className="text-center"><span className="text-white text-xl font-bold  leading-relaxed">Your Order No. </span><span className="text-yellow-400 text-xl font-bold  leading-relaxed">QRT23456789703</span></div> */}
           <p className=" lg:w-[593.53px] text-white  text-xl leading-relaxed">
-            We kindly request you to make the payment through this Bank account.{" "}
+            Just make your payment to IBAN.{" "}
             <a
               href="mailto:info@aurum.com"
               className="text-yellow-400 text-xl font-bold leading-relaxed"
             >
               BH69ALSA00255866100100
             </a>{" "}
-            or email us at{" "}
+            and email a copy of your transaction receipt alongside the product
+            name to{" "}
             <a
               href="mailto:acquisitions@aurummt.com"
               className="text-yellow-400 text-xl font-bold leading-relaxed"
             >
-              acquisitions@aurummt.com
+              acquisitions@aurummt.com!
             </a>
-            .
+            .Once your payment has been verified- your dashboard will reflect
+            your purchase.
+            <h5>Thank you!</h5>
           </p>
           acquisitions@aurummt.com
           <div className=" pt-2 lg:pt-5">
