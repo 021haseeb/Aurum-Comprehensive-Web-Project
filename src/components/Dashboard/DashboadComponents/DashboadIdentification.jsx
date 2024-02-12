@@ -49,7 +49,7 @@ function DashboadIdentification() {
                         <div className='w-full flex justify-between items-center gap-5 '>
                             <Link to="/KYC" className='w-full'>
                                 <button className='bg-yellow-500 rounded-lg w-full  flex justify-center items-center p-2'>
-                                    <p className='text-base'>Start For Begning</p>
+                                    <p className='text-base'>Start Form Beginning</p>
                                 </button>
                             </Link>
                             {/* <button className='bg-gray-700 text-white rounded-lg w-[50%]  flex justify-center items-center p-2'>

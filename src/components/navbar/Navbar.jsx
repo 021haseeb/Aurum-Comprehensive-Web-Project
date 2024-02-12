@@ -48,7 +48,7 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
     toast.success("Successfully Logout")
   };
   return (
-    <nav className={` shadow-md shadow-bottom lg:px-0 px-4 py-3 ${bgColor}`}>
+    <nav className={` shadow-md shadow-bottom lg:px-0 px-4 ${bgColor}`}>
       <div className="lg:px-16 2xl:px-32 ">
         <div className="flex justify-between items-center lg:py-0  py-3">
           <div className="">

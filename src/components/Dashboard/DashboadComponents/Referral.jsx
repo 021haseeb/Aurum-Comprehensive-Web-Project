@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import Bgreferal from "../../../assets/Bgreferal.png";
 import bgModel from "../../../assets/bg-Model.png";
 import LoginAndSign from "../../button/LoginAndSign";
-import ReferralClipboard from "../ReferralComponent/ReferralCode";
 import CardDataStats from "./CardDataStats";
 import { RiMedal2Line } from "react-icons/ri";
 import { useSelector, useDispatch } from "react-redux";
@@ -10,24 +9,23 @@ import { getReferrals } from "../../../features/auth/authSlice";
 import ReferalInvite from '../ReferralComponent/ReferalInvite'
 import ReferalLink from "../ReferralComponent/ReferalLink";
 import ReferralCode from "../ReferralComponent/ReferralCode";
+import ReferralModel from "../ReferralComponent/ReferralModel";
 
 
 function Referral() {
+  const [showMyModel, setShowMyModel] = useState(false);
   const dispatch = useDispatch();
   const [modal, setModal] = useState(false);
   const [accountRef, setAccountRef] = useState([]);
   const [refCount, setRefCount] = useState(0);
   const [logedUser, setLogedUser] = useState({});
-  const [inviteModal, setInviteModal] = useState(false);
 
+  const handleOnClose = () => setShowMyModel(false);
 
   const { users, isLoading, isError, isSuccess, message } = useSelector(
-    (state) => state.auth
-  );
+    (state) => state.auth);
   console.log(users, isLoading, isError, isSuccess, message)
   useEffect(() => {
-
-    debugger
     if (isSuccess && users) {
       debugger
       setAccountRef(users.referrals)
@@ -35,6 +33,7 @@ function Referral() {
     }
 
   }, [dispatch, users, isLoading, isError, isSuccess, message])
+
   useEffect(() => {
     setLogedUser(JSON.parse(localStorage.getItem('user')))
     var currentUser = JSON.parse(localStorage.getItem('user'))?._id
@@ -77,9 +76,7 @@ function Referral() {
               />
 
               <LoginAndSign
-                Text="Invite Friends"
-                onClick={() => setInviteModal(true)}
-              />
+                Text="Invite Friends" />
               <ReferalInvite />
 
             </div>
@@ -123,12 +120,16 @@ function Referral() {
             </h1>
           </div>
 
-
+          {/* 
           <button
             className="btn lg:text-md  text-yellow-500 capitalize"
             onClick={() => setModal(true)}
           >
             {" "}
+            View Top Referrers
+          </button> */}
+          <button
+            className="btn lg:text-md  text-yellow-500 capitalize" onClick={() => setShowMyModel(true)}> {" "}
             View Top Referrers
           </button>
 
@@ -142,7 +143,7 @@ function Referral() {
                 ? "opacity-100 translate-y-0"
                 : "opacity-0 -translate-y-4 sm:translate-y-0"
               } 
-                    transition-all duration-300 top-[30%] lg:left-[26%] 2xl:left-[35%]`}
+                    transition-all duration-300 lg:top-[30%] lg:left-[26%] 2xl:left-[35%] 2xl:top-[12%]`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-headline"
@@ -186,7 +187,7 @@ function Referral() {
                           <div className="flex-1 min-w-0">
                             <p>ID {item.email}</p>
                           </div>
-                          <div>{item?.totalInvestment??0}</div>
+                          <div>{item?.totalInvestment ?? 0}</div>
                         </div>
                       </li>
                     ))}
@@ -202,6 +203,8 @@ function Referral() {
             <CardDataStats UserId="Total Referrals" IdNumber={refCount} />
           </div>
         </div>
+
+        <ReferralModel visible={showMyModel} onClose={handleOnClose} />
       </div>
     </div>
 
