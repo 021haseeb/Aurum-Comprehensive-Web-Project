@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 function ShoppingCartImgs() {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(null);
 
-  const paymentMethods = [
+  const paymentMethods = [ /*
     {
       id: 'apple_pay',
       src: '//wooduimagine.com/cdn/shopifycloud/shopify/assets/payment_icons/apple_pay-f6db0077dc7c325b436ecbdcf254239100b35b70b1663bc7523d7c424901fa09.svg',
@@ -29,7 +29,7 @@ function ShoppingCartImgs() {
       src: '//wooduimagine.com/cdn/shopifycloud/shopify/assets/payment_icons/visa-319d545c6fd255c9aad5eeaad21fd6f7f7b4fdbdb1a35ce83b89cca12a187f00.svg',
       alt: 'Payment: visa',
     },
-  ];
+  */];
 
   const handleClick = (id) => {
     setSelectedPaymentMethod(id);
@@ -37,7 +37,7 @@ function ShoppingCartImgs() {
 
   return (
     <div className="lg:flex lg:flex-row px-4 lg:px-0 xl:px-10 flex flex-col gap-2.5 md:gap-0 justify-center lg:justify-between items-center">
-      <h1 className="text-white text-start text-xl font-semibold whitespace-normal">Payment Method</h1>
+      <h1 className="text-white text-start text-xl font-semibold whitespace-normal">Payment Method</h1> 
       <div className="flex gap-3.5 xl:gap-6">
         {paymentMethods.map((paymentMethod) => (
           <img

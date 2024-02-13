@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import confirmtick from "../../assets/ConfirmProduct.svg";
 import LoginAndSign from "../button/LoginAndSign";
 
-const OrderConfirmationAurum = ({ orderNumber,handleCloseModal }) => {
+const OrderConfirmationAurum = ({ orderNumber, handleCloseModal }) => {
   // const location = useLocation();
   // // const orderDetails = location.state;
 
@@ -34,8 +34,8 @@ const OrderConfirmationAurum = ({ orderNumber,handleCloseModal }) => {
               BH69ALSA00255866100100
             </a>{" "}
             and email a copy of your transaction receipt alongside the product
-            name to 
-           
+            name to
+
             <a
               href="mailto:acquisitions@aurummt.com"
               className="text-yellow-400 text-xl font-bold leading-relaxed"
@@ -43,15 +43,14 @@ const OrderConfirmationAurum = ({ orderNumber,handleCloseModal }) => {
               {" "}acquisitions@aurummt.com!
             </a>
             <p className="mt-4">Once your payment has been verified- your dashboard will reflect
-            your purchase</p>
+              your purchase</p>
             <h5 className="mt-4">Thank you!</h5>
           </p>
-         
-          acquisitions@aurummt.com
+
           <div className=" pt-2 lg:pt-5" onClick={handleCloseModal}>
-        
-              <LoginAndSign Text="Continue shopping" />
-            
+
+            <LoginAndSign Text="Continue shopping" />
+
           </div>
         </div>
       </div>

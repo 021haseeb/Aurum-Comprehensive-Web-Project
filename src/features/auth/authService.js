@@ -56,12 +56,12 @@ const fetchAllUser = async () => {
 };
 // Get all products
 const getReferrals = async (filters) => {
-  debugger
+ 
   const response = await axios.get(API_URL+"referrals",
     {
       params: filters,
     });
-  debugger
+ 
   return response.data;
 };
 

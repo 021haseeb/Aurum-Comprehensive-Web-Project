@@ -69,7 +69,7 @@ function TermAndCondition() {
             </p>
 
             <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
-                6.	Platform Incentives, Referral, Tier and Reward Programs:
+                6.	Platform Incentives, Referral, Tier, and Reward Programs:
             </h1>
             <p>
                 <ul className="ps-5 mt-2 space-y-1 list-decimal list-inside text-white">

@@ -21,7 +21,7 @@ function OrderTable({ title }) {
         (state) => state.orders
     );
     useEffect(() => {
-        debugger
+
         var currentUser = JSON.parse(localStorage.getItem('user'))?._id
         if (orderId && currentUser && seletedOrer === null) {
             var filter = {
@@ -40,7 +40,7 @@ function OrderTable({ title }) {
 
 
     useEffect(() => {
-        debugger
+
 
         if (isSuccess && orders?.orders) {
             if (seletedOrer) {
@@ -102,14 +102,14 @@ function OrderTable({ title }) {
                     </div>
                 </div>
 
-                <div className=" overflow-y-scroll overflow-x-scroll w-full scrollbar-hide 2xl:h-[32rem] md:h-[21rem]">
+                <div className="overflow-auto  w-full h-[32rem] 2xl:h-[32rem] md:h-[21rem]">
                     {tableData?.map((brand, key) => (
                         <div
-                            className={`cursor-pointer w-full justify-between hover:bg-[#414141]/80 rounded-md my-2 flex  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
+                            className={` cursor-pointer w-full justify-between hover:bg-[#414141]/80 rounded-md my-2 flex  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
                                 }`}
                             key={key}
                         >
-                            <div className="flex  items-center gap-2 p-2.5  w-[17%] ">
+                            <div className="flex  items-center gap-2 p-2.5 w-full md:w-[17%] ">
                                 <div className="flex-shrink-0">
                                     <img
                                         src={Profile}
@@ -122,7 +122,7 @@ function OrderTable({ title }) {
                                 </p>
                             </div>
 
-                            <div className="flex items-center justify-center py-2  w-[5%]">
+                            <div className="flex items-center justify-center py-2   w-full md:w-[5%]">
                                 <p className="text-white ">{brand.price}</p>
                             </div>
 

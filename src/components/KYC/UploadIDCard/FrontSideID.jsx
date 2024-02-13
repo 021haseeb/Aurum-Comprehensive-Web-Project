@@ -24,7 +24,7 @@ function FrontSideID({ kycDetails, setKycDetails }) {
     handlefsImage("");
   };
   useEffect(() => {
-    debugger;
+   ;
     console.log(fsImageUrl);
     if (fsImage) {
       handleUpload();

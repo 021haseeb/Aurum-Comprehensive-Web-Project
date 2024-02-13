@@ -11,7 +11,7 @@ import {
 } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 
-function ProfileDropdown2({ login }) {
+function ProfileDropdown2({ login, isOpenMenu, setIsOpenMenu }) {
     const [profile, setProfile] = useState({});
     useEffect(() => {
         setProfile(JSON.parse(localStorage.getItem('user')))
@@ -30,18 +30,18 @@ function ProfileDropdown2({ login }) {
 
     return (
 
-        <div className="z-50 bg-yellow-500 h-1 w-[17rem] shadow flex justify-center items-cente absolute mt-20 ">
-            <div className="absolute w-[17rem] px-5 py-3 bg-[#1B1B1B]  rounded-b-xl shadow mt-1">
+        <div className="z-50 bg-yellow-500 h-1 w-[17rem] -ml-2 shadow flex justify-center absolute md:mt-20 ">
+            <div className="absolute z-50  w-[17rem] px-5 py-3 bg-[#1B1B1B]  rounded-b-xl shadow mt-1">
                 <ul className="space-y-3 text-white">
                     {login &&
                         <>
                             <div className='w-full flex justify-between items-center gap-1 my-4'>
-                                <button className='bg-yellow-500 rounded-full  flex justify-center items-center px-2 py-1'>
-                                    <FileProtectOutlined className="w-5 h-5" />
-                                  {profile.kycVerified==="Approved" &&  <p className='text-sm text-green-600'>{profile.kycVerified}</p>}
-                                  {profile.kycVerified==="Rejected" &&  <p className='text-sm text-red-600'>{profile.kycVerified}</p>}
-                                  {profile.kycVerified==="in Review" &&  <p className='text-sm text-orange-600'>{profile.kycVerified}</p>}
-                                    
+                                <button className='border-yellow-500 border-2 rounded-full  flex justify-center items-center p-2'>
+                                    <FileProtectOutlined className="" />
+                                    {profile.kycVerified === "Approved" && <p className='text-sm text-green-500'>{profile.kycVerified}</p>}
+                                    {profile.kycVerified === "Rejected" && <p className='text-sm text-red-500'>{profile.kycVerified}</p>}
+                                    {profile.kycVerified === "in Review" && <p className='text-sm text-orange-500'>{profile.kycVerified}</p>}
+
                                 </button>
                                 {/* <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
                                     <InsuranceOutlined className="w-5 h-5" />
@@ -49,7 +49,7 @@ function ProfileDropdown2({ login }) {
                                 </button> */}
                             </div>
                             <hr className="border-gray-700 mb-2" />
-                            <li className="font-medium">
+                            <li className="font-medium" onClick={() => setIsOpenMenu(!isOpenMenu)}>
                                 <Link to="/SellItem"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                 >
@@ -59,7 +59,7 @@ function ProfileDropdown2({ login }) {
                                     Sell
                                 </Link>
                             </li>
-                            <li className="font-medium">
+                            <li className="font-medium" onClick={() => setIsOpenMenu(!isOpenMenu)}>
                                 <Link to="/DashboadProfile"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                 >
@@ -69,7 +69,7 @@ function ProfileDropdown2({ login }) {
                                     Dashboard
                                 </Link>
                             </li>
-                            <li className="font-medium">
+                            <li className="font-medium" onClick={() => setIsOpenMenu(!isOpenMenu)}>
                                 <Link to="#"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                 >
@@ -79,7 +79,7 @@ function ProfileDropdown2({ login }) {
                                     Assets
                                 </Link>
                             </li>
-                            <li className="font-medium">
+                            <li className="font-medium" onClick={() => setIsOpenMenu(!isOpenMenu)}>
                                 <Link to="/OrderHistory"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                 >
@@ -89,7 +89,7 @@ function ProfileDropdown2({ login }) {
                                     Orders
                                 </Link>
                             </li>
-                            <li className="font-medium">
+                            <li className="font-medium" onClick={() => setIsOpenMenu(!isOpenMenu)}>
                                 <Link to="/Identification"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                 >
@@ -99,7 +99,7 @@ function ProfileDropdown2({ login }) {
                                     Account
                                 </Link>
                             </li>
-                            <li className="font-medium">
+                            <li className="font-medium" onClick={() => setIsOpenMenu(!isOpenMenu)}>
                                 <Link to="/Referral"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                 >
@@ -128,7 +128,7 @@ function ProfileDropdown2({ login }) {
                             Theme
                         </Link>
                     </li> */}
-                    <li className="font-medium">
+                    <li className="font-medium" onClick={() => setIsOpenMenu(!isOpenMenu)}>
                         <Link to="/SignUp"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                         >
@@ -144,7 +144,7 @@ function ProfileDropdown2({ login }) {
                     <div>
                         {localStorage.getItem("user") ? (
                             <div onClick={logOut}>
-                                <li className="font-medium">
+                                <li className="font-medium" onClick={() => setIsOpenMenu(!isOpenMenu)}>
                                     <Link
                                         to="#"
                                         className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600"

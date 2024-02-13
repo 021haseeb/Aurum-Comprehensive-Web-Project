@@ -4,7 +4,7 @@ import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
 function FaceRecogniationUpload({ kycDetails, setKycDetails }) {
     const handleFaceImage = (URL) => {
-        debugger
+       
         setKycDetails((prevState) => ({
           ...prevState,
           facialRecognition:URL
@@ -26,7 +26,7 @@ function FaceRecogniationUpload({ kycDetails, setKycDetails }) {
         handleFaceImage("")
     };
     useEffect(() => {
-        debugger;
+       ;
         console.log(faceimageUrl);
         if (faceimage) {
             handleUpload();
@@ -34,7 +34,7 @@ function FaceRecogniationUpload({ kycDetails, setKycDetails }) {
     }, [faceimage, faceimageUrl]);
 
     const handleUpload = () => {
-        debugger;
+       ;
         setloder(true)
         const storage = getStorage();
         const storageRef = ref(storage, `faceimages/${faceimage.name}`);
