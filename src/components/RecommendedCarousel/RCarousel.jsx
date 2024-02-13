@@ -26,7 +26,7 @@ export default function RCarousel({ selectedProduct }) {
     setWishlistDetails(getWishlistIdsFromLocalStorage());
   }, [isWishlist]);
   useEffect(() => {
-    debugger
+   
     var seletedItem = {
       productId: selectedProduct,
     };

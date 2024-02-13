@@ -17,7 +17,7 @@ const initialState = {
 export const createKyc = createAsyncThunk(
   "kyc/createKyc",
   async (user, thunkAPI) => {
-    debugger
+   
     try {
       return await kycService.createKyc(user);
     } catch (error) {

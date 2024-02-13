@@ -26,7 +26,7 @@ function UploadPassport({kycDetails,setKycDetails}) {
         handlePassportImage("")
     };
     useEffect(() => {
-        debugger;
+       ;
         console.log(imageUrl);
         if (image) {
             handleUpload();

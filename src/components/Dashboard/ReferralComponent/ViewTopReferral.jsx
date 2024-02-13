@@ -24,9 +24,9 @@
 // console.log(users, isLoading, isError, isSuccess, message)
 // useEffect(() => {
 
-//   debugger
+//  
 //   if (isSuccess && users) {
-//     debugger
+//    
 //     setAccountRef(users.referrals)
 //     setRefCount(users.totalReferralsCount)
 //   }

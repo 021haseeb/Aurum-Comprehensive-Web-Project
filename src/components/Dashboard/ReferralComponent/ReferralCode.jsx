@@ -20,7 +20,7 @@ function ReferralCode({ text, Value, placeholder }) {
     return (
         <div>
             <input type="hidden" id="hs-clipboard-tooltip-on-hover" value={Value} placeholder="Referral Id" />
-            <button type="button" className="js-clipboard-code [--is-toggle-tooltip:false] hs-tooltip relative
+            <button type="button" className="js-clipboard-code  [--is-toggle-tooltip:false] hs-tooltip relative
               w-full py-3 px-4 inline-flex justify-between items-center gap-x-2 text-sm font-mono rounded-lg 
                 disabled:opacity-50 disabled:pointer-events-none bg-[#414141] 
              text-white hover:bg-gray-700 focus:outline-none focus:ring-1 focus:ring-gray-600"

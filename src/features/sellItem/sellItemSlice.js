@@ -16,7 +16,7 @@ const initialState = {
 export const createSellItem = createAsyncThunk(
   "sellItem/createSellItem",
   async (user, thunkAPI) => {
-    debugger
+   
     try {
       return await sellItemService.createSellItem(user);
     } catch (error) {

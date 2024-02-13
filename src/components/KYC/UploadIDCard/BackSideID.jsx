@@ -5,7 +5,7 @@ function BackSideID({ kycDetails, setKycDetails }) {
   const [bsImageUrl, setbsImageUrl] = useState(kycDetails.CNICBack);
   const [loder, setloder] = useState(false);
   const handlebsImage = (URL) => {
-    debugger
+   
     setKycDetails((prevState) => ({
       ...prevState,
       CNICBack:URL
@@ -24,7 +24,7 @@ function BackSideID({ kycDetails, setKycDetails }) {
     handlebsImage("");
   };
   useEffect(() => {
-    debugger;
+   ;
     console.log(bsImageUrl);
     if (bsImage) {
       handleUpload();

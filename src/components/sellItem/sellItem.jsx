@@ -35,7 +35,7 @@ function SellItem() {
     setImageUrl("");
   };
   useEffect(() => {
-    debugger;
+   ;
     console.log(imageUrl);
     if (image) {
       handleUpload();
@@ -50,7 +50,7 @@ function SellItem() {
       dispatch(reset())
     }
     if (isSuccess && sellItem) {
-      debugger
+     
       toast.success(sellItem.message)
       dispatch(reset())
       window.location.href = "/";
@@ -60,7 +60,7 @@ function SellItem() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    debugger
+   
 
     var values = {
       ...formData,
@@ -73,14 +73,14 @@ function SellItem() {
   }
 
   const onChange = (e) => {
-    debugger
+   
     setFormData((prevState) => ({
       ...prevState,
       [e.target.name]: e.target.value,
     }));
   };
   const handleUpload = () => {
-    debugger;
+   ;
     setloder(true)
     const storage = getStorage();
     const storageRef = ref(storage, `images/${image.name}`);
