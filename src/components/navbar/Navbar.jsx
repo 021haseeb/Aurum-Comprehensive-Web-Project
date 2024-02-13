@@ -104,7 +104,7 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
               className="w-[40px] h-[40px] bg-gray-600 rounded-full cursor-pointer"
               // onClick={toggleMode}
             /> */}
-          <div className="hidden md:flex justify-center gap-5 items-center py-4  lg:w-[16rem] -mr-10"
+          <div className="hidden md:flex justify-center gap-5 items-center py-4  lg:w-[16rem] lg:-mr-10 md:mr-0"
             onMouseEnter={() => setOpenProfile(true)}
             onMouseLeave={() => setOpenProfile(false)}>
             <div className="relative flex items-center gap-4  cursor-pointer"
@@ -127,10 +127,10 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
             }
 
           </div>
-          <div className="lg:hidden">
+          <div className="md:hidden ">
             <button
               onClick={toggleNavbar}
-              className="text-[#FEBA12]  focus:outline-none"
+              className="text-[#FEBA12] focus:outline-none"
             >
               <div className="flex gap-2 py-2 justify-center items-center">
                 <FaUserTie className="w-8 h-8 rounded-full text-white border-2 p-1" />

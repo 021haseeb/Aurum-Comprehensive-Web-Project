@@ -13,32 +13,32 @@ function DashboadIdentification() {
     return (
         <DefaultLayout>
             <div className='text-white flex justify-between items-center '>
-                <h1 className="lg:text-2xl text-[36px] font-semibold text-white capitalize">
+                <h1 className="md:text-2xl text-xl font-semibold text-white capitalize">
                     Identification
                 </h1>
-                <div className='flex justify-center gap-5 w-[17rem]'>
+                <div className='flex justify-start gap-5  w-[9rem] md:w-[17rem]'>
                     <div className="relative flex items-center   cursor-pointer">
                         <img
                             src={Profile}
                             alt="profile"
-                            className="w-14 h-14 rounded-full" />
-                        <span className="-top-2 left-9 absolute  w-6 h-6   rounded-full">
+                            className="w-10 h-19 md:w-14 md:h-14 rounded-full" />
+                        <span className="-top-1 md:-top-2 md:left-9 left-7 absolute  md:w-6 md:h-6 w-5 h-5   rounded-full">
                             <img src={Flag} alt="" className="rounded-full" />
                         </span>
                     </div>
                     <div className='flex flex-col  gap-2'>
-                        <h4 className="text-base font-semibold text-white capitalize">
+                        <h4 className="text-sm md:text-base font-semibold text-white capitalize">
                             {logedUser?.firstName}
                         </h4>
-                        {logedUser?.kycVerified === "Rejected"&& <div className='text-sm  text-red-600 font-bold'>Rejected</div>}
-                        {logedUser?.kycVerified === "Approved"&&  <div className='text-sm  text-green-600 font-bold'>Approved</div>}
-                        {logedUser?.kycVerified === "in Review"&&  <div className='text-sm  text-yellow-600 font-bold'>in Review</div>}
+                        {logedUser?.kycVerified === "Rejected" && <div className='text-sm  text-red-600 font-bold'>Rejected</div>}
+                        {logedUser?.kycVerified === "Approved" && <div className='text-sm  text-green-600 font-bold'>Approved</div>}
+                        {logedUser?.kycVerified === "in Review" && <div className='text-sm  text-yellow-600 font-bold'>in Review</div>}
                     </div>
                 </div>
             </div>
-            <hr className="border-gray-700 lg:my-10 " />
-            <div className='flex justify-between gap-10 '>
-                <div className='w-[70%] rounded-xl bg-[#272727] h-[15rem] grid'>
+            <hr className="border-gray-700  md:my-10 my-5 " />
+            <div className='flex flex-col md:flex md:flex-row justify-between md:gap-10 gap-5'>
+                <div className='w-full md:w-[70%] rounded-xl bg-[#272727] h-[15rem] grid'>
                     <div className=' flex flex-col justify-center  gap-5 mx-10'>
                         <h1 className="text-xl font-semibold text-white capitalize">KYC </h1>
                         <div className=''>
@@ -58,7 +58,7 @@ function DashboadIdentification() {
                         </div>
                     </div>
                 </div>
-                <div className='w-[30%] rounded-xl bg-[#272727] h-[15rem]'>
+                <div className='w-full md:w-[30%] rounded-xl bg-[#272727] h-[15rem]'>
                 </div>
             </div>
 

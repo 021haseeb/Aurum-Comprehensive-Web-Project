@@ -21,7 +21,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
     setdocimageUrl("");
   };
   useEffect(() => {
-    debugger;
+   ;
     console.log(docimageUrl);
     if (docimage) {
       handleUpload();
@@ -29,7 +29,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
   }, [docimage, docimageUrl]);
 
   const handleUpload = () => {
-    debugger;
+   ;
     setloder(true);
     const storage = getStorage();
     const storageRef = ref(storage, `docimages/${docimage.name}`);
@@ -44,7 +44,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
     });
   };
   const handleDocImage = (URL) => {
-    debugger
+   
     setKycDetails((prevState) => ({
       ...prevState,
       documImage:URL

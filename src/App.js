@@ -111,7 +111,7 @@ function App() {
       </video>
       <div id="main" className="hidden">
         <Router>
-          {/* <Header /> */}
+          <Header />
           <Navbar />
           <ScrollToTop />
           <ToastContainer autoClose={2000} />

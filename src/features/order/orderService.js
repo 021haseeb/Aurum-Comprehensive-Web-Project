@@ -56,14 +56,14 @@ const checkPaymentStatus = async (filters) => {
     {
       params: filters,
     });
-  debugger
+ 
   return response.data;
 };
 
 
 // Get all orders
 // const fetchAllOrders = async () => {
-//   debugger
+//  
 //   const response = await axios.get(API_URL);
 //   return response.data;
 // };

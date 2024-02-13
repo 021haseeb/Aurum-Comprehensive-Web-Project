@@ -38,7 +38,9 @@ function ReferralModel({ visible, onClose }) {
                             ? "opacity-100 translate-y-0"
                             : "opacity-0 -translate-y-4 sm:translate-y-0"
                         } 
-                    transition-all duration-300 lg:top-[30%] lg:left-[26%] 2xl:left-[35%] 2xl:top-[12%]`}
+                    transition-all duration-300  
+                    top-[20%] left-[3%] md:top-[25%] md:left-[12%] lg:top-[10%] lg:left-[26%]  2xl:left-[35%] 2xl:top-[12%]
+                    `}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="modal-headline"
@@ -49,7 +51,7 @@ function ReferralModel({ visible, onClose }) {
                         <form method="dialog">
                         </form>
                         <div
-                            className={`lg:w-[35rem] lg:h-[15rem] 2xl:h-[17rem] rounded-xl hidden lg:flex justify-center items-center`}
+                            className={`w-[25rem] md:w-[35rem] h-[12rem] md:h-[15rem] 2xl:h-[17rem] rounded-xl  flex justify-center items-center`}
                             style={{
                                 backgroundImage: `url(${bgModel})`,
                                 backgroundSize: "100% ",
@@ -57,7 +59,7 @@ function ReferralModel({ visible, onClose }) {
                                 backgroundPosition: "cover",
                             }}
                         >
-                            <div className="w-full px-9 mt-2 flex-col justify-center items-center">
+                            <div className="w-full px-9 mt-2 flex-col ">
                                 <h1 className="text-white text-3xl font-semibold mb-3">
                                     Ranking List
                                 </h1>
@@ -66,7 +68,7 @@ function ReferralModel({ visible, onClose }) {
                                 </h1>
                             </div>
                         </div>
-                        <div className="bg-[#1b1b1b] my-5 lg:h-[20rem] 2xl:h-[30rem] w-[90%] -mt-10 rounded-md overflow-y-scroll scrollbar-hide">
+                        <div className="bg-[#1b1b1b] my-5 h-[25rem] md:h-[25rem] 2xl:h-[30rem] w-[90%] -mt-10 rounded-md overflow-y-scroll scrollbar-hide">
                             <ol className="m-5 divide-y divide-gray-700 text-white font-mono">
                                 {accountRef?.map((item, index) => (
                                     <li key={index} className="py-1">

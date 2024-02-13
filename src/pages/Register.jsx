@@ -60,14 +60,14 @@ function Register() {
   }, [user, isError, isSuccess, message, navigate, dispatch, referralId]);
 
   const onChangePhoneNumber = (e) => {
-    debugger
+   
     setFormData((prevState) => ({
       ...prevState,
       phone: e,
     }));
   };
   const onChange = (e) => {
-    debugger
+   
     setFormData((prevState) => ({
       ...prevState,
       [e.target.name]: e.target.value,
@@ -89,7 +89,7 @@ function Register() {
         phone: "+" + phone,
         referralCode: referralCode,
       };
-      debugger
+     
       dispatch(register(userData));
 
     }

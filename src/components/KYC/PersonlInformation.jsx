@@ -28,7 +28,7 @@ function PersonlInformation({kycDetails,setKycDetails}) {
       }
     const handleChangeFullName =(event)=>{
         // setNumber(code)
-        debugger
+       
         setKycDetails((prevState) => ({
           ...prevState,
           fullName:event.target.value ,
@@ -36,7 +36,7 @@ function PersonlInformation({kycDetails,setKycDetails}) {
       }
     const handleDateChange =(event)=>{
         // setNumber(code)
-        debugger
+       
         setKycDetails((prevState) => ({
           ...prevState,
           dateOfBirth:event.target.value ,

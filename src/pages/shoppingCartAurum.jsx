@@ -55,6 +55,12 @@ const AurumCart = () => {
     }
   }, [orders, isLoading, isError, isSuccess, message, dispatch]);
   useEffect(() => {
+<<<<<<< Updated upstream
+=======
+
+   
+    console.log(JSON.parse(localStorage.getItem("cartData"))?.length)
+>>>>>>> Stashed changes
     if (JSON.parse(localStorage.getItem("cartData"))?.length) {
       setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
       // var total = 0;
