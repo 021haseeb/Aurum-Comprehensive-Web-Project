@@ -25,7 +25,7 @@ import Spinner from "../components/Spinner";
 const orderNumber = "123456789";
 const AurumCart = () => {
   const [order, setorder] = useState(JSON.parse(localStorage.getItem("cartData")) ?? []);
-  const [isOrderConfirmationVisible, setOrderConfirmationVisibility] =useState(false);
+  const [isOrderConfirmationVisible, setOrderConfirmationVisibility] = useState(false);
   const [productTotal, setProductTotal] = useState("");
   const [isWishlist, SetIsWishlist] = useState(false);
   const [currentUser, setCurrentUser] = useState(
@@ -55,12 +55,6 @@ const AurumCart = () => {
     }
   }, [orders, isLoading, isError, isSuccess, message, dispatch]);
   useEffect(() => {
-<<<<<<< Updated upstream
-=======
-
-   
-    console.log(JSON.parse(localStorage.getItem("cartData"))?.length)
->>>>>>> Stashed changes
     if (JSON.parse(localStorage.getItem("cartData"))?.length) {
       setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
       // var total = 0;

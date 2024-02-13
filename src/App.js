@@ -55,6 +55,7 @@ import OtpVerification from "./components/VerificationCAndE/OtpVerification";
 import Referral from "./components/Dashboard/DashboadComponents/Referral";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import UserGuidence from "./pages/UserGuidence";
+import DashboardMobileNav from "./components/navbar/DashboardMobileNav";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
