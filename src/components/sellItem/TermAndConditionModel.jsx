@@ -81,8 +81,8 @@ function TermAndConditionModel() {
             </h1>
             <p>
                 <ul className="ps-5  text-sm list-decimal list-inside text-white">
-                    <p >8.	Our platform may contain links to third-party websites or services. We are not responsible for the privacy practices or content of such third parties.</p>
-                    <p >9.	Users should review the privacy policies of third-party websites before providing any personal information.</p>
+                    <p >1.	Our platform may contain links to third-party websites or services. We are not responsible for the privacy practices or content of such third parties.</p>
+                    <p >2.	Users should review the privacy policies of third-party websites before providing any personal information.</p>
 
                 </ul>
             </p>

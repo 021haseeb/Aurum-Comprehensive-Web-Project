@@ -46,7 +46,7 @@ function Section3() {
               the world of sports and entertainment memorabilia. With a commitment to authenticity,
               rarity, and a deep appreciation for the cultural significance of each item, Aurum stands as a
               pioneer in the GCC region. Explore our story, woven with a love for the game, the stage, and
-              the iconic moments that define our shared history.." />
+              the iconic moments that define our shared history." />
             <Button btnLabel="Read More" bgColor="#FEBA12" arrowColor="black"  pageLink='/AboutUs'/>
           </div>
         {/* </div> */}
