@@ -21,16 +21,16 @@ export default function DashboardCarosul() {
     <Carousel autoplay autoplaySpeed={5000} effect="fade">
       <div style={contentStyle}>
         {/* <Dashboard /> */}
-        <img src={D2} alt='' className='w-full h-[180px] md:[300px]  lg:h-[550px] 2xl:h-[650px]  ' />
+        <img src={D2} alt='' className='w-full h-[180px] md:h-[300px]  lg:h-[550px] 2xl:h-[650px]  ' />
       </div>
       <div style={contentStyle}>
-        <img src={D1} alt='' className=' w-full h-[180px] lg:h-[550px] 2xl:h-[650px] ' />
+        <img src={D1} alt='' className=' w-full h-[180px] md:h-[300px] lg:h-[550px] 2xl:h-[650px] ' />
       </div>
       <div style={contentStyle}>
-        <img src={D3} alt='' className=' w-full h-[180px] lg:h-[550px] 2xl:h-[650px] ' />
+        <img src={D3} alt='' className=' w-full h-[180px] md:h-[300px] lg:h-[550px] 2xl:h-[650px] ' />
       </div>
       <div style={contentStyle}>
-        <img src={D4} alt='' className=' w-full h-[180px] lg:h-[550px] 2xl:h-[650px] ' />
+        <img src={D4} alt='' className=' w-full h-[180px] md:h-[300px] lg:h-[550px] 2xl:h-[650px] ' />
       </div>
     </Carousel>
 

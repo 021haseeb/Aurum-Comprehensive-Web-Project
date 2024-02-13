@@ -7,7 +7,7 @@ function Header1() {
         {/* <span className="bg-[#0EB415] text-white text-sm rounded-xl h-[25px] 
         w-[150px] flex justify-center items-center hover:scale-105 duration-300">Coming Soon</span> */}
         <span className="text-white text-[14px] cursor-pointer">
-          Desktop version
+          Desktop friendly - Mobile Version coming soon !
         </span>
       </div>
 

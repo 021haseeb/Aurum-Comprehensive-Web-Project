@@ -21,7 +21,7 @@ function OrderTable({ title }) {
         (state) => state.orders
     );
     useEffect(() => {
-        
+
         var currentUser = JSON.parse(localStorage.getItem('user'))?._id
         if (orderId && currentUser && seletedOrer === null) {
             var filter = {
@@ -40,7 +40,7 @@ function OrderTable({ title }) {
 
 
     useEffect(() => {
-        
+
 
         if (isSuccess && orders?.orders) {
             if (seletedOrer) {
@@ -102,7 +102,7 @@ function OrderTable({ title }) {
                     </div>
                 </div>
 
-                <div className="border overflow-y-scroll overflow-x-scroll w-full h-[32rem] 2xl:h-[32rem] md:h-[21rem]">
+                <div className="overflow-auto  w-full h-[32rem] 2xl:h-[32rem] md:h-[21rem]">
                     {tableData?.map((brand, key) => (
                         <div
                             className={` cursor-pointer w-full justify-between hover:bg-[#414141]/80 rounded-md my-2 flex  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
