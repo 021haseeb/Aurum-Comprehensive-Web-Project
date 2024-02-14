@@ -4,17 +4,31 @@ function TermAndCondition() {
     return (
         <div className="px-4 lg:px-28 2xl:px-32  py-8">
             <h1 className="text-[40px]  font-semibold text-[#FEBA12] my-5 text-center capitalize">
-                Terms and Conditions of Aurum Memorabilia Platform
+                        TERMS & CONDITIONS
             </h1>
             <p className='text-white text-lg'>
-                Welcome to Aurum Memorabilia, a platform dedicated to trading unique collectibles
-                and memorabilia. Before using our services, please read these Terms and Conditions carefully.
-                By accessing or using our platform, you agree to be bound by these terms.
-                If you do not agree with any part of these terms, you may not access the platform.
+                        We are Aurum Memorabilia Trading W.L.L ("Aurum," "we," "us," "our"), a company registered in Bahrain at Level 5, Units 506, 507 & 508, 
+                        Harbour Tower East, Bldg. 1398, Road 4626, Manama Sea Front 346, Kingdom of Bahrain, Seafront, Capital Governance. We operate the website www.aurummt.com (the "Site"), as well as
+                        any other related products and services that refer or link to these Terms & Conditions (the "Terms & Conditions") (collectively, the"Services").
+                        
+                        We operate the website www.aurummemorabilia.com (the "Site"), as well as any other related products and services that refer or link to these Terms & Conditions (the "Terms & Conditions") (collectively, the "Services").
+
+                        You can contact us by phone at +973 17826469, email at info@aurummt.com, or by mail to Level 5, Units 506, 507 & 508, Harbour Tower East, Bldg. 1398, Road 4626, Manama Sea Front 346, Kingdom of Bahrain, Seafront, Capital Governance, Bahrain.
+
+
+                        These Terms & Conditions constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you"), and Aurum Memorabilia Trading W.L.L, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Terms & Conditions. IF YOU DO NOT AGREE WITH ALL OF THESE TERMS & CONDITIONS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.
+
+                        We will provide you with prior notice of any scheduled changes to the Services you are using. The modified Terms & Conditions will become effective upon posting or notifying you byinfo@aurummt.com, as stated in the email message. By continuing to use the Services after the effective date of any changes, you agree to be bound by the modified terms.
+
+                        The Services are intended for users who are at least 18 years old. Persons under the age of 18 are not permitted to use or register for the Services.
+                        AURUM EMPLOYEES ARE PROHIBITED FROM TRADING OR REGISTERING ON THE PLATFORM.
+
+                        We recommend that you print a copy of these Terms & Conditions for your records.
+
             </p>
 
             <h1 className="text-[25px] font-medium text-[#FEBA12] mt-5  capitalize">
-                1.	General Terms:
+                1.	OUR SERVICES
             </h1>
             <p>
                 <ul className="ps-5 mt-2 space-y-1 list-decimal list-inside text-white">
