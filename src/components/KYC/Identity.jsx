@@ -8,7 +8,7 @@ function Identity() {
     return (
         <section className="">
             <div className="flex justify-center items-center">
-                <div className="rounded-lg  w-[550px] ">
+                <div className="rounded-lg  md:w-[550px] ">
                     <div className="px-5 py-2">
                         <div className=''>
                             <HeadingDesc

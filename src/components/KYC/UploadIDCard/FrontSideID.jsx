@@ -8,7 +8,7 @@ function FrontSideID({ kycDetails, setKycDetails }) {
     // var data =kycDetails.CNIC
     setKycDetails((prevState) => ({
       ...prevState,
-      CNICFront:URL
+      CNICFront: URL
     }));
   };
   // upload fsImage
@@ -24,7 +24,7 @@ function FrontSideID({ kycDetails, setKycDetails }) {
     handlefsImage("");
   };
   useEffect(() => {
-   ;
+    ;
     console.log(fsImageUrl);
     if (fsImage) {
       handleUpload();
@@ -47,23 +47,24 @@ function FrontSideID({ kycDetails, setKycDetails }) {
   };
   // upload fsImage
   return (
-    <div className="my-5 ">
-      <h1 className="text-sm leading-8 tracking-tight  text-white">
+    <div className="my-5 w-full">
+      <h1 className="text-sm leading-8 tracking-tight text-white">
         Front side of ID Card
       </h1>
-      <div className="text-white  my-5 ">
+      <div className="text-white md:mt-5 ">
         <input
           type="file"
-          className="rounded-full w-full "
+          className="rounded-full w-full md:text-sm text-[10px]"
           onChange={handleChange}
         />
-        {loder && <div>uploading...</div>}
+        {loder && <div className="text-sm">uploading...</div>}
         {fsImageUrl && (
           <div onClick={reSetfsImage}>
             <img
               src={fsImageUrl}
               alt="Uploaded"
-              style={{ maxWidth: "200px", Height: "200px", marginTop: "20px" }}
+              className="border border-green-500 
+              md:w-full w-[50%]  md:h-[150px]  md:mt-5 mt-3"
             />
           </div>
         )}

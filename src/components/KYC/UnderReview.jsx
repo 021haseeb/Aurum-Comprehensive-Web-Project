@@ -8,7 +8,7 @@ function UnderReview() {
     return (
         <section className="">
             <div className="flex justify-center items-center my-10">
-                <div className="rounded-lg  w-[550px] flex flex-col justify-center items-center">
+                <div className="rounded-lg  md:w-[550px] flex flex-col justify-center items-center">
                     <div className="px-5 flex flex-col justify-center items-center">
                         <img src={timmer} alt="" className='w-32' />
                         <div className='text-center mt-5'>

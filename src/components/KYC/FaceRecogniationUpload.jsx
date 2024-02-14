@@ -54,7 +54,7 @@ function FaceRecogniationUpload({ kycDetails, setKycDetails }) {
     return (
         <section className="">
             <div className="flex justify-center items-center">
-                <div className="rounded-lg  w-[550px] ">
+                <div className="rounded-lg  md:w-[550px] ">
                     <div className="px-5 py-2">
                         <div className=''>
                             <HeadingDesc
@@ -64,7 +64,7 @@ function FaceRecogniationUpload({ kycDetails, setKycDetails }) {
                                 <h1 className="text-base leading-8 tracking-tight text-center text-white">Upload your passport Size picture</h1>
                                 <div className='py-2'>
                                     <div className="text-white  my-5">
-                                        <input type="file" className="rounded-full w-full " onChange={handleChange} />
+                                        <input type="file" className="rounded-full w-full text-sm " onChange={handleChange} />
                                         {loder && <div >uploading...</div>}
                                         {faceimageUrl && (
                                             <div

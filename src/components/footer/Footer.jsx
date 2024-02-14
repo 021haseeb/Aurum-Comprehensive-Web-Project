@@ -24,7 +24,7 @@ function Footer() {
           <div className="lg:w-[23%] w-full text-sm pb-5 lg:pb-0 ">
             <div className="flex sm:flex-none items-center justify-center lg:justify-start">
               <Link to="/">
-                <img src={FLogo} alt="Logo" className="h-[160px] lg:h-[210px]" />
+                <img src={FLogo} alt="Logo" className="h-[120px] lg:h-[210px]" />
               </Link>
             </div>
 
