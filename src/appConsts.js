@@ -2,7 +2,12 @@
 // const HOST = "http://localhost:5001";
 
 // Testing  & Development
+
 //const HOST = "https://testingaurumnbackend-bb18831d7906.herokuapp.com"
+
+
+// const HOST = "https://testingaurumnbackend-bb18831d7906.herokuapp.com"
+// 
 
 // Live
 const HOST = " https://aurumbackend-ba6c0aacabeb.herokuapp.com"
