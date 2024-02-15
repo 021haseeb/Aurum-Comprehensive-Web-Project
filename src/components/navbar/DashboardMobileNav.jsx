@@ -11,7 +11,7 @@ import {
 
 import { Link } from 'react-router-dom';
 
-function DashboardMobileNav({ login }) {
+function DashboardMobileNav({ login, isOpen, setIsOpen }) {
 
     const [profile, setProfile] = useState({});
     useEffect(() => {
@@ -28,31 +28,33 @@ function DashboardMobileNav({ login }) {
         toast.success("Successfully Logged Out")
         window.location.href = "/"
     };
-
-    const [isOpenDashMenu, setIsOpenDashMenu] = useState(false); // Add this line
+    const [isOpenDashMenu, setIsOpenDashMenu] = useState(false);
+    // debugger
+    // console.log(isOpenDashMenu)
 
     return (
-        <div className=''>
-            <div className=" bg-yellow-500 h-1 w-[93%] ml-1 md:ml-2 shadow flex justify-center absolute ">
-                <div className="absolute  w-full px-5 py-3 bg-[#1B1B1B] border border-gray-800  rounded-b-xl shadow mt-1">
-                    <ul className="space-y-3 text-white">
-                        {login &&
-                            <>
-                                <div className='w-full flex justify-between items-center gap-1 my-4'>
-                                    <button className='border-yellow-500 border-2 rounded-full  flex justify-center items-center p-2'>
-                                        <FileProtectOutlined className="" />
-                                        {profile.kycVerified === "Verified" && <p className='text-sm text-green-500'>{profile.kycVerified}</p>}
-                                        {profile.kycVerified === "Rejected" && <p className='text-sm text-red-500'>{profile.kycVerified}</p>}
-                                        {profile.kycVerified === "in Review" && <p className='text-sm text-orange-500'>{profile.kycVerified}</p>}
+        <>
+            {isOpen && (<div className=''>
+                <div className=" bg-yellow-500 h-1 w-[93%] ml-1 md:ml-2 shadow flex justify-center absolute ">
+                    <div className="absolute  w-full px-5 py-3 bg-[#1B1B1B] border border-gray-800  rounded-b-xl shadow mt-1">
+                        <ul className="space-y-3 text-white">
+                            {login &&
+                                <>
+                                    <div className='w-full flex justify-between items-center gap-1 my-4'>
+                                        <button className='border-yellow-500 border-2 rounded-full  flex justify-center items-center p-2'>
+                                            <FileProtectOutlined className="" />
+                                            {profile.kycVerified === "Verified" && <p className='text-sm text-green-500'>{profile.kycVerified}</p>}
+                                            {profile.kycVerified === "Rejected" && <p className='text-sm text-red-500'>{profile.kycVerified}</p>}
+                                            {profile.kycVerified === "in Review" && <p className='text-sm text-orange-500'>{profile.kycVerified}</p>}
 
-                                    </button>
-                                    {/* <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
+                                        </button>
+                                        {/* <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
                                     <InsuranceOutlined className="w-5 h-5" />
                                     <p className='text-sm'>User</p>
                                 </button> */}
-                                </div>
-                                <hr className="border-gray-700 mb-2" />
-                                {/* <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                    </div>
+                                    <hr className="border-gray-700 mb-2" />
+                                    {/* <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
                                     <Link to="/SellItem"
                                         className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                     >
@@ -62,60 +64,60 @@ function DashboardMobileNav({ login }) {
                                         Sell
                                     </Link>
                                 </li> */}
-                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
-                                    <Link to="/DashboadProfile"
-                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                                    >
-                                        <div className="mr-3">
-                                            <UserOutlined className="w-6 h-6" />
-                                        </div>
-                                        Dashboard
-                                    </Link>
-                                </li>
-                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
-                                    <Link to="#"
-                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                                    >
-                                        <div className="mr-3">
-                                            <DeploymentUnitOutlined className="w-6 h-6" />
-                                        </div>
-                                        Assets
-                                    </Link>
-                                </li>
-                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
-                                    <Link to="/OrderHistory"
-                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                                    >
-                                        <div className="mr-3">
-                                            <OrderedListOutlined className="w-6 h-6" />
-                                        </div>
-                                        Orders
-                                    </Link>
-                                </li>
-                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
-                                    <Link to="/Identification"
-                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                                    >
-                                        <div className="mr-3">
-                                            <UserAddOutlined className="w-6 h-6" />
-                                        </div>
-                                        Account
-                                    </Link>
-                                </li>
-                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
-                                    <Link to="/Referral"
-                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                                    >
-                                        <div className="mr-3">
-                                            <RetweetOutlined className="w-6 h-6" />
-                                        </div>
-                                        Referral
-                                    </Link>
-                                </li>
-                            </>
+                                    <li className="font-medium " onClick={() => setIsOpen(!isOpen)}>
+                                        <Link to="/DashboadProfile"
+                                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                        >
+                                            <div className="mr-3">
+                                                <UserOutlined className="w-6 h-6" />
+                                            </div>
+                                            Dashboard
+                                        </Link>
+                                    </li>
+                                    <li className="font-medium" onClick={() => setIsOpen(!isOpen)}>
+                                        <Link to="#"
+                                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                        >
+                                            <div className="mr-3">
+                                                <DeploymentUnitOutlined className="w-6 h-6" />
+                                            </div>
+                                            Assets
+                                        </Link>
+                                    </li>
+                                    <li className="font-medium" onClick={() => setIsOpen(!isOpen)}>
+                                        <Link to="/OrderHistory"
+                                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                        >
+                                            <div className="mr-3">
+                                                <OrderedListOutlined className="w-6 h-6" />
+                                            </div>
+                                            Orders
+                                        </Link>
+                                    </li>
+                                    <li className="font-medium" onClick={() => setIsOpen(!isOpen)}>
+                                        <Link to="/Identification"
+                                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                        >
+                                            <div className="mr-3">
+                                                <UserAddOutlined className="w-6 h-6" />
+                                            </div>
+                                            Account
+                                        </Link>
+                                    </li>
+                                    <li className="font-medium" onClick={() => setIsOpen(!isOpen)}>
+                                        <Link to="/Referral"
+                                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                        >
+                                            <div className="mr-3">
+                                                <RetweetOutlined className="w-6 h-6" />
+                                            </div>
+                                            Referral
+                                        </Link>
+                                    </li>
+                                </>
 
-                        }
-                        {/* <li className="font-medium">
+                            }
+                            {/* <li className="font-medium">
 
                         <Link to="#"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
@@ -131,7 +133,7 @@ function DashboardMobileNav({ login }) {
                             Theme
                         </Link>
                     </li> */}
-                        {/* <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                            {/* <li className="font-medium" onClick={() => setIsOpen(!isOpen)}>
                             <Link to="/SignUp"
                                 className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                             >
@@ -141,13 +143,13 @@ function DashboardMobileNav({ login }) {
                                 SignUp
                             </Link>
                         </li> */}
-                        {/* <hr className="dark:border-gray-700" /> */}
-                        {/*  */}
+                            {/* <hr className="dark:border-gray-700" /> */}
+                            {/*  */}
 
-                        {/* <div>
+                            {/* <div>
                             {localStorage.getItem("user") ? (
                                 <div onClick={logOut}>
-                                    <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                    <li className="font-medium" onClick={() => setIsOpen(!isOpen)}>
                                         <Link
                                             to="#"
                                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600"
@@ -169,11 +171,12 @@ function DashboardMobileNav({ login }) {
                             )}
 
                         </div> */}
-                    </ul>
-                </div>
+                        </ul>
+                    </div>
 
-            </div >
-        </div >
+                </div >
+            </div >)}
+        </>
     )
 }
 

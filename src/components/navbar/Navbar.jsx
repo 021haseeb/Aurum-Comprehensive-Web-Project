@@ -15,13 +15,14 @@ import {
 } from '@ant-design/icons';
 import DashboardMobileNav from "./DashboardMobileNav";
 
-const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
+const Navbar = () => {
   const [currentUser, setCurrentUser] = useState(
     JSON.parse(localStorage.getItem("user")));
   const [openProfile, setOpenProfile] = useState(false);
   const { textColor, bgColor } = useDarkMode();
   const [isOpen, setIsOpen] = useState(false);
   const [login, setIsLogin] = useState(false);
+
   const [isOpenMenu, setIsOpenMenu] = useState(false); // Add this line
   const { isSuccess } = useSelector(
     (state) => state.auth
@@ -165,7 +166,7 @@ const Navbar = ({ sidebarOpen, setSidebarOpen }) => {
 
               {isOpenMenu &&
                 <div className="h-[21rem] shadow-md ">
-                  <DashboardMobileNav login={login} isOpenMenu={isOpenMenu} setIsOpenMenu={setIsOpenMenu} />
+                  <DashboardMobileNav login={login} isOpen={isOpen} setIsOpen={setIsOpen} />
                 </div>
               }
 
