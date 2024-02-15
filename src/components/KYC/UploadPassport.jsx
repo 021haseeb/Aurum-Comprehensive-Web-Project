@@ -3,13 +3,13 @@ import Requriment from './KycComponents/Requriment'
 import HeadingDesc from './KycComponents/HeadingDesc'
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 
-function UploadPassport({kycDetails,setKycDetails}) {
-    const handlePassportImage =(passportURL)=>{
+function UploadPassport({ kycDetails, setKycDetails }) {
+    const handlePassportImage = (passportURL) => {
         setKycDetails((prevState) => ({
-          ...prevState,
-          passport:passportURL ,
+            ...prevState,
+            passport: passportURL,
         }));
-      }
+    }
     // upload image
     const [image, setImage] = useState(null);
     const [imageUrl, setImageUrl] = useState(kycDetails.passport);
@@ -26,7 +26,7 @@ function UploadPassport({kycDetails,setKycDetails}) {
         handlePassportImage("")
     };
     useEffect(() => {
-       ;
+        ;
         console.log(imageUrl);
         if (image) {
             handleUpload();
@@ -52,7 +52,7 @@ function UploadPassport({kycDetails,setKycDetails}) {
     return (
         <section className="">
             <div className="flex justify-center items-center">
-                <div className="rounded-lg  w-[550px] ">
+                <div className="rounded-lg  md:w-[550px] ">
                     <div className="px-5 py-2">
                         <div className=''>
                             <HeadingDesc
@@ -63,7 +63,7 @@ function UploadPassport({kycDetails,setKycDetails}) {
                             <div className='my-5'>
                                 <h1 className="text-base leading-8 tracking-tight  text-white">Information page of passport</h1>
                                 <div className="text-white  my-5">
-                                    <input type="file" className="rounded-full w-full " onChange={handleChange} />
+                                    <input type="file" className="rounded-full w-full text-sm" onChange={handleChange} />
                                     {loder && <div >uploading...</div>}
                                     {imageUrl && (
                                         <div

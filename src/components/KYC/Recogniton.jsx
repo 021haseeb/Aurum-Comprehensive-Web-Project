@@ -11,7 +11,7 @@ function Recogniton() {
     return (
         <section className="">
             <div className="flex justify-center items-center">
-                <div className="rounded-lg  w-[550px] ">
+                <div className="rounded-lg  md:w-[550px] ">
                     <div className="px-5 py-2">
                         <div className=''>
                             <HeadingDesc
@@ -19,7 +19,7 @@ function Recogniton() {
                                 desc="We will now confirm your identity. Face the camera and fellow the 
                                 on-screen instruction to begin."
                             />
-                            <div className='m-7'>
+                            <div className='md:m-7 my-7'>
                                 <div className='flex justify-between'>
                                     <RecognitionImageOrText img={Face1} text="Avoid wearing hats" />
                                     <RecognitionImageOrText img={Face2} text="Avoid wearing glasses" />

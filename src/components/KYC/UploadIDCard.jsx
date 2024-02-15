@@ -8,27 +8,26 @@ function UploadIDCard({ kycDetails, setKycDetails }) {
   return (
     <section className="">
       <div className="flex justify-center items-center">
-        <div className="rounded-lg  w-[550px] ">
+        <div className="rounded-lg  md:w-[550px] ">
           <div className="px-5 py-2">
             <div className="">
               <HeadingDesc
                 heading="Identity Verification"
                 desc="Upload your passport information page"
               />
-              <div className="flex justify-between gap-5  items-center  md:my-5">
+              <div className="flex flex-col md:flex md:flex-row justify-center items-center mb-5 md:my-1">
                 <FrontSideID
                   kycDetails={kycDetails}
                   setKycDetails={setKycDetails}
                 />
-
-                <hr className="w-48 h-1  rounded  rotate-90" />
+                <hr className="w-48 h-1  rounded  md:rotate-90" />
                 <BackSideID
                   kycDetails={kycDetails}
                   setKycDetails={setKycDetails}
                 />
               </div>
 
-              <div className="my-7">
+              <div className="mb-7">
                 <h1 className="text-base leading-8 tracking-tight  text-white">
                   Ensure that the document meet all the standard below:
                 </h1>

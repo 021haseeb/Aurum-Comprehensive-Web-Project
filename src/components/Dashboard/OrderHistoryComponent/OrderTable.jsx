@@ -71,102 +71,118 @@ function OrderTable({ title }) {
         }
     }
 
+
+    const packageData = [
+        {
+            name: 'Free package',
+            price: 0.0,
+            invoiceDate: `Jan 13,2023`,
+            status: 'Paid',
+        },
+
+    ];
+
+
+
+
+
+
     return (
         <div className="rounded-md bg-[#272727] text-white px-5 py-5 shadow-default  sm:px-7.5 ">
-            <div className='lg:mb-5 md:w-[40%]'>
+            <div className='mb-5 md:w-[40%]'>
                 <SearchBar />
             </div>
             {isLoading && <Spinner />}
-            <div className="flex flex-col ">
-                <div className="bg-[#414141] flex justify-between rounded-md sm:grid-cols-5">
-                    <div className="p-2.5 xl:p-5  w-[17%]">
-                        <h5 className="font-medium uppercase ">Profile</h5>
-                    </div>
-                    <div className="p-2.5 text-center xl:p-5   w-[5%]">
-                        <h5 className="font-medium uppercase ">Price</h5>
-                    </div>
-                    <div className="p-2.5 text-center xl:p-5  w-[23%]">
-                        <h5 className="font-medium uppercase ">Order ID</h5>
-                    </div>
-                    <div className="hidden p-2.5 text-center sm:block xl:p-5  w-[20%]">
-                        <h5 className="font-medium uppercase ">Date</h5>
-                    </div>
-                    <div className="hidden p-2.5 text-center  sm:block xl:p-5   w-[15%]">
-                        <h5 className="font-medium uppercase ">Order Status</h5>
-                    </div>
-                    <div className="hidden p-2.5 text-center sm:block xl:p-5  w-[9%]">
-                        <h5 className="font-medium uppercase ">Status</h5>
-                    </div>
-                    <div className="hidden p-2.5 text-center sm:block xl:p-5  w-[9%]">
-                        <h5 className="font-medium uppercase ">Action</h5>
-                    </div>
+            <div className="flex flex-col overflow-auto ">
+                <div className="max-w-full overflow-x-auto">
+                    <table className="w-full table-auto">
+                        <thead className=" ">
+                            <tr className="bg-[#414141] text-center  rounded-md">
+                                <th className="lg:w-[15%] w-[20rem] py-4 px-4  font-medium text-white xl:pl-11">
+                                    Profile
+                                </th>
+                                <th className="lg:w-[5%] py-4 px-4 font-medium text-white">
+                                    Price
+                                </th>
+                                <th className="lg:w-[20%] py-4 px-4 font-medium text-white">
+                                    Order ID
+                                </th>
+                                <th className="lg:w-[20%] py-4 px-4 font-medium text-white">
+                                    Date
+                                </th>
+                                <th className="lg:w-[15%] md:w-[17%]  py-4 px-4 font-medium text-white">
+                                    Order Status
+                                </th>
+                                <th className="lg:w-[10%] py-4 px-4 font-medium text-white">
+                                    Status
+                                </th>
+                                <th className="lg:w-[10%]py-4 px-4 font-medium text-white">
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {tableData?.map((brand, key) => (
+                                <tr className={` cursor-pointer  hover:bg-[#414141]/80  ${key === tableData.length - 1 ? "" : "-b -gray-700"}`} key={key} >
+                                    <td className="text-center py-3">
+                                        <div className="flex items-center gap-2">
+                                            <img
+                                                src={Profile}
+                                                alt=""
+                                                className="bg-gray-700 rounded-full w-10 h-10"
+                                            />
+                                            <p className="text-sm text-white sm:block">
+                                                {brand.client?.firstName.toUpperCase()}
+                                            </p>
+                                        </div>
+                                    </td>
+                                    <td className=" text-center ">
+                                        <h5 className="font-medium text-white pl-5 lg:pl-0">
+                                            {brand.price}
+                                        </h5>
+                                    </td>
+                                    <td className=" text-center">
+                                        <h5 className="font-medium text-white">
+                                            {brand._id}
+                                        </h5>
+                                    </td>
+                                    <td className=" text-center ">
+                                        <h5 className="font-medium text-white w-[7rem] lg:w-full">
+                                            {new Date(brand.createdAt).toLocaleDateString("en-US", {
+                                                year: "numeric",
+                                                month: "short",
+                                                day: "numeric",
+                                                hour: "2-digit",
+                                                minute: "2-digit",
+                                                second: "2-digit",
+                                                hour12: true,
+                                            })}
+                                        </h5>
+                                    </td>
+                                    <td className=" text-center">
+                                        <p className="text-white">
+                                            {brand.orderStatus}
+                                        </p>
+                                    </td>
+                                    <td className=" text-center ">
+                                        <p className={`inline-flex rounded-full bg-opacity-10 py-1 px-3 text-sm font-medium ${brand.paymentStatus === "Paid"
+                                            ? "bg-green-700 text-green-500"
+                                            : brand.paymentStatus === "Unpaid"
+                                                ? "bg-red-700 text-red-500"
+                                                : "bg-yellow-700 text-yellow-500"
+                                            }`} >
+                                            {brand.paymentStatus}
+                                        </p>
+                                    </td>
+                                    <td className=" text-center  py-2  w-[10rem]  lg:w-[5%]">
+                                        <ActionModel />
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
 
-                <div className="overflow-auto  w-full h-[32rem] 2xl:h-[32rem] md:h-[21rem]">
-                    {tableData?.map((brand, key) => (
-                        <div
-                            className={` cursor-pointer w-full justify-between hover:bg-[#414141]/80 rounded-md my-2 flex  sm:grid-cols-5 ${key === tableData.length - 1 ? "" : "border-b border-gray-700"
-                                }`}
-                            key={key}
-                        >
-                            <div className="flex  items-center gap-2 p-2.5 w-full md:w-[17%] ">
-                                <div className="flex-shrink-0">
-                                    <img
-                                        src={Profile}
-                                        alt=""
-                                        className="bg-gray-700 rounded-full w-10 h-10"
-                                    />
-                                </div>
-                                <p className="hidden text-black text-sm dark:text-white sm:block">
-                                    {brand.client?.firstName.toUpperCase()}
-                                </p>
-                            </div>
-
-                            <div className="flex items-center justify-center py-2   w-full md:w-[5%]">
-                                <p className="text-white ">{brand.price}</p>
-                            </div>
-
-                            <div className="flex items-center justify-center  py-2  w-[23%]">
-                                <p className="text-white ">{brand._id}</p>
-                            </div>
-
-                            <div className="flex items-center justify-center py-2  w-[20%]">
-                                {/* <p className="text-white ">{Date(brand.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}</p> */}
-                                <p className="text-white">
-                                    {new Date(brand.createdAt).toLocaleDateString("en-US", {
-                                        year: "numeric",
-                                        month: "short",
-                                        day: "numeric",
-                                        hour: "2-digit",
-                                        minute: "2-digit",
-                                        second: "2-digit",
-                                        hour12: true,
-                                    })}
-                                </p>
-                            </div>
-                            <div className="flex items-center justify-center  py-2   w-[15%]">
-                                <p className="text-white ">{brand.orderStatus}</p>
-                            </div>
-                            {/* */}
-                            <div className="flex items-center justify-center p-2  w-[10%]" >
-                                <p
-                                    className={`inline-flex rounded-full bg-opacity-10 py-1 px-3 text-sm font-medium ${brand.paymentStatus === "Paid"
-                                        ? "bg-green-700 text-green-500"
-                                        : brand.paymentStatus === "Unpaid"
-                                            ? "bg-red-700 text-red-500"
-                                            : "bg-yellow-700 text-yellow-500"
-                                        }`}
-                                // onClick={()=>onClichPaymentStatus(brand._id)} 
-                                >
-                                    {brand.paymentStatus}
-                                </p>
-                            </div>
-                            <div className="flex items-center justify-center  py-2   w-[5%]">
-                                <ActionModel />
-                            </div>
-                        </div>
-                    ))}
-                </div>
 
             </div>
         </div>

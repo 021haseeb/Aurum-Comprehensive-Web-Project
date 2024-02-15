@@ -21,7 +21,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
     setdocimageUrl("");
   };
   useEffect(() => {
-   ;
+    ;
     console.log(docimageUrl);
     if (docimage) {
       handleUpload();
@@ -29,7 +29,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
   }, [docimage, docimageUrl]);
 
   const handleUpload = () => {
-   ;
+    ;
     setloder(true);
     const storage = getStorage();
     const storageRef = ref(storage, `docimages/${docimage.name}`);
@@ -44,10 +44,10 @@ function ProofAddress({ kycDetails, setKycDetails }) {
     });
   };
   const handleDocImage = (URL) => {
-   
+
     setKycDetails((prevState) => ({
       ...prevState,
-      documImage:URL
+      documImage: URL
     }));
   };
   const handleChangeInputFields = (event) => {
@@ -59,7 +59,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
   return (
     <section className="">
       <div className="flex justify-center items-center">
-        <div className="rounded-lg  w-[550px] ">
+        <div className="rounded-lg  md:w-[550px] ">
           <div className="px-5 py-2">
             <div className="">
               <HeadingDesc
@@ -85,7 +85,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
                   />
                   <KycInputField
                     id="ZIP"
-                    Label="ZIP / Postal code"
+                    Label="ZIP/Postal code"
                     placeholder="54000"
                     Name="zipCode"
                     OnChange={handleChangeInputFields}
@@ -104,7 +104,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
                 <div className="text-white  my-2">
                   <input
                     type="file"
-                    className="rounded-full w-full "
+                    className="rounded-full w-full text-sm"
                     onChange={handleChange}
                   />
                   {loder && <div>uploading...</div>}
