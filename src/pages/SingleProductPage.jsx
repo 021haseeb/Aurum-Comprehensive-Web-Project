@@ -12,6 +12,7 @@ import "react-multi-carousel/lib/styles.css";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import LoginPromptModal from "../components/LoginPromptModal ";
+import { toast } from "react-toastify";
 // import { FaCaretDown } from "react-icons/fa6";
 // import { FaArrowRightArrowLeft } from "react-icons/fa6";
 // import grphtitlesvg from '../assets/graph.svg'
@@ -80,6 +81,9 @@ function SingleProductPage() {
 
   const handleAddToCart = () => {
     if (isLoggedIn) {
+    if(singleProduct.soldItem==="no"){
+
+
       var NewcCrtArray = [];
       var cartData = localStorage.getItem("cartData");
 
@@ -93,6 +97,10 @@ function SingleProductPage() {
       localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
 
       navigate('/Marketplace')
+
+    }else{
+      toast.warning("This Product is Already Sold")
+    }
 
     } else {
       setShowLoginPrompt(true);
@@ -165,7 +173,6 @@ function SingleProductPage() {
                 {/* <AddToCart text="Add to cart" pageLink="/shoppingCartAurum" */}
                 <AddToCart
                   text="Add to cart"
-
                   CartImg={CartBag}
                   bgColor="#FEBA12"
                   onClick={handleAddToCart}

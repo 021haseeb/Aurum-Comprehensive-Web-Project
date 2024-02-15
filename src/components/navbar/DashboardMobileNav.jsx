@@ -1,23 +1,178 @@
-import React, { useState } from 'react'
-import ProfileDropdown2 from '../ProfileDropdown/ProfileDropdown2';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { logout, reset } from "../../features/auth/authSlice";
+import { toast } from "react-toastify";
+// import './index.css'
+import {
+    UserOutlined, DeploymentUnitOutlined, OrderedListOutlined,
+    FileProtectOutlined, UserAddOutlined, RetweetOutlined
+} from '@ant-design/icons';
 
-function DashboardMobileNav() {
-    const [isOpenMenu, setIsOpenMenu] = useState(false); // Add this line
+import { Link } from 'react-router-dom';
+
+function DashboardMobileNav({ login }) {
+
+    const [profile, setProfile] = useState({});
+    useEffect(() => {
+        setProfile(JSON.parse(localStorage.getItem('user')))
+
+    }, [])
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const logOut = () => {
+        dispatch(logout());
+        dispatch(reset());
+
+        localStorage.removeItem("user");
+        toast.success("Successfully Logged Out")
+        window.location.href = "/"
+    };
+
+    const [isOpenDashMenu, setIsOpenDashMenu] = useState(false); // Add this line
 
     return (
-        <div>
-            <button onClick={() => setIsOpenMenu(!isOpenMenu)} data-drawer-target="default-sidebar" data-drawer-toggle="default-sidebar" aria-controls="default-sidebar" type="button" className="inline-flex items-center p-2 mt-2 ms-3 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600">
-                <span className="sr-only">Open sidebar</span>
-                <svg className="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-                    <path clip-rule="evenodd" fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"></path>
-                </svg>
-            </button>
+        <div className=''>
+            <div className=" bg-yellow-500 h-1 w-[93%] ml-1 md:ml-2 shadow flex justify-center absolute ">
+                <div className="absolute  w-full px-5 py-3 bg-[#1B1B1B] border border-gray-800  rounded-b-xl shadow mt-1">
+                    <ul className="space-y-3 text-white">
+                        {login &&
+                            <>
+                                <div className='w-full flex justify-between items-center gap-1 my-4'>
+                                    <button className='border-yellow-500 border-2 rounded-full  flex justify-center items-center p-2'>
+                                        <FileProtectOutlined className="" />
+                                        {profile.kycVerified === "Verified" && <p className='text-sm text-green-500'>{profile.kycVerified}</p>}
+                                        {profile.kycVerified === "Rejected" && <p className='text-sm text-red-500'>{profile.kycVerified}</p>}
+                                        {profile.kycVerified === "in Review" && <p className='text-sm text-orange-500'>{profile.kycVerified}</p>}
 
-            <aside className={`z-50 w-64  transition-transform ${isOpenMenu ? 'translate-x-0' : '-translate-x-full'} sm:translate-x-0`} >
-                <ProfileDropdown2 />
-            </aside>
+                                    </button>
+                                    {/* <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
+                                    <InsuranceOutlined className="w-5 h-5" />
+                                    <p className='text-sm'>User</p>
+                                </button> */}
+                                </div>
+                                <hr className="border-gray-700 mb-2" />
+                                {/* <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                    <Link to="/SellItem"
+                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                    >
+                                        <div className="mr-3">
+                                            <SwapOutlined className="w-6 h-6" />
+                                        </div>
+                                        Sell
+                                    </Link>
+                                </li> */}
+                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                    <Link to="/DashboadProfile"
+                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                    >
+                                        <div className="mr-3">
+                                            <UserOutlined className="w-6 h-6" />
+                                        </div>
+                                        Dashboard
+                                    </Link>
+                                </li>
+                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                    <Link to="#"
+                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                    >
+                                        <div className="mr-3">
+                                            <DeploymentUnitOutlined className="w-6 h-6" />
+                                        </div>
+                                        Assets
+                                    </Link>
+                                </li>
+                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                    <Link to="/OrderHistory"
+                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                    >
+                                        <div className="mr-3">
+                                            <OrderedListOutlined className="w-6 h-6" />
+                                        </div>
+                                        Orders
+                                    </Link>
+                                </li>
+                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                    <Link to="/Identification"
+                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                    >
+                                        <div className="mr-3">
+                                            <UserAddOutlined className="w-6 h-6" />
+                                        </div>
+                                        Account
+                                    </Link>
+                                </li>
+                                <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                    <Link to="/Referral"
+                                        className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                                    >
+                                        <div className="mr-3">
+                                            <RetweetOutlined className="w-6 h-6" />
+                                        </div>
+                                        Referral
+                                    </Link>
+                                </li>
+                            </>
 
+                        }
+                        {/* <li className="font-medium">
 
+                        <Link to="#"
+                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                        >
+                            <div className="mr-3">
+                                <img
+                                    src={OnOff}
+                                    alt="profile"
+                                    className="w-6 rounded-full cursor-pointer"
+                                // onClick={toggleMode}
+                                />
+                            </div>
+                            Theme
+                        </Link>
+                    </li> */}
+                        {/* <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                            <Link to="/SignUp"
+                                className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
+                            >
+                                <div className="mr-3">
+                                    <UsergroupAddOutlined className="w-6 h-6" />
+                                </div>
+                                SignUp
+                            </Link>
+                        </li> */}
+                        {/* <hr className="dark:border-gray-700" /> */}
+                        {/*  */}
+
+                        {/* <div>
+                            {localStorage.getItem("user") ? (
+                                <div onClick={logOut}>
+                                    <li className="font-medium" onClick={() => setIsOpenDashMenu(!isOpenDashMenu)}>
+                                        <Link
+                                            to="#"
+                                            className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600"
+                                        >
+                                            <div className="mr-3 text-red-600">
+                                                <LogoutOutlined className="w-6 h-6" />
+                                            </div>
+                                            Logout
+                                        </Link>
+                                    </li>
+                                </div>
+                            ) : (
+                                <Link to="/Login" className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600">
+                                    <div className="mr-3 text-yellow-600">
+                                        <LoginOutlined className="w-6 h-6" />
+                                    </div>
+                                    Login
+                                </Link>
+                            )}
+
+                        </div> */}
+                    </ul>
+                </div>
+
+            </div >
         </div >
     )
 }

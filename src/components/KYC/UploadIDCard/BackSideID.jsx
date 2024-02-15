@@ -5,10 +5,10 @@ function BackSideID({ kycDetails, setKycDetails }) {
   const [bsImageUrl, setbsImageUrl] = useState(kycDetails.CNICBack);
   const [loder, setloder] = useState(false);
   const handlebsImage = (URL) => {
-   
+
     setKycDetails((prevState) => ({
       ...prevState,
-      CNICBack:URL
+      CNICBack: URL
     }));
   };
   // upload bsImage
@@ -24,7 +24,7 @@ function BackSideID({ kycDetails, setKycDetails }) {
     handlebsImage("");
   };
   useEffect(() => {
-   ;
+    ;
     console.log(bsImageUrl);
     if (bsImage) {
       handleUpload();
@@ -47,23 +47,24 @@ function BackSideID({ kycDetails, setKycDetails }) {
   };
   // upload bsImage
   return (
-    <div className="my-5">
+    <div className="md:my-5 my-3 w-full">
       <h1 className="text-sm leading-8 tracking-tight  text-white">
         Back side of Id Card
       </h1>
-      <div className="text-white  my-5">
+      <div className="text-white  md:mt-5">
         <input
           type="file"
-          className="rounded-full w-full "
+          className="rounded-full w-full md:text-sm text-[10px]"
           onChange={handleChange}
         />
-        {loder && <div>uploading...</div>}
+        {loder && <div className="text-sm">uploading...</div>}
         {bsImageUrl && (
           <div onClick={reSetbsImage}>
             <img
               src={bsImageUrl}
               alt="Uploaded"
-              style={{ maxWidth: "200px", Height: "200px", marginTop: "20px" }}
+              className="border border-green-500 
+              md:w-full w-[50%]  md:h-[150px]  md:mt-5 mt-3"
             />
           </div>
         )}

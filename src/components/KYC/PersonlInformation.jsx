@@ -7,43 +7,43 @@ import 'react-phone-input-2/lib/style.css'
 import './KycComponents/Kyc.css'
 
 
-function PersonlInformation({kycDetails,setKycDetails}) {
+function PersonlInformation({ kycDetails, setKycDetails }) {
     const [selected, setSelected] = useState(kycDetails.nationality);
     // const [Number, setNumber] = useState(kycDetails.phoneNumber);
-    const [Number, setNumber] = useState('us'+kycDetails.phoneNumber);
+    const [Number, setNumber] = useState('us' + kycDetails.phoneNumber);
 
-    const handleChangeNationality =(code)=>{
+    const handleChangeNationality = (code) => {
         setSelected(code)
         setKycDetails((prevState) => ({
-          ...prevState,
-          nationality:code ,
+            ...prevState,
+            nationality: code,
         }));
-      }
-    const handleChangePhoneNumber =(code)=>{
+    }
+    const handleChangePhoneNumber = (code) => {
         setNumber(code)
         setKycDetails((prevState) => ({
-          ...prevState,
-          phoneNumber:code ,
+            ...prevState,
+            phoneNumber: code,
         }));
-      }
-    const handleChangeFullName =(event)=>{
+    }
+    const handleChangeFullName = (event) => {
         // setNumber(code)
-       
+
         setKycDetails((prevState) => ({
-          ...prevState,
-          fullName:event.target.value ,
+            ...prevState,
+            fullName: event.target.value,
         }));
-      }
-    const handleDateChange =(event)=>{
+    }
+    const handleDateChange = (event) => {
         // setNumber(code)
-       
+
         setKycDetails((prevState) => ({
-          ...prevState,
-          dateOfBirth:event.target.value ,
+            ...prevState,
+            dateOfBirth: event.target.value,
         }));
-      }
-    
-console.log(kycDetails)
+    }
+
+    console.log(kycDetails)
     // Custom styles for the DatePicker input
     const datePickerStyle = {
         background: 'transparent', // Background color
@@ -57,9 +57,9 @@ console.log(kycDetails)
     return (
         <section className="">
             <div className="flex justify-center items-center">
-                <div className="rounded-lg  w-[550px] ">
+                <div className="rounded-lg w-[350px] md:w-[550px] ">
                     <div className="px-5 py-2">
-                        <div className=''>
+                        <div className="">
                             <HeadingDesc
                                 heading="Personal Information"
                                 desc="Identity Information"
@@ -78,7 +78,7 @@ console.log(kycDetails)
                                 <div className="">
                                     <label htmlFor="text" className="block mb-2 text-sm font-medium text-white">Full Name</label>
                                     <input
-                                    onChange={handleChangeFullName}
+                                        onChange={handleChangeFullName}
                                         type="text"
                                         id="text"
                                         className="bg-transparent border border-[#262626] text-white text-sm rounded-md  
@@ -94,7 +94,7 @@ console.log(kycDetails)
                                     <PhoneInput
                                         country={Number}
                                         placeholder="Enter Phone Number"
-                                        onChange={(value) =>handleChangePhoneNumber(value)}
+                                        onChange={(value) => handleChangePhoneNumber(value)}
                                         inputStyle={{
                                             background: 'rgba(0, 0, 0, 0)',
                                             border: '0.5px solid #262626', // Light gray border
