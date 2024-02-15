@@ -10,7 +10,7 @@ function Section2() {
       {/* for mobile */}
       <div className='lg:h-[713px] 2xl:h-[60rem] 2xl:my-28 my-5 lg:my-28 lg:hidden 
        lg:flex-row-reverse justify-center items-center shadow-2xl shadow-black/50'>
-       <div className="lg:w-[50%] mx-[2.5rem] lg:mx-0 flex-col justify-center items-center">
+        <div className="lg:w-[50%] mx-[2.5rem] lg:mx-0 flex-col justify-center items-center">
           <HTD
             heading="Aurum"
             title="Unveiling the World of Aurum Memorabilia"
@@ -20,7 +20,7 @@ function Section2() {
             breathe life into the cherished memories of iconic sports moments and blockbuster
             entertainment, offering a unique platform to buy, sell, and auction memorabilia that
             transcends time." />
-          <Button btnLabel="Join us" bgColor="#FEBA12" arrowColor="black" />
+          <Button btnLabel="Join us" bgColor="#FEBA12" arrowColor="black" pageLink='/ReachUs' />
         </div>
         <div className="flex items-center justify-center lg:w-1/2">
           <img src={person} alt="person" className='lg:w-[65%]' />
@@ -31,10 +31,10 @@ function Section2() {
         style={{
           backgroundImage: `url(${BgSection2})`,
           backgroundSize: '100% ',
-          backgroundRepeat:"no-repeat",
-          backgroundPosition:"cover",
-          marginLeft:"40px", 
-          marginRight:'40px' 
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "cover",
+          marginLeft: "40px",
+          marginRight: '40px'
         }}>
 
         <div className="lg:w-[50%] mx-[2.5rem] 2xl:px-10 flex-col justify-center items-center">
@@ -47,7 +47,7 @@ function Section2() {
             breathe life into the cherished memories of iconic sports moments and blockbuster
             entertainment, offering a unique platform to buy, sell, and auction memorabilia that
             transcends time." />
-          <Button btnLabel="Join us" bgColor="#FEBA12" arrowColor="black" pageLink='/ContactUs'/>
+          <Button btnLabel="Join us" bgColor="#FEBA12" arrowColor="black" pageLink='/ReachUs' />
         </div>
         <div className="flex items-center justify-center lg:w-1/2 ">
           <img src={person} alt="person" className='lg:w-[65%]' />
