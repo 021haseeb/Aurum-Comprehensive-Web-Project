@@ -106,7 +106,7 @@ function Login() {
                 <p className="text-sm text-white">
                   New to Our Platform ?{" "}
                   <Link
-                    to="/register"
+                    to="/SignUp"
                     className="font-medium text-[#FEBA12] hover:underline"
                   >
                     Sign up

@@ -34,7 +34,7 @@ function Header() {
               </Link>
             </li>
             <li>
-              <Link to="/register">
+              <Link to="/SignUp">
                 <FaUser /> Register
               </Link>
             </li>

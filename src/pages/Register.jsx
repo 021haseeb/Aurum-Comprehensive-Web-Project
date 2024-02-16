@@ -10,6 +10,7 @@ import Spinner from "../components/Spinner";
 import InputField from "../components/sellItem/inputFieldWithlabel";
 import LoginAndSign from "../components/button/LoginAndSign";
 import PhoneInput from "react-phone-input-2";
+import 'react-phone-input-2/lib/bootstrap.css'
 import TermAndConditionModel from "../components/sellItem/TermAndConditionModel";
 import UserAgreementModel from "../components/sellItem/UserAgreementModel";
 // import '../index.css';
@@ -60,14 +61,14 @@ function Register() {
   }, [user, isError, isSuccess, message, navigate, dispatch, referralId]);
 
   const onChangePhoneNumber = (e) => {
-   
+
     setFormData((prevState) => ({
       ...prevState,
       phone: e,
     }));
   };
   const onChange = (e) => {
-   
+
     setFormData((prevState) => ({
       ...prevState,
       [e.target.name]: e.target.value,
@@ -89,7 +90,7 @@ function Register() {
         phone: "+" + phone,
         referralCode: referralCode,
       };
-     
+
       dispatch(register(userData));
 
     }
@@ -147,7 +148,7 @@ function Register() {
                     onChange={onChangePhoneNumber}
                     inputStyle={{
                       background: 'rgba(0, 0, 0, 0)',
-                      border: '0.5px solid #262626', // Light gray border
+                      border: '0',
                       // borderBottom: '2px solid white', // Add this line
                       borderRadius: '5px', // Add this line
                       fontFamily: 'Poppins, sans-serif',

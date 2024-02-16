@@ -21,7 +21,6 @@ function ProfileDropdown2({ login }) {
     const logOut = () => {
         dispatch(logout());
         dispatch(reset());
-
         localStorage.removeItem("user");
         toast.success("Successfully Logged Out")
         window.location.href = "/"
