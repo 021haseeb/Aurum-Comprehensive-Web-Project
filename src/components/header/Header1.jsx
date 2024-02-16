@@ -6,7 +6,7 @@ function Header1() {
       <div className="flex items-center justify-center gap-5">
         {/* <span className="bg-[#0EB415] text-white text-sm rounded-xl h-[25px] 
         w-[150px] flex justify-center items-center hover:scale-105 duration-300">Coming Soon</span> */}
-        <span className="text-white text-[14px] cursor-pointer">
+        <span className="text-white text-[12px] md:text-[16px] cursor-pointer">
           Desktop friendly - Mobile Version coming soon ! {environment==="Testing"?"Testing":""}
         </span>
       </div>

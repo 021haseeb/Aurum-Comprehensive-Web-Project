@@ -55,9 +55,9 @@ function Referral() {
           backgroundPosition: "center",
         }}
       >
-        <div className="flex flex-col lg:flex lg:flex-row md:w-[95%] lg:w-full justify-between items-center lg:gap-10  gap-5 p-5  lg:p-10 ">
+        <div className="flex flex-col lg:flex lg:flex-row md:w-[95%] lg:w-full justify-between items-center lg:gap-10  gap-5 p-3.5 lg:p-10 ">
           <div className="lg:w-[50%]  lg:mx-[2.5rem] 2xl:px-10 flex-col justify-center items-center">
-            <h1 className="text-white text-4xl md:text-4xl lg:text-6xl  font-semibold">
+            <h1 className="text-white text-3xl md:text-4xl lg:text-6xl  font-semibold">
               Get more advantage for Trading.
             </h1>
           </div>
