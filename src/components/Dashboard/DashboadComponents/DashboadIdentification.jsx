@@ -32,7 +32,8 @@ function DashboadIdentification() {
                         </h4>
                         {logedUser?.kycVerified === "Rejected" && <div className='text-sm  text-red-600 font-bold'>Rejected</div>}
                         {logedUser?.kycVerified === "Verified" && <div className='text-sm  text-green-600 font-bold'>Verified</div>}
-                        {logedUser?.kycVerified === "in Review" && <div className='text-sm  text-yellow-600 font-bold'>in Review</div>}
+                        {logedUser?.kycVerified === "in Review" && <div className='text-sm  text-yellow-600 font-bold'>In Review</div>}
+                        {logedUser?.kycVerified === "Pending" && <div className='text-sm  text-yellow-600 font-bold'>Pending</div>}
                     </div>
                 </div>
             </div>

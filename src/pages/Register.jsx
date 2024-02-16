@@ -18,7 +18,23 @@ import UserAgreementModel from "../components/sellItem/UserAgreementModel";
 function Register() {
   const [modal, setModal] = useState(false);
   const [userModal, setUserModal] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
+  const [isChecked, setIsChecked] = useState({
+    agreeOnTandC: false,
+    agreeOnAgreement: false,
+    isAurumEmployee: false
+  });
+
+  const updateCheckStatus = (e) => {
+    debugger
+    setIsChecked((prevState) => ({
+      ...prevState,
+      [e.target.name]: !isChecked[e.target.name],
+    }));
+
+  }
+  console.log(isChecked)
+
+
   const [Number, setNumber] = useState("Pk");
   const [formData, setFormData] = useState({
     firstName: "",
@@ -78,7 +94,14 @@ function Register() {
   const onSubmit = (e) => {
     e.preventDefault();
 
-    // navigate('/OtpVerification' ,{ state: "test"});
+    if (!isChecked.agreeOnTandC) {
+      toast.error("Pleace Check terms and conditions.");
+      return
+    }
+    if (!isChecked.agreeOnAgreement) {
+      toast.error("Pleace Check Guidelines and Agreement .");
+      return
+    }
     if (password !== password2) {
       toast.error("Passwords do not match");
     } else {
@@ -89,6 +112,9 @@ function Register() {
         password,
         phone: "+" + phone,
         referralCode: referralCode,
+        agreeOnTandC: isChecked.agreeOnTandC,
+        agreeOnAgreement: isChecked.agreeOnAgreement,
+        isAurumEmployee: isChecked.isAurumEmployee,
       };
 
       dispatch(register(userData));
@@ -195,8 +221,9 @@ function Register() {
                     id="link-checkbox1"
                     type="checkbox"
                     value=""
+                    name="agreeOnTandC"
                     className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
-                    onChange={() => setIsChecked(!isChecked)}
+                    onChange={updateCheckStatus}
                   />
                   <label htmlFor="link-checkbox1" className="ms-2 flex gap-2 text-sm font-medium text-white " onClick={() => setModal(true)}>
                     I agree with the  {''}<p className="text-blue-500 hover:underline">terms and conditions .</p>
@@ -247,8 +274,9 @@ function Register() {
                     id="link-checkbox"
                     type="checkbox"
                     value=""
+                    name="agreeOnAgreement"
                     className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
-                    onChange={() => setIsChecked(!isChecked)}
+                    onChange={updateCheckStatus}
                   />
                   <label htmlFor="link-checkbox" className="ms-2 text-sm font-medium text-white " onClick={() => setUserModal(true)}>
                     By creating this account, I hereby certify that I Agree to the User {''}<p className="text-blue-500 hover:underline">Guidelines and Agreement .</p>
@@ -299,15 +327,12 @@ function Register() {
                     id="link-checkbox"
                     type="checkbox"
                     value=""
+                    name="isAurumEmployee"
                     className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
-
+                    onClick={updateCheckStatus}
                   />I am not Aurum Memorabilia Trading Employee.
                 </div>
                 {/*  */}
-
-
-
-
                 <LoginAndSign Text="Sign Up" disabled={!isChecked} />
                 {/* <p className="text-center text-sm text-white pt-2">OR</p> */}
 
