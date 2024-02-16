@@ -68,7 +68,7 @@ function Dashboard() {
         </div>
 
         <div className="mt-[35px] md:mt-[25px] flex justify-center md:justify-start items-center">
-          <Button btnLabel="Get in touch" bgColor="#FEBA12" arrowColor="black" pageLink='/ContactUs' />
+          <Button btnLabel="Get in touch" bgColor="#FEBA12" arrowColor="black" pageLink='/ReachUs' />
         </div>
       </div>
 

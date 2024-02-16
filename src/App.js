@@ -178,8 +178,7 @@ function App() {
             <Route
               path="/customerCategory"
               exact
-              element={<CustomerCategory />}
-            />
+              element={<CustomerCategory />} />
             <Route path="/Dashboad" exact element={<MainPage />} />
             <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
             <Route path="/Identification" exact element={<DashboadIdentification />} />

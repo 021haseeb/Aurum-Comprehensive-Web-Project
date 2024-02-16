@@ -22,7 +22,7 @@ function Section3() {
               rarity, and a deep appreciation for the cultural significance of each item, Aurum stands as a
               pioneer in the GCC region. Explore our story, woven with a love for the game, the stage, and
               the iconic moments that define our shared history." />
-            <Button btnLabel="Read More" bgColor="#FEBA12" arrowColor="black" pageLink='/AboutUs'/>
+            <Button btnLabel="Read More" bgColor="#FEBA12" arrowColor="black" pageLink='/OurEssence'/>
           </div>
         </div>
         <div className='lg:w-[50%] flex justify-center items-center relative z-10'>
@@ -47,7 +47,7 @@ function Section3() {
               rarity, and a deep appreciation for the cultural significance of each item, Aurum stands as a
               pioneer in the GCC region. Explore our story, woven with a love for the game, the stage, and
               the iconic moments that define our shared history." />
-            <Button btnLabel="Read More" bgColor="#FEBA12" arrowColor="black"  pageLink='/AboutUs'/>
+            <Button btnLabel="Read More" bgColor="#FEBA12" arrowColor="black"  pageLink='/OurEssence'/>
           </div>
         {/* </div> */}
         <div className='lg:w-[50%] flex justify-center items-center relative z-10 '>
