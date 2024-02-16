@@ -69,14 +69,14 @@ const Navbar = () => {
                 Our Essence
               </Link>
             </div>
-            {login &&
-              <Link
-                to="/Marketplace"
-                className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
-              >
-                Marketplace
-              </Link>
-            }
+            {/* {login && */}
+            <Link
+              to="/Marketplace"
+              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
+            >
+              Marketplace
+            </Link>
+            {/* } */}
             <Link
               to="/Verification"
               className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
