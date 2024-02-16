@@ -82,11 +82,6 @@ function OrderTable({ title }) {
 
     ];
 
-
-
-
-
-
     return (
         <div className="rounded-md bg-[#272727] text-white px-5 py-5 shadow-default  sm:px-7.5 ">
             <div className='mb-5 md:w-[40%]'>

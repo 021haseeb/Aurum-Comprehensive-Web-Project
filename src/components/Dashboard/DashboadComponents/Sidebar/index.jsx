@@ -70,13 +70,11 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
               {/* <!-- Menu Item Dashboard --> */}
               <SidebarLinkGroup
                 activeCondition={
-                  pathname === '/' || pathname.includes('dashboard')
-                }
-              >
+                  pathname === '/' || pathname.includes('dashboard')}>
                 {(handleClick, open) => {
                   return (
                     <React.Fragment>
-                      <li>
+                   
                         <NavLink
                           to="/DashboadProfile"
                           className={`hover:bg-[#272727] rounded-lg group relative flex items-center gap-2.5 py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${pathname.includes('calendar') &&
@@ -86,7 +84,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                           <HomeOutlined />
                           Dashboard
                         </NavLink>
-                      </li>
+                     
                       <NavLink
                         to="#"
                         className={`hover:bg-[#272727] rounded-lg group relative flex items-center gap-2.5 px-4 py-2 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${(pathname === '/' ||
@@ -110,9 +108,9 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                           }`}
                       >
                         <ul className="mt-1 mb-5.5 flex flex-col gap-2.5 pl-7">
-                          <li>
+                     
                             <NavLink
-                              to="#"
+                              to="/Assets"
                               className={({ isActive }) =>
                                 'hover:bg-[#272727] rounded-lg group relative py-1 flex items-center gap-2.5  px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white ' +
                                 (isActive && '!text-white')
@@ -120,7 +118,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                             >
                               Overview
                             </NavLink>
-                          </li>
+                       
                         </ul>
                       </div>
                       {/* <!-- Dropdown Menu End --> */}
@@ -162,7 +160,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                           }`}
                       >
                         <ul className="mt-1 mb-5.5 flex flex-col gap-2.5 pl-7">
-                          <li>
+                  
                             <NavLink
                               to="/OrderHistory"
                               className={({ isActive }) =>
@@ -172,7 +170,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                             >
                               Order History
                             </NavLink>
-                          </li>
+               
                           {/* <li>
                             <NavLink
                               to="/forms/form-layout"
@@ -314,7 +312,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
               {/* <!-- Menu Item Forms --> */}
 
               {/* <!-- Menu Item Tables --> */}
-              <li>
+          
                 <NavLink
                   to="/Referral"
                   className={`group relative flex items-center gap-2.5 rounded-sm py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${pathname.includes('tables') && 'bg-graydark dark:bg-meta-4'
@@ -323,7 +321,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                   <RetweetOutlined />
                   Referral
                 </NavLink>
-              </li>
+         
               {/* <!-- Menu Item Tables --> */}
 
               {/* <!-- Menu Item Settings --> */}
@@ -380,7 +378,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
             <ul className="mb-6 flex flex-col gap-1.5">
 
               {/* <!-- Menu Item Settings --> */}
-              <li>
+           
                 <NavLink
                   to="/settings"
                   className={`hover:bg-[#272727] rounded-lg group relative flex items-center gap-2.5 py-2 px-4 font-medium text-bodydark1 duration-300 ease-in-out hover:bg-graydark dark:hover:bg-meta-4 ${pathname.includes('settings') &&
@@ -418,7 +416,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                   </svg>
                   Settings
                 </NavLink>
-              </li>
+      
               {/* <!-- Menu Item Settings --> */}
 
               {/* <!-- Menu Item Chart --> */}
@@ -459,7 +457,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                   </svg>
                   Chart
                 </NavLink>
-              </li> */}
+              </li> */} 
               {/* <!-- Menu Item Chart --> */}
 
             </ul>

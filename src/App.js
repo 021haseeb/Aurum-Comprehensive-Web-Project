@@ -56,6 +56,7 @@ import Referral from "./components/Dashboard/DashboadComponents/Referral";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import UserGuidence from "./pages/UserGuidence";
 import DashboardMobileNav from "./components/navbar/DashboardMobileNav";
+import Assets from "./components/Dashboard/Assets";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -178,13 +179,13 @@ function App() {
             <Route
               path="/customerCategory"
               exact
-              element={<CustomerCategory />}
-            />
+              element={<CustomerCategory />} />
             <Route path="/Dashboad" exact element={<MainPage />} />
             <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
             <Route path="/Identification" exact element={<DashboadIdentification />} />
             <Route path="/OrderHistory" exact element={<OrderHistory />} />
             <Route path="/Referral" exact element={<Referral />} />
+            <Route path="/Assets" exact element={<Assets />} />
             <Route path="/OrderHistory/:orderId" exact element={<OrderHistory />} />
 
           </Routes>

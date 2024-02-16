@@ -30,16 +30,36 @@ export const getUserById = createAsyncThunk(
     }
   }
 );
+export const getCurrentUserDetails = createAsyncThunk(
+  "auth/getCurrentUserDetails",
+  async (_, thunkAPI) => {
+    try {
+      // const token = thunkAPI.getState().auth.user.Token
+
+      const token = JSON.parse(localStorage.getItem("token"));
+      debugger
+      return await authService.getCurrentUserDetails(token); // Assuming authService has a function for this
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 
 // Register user
 export const register = createAsyncThunk(
   "auth/register",
   async (user, thunkAPI) => {
-    
+
     try {
       return await authService.register(user);
     } catch (error) {
-      
+
       const message =
         (error.response &&
           error.response.data &&
@@ -54,11 +74,11 @@ export const register = createAsyncThunk(
 export const confirmRegOTP = createAsyncThunk(
   "auth/confirmRegOTP",
   async (user, thunkAPI) => {
-    
+
     try {
       return await authService.confirmRegOTP(user);
     } catch (error) {
-      
+
       const message =
         (error.response &&
           error.response.data &&
@@ -73,11 +93,11 @@ export const confirmRegOTP = createAsyncThunk(
 export const confirmLoginOTP = createAsyncThunk(
   "auth/confirmLoginOTP",
   async (user, thunkAPI) => {
-    
+
     try {
       return await authService.confirmLoginOTP(user);
     } catch (error) {
-      
+
       const message =
         (error.response &&
           error.response.data &&
@@ -92,11 +112,11 @@ export const confirmLoginOTP = createAsyncThunk(
 export const resendLoginOTP = createAsyncThunk(
   "auth/resendLoginOTP",
   async (user, thunkAPI) => {
-    
+
     try {
       return await authService.resendLoginOTP(user);
     } catch (error) {
-      
+
       const message =
         (error.response &&
           error.response.data &&
@@ -113,7 +133,7 @@ export const login = createAsyncThunk("auth/login", async (user, thunkAPI) => {
   try {
     return await authService.login(user);
   } catch (error) {
-    
+
     const message =
       (error.response && error.response.data && error.response.data.message) ||
       error.message ||
@@ -183,6 +203,21 @@ export const authSlice = createSlice({
         state.user = action.payload;
       })
       .addCase(register.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.isSuccess = false;
+        state.message = action.payload;
+        state.user = null;
+      })
+      .addCase(getCurrentUserDetails.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(getCurrentUserDetails.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.user = action.payload;
+      })
+      .addCase(getCurrentUserDetails.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.isSuccess = false;
