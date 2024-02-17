@@ -23,8 +23,8 @@ function Assets() {
                                     <FaEyeSlash onClick={() => SetEyeOpen(!isEyeOpen)} />}
                             </span>
 
-                            <h1 className='text-2xl font-semibold'>{(isEyeOpen === false) ? '5.00' : '*****'} <span className='text-yellow-500 text-sm font-mono'>BHD</span></h1>
-                            <h1 className='text-sm font-mono'>≈ BHD {(isEyeOpen === false) ? '5.00' : '*****'}</h1>
+                            <h1 className='text-2xl font-semibold'>{(isEyeOpen === false) ? '0.00' : '*****'} <span className='text-yellow-500 text-sm font-mono'>BHD</span></h1>
+                            <h1 className='text-sm font-mono'>≈ BHD {(isEyeOpen === false) ? '0.00' : '*****'}</h1>
                         </div>
 
                         <div className=' flex justify-between items-center gap-5 '>
