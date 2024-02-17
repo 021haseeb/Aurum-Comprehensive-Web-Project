@@ -42,15 +42,16 @@ export default function Trade() {
     dispatch(getCurrentUserDetails());
   }, []);
   useEffect(() => {
-    console.log(user, isLoading, isError, isSuccess)
+    // console.log(user, isLoading, isError, isSuccess)
+    if (isError) {
+      localStorage.clear()
+      navigate("/")
+    }
     debugger
     if (user.kycVerified) {
+
       localStorage.setItem("user", JSON.stringify(user));
-      // if (!user.kycVerified) {
-      //   toast.warning('Add Your KYC.')
-      //   navigate("/KYC")
-      //   return
-      // }
+
 
       if (user.kycVerified === 'Rejected') {
         toast.error('You cant Use Market Place.')

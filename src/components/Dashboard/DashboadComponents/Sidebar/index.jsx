@@ -110,7 +110,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
                         <ul className="mt-1 mb-5.5 flex flex-col gap-2.5 pl-7">
                      
                             <NavLink
-                              to="#"
+                              to="/Assets"
                               className={({ isActive }) =>
                                 'hover:bg-[#272727] rounded-lg group relative py-1 flex items-center gap-2.5  px-4 font-medium text-bodydark2 duration-300 ease-in-out hover:text-white ' +
                                 (isActive && '!text-white')

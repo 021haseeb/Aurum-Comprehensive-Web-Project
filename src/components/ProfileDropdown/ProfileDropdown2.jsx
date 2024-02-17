@@ -70,7 +70,7 @@ function ProfileDropdown2({ login }) {
                                 </Link>
                             </li>
                             <li className="font-medium" >
-                                <Link to="#"
+                                <Link to="/Assets"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                 >
                                     <div className="mr-3">
