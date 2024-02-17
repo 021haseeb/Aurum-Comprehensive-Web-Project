@@ -106,11 +106,11 @@ const sideNaveBarList = [
       // { value: 'SPORT_INVESTORS', label: 'SPORT_INVESTORS', checked: false },
     ],
   },
-  {
-    id: "soldItem",
-    name: "Show Only",
-    options: [{ value: "Show Only", label: "Sold Items", checked: false }],
-  },
+  // {
+  //   id: "soldItem",
+  //   name: "Show Only",
+  //   options: [{ value: "Show Only", label: "Sold Items", checked: false }],
+  // },
 ];
 
 function classNames(...classes) {

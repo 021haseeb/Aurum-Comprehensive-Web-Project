@@ -32,7 +32,8 @@ function DashboadIdentification() {
                         </h4>
                         {logedUser?.kycVerified === "Rejected" && <div className='text-sm  text-red-600 font-bold'>Rejected</div>}
                         {logedUser?.kycVerified === "Verified" && <div className='text-sm  text-green-600 font-bold'>Verified</div>}
-                        {logedUser?.kycVerified === "in Review" && <div className='text-sm  text-yellow-600 font-bold'>in Review</div>}
+                        {logedUser?.kycVerified === "in Review" && <div className='text-sm  text-yellow-600 font-bold'>In Review</div>}
+                        {logedUser?.kycVerified === "Pending" && <div className='text-sm  text-yellow-600 font-bold'>Pending</div>}
                     </div>
                 </div>
             </div>
@@ -49,7 +50,7 @@ function DashboadIdentification() {
                         <div className='w-full flex justify-between items-center gap-5 '>
                             <Link to="/KYC" className='w-full'>
                                 <button className='bg-yellow-500 rounded-lg w-full  flex justify-center items-center p-2'>
-                                    <p className='text-base'>Start Form Beginning</p>
+                                    <p className='text-base'>Start From Beginning</p>
                                 </button>
                             </Link>
                             {/* <button className='bg-gray-700 text-white rounded-lg w-[50%]  flex justify-center items-center p-2'>

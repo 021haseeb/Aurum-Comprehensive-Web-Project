@@ -9,11 +9,15 @@ import AddToCartBar from "./AddToCartBar/AddToCartBar";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { fetchProducts } from "../features/product/productSlice";
+import { getCurrentUserDetails } from "../features/auth/authSlice";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import WishList from "./wishlist/WishList";
 import Sidebar from "./SidebarFilter/Sidebar";
 import TopTabs from "./TopTabs/TopTabs";
 import TradeCheckBox from "./CheckBox/TradeCheckBox";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+
 export default function Trade() {
   const [currentPage, setCurrentPage] = useState(1);
   // const [totalPages, setTotalPages] = useState(1);
@@ -30,19 +34,67 @@ export default function Trade() {
     limit: 12,
     page: 1,
   });
+
+  const navigate = useNavigate();
+  const { products } = useSelector((state) => state.products);
+  const { user, isLoading, isError, isSuccess } = useSelector((state) => state.auth);
+
+
+  useEffect(() => {
+    dispatch(getCurrentUserDetails());
+  }, []);
+
+  // useEffect(() => {
+  //   // console.log(user, isLoading, isError, isSuccess)
+  //   if (isError) {
+  //     localStorage.clear()
+  //     navigate("/")
+  //   }
+  //   debugger
+  //   if (user.kycVerified) {
+  //     localStorage.setItem("user", JSON.stringify(user));
+  //     if (user.kycVerified === 'Rejected') {
+  //       toast.error('You cant Use Market Place.')
+  //       navigate("/")
+  //       return
+  //     }
+  //     if (user.kycVerified === 'Pending') {
+  //       toast.warning('Compelete Your KYC now it is pending.')
+  //       navigate("/KYC")
+  //       return
+  //     }
+  //     if (user.kycVerified === 'in Review') {
+  //       toast.warning('Your KYC is Under Review. ')
+  //       navigate("/")
+  //       return
+  //     }
+
+  //   } else {
+  //     if (!user.kycVerified) {
+  //       toast.warning('Add Your KYC.')
+  //       navigate("/KYC")
+  //       return
+  //     }
+  //   }
+  // }, [user, isLoading, isError, isSuccess]);
+
+
+
   const [wishlistDatils, setWishlistDetails] = useState(
     getWishlistIdsFromLocalStorage()
   );
   const dispatch = useDispatch();
 
   const fetchData = async () => {
-    await dispatch(fetchProducts(filters));
+    dispatch(fetchProducts(filters));
 
   };
+
+
   useEffect(() => {
     fetchData();
   }, [filters]);
-  const { products } = useSelector((state) => state.products);
+
 
   useEffect(() => {
     var data = getWishlistIdsFromLocalStorage()

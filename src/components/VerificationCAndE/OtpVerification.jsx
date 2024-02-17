@@ -53,10 +53,10 @@ function OtpVerification() {
 
     // const phoneOTP = phoneOtp.join("");
     const emailOTP = emailOtp.join("");
-    
-    if ( emailOTP.length) {
+
+    if (emailOTP.length) {
       const userData = {
-        
+
         emailOTP,
         userId: location.state.userId,
         // userId:"65b8dddb4f3317c205f5c9e3"
@@ -87,7 +87,7 @@ function OtpVerification() {
   }
   return (
     <div className="flex justify-center items-center my-10 ">
-      <div className="rounded-lg shadow  bg-[#1B1B1B] p-10 w-[550px] ">
+      <div className="rounded-lg shadow  bg-[#1B1B1B] md:p-10 p-8 w-[400px] md:w-[550px] ">
         <h1 className="text-white font-semibold text-xl">
           {" "}
           Please enter the OTP to verify your Account

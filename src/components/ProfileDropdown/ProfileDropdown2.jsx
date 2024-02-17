@@ -21,7 +21,6 @@ function ProfileDropdown2({ login }) {
     const logOut = () => {
         dispatch(logout());
         dispatch(reset());
-
         localStorage.removeItem("user");
         toast.success("Successfully Logged Out")
         window.location.href = "/"
@@ -37,9 +36,11 @@ function ProfileDropdown2({ login }) {
                             <div className='w-full flex justify-between items-center gap-1 my-4'>
                                 <button className='border-yellow-500 border-2 rounded-full  flex justify-center items-center p-2'>
                                     <FileProtectOutlined className="" />
-                                    {profile.kycVerified === "Verified" && <p className='text-sm font-semibold text-green-500'>{profile.kycVerified}</p>}
-                                    {profile.kycVerified === "Rejected" && <p className='text-sm font-semibold text-red-500'>{profile.kycVerified}</p>}
-                                    {profile.kycVerified === "in Review" && <p className='text-sm font-semibold text-orange-500'>{profile.kycVerified}</p>}
+                                    {profile.kycVerified === "Verified" && <p className='text-sm  text-green-500 ml-2'>{profile.kycVerified}</p>}
+                                    {profile.kycVerified === "Rejected" && <p className='text-sm  text-red-500 ml-2'>{profile.kycVerified}</p>}
+                                    {profile.kycVerified === "in Review" && <p className='text-sm  text-yellow-600 ml-2'>{profile.kycVerified}</p>}
+                                    {profile.kycVerified === "Pending" && <p className='text-sm  text-yellow-600 ml-2'>{profile.kycVerified}</p>}
+
 
                                 </button>
                                 {/* <button className='bg-gray-700 text-white rounded-full  flex justify-center items-center px-2 py-1'>
@@ -69,7 +70,7 @@ function ProfileDropdown2({ login }) {
                                 </Link>
                             </li>
                             <li className="font-medium" >
-                                <Link to="#"
+                                <Link to="/Assets"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                                 >
                                     <div className="mr-3">

@@ -70,7 +70,7 @@ const Tab = () => (
             </Tabs.TabPane>
         ))}
     </Tabs>
-  
+
 );
 
 export default Tab;

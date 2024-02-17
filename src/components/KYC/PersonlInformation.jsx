@@ -5,6 +5,7 @@ import { DatePicker } from "antd";
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import './KycComponents/Kyc.css'
+import Datepicker from 'flowbite-datepicker/Datepicker';
 
 
 function PersonlInformation({ kycDetails, setKycDetails }) {
@@ -119,9 +120,6 @@ function PersonlInformation({ kycDetails, setKycDetails }) {
                                         value={kycDetails.dateOfBirth}
                                     />
                                 </div>
-
-
-
 
                             </form>
                             {/* <LoginAndSign Text="Continue" /> */}
