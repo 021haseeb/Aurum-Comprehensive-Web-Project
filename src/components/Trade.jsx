@@ -38,9 +38,12 @@ export default function Trade() {
   const navigate = useNavigate();
   const { products } = useSelector((state) => state.products);
   const { user, isLoading, isError, isSuccess } = useSelector((state) => state.auth);
+
+
   useEffect(() => {
     dispatch(getCurrentUserDetails());
   }, []);
+
   useEffect(() => {
     // console.log(user, isLoading, isError, isSuccess)
     if (isError) {
@@ -49,10 +52,7 @@ export default function Trade() {
     }
     debugger
     if (user.kycVerified) {
-
       localStorage.setItem("user", JSON.stringify(user));
-
-
       if (user.kycVerified === 'Rejected') {
         toast.error('You cant Use Market Place.')
         navigate("/")
@@ -77,6 +77,8 @@ export default function Trade() {
       }
     }
   }, [user, isLoading, isError, isSuccess]);
+
+
 
   const [wishlistDatils, setWishlistDetails] = useState(
     getWishlistIdsFromLocalStorage()

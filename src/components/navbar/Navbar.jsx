@@ -53,7 +53,7 @@ const Navbar = () => {
   return (
     <nav className={` shadow-md shadow-bottom lg:px-0 px-2 md:px-4 ${bgColor}`}>
       <div className="lg:px-16 2xl:px-32 ">
-        <div className="flex justify-between items-center lg:py-0  py-2">
+        <div className="flex justify-between items-center lg:py-0 py-2">
           <div className=" flex justify-center items-center">
             <Link to="/">
               <img src={Logo} alt="Logo" className="w-[100px] h-full" />
@@ -69,12 +69,14 @@ const Navbar = () => {
                 Our Essence
               </Link>
             </div>
-            <Link
-              to="/Marketplace"
-              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
-            >
-              Marketplace
-            </Link>
+            {login &&
+              <Link
+                to="/Marketplace"
+                className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
+              >
+                Marketplace
+              </Link>
+            }
             <Link
               to="/Verification"
               className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
