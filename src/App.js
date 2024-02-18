@@ -57,6 +57,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import UserGuidence from "./pages/UserGuidence";
 import DashboardMobileNav from "./components/navbar/DashboardMobileNav";
 import Assets from "./components/Dashboard/Assets";
+import CheckoutWithAurumPay from "./components/AurumPay/CheckoutWithAurumPay";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -186,6 +187,7 @@ function App() {
             <Route path="/OrderHistory" exact element={<OrderHistory />} />
             <Route path="/Referral" exact element={<Referral />} />
             <Route path="/Assets" exact element={<Assets />} />
+            <Route path="/CheckoutWithAurumPay" exact element={<CheckoutWithAurumPay />} />
             <Route path="/OrderHistory/:orderId" exact element={<OrderHistory />} />
 
           </Routes>

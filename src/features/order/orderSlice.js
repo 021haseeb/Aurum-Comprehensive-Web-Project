@@ -78,6 +78,23 @@ export const placeOrderForEmail = createAsyncThunk(
     }
   }
 );
+// placeOrderWithAurumPay
+export const placeOrderWithAurumPay = createAsyncThunk(
+  "orders/placeOrderForEmail",
+  async (data, thunkAPI) => {
+    try {
+      return await orderService.placeOrderWithAurumPay(data);
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 
 // Fetch all orders
 export const fetchOrders = createAsyncThunk(
@@ -153,6 +170,7 @@ const orderSlice = createSlice({
   name: "orders",
   initialState,
   reducers: { resetOrders: (state) => initialState },
+  
   extraReducers: (builder) => {
     builder
       .addCase(fetchOrders.pending, (state) => {
