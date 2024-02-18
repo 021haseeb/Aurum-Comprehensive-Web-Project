@@ -44,39 +44,46 @@ export default function Trade() {
     dispatch(getCurrentUserDetails());
   }, []);
 
-  // useEffect(() => {
-  //   // console.log(user, isLoading, isError, isSuccess)
-  //   if (isError) {
-  //     localStorage.clear()
-  //     navigate("/")
-  //   }
-  //   debugger
-  //   if (user.kycVerified) {
-  //     localStorage.setItem("user", JSON.stringify(user));
-  //     if (user.kycVerified === 'Rejected') {
-  //       toast.error('You cant Use Market Place.')
-  //       navigate("/")
-  //       return
-  //     }
-  //     if (user.kycVerified === 'Pending') {
-  //       toast.warning('Compelete Your KYC now it is pending.')
-  //       navigate("/KYC")
-  //       return
-  //     }
-  //     if (user.kycVerified === 'in Review') {
-  //       toast.warning('Your KYC is Under Review. ')
-  //       navigate("/")
-  //       return
-  //     }
+  useEffect(() => {
+    debugger
+    // console.log(user, isLoading, isError, isSuccess)
+    if (isError) {
+      localStorage.clear()
+      toast.warning('Please Login again')
+      navigate("/")
+      return
+    }
+    if(!JSON.parse(localStorage.getItem("user"))){
+      toast.warning("Please Login First")
+      navigate("/")
+      return 
+    }
+    if (user?.kycVerified) {
+      localStorage.setItem("user", JSON.stringify(user));
+      if (user.kycVerified === 'Rejected') {
+        toast.error('You cant Use Market Place.')
+        navigate("/")
+        return
+      }
+      if (user?.kycVerified === 'Pending') {
+        toast.warning('Compelete Your KYC now it is pending.')
+        navigate("/KYC")
+        return
+      }
+      if (user?.kycVerified === 'in Review') {
+        toast.warning('Your KYC is Under Review. ')
+        navigate("/")
+        return
+      }
 
-  //   } else {
-  //     if (!user.kycVerified) {
-  //       toast.warning('Add Your KYC.')
-  //       navigate("/KYC")
-  //       return
-  //     }
-  //   }
-  // }, [user, isLoading, isError, isSuccess]);
+    } else {
+      if (!user?.kycVerified) {
+        toast.warning('Add Your KYC.')
+        navigate("/KYC")
+        return
+      }
+    }
+  }, [user, isLoading, isError, isSuccess]);
 
 
 

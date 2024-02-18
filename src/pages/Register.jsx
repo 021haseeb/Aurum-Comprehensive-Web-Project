@@ -242,10 +242,7 @@ function Register() {
                    transition-all duration-300 top-[20%] lg:left-[23%] overflow-y-scroll scrollbar-hide `}
                       role="dialog"
                       aria-modal="true"
-                      aria-labelledby="modal-headline"
-
-
-                    >
+                      aria-labelledby="modal-headline" >
                       <div className="w-full  transition-all transform sm:max-w-2xl">
                         <div className="modal-box rounded-md flex flex-col justify-center items-center">
                           <form method="dialog">
@@ -281,7 +278,6 @@ function Register() {
                   <label htmlFor="link-checkbox" className="ms-2 text-sm font-medium text-white " onClick={() => setUserModal(true)}>
                     By creating this account, I hereby certify that I Agree to the User {''}<p className="text-blue-500 hover:underline">Guidelines and Agreement .</p>
                   </label>
-
                   {userModal && (
                     <dialog
                       id="my_modal_3"
@@ -295,10 +291,7 @@ function Register() {
                    transition-all duration-300 top-[20%] lg:left-[23%] overflow-y-scroll scrollbar-hide `}
                       role="dialog"
                       aria-modal="true"
-                      aria-labelledby="modal-headline"
-
-
-                    >
+                      aria-labelledby="modal-headline" >
                       <div className="w-full  transition-all transform sm:max-w-2xl">
                         <div className="modal-box rounded-md flex flex-col justify-center items-center">
                           <form method="dialog">

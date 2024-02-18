@@ -27,6 +27,13 @@ const placeOrderForEmail = async (data) => {
 
   return response.data;
 };
+// place Order With AurumPay
+const placeOrderWithAurumPay = async (data) => {
+
+  const response = await axios.post(API_URL+"aurumPay", data);
+
+  return response.data;
+};
 
 // Get order by ID
 const getOrderById = async (orderId) => {
@@ -71,6 +78,7 @@ const checkPaymentStatus = async (filters) => {
 const orderService = {
   placeOrder,
   placeOrderForEmail,
+  placeOrderWithAurumPay,
   getOrderById,
   getOrdersByUser,
   fetchAllOrders,
