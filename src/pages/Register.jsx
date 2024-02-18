@@ -232,14 +232,14 @@ function Register() {
                   {modal && (
                     <dialog
                       id="my_modal_3"
-                      className={`h-[75%] w-[50%] rounded-lg modal inset-0 z-10 flex 
+                      className={`h-[75%] w-[40%] rounded-lg modal inset-0 z-10 flex 
                    flex-col items-center justify-center  
                    shadow-lg  transform transition-all bg-[#272727]
                    sm:justify-start ${modal
                           ? "opacity-100 translate-y-0"
                           : "opacity-0 -translate-y-4 sm:translate-y-0"
                         } 
-                   transition-all duration-300 top-[20%] lg:left-[23%] overflow-y-scroll scrollbar-hide `}
+                   transition-all duration-300 top-[20%] lg:left-[30%] overflow-y-scroll scrollbar-hide `}
                       role="dialog"
                       aria-modal="true"
                       aria-labelledby="modal-headline" >
@@ -281,14 +281,14 @@ function Register() {
                   {userModal && (
                     <dialog
                       id="my_modal_3"
-                      className={`h-[75%] w-[50%] rounded-lg modal inset-0 z-10 flex 
+                      className={`h-[75%] w-[40%] rounded-lg modal inset-0 z-10 flex 
                    flex-col items-center justify-center  
                    shadow-lg  transform transition-all bg-[#272727]
                    sm:justify-start ${userModal
                           ? "opacity-100 translate-y-0"
                           : "opacity-0 -translate-y-4 sm:translate-y-0"
                         } 
-                   transition-all duration-300 top-[20%] lg:left-[23%] overflow-y-scroll scrollbar-hide `}
+                   transition-all duration-300 top-[20%] lg:left-[30%] overflow-y-scroll scrollbar-hide `}
                       role="dialog"
                       aria-modal="true"
                       aria-labelledby="modal-headline" >

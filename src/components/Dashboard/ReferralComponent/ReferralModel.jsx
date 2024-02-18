@@ -25,31 +25,17 @@ function ReferralModel({ visible, onClose }) {
 
     console.log(users, isLoading, isError, isSuccess, message)
     return (
-        <>
-            <div onClick={handleOnClose} className='text-white fixed inset-0 bg-black bg-opacity-30 
-        backdrop-blur-sm z-10 flex justify-center items-center' >
-            </div>
-            <dialog
+        <div onClick={handleOnClose} className="fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-10 flex justify-center items-center">
+            <div
                 id="my_modal_3"
                 className={`rounded-xl modal inset-0 z-10 flex 
                     flex-col items-center justify-center  
-                    shadow-lg  transform transition-all bg-[#272727] 
-                    sm:justify-start 
-                            ? "opacity-100 translate-y-0"
-                            : "opacity-0 -translate-y-4 sm:translate-y-0"
-                        } 
-                    transition-all duration-300  
-                    top-[20%] left-[3%] md:top-[25%] md:left-[12%] lg:top-[10%] lg:left-[26%]  2xl:left-[35%] 2xl:top-[12%]
-                    `}
+                    shadow-lg  transform transition-all bg-[#272727]  duration-300 `}
                 role="dialog"
                 aria-modal="true"
-                aria-labelledby="modal-headline"
-
-            >
-                <div className="w-full  transition-all transform sm:max-w-2xl">
+                aria-labelledby="modal-headline" >
+                <div className="w-full  transition-all transform sm:max-w-2xl rounded-lg">
                     <div className="modal-box rounded-md flex flex-col justify-center items-center">
-                        <form method="dialog">
-                        </form>
                         <div
                             className={`w-[25rem] md:w-[35rem] h-[12rem] md:h-[15rem] 2xl:h-[17rem] rounded-xl  flex justify-center items-center`}
                             style={{
@@ -87,8 +73,9 @@ function ReferralModel({ visible, onClose }) {
                         </div>
                     </div>
                 </div>
-            </dialog>
-        </>
+            </div>
+        </div>
+
     )
 }
 

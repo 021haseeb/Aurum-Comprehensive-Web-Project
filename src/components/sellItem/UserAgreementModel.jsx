@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 
 function UserAgreementModel() {
     return (
-        <div className="px-10  py-5">
+        <div className="p-10">
             <h1 className="text-[25px]  font-semibold text-[#FEBA12] my-5 text-center capitalize">
                 User Guidelines and Agreement
             </h1>

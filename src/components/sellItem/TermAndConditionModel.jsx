@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 function TermAndConditionModel() {
 
     return (
-        <div className="px-10  py-5">
+        <div className="p-10">
             <h1 className="text-[25px] font-semibold text-[#FEBA12] mb-5 text-center capitalize">
                 Privacy Policy of Aurum Memorabilia
             </h1>

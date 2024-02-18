@@ -9,21 +9,12 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
 
 
     return (
-        <>
-            <div className='text-white fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm z-10 flex justify-center items-center' >
-            </div>
-            <dialog
+        <div className="fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
+            <div
                 id="my_modal_3"
                 className={`rounded-xl modal inset-0 z-10 flex 
                     flex-col items-center justify-center  
-                    shadow-lg  transform transition-all bg-[#272727] 
-                    sm:justify-start 
-                            ? "opacity-100 translate-y-0"
-                            : "opacity-0 -translate-y-4 sm:translate-y-0"
-                        } 
-                    transition-all duration-300  
-                    top-[20%] left-[3%] md:top-[25%] md:left-[12%] lg:top-[70%] lg:left-[27%]  2xl:left-[35%] 2xl:top-[20%]
-                    `}
+                    shadow-lg  transform transition-all bg-[#272727] `}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="modal-headline">
@@ -56,8 +47,6 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
                                 </ol>
                             </h1>
                             <div className="flex justify-between w-full gap-5 mt-5">
-                                {/* <Prebutton text="Cancel" onClick={handleOnClose} /> */}
-                                {/* <Nextbutton pageLink="/" /> */}
                                 <button
                                     type="button"
                                     className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
@@ -68,8 +57,8 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
                         </div>
                     </div>
                 </div>
-            </dialog>
-        </>
+            </div>
+        </div>
     )
 }
 
