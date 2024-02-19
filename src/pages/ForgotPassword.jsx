@@ -44,8 +44,7 @@ function ForgotPassword() {
         e.preventDefault();
         const userData = {
             email,
-            password,
-            confirmPassword,
+            newPassword:password,
         };
         if (password === confirmPassword) {
             dispatch(ForgetPasword(userData));

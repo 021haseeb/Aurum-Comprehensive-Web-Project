@@ -142,7 +142,7 @@ export const login = createAsyncThunk("auth/login", async (user, thunkAPI) => {
   }
 });
 // Forget Pasword
-export const ForgetPasword = createAsyncThunk("auth/ForgetPasword", async (user, thunkAPI) => {
+export const ForgetPasword = createAsyncThunk("auth/login", async (user, thunkAPI) => {
   try {
     return await authService.ForgetPasword(user);
   } catch (error) {
