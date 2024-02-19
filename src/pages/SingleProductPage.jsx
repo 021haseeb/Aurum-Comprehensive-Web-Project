@@ -8,38 +8,13 @@ import AddToCart from "../components/button/AddToCart";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/product/productSlice";
+import { getCurrentUserDetails } from "../features/auth/authSlice";
 import "react-multi-carousel/lib/styles.css";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import LoginPromptModal from "../components/LoginPromptModal ";
 import { toast } from "react-toastify";
-// import { FaCaretDown } from "react-icons/fa6";
-// import { FaArrowRightArrowLeft } from "react-icons/fa6";
-// import grphtitlesvg from '../assets/graph.svg'
-// import {
-//   LineChart,
-//   Line,
-//   XAxis,
-//   YAxis,
-//   CartesianGrid,
-//   Tooltip,
-//   Legend
-// } from "recharts";
 
-// const data = [
-//   { name: 'Jan', Volume: 4000 ,price:580 },
-//   { name: 'Feb', Volume: 3000 },
-//   { name: 'Mar', Volume: 2000 },
-//   { name: 'Apr', Volume: 2780,price:1500 },
-//   { name: 'May', Volume: 1890 },
-//   { name: 'Jun', Volume: 2390 },
-//   { name: 'Jul', Volume: 3880 },
-//   { name: 'Aug', Volume: 200 },
-//   { name: 'Sep', Volume: 2780 },
-//   { name: 'Oct', Volume: 1890,price:780},
-//   { name: 'Nov', Volume: 2390 },
-//   { name: 'Dec', Volume: 3490,price:25 },
-// ];
 function SingleProductPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
@@ -55,8 +30,11 @@ function SingleProductPage() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const { products } = useSelector((state) => state.products);
-
+  const { user, isLoading, isError, isSuccess } = useSelector((state) => state.auth);
   const [singleProduct, SetSingleProduct] = useState({});
+  useEffect(() => {
+    dispatch(getCurrentUserDetails());
+  }, []);
   useEffect(() => {
 
     if (!products?.products?.length) {
@@ -72,6 +50,46 @@ function SingleProductPage() {
     }
   }, [productId, dispatch]);
 
+  // useEffect(() => {
+  //   debugger
+  //   if (isError) {
+  //     localStorage.clear()
+  //     toast.warning('Please Login again')
+  //     navigate("/")
+  //     return
+  //   }
+  //   if(!JSON.parse(localStorage.getItem("user"))){
+  //     toast.warning("Please Login First")
+  //     navigate("/")
+  //     return 
+  //   }
+  //   if (user?.kycVerified) {
+  //     localStorage.setItem("user", JSON.stringify(user));
+  //     if (user.kycVerified === 'Rejected') {
+  //       toast.error('You cant Use Market Place.')
+  //       navigate("/")
+  //       return
+  //     }
+  //     if (user?.kycVerified === 'Pending') {
+  //       toast.warning('Compelete Your KYC now it is pending.')
+  //       navigate("/KYC")
+  //       return
+  //     }
+  //     if (user?.kycVerified === 'in Review') {
+  //       toast.warning('Your KYC is Under Review. ')
+  //       navigate("/")
+  //       return
+  //     }
+
+  //   } else {
+  //     if (!user?.kycVerified) {
+  //       toast.warning('Add Your KYC.')
+  //       navigate("/KYC")
+  //       return
+  //     }
+  //   }
+  // }, [user, isLoading, isError, isSuccess]);
+
   // Inline style for the graph container
   const graphContainerStyle = {
     overflow: 'hidden',
@@ -82,7 +100,42 @@ function SingleProductPage() {
   const handleAddToCart = () => {
     if (isLoggedIn) {
     if(singleProduct.soldItem==="no"){
-
+      if (isError) {
+        localStorage.clear()
+        toast.warning('Please Login again')
+        navigate("/")
+        return
+      }
+      if(!JSON.parse(localStorage.getItem("user"))){
+        toast.warning("Please Login First")
+        navigate("/")
+        return 
+      }
+      if (user?.kycVerified) {
+        localStorage.setItem("user", JSON.stringify(user));
+        if (user.kycVerified === 'Rejected') {
+          toast.error('You cant buy any Item.')
+          navigate("/")
+          return
+        }
+        if (user?.kycVerified === 'Pending') {
+          toast.warning('Compelete Your KYC now it is pending.')
+          navigate("/KYC")
+          return
+        }
+        if (user?.kycVerified === 'in Review') {
+          toast.warning('Your KYC is Under Review. ')
+          navigate("/")
+          return
+        }
+  
+      } else {
+        if (!user?.kycVerified) {
+          toast.warning('Add Your KYC.')
+          navigate("/KYC")
+          return
+        }
+      }
 
       var NewcCrtArray = [];
       var cartData = localStorage.getItem("cartData");
@@ -181,68 +234,6 @@ function SingleProductPage() {
             </div>
           </div>
         </div>
-        {/* <div className=" text-white space-x-9 lg:flex  mt-28 border">
-          <div className="lg:w-1/2  bg-[#1B1B1B] rounded-lg ">
-            <div className="flex justify-start items-center gap-5 p-5">
-              <div>
-                <FaArrowRightArrowLeft className="w-5 h-5 rotate-90" />
-              </div>
-              <div>
-                <p>item activity</p>
-              </div>
-            </div>
-          </div>
-          <div className="lg:w-1/2 bg-[#1B1B1B] rounded-lg border">
-            <div className="flex justify-between items-center p-5">
-              <div className="flex justify-center gap-3 ">
-                <img src={grphtitlesvg} alt="" />
-                <p className=" capitalize">Price history</p>
-              </div>
-              <div onClick={(event) => handlegraph(event)}> 
-                <FaCaretDown className={`w-6 h-6 ${showgraph ? "" : "rotate-[180deg]"}`} />
-              </div>
-            </div>
-            <div style={graphContainerStyle}>
-              {showgraph && <>
-                <hr className="h-1.5 bg-[#1B1B1B]" />
-                <div className="flex justify-center items-center">
-                  <LineChart
-                    width={630}
-                    height={320}
-                    data={data}
-                    margin={{ top: 25, right: 40, left: 10, bottom: 35 }}>
-                                      <XAxis
-                      dataKey="name"
-                      label={{
-                        value: "Volume",
-                        position: 'insideBottom',
-                        offset: -5,
-                        style: { fill: 'white', fontSize: '15px' }
-                      }}
-                      height={40} 
-                    />
-                              <YAxis
-                      label={{
-                        value: "Average Price",
-                        angle: -90, 
-                        position: 'insideLeft',
-                                               style: {
-                          textAnchor: 'middle',
-                          fill: 'white', fontSize: '15px'
-                        },
-                        offset: 600, 
-                      }}
-                    />
-                    <Tooltip
-                      contentStyle={{ backgroundColor: 'black', color: 'white' }}
-                    />
-                    <Line type="monotone" dataKey="Volume" stroke="#FFFF00" />
-                                     </LineChart>
-                </div>
-              </>}
-            </div>
-          </div>
-        </div> */}
         <div>
           <RCarousel selectedProduct={productId} />
         </div>

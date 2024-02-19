@@ -141,6 +141,19 @@ export const login = createAsyncThunk("auth/login", async (user, thunkAPI) => {
     return thunkAPI.rejectWithValue(message);
   }
 });
+// Forget Pasword
+export const ForgetPasword = createAsyncThunk("auth/login", async (user, thunkAPI) => {
+  try {
+    return await authService.ForgetPasword(user);
+  } catch (error) {
+
+    const message =
+      (error.response && error.response.data && error.response.data.message) ||
+      error.message ||
+      error.toString();
+    return thunkAPI.rejectWithValue(message);
+  }
+});
 
 export const fetchAllUser = createAsyncThunk(
   "users/fetchAllUser",

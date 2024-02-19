@@ -4,12 +4,11 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { login, reset } from "../features/auth/authSlice";
 import Spinner from "../components/Spinner";
-import { Checkbox } from "antd";
 import InputField from "../components/sellItem/inputFieldWithlabel";
+import LoginAndSign from "../components/button/LoginAndSign";
 // import google from "../assets/google.svg";
 // import apple from "../assets/apple.svg";
 // import ButtonIcon from "../components/button/ButtonIcon";
-import LoginAndSign from "../components/button/LoginAndSign";
 
 function Login() {
   const [formData, setFormData] = useState({
@@ -28,7 +27,6 @@ function Login() {
       toast.error(message);
       dispatch(reset());
     }
-
     if (isSuccess) {
       toast.success(user.message);
       navigate("/OtpVerification", { state: { userId: user.userId, lastPage: "Login" } });
@@ -100,9 +98,9 @@ function Login() {
                 <ButtonIcon LoginWith="Login with Apple" Img={apple} />
               </div> */}
               <div className=" flex justify-between items-center">
-                {/* <Link to="/" className="text-sm text-white underline">
-                  Forgot Password?
-                </Link> */}
+                <Link to="/ForgotPassword" className="text-sm text-[#FEBA12] underline underline-offset-2">
+                  Forgot Password ?
+                </Link>
                 <p className="text-sm text-white">
                   New to Our Platform ?{" "}
                   <Link

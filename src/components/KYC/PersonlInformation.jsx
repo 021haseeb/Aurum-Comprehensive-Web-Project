@@ -5,7 +5,6 @@ import { DatePicker } from "antd";
 import PhoneInput from 'react-phone-input-2'
 import 'react-phone-input-2/lib/style.css'
 import './KycComponents/Kyc.css'
-import Datepicker from 'flowbite-datepicker/Datepicker';
 
 
 function PersonlInformation({ kycDetails, setKycDetails }) {
@@ -110,16 +109,21 @@ function PersonlInformation({ kycDetails, setKycDetails }) {
                                 <div>
                                     <label htmlFor="dob" className="block mb-2 text-sm font-medium text-white">Date of Birth</label>
                                     <input
-                                        type="text"
+                                        type="date"
                                         id="dob"
-                                        className="bg-transparent border border-[#262626] placeholder:text-[#4e4e4e] text-sm rounded-md block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500 ps-10 text-white"
-                                        placeholder="Select date"
+                                        className="bg-transparent border border-[#262626] placeholder:text-[#4e4e4e] 
+                                        text-sm rounded-md block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500 text-white " placeholder="select date"
+                                        onChange={handleDateChange}
                                         onFocus={(e) => e.target.type = 'date'}
                                         onBlur={(e) => e.target.type = 'text'}
-                                        onChange={handleDateChange}
                                         value={kycDetails.dateOfBirth}
                                     />
+                                    {/* <DatePicker className="bg-transparent border border-[#262626] placeholder:text-[#918f8f] 
+                                         text-sm rounded-md block w-full p-2.5 focus:ring-blue-500 focus:border-blue-500 text-white "
+                                        onChange={handleDateChange}
+                                        value={kycDetails.dateOfBirth} /> */}
                                 </div>
+
 
                             </form>
                             {/* <LoginAndSign Text="Continue" /> */}

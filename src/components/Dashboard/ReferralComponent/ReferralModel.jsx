@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { RiMedal2Line } from 'react-icons/ri'
 import bgModel from "../../../assets/bg-Model.png";
 import { useSelector, useDispatch } from "react-redux";
-import { getReferrals } from "../../../features/auth/authSlice";
 
 function ReferralModel({ visible, onClose }) {
     const dispatch = useDispatch();
