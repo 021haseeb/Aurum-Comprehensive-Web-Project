@@ -15,10 +15,10 @@ const initialState = {
 // Register user
 export const createSellItem = createAsyncThunk(
   "sellItem/createSellItem",
-  async (user, thunkAPI) => {
+  async (itemData, thunkAPI) => {
    
     try {
-      return await sellItemService.createSellItem(user);
+      return await sellItemService.createSellItem(itemData);
     } catch (error) {
       
       const message =
