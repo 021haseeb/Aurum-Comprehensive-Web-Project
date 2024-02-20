@@ -58,6 +58,7 @@ import UserGuidence from "./pages/UserGuidence";
 import DashboardMobileNav from "./components/navbar/DashboardMobileNav";
 import Assets from "./components/Dashboard/Assets";
 import CheckoutWithAurumPay from "./components/AurumPay/CheckoutWithAurumPay";
+import ForgotPassword from "./pages/ForgotPassword";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -162,6 +163,7 @@ function App() {
             <Route path="/SingleProductPage/:productId" element={<SingleProductPage />} />
             <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/ForgotPassword" element={<ForgotPassword />} />
             <Route path="/KYC" element={<KYC />} />
             <Route path="/AccountCreated" element={<AccountCreated />} />
             <Route path="/Marketplace" element={<Trade />} />

@@ -103,7 +103,7 @@ function Referral() {
             <hr class="h-16 border border-yellow-500 rounded-full "></hr>
             <CardDataStats UserId="Total Referrals" IdNumber={refCount} />
           </div>
-        </div>
+        </div>  
 
         <ReferralModel visible={showMyModel} onClose={handleOnClose} />
       </div>

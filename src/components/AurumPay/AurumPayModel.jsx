@@ -1,33 +1,22 @@
 import React from "react";
 
-
 function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
 
     if (!visible) return null;
 
     const handleOnClose = () => { onClose() }
 
-
     return (
         <div className="fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
             <div
-                id="my_modal_3"
                 className={`rounded-xl modal inset-0 z-10 flex 
                     flex-col items-center justify-center  
-                    shadow-lg  transform transition-all bg-[#272727] `}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="modal-headline">
+                    shadow-lg  transform transition-all bg-[#272727] `} >
                 <div className="w-full  transition-all transform sm:max-w-2xl">
                     <div className="modal-box rounded-md flex flex-col justify-center items-center">
-                        <form method="dialog">
-                            <button
-                                className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
-                                onClick={handleOnClose}
-                            >
-                                ✕
-                            </button>
-                        </form>
+                        <button
+                            className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
+                            onClick={handleOnClose}> ✕  </button>
 
                         <div className="w-full p-10 mt-2 flex-col justify-center items-center">
                             <h1 className="text-white text-3xl font-semibold mb-3">

@@ -16,13 +16,16 @@ import UserAgreementModel from "../components/sellItem/UserAgreementModel";
 // import '../index.css';
 
 function Register() {
-  const [modal, setModal] = useState(false);
+  const [IsModalTAndC, setModalTAndC] = useState(false);
   const [userModal, setUserModal] = useState(false);
   const [isChecked, setIsChecked] = useState({
     agreeOnTandC: false,
     agreeOnAgreement: false,
     isAurumEmployee: false
   });
+
+  const handleOnClose = () => setModalTAndC(false);
+  const handleUserOnClose = () => setUserModal(false);
 
   const updateCheckStatus = (e) => {
     debugger
@@ -225,47 +228,13 @@ function Register() {
                     className="w-4 h-4 text-yellow-500  rounded focus:ring-yellow-500  ring-offset-gray-800 focus:ring-2 bg-gray-700 border-gray-600"
                     onChange={updateCheckStatus}
                   />
-                  <label htmlFor="link-checkbox1" className="ms-2 flex gap-2 text-sm font-medium text-white " onClick={() => setModal(true)}>
+                  <label htmlFor="link-checkbox1" className="ms-2 flex gap-2 text-sm font-medium text-white " onClick={() => setModalTAndC(true)}>
                     I agree with the  {''}<p className="text-blue-500 hover:underline">terms and conditions .</p>
                   </label>
 
-                  {modal && (
-                    <dialog
-                      id="my_modal_3"
-                      className={`h-[75%] w-[40%] rounded-lg modal inset-0 z-10 flex 
-                   flex-col items-center justify-center  
-                   shadow-lg  transform transition-all bg-[#272727]
-                   sm:justify-start ${modal
-                          ? "opacity-100 translate-y-0"
-                          : "opacity-0 -translate-y-4 sm:translate-y-0"
-                        } 
-                   transition-all duration-300 top-[20%] lg:left-[30%] overflow-y-scroll scrollbar-hide `}
-                      role="dialog"
-                      aria-modal="true"
-                      aria-labelledby="modal-headline" >
-                      <div className="w-full  transition-all transform sm:max-w-2xl">
-                        <div className="modal-box rounded-md flex flex-col justify-center items-center">
-                          <form method="dialog">
-                            <button
-                              className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
-                              onClick={() => setModal(false)}
-                            >
-                              ✕
-                            </button>
-                          </form>
-                          <div>
-                            <TermAndConditionModel />
-                          </div>
-
-                        </div>
-
-                      </div>
-                    </dialog>
-                  )}
+                  <TermAndConditionModel visible={IsModalTAndC} onClose={handleOnClose} />
                 </div>
-                {/*  */}
 
-                {/*  */}
                 <div className="flex items-center">
                   <input
                     id="link-checkbox"
@@ -278,39 +247,7 @@ function Register() {
                   <label htmlFor="link-checkbox" className="ms-2 text-sm font-medium text-white " onClick={() => setUserModal(true)}>
                     By creating this account, I hereby certify that I Agree to the User {''}<p className="text-blue-500 hover:underline">Guidelines and Agreement .</p>
                   </label>
-                  {userModal && (
-                    <dialog
-                      id="my_modal_3"
-                      className={`h-[75%] w-[40%] rounded-lg modal inset-0 z-10 flex 
-                   flex-col items-center justify-center  
-                   shadow-lg  transform transition-all bg-[#272727]
-                   sm:justify-start ${userModal
-                          ? "opacity-100 translate-y-0"
-                          : "opacity-0 -translate-y-4 sm:translate-y-0"
-                        } 
-                   transition-all duration-300 top-[20%] lg:left-[30%] overflow-y-scroll scrollbar-hide `}
-                      role="dialog"
-                      aria-modal="true"
-                      aria-labelledby="modal-headline" >
-                      <div className="w-full  transition-all transform sm:max-w-2xl">
-                        <div className="modal-box rounded-md flex flex-col justify-center items-center">
-                          <form method="dialog">
-                            <button
-                              className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
-                              onClick={() => setUserModal(false)}
-                            >
-                              ✕
-                            </button>
-                          </form>
-                          <div>
-                            <UserAgreementModel />
-                          </div>
-
-                        </div>
-
-                      </div>
-                    </dialog>
-                  )}
+                  <UserAgreementModel visible={userModal} onClose={handleUserOnClose} />
                 </div>
                 {/*  */}
 
