@@ -7,7 +7,7 @@ function ReferralModel({ visible, onClose }) {
     const dispatch = useDispatch();
     const [accountRef, setAccountRef] = useState([]);
     const [refCount, setRefCount] = useState(0);
-
+    console.log(refCount)
     const { users, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.auth);
 

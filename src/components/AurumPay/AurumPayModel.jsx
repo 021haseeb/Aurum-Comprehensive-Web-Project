@@ -15,7 +15,7 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
                 <div className="w-full  transition-all transform sm:max-w-2xl">
                     <div className="modal-box rounded-md flex flex-col justify-center items-center">
                         <button
-                            className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
+                            className="bg-[#444444] p-1 w-7 font-bold rounded-full absolute right-4 top-4"
                             onClick={handleOnClose}> ✕  </button>
 
                         <div className="w-full p-10 mt-2 flex-col justify-center items-center">

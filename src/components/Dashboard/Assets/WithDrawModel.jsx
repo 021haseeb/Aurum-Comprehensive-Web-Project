@@ -1,0 +1,47 @@
+import React from 'react'
+import CancelAndCountinue from './CancelAndCountinue';
+
+function WithDrawModel({ visible, onClose }) {
+
+    if (!visible) return null;
+
+    const handleOnClose = () => { onClose() }
+
+    return (
+        <div className="mx-1 fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
+            <div
+                className={`rounded-xl modal inset-0 z-10 flex 
+            flex-col items-center justify-center  
+            shadow-lg  transform transition-all bg-[#272727] `} >
+                <div className="w-full  transition-all transform sm:max-w-2xl">
+                    <div className="modal-box rounded-md flex flex-col justify-center items-center">
+                        <button
+                            className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
+                            onClick={handleOnClose}> ✕  </button>
+
+                        <div className="w-full p-5 md:p-10 mt-10 md:mt-5  flex-col justify-center items-center">
+                            <h1 className="text-white text-2xl md:text-3xl font-semibold mb-3">
+                                Claiming your <span className="text-yellow-500"> Credits ?</span>
+                            </h1>
+                            <div className='text-sm md:text-base'>
+                                <p className='my-3'>Please email <a className='text-yellow-500 font-semibold' href="mailto:info@aurummt.com" > info@aurummt.com </a>
+                                    with the following information:</p>
+                                <ul className="ps-8 text-sm">
+                                    <li className="list-disc text-md ">Your Referral Code.</li>
+                                    <li className="list-disc text-md ">Amount you wish to withdraw.</li>
+                                </ul>
+
+                                <p className='font-mono text-red-500 my-3'>And we will take care of it in 3-5 business days! </p>
+                                <p className='my-3'>Our Team will send you a confirmation email once it’s all done!</p>
+                            </div>
+
+                            <CancelAndCountinue onClick={handleOnClose} />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default WithDrawModel

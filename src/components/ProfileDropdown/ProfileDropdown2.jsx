@@ -128,7 +128,7 @@ function ProfileDropdown2({ login }) {
                             Theme
                         </Link>
                     </li> */}
-                    <li className="font-medium" >
+                    {!login && <li className="font-medium" >
                         <Link to="/SignUp"
                             className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
                         >
@@ -137,7 +137,7 @@ function ProfileDropdown2({ login }) {
                             </div>
                             SignUp
                         </Link>
-                    </li>
+                    </li>}
                     <hr className="dark:border-gray-700" />
                     {/*  */}
 
