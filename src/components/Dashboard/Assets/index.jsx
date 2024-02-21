@@ -21,6 +21,7 @@ function Assets() {
     const [estimatedBalance, setEstimatedBalance] = useState(0);
     const [selectedCurrency, setSelectedCurrency] = useState('BHD');
     const [conversionRates, setConversionRates] = useState({});
+    const [originalBalance, setOriginalBalance] = useState(0); // New state for original balance
 
     const handleOnDepositClose = () => setIsDeposit(false);
     const handleOnWithdrawlClose = () => setIsWithdrawl(false);
@@ -29,7 +30,9 @@ function Assets() {
     useEffect(() => {
         if (JSON.parse(localStorage.getItem("user"))) {
             if (JSON.parse(localStorage.getItem("user"))?.estimatedBalance) {
-                setEstimatedBalance(JSON.parse(localStorage.getItem("user"))?.estimatedBalance)
+                const balance = JSON.parse(localStorage.getItem("user"))?.estimatedBalance;
+                setEstimatedBalance(balance);
+                setOriginalBalance(balance); // Set original balance here
             }
         }
     }, [])
@@ -44,10 +47,9 @@ function Assets() {
     // Convert the balance when the selected currency changes
     useEffect(() => {
         if (conversionRates[selectedCurrency]) {
-            setEstimatedBalance(estimatedBalance * conversionRates[selectedCurrency]);
+            setEstimatedBalance(originalBalance * conversionRates[selectedCurrency]); // Use original balance here
         }
     }, [selectedCurrency]);
-
 
 
     return (

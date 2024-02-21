@@ -33,7 +33,7 @@ function TransferModel({ visible, onClose }) {
                                     <li className="list-disc text-md ">Credit Amount you wish to transfer.</li>
                                 </ul>
 
-                                <p className='font-mono text-red-500 my-3'>Please note, processing may take 3-5 business days. </p>
+                                <p className=' text-yellow-500 my-3'>Please note, processing may take 3-5 business days. </p>
                                 <p className='my-3'>A confirmation email will be sent to both parties once the transfer has been completed.</p>
                             </div>
 

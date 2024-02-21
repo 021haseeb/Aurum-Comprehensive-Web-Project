@@ -34,9 +34,9 @@ function DepositModel({ visible, onClose }) {
                                     For international transfers, please refer to the email we have sent you,
                                     where you will find the necessary details for making the payment.
                                 </p>
-                                <p className='font-mono text-red-500'>Please note, processing may take 3-5 business days. </p>
+                                <p className='text-yellow-500 my-3'>Please note, processing may take 3-5 business days. </p>
                                 <p className='my-3'>A confirmation email will be sent to both parties once the transfer has been completed.</p>
-                                <p className='my-3 font-mono text-yellow-500'> Once your payment has been verified – your dashboard will reflect your purchase! </p>
+                                <p className='my-3  text-yellow-500'> Once your payment has been verified – your dashboard will reflect your purchase! </p>
                             </div>
 
                             <CancelAndCountinue onClick={handleOnClose} />

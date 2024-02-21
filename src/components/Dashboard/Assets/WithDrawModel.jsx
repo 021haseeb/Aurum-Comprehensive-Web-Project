@@ -31,8 +31,8 @@ function WithDrawModel({ visible, onClose }) {
                                     <li className="list-disc text-md ">Amount you wish to withdraw.</li>
                                 </ul>
 
-                                <p className='font-mono text-red-500 my-3'>And we will take care of it in 3-5 business days! </p>
-                                <p className='my-3'>Our Team will send you a confirmation email once it’s all done!</p>
+                                <p className='text-yellow-500 my-3'>Please note, processing may take 3-5 business days! </p>
+                                <p className='my-3'>Our Team will send you a confirmation email once transaction has been completed!</p>
                             </div>
 
                             <CancelAndCountinue onClick={handleOnClose} />
