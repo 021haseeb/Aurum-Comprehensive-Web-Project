@@ -1,43 +1,25 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import CancelAndCountinue from './CancelAndCountinue';
-import { useSelector, useDispatch } from "react-redux";
-import { reset, transferRequest } from "../../../features/account/accountSlice";
+import { useDispatch } from "react-redux";
+import {  transferRequest } from "../../../features/account/accountSlice";
 import { toast } from 'react-toastify';
 
 function TransferModel({ visible, onClose }) {
     const dispatch = useDispatch();
-
-    const { account, isLoading, isError, isSuccess, message } = useSelector(
-        (state) => state.account
-    );
-
-
     const handleOnClose = () => { onClose() }
-    // 
-    useEffect(() => {
-        if (isError) {
-            toast.error(message);
-            dispatch(reset());
-            handleOnClose()
-        }
-
-        if (isSuccess && account.message) {
-            toast.success(account.message);
-            dispatch(reset());
-            handleOnClose()
-        }
-    }, [dispatch, isError, isSuccess, message]);
-
-    // 
-
 
     const handleGetData = (e) => {
         e.preventDefault();
+        if (!JSON.parse(localStorage.getItem("user"))) {
+            toast.error("Login First");
+            return
+          }
 
         const userData = {
-            accountNumber: "65c9f7ec4a869cd0d3326252",
+            accountNumber: JSON.parse(localStorage.getItem("user"))?._id,
         }
         dispatch(transferRequest(userData));
+        handleOnClose()
     }
 
 

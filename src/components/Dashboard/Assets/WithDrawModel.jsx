@@ -1,45 +1,23 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import CancelAndCountinue from './CancelAndCountinue';
-import { useSelector, useDispatch } from "react-redux";
-import { reset, withdrawRequest } from "../../../features/account/accountSlice";
+import { useDispatch } from "react-redux";
+import { withdrawRequest } from "../../../features/account/accountSlice";
 import { toast } from 'react-toastify';
-
-
 function WithDrawModel({ visible, onClose }) {
     const dispatch = useDispatch();
-
-    const { account, isLoading, isError, isSuccess, message } = useSelector(
-        (state) => state.account
-    );
-
-
     const handleOnClose = () => { onClose() }
-    // 
-    useEffect(() => {
-        if (isError) {
-            toast.error(message);
-            dispatch(reset());
-            handleOnClose()
-
-        }
-
-        if (isSuccess) {
-            toast.success(account.message);
-            dispatch(reset());
-            handleOnClose()
-        }
-    }, [dispatch, isError, isSuccess, message]);
-
-    // 
-
-
     const handleGetData = (e) => {
         e.preventDefault();
+        if (!JSON.parse(localStorage.getItem("user"))) {
+            toast.error("Login First");
+            return
+          }
 
         const userData = {
-            accountNumber: "65c9f7ec4a869cd0d3326252",
+            accountNumber: JSON.parse(localStorage.getItem("user"))?._id,
         }
         dispatch(withdrawRequest(userData));
+        handleOnClose()
     }
 
 
@@ -75,7 +53,7 @@ function WithDrawModel({ visible, onClose }) {
                                 <p className='text-yellow-500 my-3'>Please note, processing may take 3-5 business days! </p>
                                 <p className='my-3'>Our Team will send you a confirmation email once transaction has been completed!</p>
                             </div>
-
+                            
                             <CancelAndCountinue onClick={handleOnClose} onClickAPI={handleGetData} />
                         </div>
                     </div>

@@ -6,11 +6,15 @@ import { IoIosArrowDown } from "react-icons/io";
 import DepositModel from './DepositModel';
 import WithDrawModel from './WithDrawModel';
 import TransferModel from './TransferModel';
-
+import { useSelector ,useDispatch} from "react-redux";
+import { toast } from 'react-toastify';
+import { reset } from '../../../features/account/accountSlice';
+import Spinner from '../../Spinner';
 const currencies = ['BHD', 'AED', 'PKR', 'USD', 'INR', 'SAR', 'OMR', 'KWD', 'PHP'];
 
 
 function Assets() {
+    const dispatch = useDispatch();
     const [isEyeOpen, SetEyeOpen] = useState(false);
     const [isArrow, setIsArrow] = useState(false);
 
@@ -36,7 +40,20 @@ function Assets() {
             }
         }
     }, [])
+    const { account, isLoading, isError, isSuccess, message } = useSelector(
+        (state) => state.account
+    );
+    useEffect(() => {
+        if (isError) {
+            toast.error(message);
+            dispatch(reset());
+        }
 
+        if (isSuccess) { // Add !isLoading check
+            toast.success(account.message);
+            dispatch(reset());
+        }
+    }, [account, dispatch, isError, isLoading, isSuccess, message]);
     // Fetch conversion rates when the component mounts
     useEffect(() => {
         fetch('https://api.exchangerate-api.com/v4/latest/BHD') // Replace with your API
@@ -99,6 +116,7 @@ function Assets() {
                         </div>
                     </div>
                 </div>
+                {isLoading ? <Spinner /> : <></>}
                 <DepositModel visible={isDeposit} onClose={handleOnDepositClose} />
                 <TransferModel visible={isTransfer} onClose={handleOnTransferClose} />
                 <WithDrawModel visible={isWithdrawl} onClose={handleOnWithdrawlClose} />

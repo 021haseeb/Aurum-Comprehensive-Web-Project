@@ -1,20 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import accountService from "./accountService";
-
 // Get user from localStorage
 // const user = JSON.parse(localStorage.getItem("user"));
-
 const initialState = {
-  account: null,
-  accounts: [],
+  account: [],
   isError: false,
   isSuccess: false,
   isLoading: false,
   message: "",
 };
-
-
-
 export const withdrawRequest = createAsyncThunk(
   "account/withdrawRequest",
   async (userId, thunkAPI) => {
@@ -31,7 +25,6 @@ export const withdrawRequest = createAsyncThunk(
     }
   }
 );
-
 export const transferRequest = createAsyncThunk(
   "account/transferRequest",
   async (userId, thunkAPI) => {
@@ -48,15 +41,6 @@ export const transferRequest = createAsyncThunk(
     }
   }
 );
-
-
-
-
-
-
-
-
-
 export const accountSlice = createSlice({
   name: "account",
   initialState,
@@ -103,10 +87,6 @@ export const accountSlice = createSlice({
         state.account = null;
       })
   },
-
-
-
-
 });
 
 export const { reset } = accountSlice.actions;
