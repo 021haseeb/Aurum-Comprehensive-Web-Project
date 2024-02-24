@@ -15,8 +15,10 @@ import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import LoginPromptModal from "../components/LoginPromptModal ";
 import { toast } from "react-toastify";
 import SinglePageGraph from "../components/SinglePageGraph/SinglePageGraph";
+import OfferModel from "../components/OfferModel/OfferModel";
 
 function SingleProductPage() {
+  const [offertModel, setOfferModel] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [showgraph, setShowgrapg] = useState(true)
@@ -51,6 +53,7 @@ function SingleProductPage() {
     }
   }, [productId, dispatch]);
 
+  const handleOnOfferClose = () => setOfferModel(false);
   // useEffect(() => {
   //   debugger
   //   if (isError) {
@@ -215,14 +218,25 @@ function SingleProductPage() {
               {/* Use it like this */}
             </div>
             <div className="lg:flex flex-col   lg:gap-3 2xl:gap-5 lg:justify-between ">
-              <div className="my-4 lg:my-0">
-                <AddToCart
-                  text="Add to Wish List"
-                  boderColor="#FEBA12"
-                  textColor="#FEBA12"
-                  onClick={() => handleStarClick(productId)}
-                />
+              <div className="flex justify-between my-4 lg:my-0 gap-5">
+                <div className="w-[50%]">
+                  <AddToCart
+                    text="Make Offer"
+                    boderColor="#FEBA12"
+                    textColor="#FEBA12"
+                    onClick={() => setOfferModel(true)}
+                  />
+                </div>
+                <div className="w-[50%]">
+                  <AddToCart
+                    text="Add to Wish List"
+                    boderColor="#FEBA12"
+                    textColor="#FEBA12"
+                    onClick={() => handleStarClick(productId)}
+                  />
+                </div>
               </div>
+              <OfferModel visible={offertModel} onClose={handleOnOfferClose} />
               <div>
                 {/* <AddToCart text="Add to cart" pageLink="/shoppingCartAurum" */}
                 <AddToCart
