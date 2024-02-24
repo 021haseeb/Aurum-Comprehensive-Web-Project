@@ -1,11 +1,43 @@
 import React from 'react'
 import CancelAndCountinue from './CancelAndCountinue';
+import { useSelector, useDispatch } from "react-redux";
+import { getWithdraw } from "../../../features/account/accountSlice";
+
 
 function WithDrawModel({ visible, onClose }) {
+    const dispatch = useDispatch();
+
+    const { user, isLoading, isError, isSuccess, message } = useSelector(
+        (state) => state.auth
+    );
 
     if (!visible) return null;
-
     const handleOnClose = () => { onClose() }
+
+
+    const handleGetData = (e) => {
+        e.preventDefault();
+
+        const userData = {
+            accountNumber: "",
+            balance: 0,
+        }
+        try {
+            const response = dispatch(getWithdraw(userData));
+            console.log('Response:', response);
+        } catch (error) {
+            console.error('Error:', error);
+        }
+
+        console.log('User Data:', userData);
+    }
+
+
+    // useEffect(() => {
+    //     axios.get("")
+    // }, [])
+
+
 
     return (
         <div className="mx-1 fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
@@ -24,7 +56,8 @@ function WithDrawModel({ visible, onClose }) {
                                 Claiming your <span className="text-yellow-500"> Credits ?</span>
                             </h1>
                             <div className='text-sm md:text-base'>
-                                <p className='my-3'>Please email <a className='text-yellow-500 font-semibold' href="mailto:info@aurummt.com" > info@aurummt.com </a>
+                                <p className='my-3'>Please email <a className='text-yellow-500 font-semibold'
+                                    href="mailto:accounts@aurummt.com" > accounts@aurummt.com </a>
                                     with the following information:</p>
                                 <ul className="ps-8 text-sm">
                                     <li className="list-disc text-md ">Your Referral Code.</li>
@@ -35,7 +68,7 @@ function WithDrawModel({ visible, onClose }) {
                                 <p className='my-3'>Our Team will send you a confirmation email once transaction has been completed!</p>
                             </div>
 
-                            <CancelAndCountinue onClick={handleOnClose} />
+                            <CancelAndCountinue onClick={handleOnClose} onClickAPI={handleGetData} />
                         </div>
                     </div>
                 </div>

@@ -28,7 +28,7 @@ function DepositModel({ visible, onClose }) {
                                     For local transfers within the Kingdom of Bahrain, please transfer the desired amount to IBAN
                                     <span className='text-yellow-500 font-semibold'> BH69ALSA00255866100100 </span>
                                     and email a copy of your transaction receipt along with your Referral code to
-                                    <a className='text-yellow-500 font-semibold' href="mailto:info@aurummt.com" > info@aurummt.com </a>
+                                    <a className='text-yellow-500 font-semibold' href="mailto:accounts@aurummt.com" > accounts@aurummt.com </a>
                                 </p>
                                 <p className='my-3'>
                                     For international transfers, please refer to the email we have sent you,

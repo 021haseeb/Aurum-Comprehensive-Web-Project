@@ -6,6 +6,29 @@
   border: none;
 }
 
+
+/*  */
+
+/* :where(.css-dev-only-do-not-override-dkbvqv).ant-picker {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px 11px 4px;
+  color: rgb(255 12 12 / 88%);
+  font-size: 14px;
+  line-height: 1;
+  list-style: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+  transition: border 0.2s, box-shadow 0.2s;
+} */
+
+
+
 /*  */
 
 .ant-picker .ant-picker-suffix {

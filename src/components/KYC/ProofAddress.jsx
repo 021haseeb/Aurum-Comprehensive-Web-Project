@@ -100,6 +100,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
                   OnChange={handleChangeInputFields}
                   value={kycDetails.countryOrRegion}
                 />
+                
                 <KycSelector Label="Document" name={"document"} OnChange={handleChangeInputFields} />
                 <div className="text-white  my-2">
                   <input

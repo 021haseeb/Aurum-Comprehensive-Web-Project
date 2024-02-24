@@ -25,7 +25,8 @@ function TransferModel({ visible, onClose }) {
                             </h1>
                             <div className='text-sm md:text-base'>
                                 <h1 className='text-xl my-5 font-semibold'>No problem!</h1>
-                                <p className='my-3'>Please email <a className='text-yellow-500 font-semibold' href="mailto:info@aurummt.com" > info@aurummt.com </a>
+                                <p className='my-3'>Please email <a className='text-yellow-500 font-semibold'
+                                    href="mailto:accounts@aurummt.com" > accounts@aurummt.com </a>
                                     with the following information:</p>
                                 <ul className="ps-8 text-sm">
                                     <li className="list-disc text-md ">Your Referral Code.</li>

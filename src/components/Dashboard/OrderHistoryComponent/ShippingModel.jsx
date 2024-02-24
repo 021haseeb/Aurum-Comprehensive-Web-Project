@@ -1,5 +1,5 @@
 import React from 'react'
-import CancelAndCountinue from '../Assets/CancelAndCountinue';
+import { Link } from 'react-router-dom';
 
 function ShippingModel({ visible, onClose }) {
 
@@ -36,8 +36,30 @@ function ShippingModel({ visible, onClose }) {
                                 </ol>
                             </h1> */}
                             </div>
+                            <div className="flex justify-between w-full gap-5 mt-10">
+                                <Link to="/DeliveryForm" className='w-full'>
+                                    <button
+                                        type="button"
+                                        className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
+                                    // onClick={submitOrderwithAurumPay}
+                                    >
+                                        Click & Collect
+                                    </button>
+                                </Link>
 
-                            <CancelAndCountinue onClick={handleOnClose} />
+                                <Link to="/ShippingForm" className='w-full'>
+                                    <button
+                                        type="button"
+                                        className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
+                                    // onClick={submitOrderwithAurumPay}
+                                    >
+                                        Shipment
+                                    </button>
+                                </Link>
+
+                            </div>
+
+                            {/* <CancelAndCountinue onClick={handleOnClose} /> */}
                         </div>
                     </div>
                 </div>

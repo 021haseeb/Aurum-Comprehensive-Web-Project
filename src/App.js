@@ -58,13 +58,15 @@ import UserGuidence from "./pages/UserGuidence";
 import Assets from "./components/Dashboard/Assets";
 import CheckoutWithAurumPay from "./components/AurumPay/CheckoutWithAurumPay";
 import ForgotPassword from "./pages/ForgotPassword";
+import ShippingForm from "./components/Dashboard/OrderHistoryComponent/ShippingForm";
+import DeliveryForm from "./components/Dashboard/OrderHistoryComponent/DeliveryForm";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
   const [isShowPopup, setShowPopup] = useState(true);
   var userSubscribed = false;
   // useEffect(() => {
-   
+
 
   // }, []);
 
@@ -186,6 +188,8 @@ function App() {
             <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
             <Route path="/Identification" exact element={<DashboadIdentification />} />
             <Route path="/OrderHistory" exact element={<OrderHistory />} />
+            <Route path="/ShippingForm" exact element={<ShippingForm />} />
+            <Route path="/DeliveryForm" exact element={<DeliveryForm />} />
             <Route path="/Referral" exact element={<Referral />} />
             <Route path="/Assets" exact element={<Assets />} />
             <Route path="/CheckoutWithAurumPay" exact element={<CheckoutWithAurumPay />} />

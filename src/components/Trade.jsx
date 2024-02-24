@@ -104,9 +104,9 @@ export default function Trade() {
           </h1>
         </div>
       </div>
-      <div className="bg-[#FEBA12] h-10 w-full flex justify-center items-center font-semibold text-lg tracking-wider capitalize">
+      {/* <div className="bg-[#FEBA12] h-10 w-full flex justify-center items-center font-semibold text-lg tracking-wider capitalize">
         All products must include text.
-      </div>
+      </div> */}
       <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center 2xl:mx-[48px] gap-4  2xl:gap-0 mt-8">
         <div className=" w-full lg:flex lg:justify-start lg:items-start justify-center  space-y-5 lg:space-y-0 items-center lg:mx-[1rem] 2xl:mx-[2rem] lg:gap-0 2xl:gap-2 mt-8">
           {/* Left side start */}

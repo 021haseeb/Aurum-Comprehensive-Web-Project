@@ -14,6 +14,7 @@ import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import LoginPromptModal from "../components/LoginPromptModal ";
 import { toast } from "react-toastify";
+import SinglePageGraph from "../components/SinglePageGraph/SinglePageGraph";
 
 function SingleProductPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -99,61 +100,61 @@ function SingleProductPage() {
 
   const handleAddToCart = () => {
     if (isLoggedIn) {
-    if(singleProduct.soldItem==="no"){
-      if (isError) {
-        localStorage.clear()
-        toast.warning('Please Login again')
-        navigate("/")
-        return
-      }
-      if(!JSON.parse(localStorage.getItem("user"))){
-        toast.warning("Please Login First")
-        navigate("/")
-        return 
-      }
-      if (user?.kycVerified) {
-        localStorage.setItem("user", JSON.stringify(user));
-        if (user.kycVerified === 'Rejected') {
-          toast.error('You cant buy any Item.')
+      if (singleProduct.soldItem === "no") {
+        if (isError) {
+          localStorage.clear()
+          toast.warning('Please Login again')
           navigate("/")
           return
         }
-        if (user?.kycVerified === 'Pending') {
-          toast.warning('Compelete Your KYC now it is pending.')
-          navigate("/KYC")
-          return
-        }
-        if (user?.kycVerified === 'in Review') {
-          toast.warning('Your KYC is Under Review. ')
+        if (!JSON.parse(localStorage.getItem("user"))) {
+          toast.warning("Please Login First")
           navigate("/")
           return
         }
-  
-      } else {
-        if (!user?.kycVerified) {
-          toast.warning('Add Your KYC.')
-          navigate("/KYC")
-          return
+        if (user?.kycVerified) {
+          localStorage.setItem("user", JSON.stringify(user));
+          if (user.kycVerified === 'Rejected') {
+            toast.error('You cant buy any Item.')
+            navigate("/")
+            return
+          }
+          if (user?.kycVerified === 'Pending') {
+            toast.warning('Compelete Your KYC now it is pending.')
+            navigate("/KYC")
+            return
+          }
+          if (user?.kycVerified === 'in Review') {
+            toast.warning('Your KYC is Under Review. ')
+            navigate("/")
+            return
+          }
+
+        } else {
+          if (!user?.kycVerified) {
+            toast.warning('Add Your KYC.')
+            navigate("/KYC")
+            return
+          }
         }
-      }
 
-      var NewcCrtArray = [];
-      var cartData = localStorage.getItem("cartData");
+        var NewcCrtArray = [];
+        var cartData = localStorage.getItem("cartData");
 
-      if (!cartData) {
-        NewcCrtArray.push(singleProduct);
+        if (!cartData) {
+          NewcCrtArray.push(singleProduct);
+        } else {
+          NewcCrtArray = JSON.parse(cartData);
+          NewcCrtArray.push(singleProduct);
+        }
+
+        localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
+
+        navigate('/Marketplace')
+
       } else {
-        NewcCrtArray = JSON.parse(cartData);
-        NewcCrtArray.push(singleProduct);
+        toast.warning("This Product is Already Sold")
       }
-
-      localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
-
-      navigate('/Marketplace')
-
-    }else{
-      toast.warning("This Product is Already Sold")
-    }
 
     } else {
       setShowLoginPrompt(true);
@@ -234,6 +235,7 @@ function SingleProductPage() {
             </div>
           </div>
         </div>
+        <SinglePageGraph />
         <div>
           <RCarousel selectedProduct={productId} />
         </div>

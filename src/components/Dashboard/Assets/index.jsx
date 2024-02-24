@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react'
 import DefaultLayout from '../../../layout/DefaultLayout'
 import { FaRegEye, FaEyeSlash } from "react-icons/fa";
 import AssetsButton from './AssetsButton';
-import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
+import { IoIosArrowDown } from "react-icons/io";
 import DepositModel from './DepositModel';
 import WithDrawModel from './WithDrawModel';
 import TransferModel from './TransferModel';
 
-const currencies = ['BHD', 'PKR', 'USD', 'INR', 'ANG'];
+const currencies = ['BHD', 'AED', 'PKR', 'USD', 'INR', 'SAR', 'OMR', 'KWD', 'PHP'];
 
 
 function Assets() {
@@ -47,7 +47,12 @@ function Assets() {
     // Convert the balance when the selected currency changes
     useEffect(() => {
         if (conversionRates[selectedCurrency]) {
-            setEstimatedBalance(originalBalance * conversionRates[selectedCurrency]); // Use original balance here
+            let newBalance = originalBalance * conversionRates[selectedCurrency];
+            // Check if the balance has a decimal part
+            if (newBalance % 1 !== 0) {
+                newBalance = newBalance.toFixed(5); // Round to 5 decimal places
+            }
+            setEstimatedBalance(newBalance);
         }
     }, [selectedCurrency]);
 
