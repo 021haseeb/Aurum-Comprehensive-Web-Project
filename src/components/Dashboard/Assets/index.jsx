@@ -72,8 +72,6 @@ function Assets() {
             setEstimatedBalance(newBalance);
         }
     }, [selectedCurrency]);
-
-
     return (
         <DefaultLayout>
             <div className=' flex flex-col md:flex md:flex-row  items-center justify-between md:gap-10 gap-5 text-white' >
