@@ -1,42 +1,50 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import CancelAndCountinue from './CancelAndCountinue';
 import { useSelector, useDispatch } from "react-redux";
-import { getWithdraw } from "../../../features/account/accountSlice";
+import { reset, withdrawRequest } from "../../../features/account/accountSlice";
+import { toast } from 'react-toastify';
 
 
 function WithDrawModel({ visible, onClose }) {
     const dispatch = useDispatch();
 
-    const { user, isLoading, isError, isSuccess, message } = useSelector(
-        (state) => state.auth
+    const { account, isLoading, isError, isSuccess, message } = useSelector(
+        (state) => state.account
     );
 
-    if (!visible) return null;
+
     const handleOnClose = () => { onClose() }
+    // 
+    useEffect(() => {
+        if (isError) {
+            toast.error(message);
+            dispatch(reset());
+            handleOnClose()
+
+        }
+
+        if (isSuccess) {
+            toast.success(account.message);
+            dispatch(reset());
+            handleOnClose()
+        }
+    }, [dispatch, isError, isSuccess, message]);
+
+    // 
 
 
     const handleGetData = (e) => {
         e.preventDefault();
 
         const userData = {
-            accountNumber: "",
-            balance: 0,
+            accountNumber: "65c9f7ec4a869cd0d3326252",
         }
-        try {
-            const response = dispatch(getWithdraw(userData));
-            console.log('Response:', response);
-        } catch (error) {
-            console.error('Error:', error);
-        }
-
-        console.log('User Data:', userData);
+        dispatch(withdrawRequest(userData));
     }
 
 
-    // useEffect(() => {
-    //     axios.get("")
-    // }, [])
 
+    if (!visible) return null;
 
 
     return (

@@ -1,11 +1,48 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import CancelAndCountinue from './CancelAndCountinue';
+import { useSelector, useDispatch } from "react-redux";
+import { reset, transferRequest } from "../../../features/account/accountSlice";
+import { toast } from 'react-toastify';
 
 function TransferModel({ visible, onClose }) {
+    const dispatch = useDispatch();
 
-    if (!visible) return null;
+    const { account, isLoading, isError, isSuccess, message } = useSelector(
+        (state) => state.account
+    );
+
 
     const handleOnClose = () => { onClose() }
+    // 
+    useEffect(() => {
+        if (isError) {
+            toast.error(message);
+            dispatch(reset());
+            handleOnClose()
+        }
+
+        if (isSuccess && account.message) {
+            toast.success(account.message);
+            dispatch(reset());
+            handleOnClose()
+        }
+    }, [dispatch, isError, isSuccess, message]);
+
+    // 
+
+
+    const handleGetData = (e) => {
+        e.preventDefault();
+
+        const userData = {
+            accountNumber: "65c9f7ec4a869cd0d3326252",
+        }
+        dispatch(transferRequest(userData));
+    }
+
+
+
+    if (!visible) return null;
 
     return (
         <div className="mx-1 fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
@@ -38,7 +75,7 @@ function TransferModel({ visible, onClose }) {
                                 <p className='my-3'>A confirmation email will be sent to both parties once the transfer has been completed.</p>
                             </div>
 
-                            <CancelAndCountinue onClick={handleOnClose} />
+                            <CancelAndCountinue onClick={handleOnClose} onClickAPI={handleGetData} />
                         </div>
                     </div>
                 </div>
