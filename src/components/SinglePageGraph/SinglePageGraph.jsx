@@ -24,6 +24,7 @@ import Spinner from '../Spinner';
 
 
 const data = [
+    { name: 'Jan', Volume: 5000, price: 580 },
     { name: 'Jan', Volume: 4000, price: 580 },
     { name: 'Feb', Volume: 3000 },
     { name: 'Mar', Volume: 2000 },
@@ -90,20 +91,26 @@ const tableData = [
 
 ];
 
-function SinglePageGraph() {
+function SinglePageGraph({data}) {
     const [showgraph, setShowgrapg] = useState(true)
     const [showtable, setShowTable] = useState(true)
-    const [shippingModel, setShippingModel] = useState(false);
-    const [walletModel, setWalletModel] = useState(false);
-    const dispatch = useDispatch();
-    const { orderId } = useParams();
-    const [seletedOrer, setSelectedOrder] = useState(null);
+    const [graphData, setGraphData] = useState([])
+
+
     // const [tableData, setTableData] = useState([]);
-    const { orders, isLoading, isError, isSuccess, message } = useSelector(
-        (state) => state.orders
-    );
 
-
+    useEffect(() => {
+        var newData = [];
+        data.forEach((item) => {
+            // Assuming item.createdAt is already in a parseable format, you can directly create a new Date object
+            var date = new Date(item.createdAt);
+            newData.push({ 
+                name: `${date.getFullYear()+"/"+date.getDate()+"/"+date.getHours()+":"+ date.getMinutes()}`, // Adding 1 to get month in range 1-12
+                Volume: item.soldAt
+            });
+        });
+        setGraphData(newData);
+    }, [data]);
 
 
 
@@ -144,7 +151,7 @@ function SinglePageGraph() {
 
 
                 <div className="text-white px-5 ">
-                    {isLoading && <Spinner />}
+                    {/* {isLoading && <Spinner />} */}
                     {showtable &&
                         <div className="flex flex-col ">
                             <hr className="border border-gray-800" />
@@ -229,7 +236,7 @@ function SinglePageGraph() {
                             <LineChart
                                 width={630}
                                 height={320}
-                                data={data}
+                                data={graphData}
                                 margin={{ top: 25, right: 40, left: 10, bottom: 35 }}>
                                 <XAxis
                                     dataKey="name"

@@ -7,7 +7,7 @@ import CrousalProduct from "../components/singlepagecrousal/CrousalProduct";
 import AddToCart from "../components/button/AddToCart";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts } from "../features/product/productSlice";
+import { getSinglePageProducts } from "../features/product/productSlice";
 import { getCurrentUserDetails } from "../features/auth/authSlice";
 import "react-multi-carousel/lib/styles.css";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
@@ -32,26 +32,31 @@ function SingleProductPage() {
   const { productId } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { products } = useSelector((state) => state.products);
-  const { user, isLoading, isError, isSuccess } = useSelector((state) => state.auth);
-  const [singleProduct, SetSingleProduct] = useState({});
+  const { getSinglePageProductsData,isLoading, isError, isSuccess } = useSelector((state) => state.products);
+  const { user, } = useSelector((state) => state.auth);
+  const [singleProduct, SetSingleProduct] = useState({});  
+  const [graphHistory, setgraphHistory] = useState([]);
   useEffect(() => {
+    var filter={
+      productId:productId
+    }
+    dispatch(getSinglePageProducts(filter));
     dispatch(getCurrentUserDetails());
+    
+
   }, []);
   useEffect(() => {
-
-    if (!products?.products?.length) {
-      dispatch(fetchProducts());
-    }
-
     SetSingleProduct(
-      products?.products?.find((item) => item._id === productId)
+      getSinglePageProductsData?.singleProduct??[]
+    );
+    setgraphHistory(
+      getSinglePageProductsData?.saleHistory??[]
     );
     const userString = localStorage.getItem("user");
     if (userString) {
       setIsLoggedIn(true);
     }
-  }, [productId, dispatch]);
+  }, [productId, dispatch,isError,isLoading,isSuccess,getSinglePageProductsData]);
 
   const handleOnOfferClose = () => setOfferModel(false);
   // useEffect(() => {
@@ -249,7 +254,7 @@ function SingleProductPage() {
             </div>
           </div>
         </div>
-        <SinglePageGraph />
+        <SinglePageGraph data={graphHistory} />
         <div>
           <RCarousel selectedProduct={productId} />
         </div>
@@ -264,6 +269,3 @@ function SingleProductPage() {
 }
 
 export default SingleProductPage;
-<style>
-
-</style>

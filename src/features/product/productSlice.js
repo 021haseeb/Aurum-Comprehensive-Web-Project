@@ -5,6 +5,7 @@ import productService from "../product/productService";
 
 const initialState = {
   products: [],
+  getSinglePageProductsData: [],
   productsByCategory: [],
   productDetails: {},
   isError: false,
@@ -74,6 +75,24 @@ export const fetchProducts = createAsyncThunk(
     
     try {
       return await productService.fetchProducts(_);
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
+export const getSinglePageProducts = createAsyncThunk(
+  "products/getSinglePageProducts",
+  async (_, thunkAPI) => {
+
+    debugger
+    try {
+      return await productService.getSinglePageProducts(_);
     } catch (error) {
       const message =
         (error.response &&
@@ -167,6 +186,19 @@ const productSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase(getSinglePageProducts.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(getSinglePageProducts.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.getSinglePageProductsData = action.payload;
+      })
+      .addCase(getSinglePageProducts.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.message = action.payload;
+      })
       .addCase(fetchProducts.pending, (state) => {
         state.isLoading = true;
       })

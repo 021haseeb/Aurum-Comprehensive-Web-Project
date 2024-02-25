@@ -39,6 +39,15 @@ const fetchProducts = async (filters) => {
   
   return response.data;
 };
+const getSinglePageProducts = async (filters) => {
+  debugger
+  const response = await axios.get(API_URL+"singlePageProductData",
+    {
+      params: filters,
+    });
+  debugger
+  return response.data;
+};
 // Get fetchRecommendedProducts products
 const fetchRecommendedProducts = async (filters) => {
 
@@ -67,6 +76,7 @@ const updateProduct = async (id, productData) => {
 const productService = {
   createProduct,
   fetchProducts,
+  getSinglePageProducts,
   fetchRecommendedProducts,
   deleteProduct,
   updateProduct,
