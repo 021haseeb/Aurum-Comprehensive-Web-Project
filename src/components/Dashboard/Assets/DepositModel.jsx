@@ -1,10 +1,30 @@
 import React from 'react'
 import CancelAndCountinue from './CancelAndCountinue';
+import { useDispatch } from "react-redux";
+import { despositRequest } from "../../../features/account/accountSlice";
+import { toast } from 'react-toastify';
 
 function DepositModel({ visible, onClose }) {
+    const dispatch = useDispatch();
+    const handleOnClose = () => { onClose() }
+
+    const handleGetData = (e) => {
+        e.preventDefault();
+        if (!JSON.parse(localStorage.getItem("user"))) {
+            toast.error("Login First");
+            return
+        }
+
+        const userData = {
+            accountNumber: JSON.parse(localStorage.getItem("user"))?._id,
+        }
+        dispatch(despositRequest(userData));
+        handleOnClose()
+    }
+
+
 
     if (!visible) return null;
-    const handleOnClose = () => { onClose() }
 
     return (
         <div className="mx-1 fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
@@ -39,7 +59,7 @@ function DepositModel({ visible, onClose }) {
                                 <p className='my-3  text-yellow-500'> Once your payment has been verified – your dashboard will reflect your purchase! </p>
                             </div>
 
-                            <CancelAndCountinue onClick={handleOnClose} />
+                            <CancelAndCountinue onClick={handleOnClose} onClickAPI={handleGetData} />
                         </div>
                     </div>
                 </div>

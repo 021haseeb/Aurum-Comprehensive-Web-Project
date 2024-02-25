@@ -41,6 +41,22 @@ export const transferRequest = createAsyncThunk(
     }
   }
 );
+export const despositRequest = createAsyncThunk(
+  "account/despositRequest",
+  async (userId, thunkAPI) => {
+    try {
+      return await accountService.despositRequest(userId); // Assuming accountService has a function for this
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 export const accountSlice = createSlice({
   name: "account",
   initialState,
@@ -80,6 +96,21 @@ export const accountSlice = createSlice({
         state.account = action.payload;
       })
       .addCase(transferRequest.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.isSuccess = false;
+        state.message = action.payload;
+        state.account = null;
+      })
+      .addCase(despositRequest.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(despositRequest.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.account = action.payload;
+      })
+      .addCase(despositRequest.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.isSuccess = false;
