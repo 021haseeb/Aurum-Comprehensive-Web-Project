@@ -48,7 +48,7 @@ const AurumCart = () => {
     //   });
     //   window.Checkout.showPaymentPage()
     // }
-    if (isSuccess && orders?.length) {
+    if (isSuccess) {
 
       localStorage.removeItem("cartData");
       if (IsAurumPayModel) {
@@ -56,8 +56,9 @@ const AurumCart = () => {
         toast.success("Your Order Created Sucessfully")
       } else {
         setOrderConfirmationVisibility(true);
+        dispatch(resetOrders());
       }
-      window.location.href = ("/")
+      // window.location.href = ("/")
     }
     if (isError) {
       toast.error(message);
@@ -66,8 +67,8 @@ const AurumCart = () => {
   }, [orders, isLoading, isError, isSuccess, message, dispatch]);
 
   useEffect(() => {
-    if (JSON.parse(localStorage.getItem("cartData"))?.length) {
-      setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
+    // if (JSON.parse(localStorage.getItem("cartData"))?.length) {
+      // setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
       // var total = 0;
       const total = order?.reduce((accumulator, item) => {
         // Assuming the "price" property is a string like "$100", you may need to parse it to a number
@@ -75,8 +76,7 @@ const AurumCart = () => {
         return accumulator + price;
       }, 0);
       setProductTotal(total);
-    }
-  }, [order, productTotal]);
+    }, [order]);
 
   const submitOrderForEmail = () => {
     if (productTotal > 0) {
@@ -157,7 +157,9 @@ const AurumCart = () => {
 
   const handleRemoveItem = (id) => {
     var remainingOrder = order.filter((item) => item._id !== id);
+    
     localStorage.setItem("cartData", JSON.stringify(remainingOrder));
+    debugger
     setorder(remainingOrder);
   };
 

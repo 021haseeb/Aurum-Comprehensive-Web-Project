@@ -10,6 +10,7 @@ import { useSelector ,useDispatch} from "react-redux";
 import { toast } from 'react-toastify';
 import { reset } from '../../../features/account/accountSlice';
 import Spinner from '../../Spinner';
+import ListOfAssets from './ListOfAssets';
 const currencies = ['BHD', 'AED', 'PKR', 'USD', 'INR', 'SAR', 'OMR', 'KWD', 'PHP'];
 
 
@@ -119,6 +120,9 @@ function Assets() {
                 <TransferModel visible={isTransfer} onClose={handleOnTransferClose} />
                 <WithDrawModel visible={isWithdrawl} onClose={handleOnWithdrawlClose} />
             </div>
+
+
+          <ListOfAssets/>
         </DefaultLayout>
     )
 }

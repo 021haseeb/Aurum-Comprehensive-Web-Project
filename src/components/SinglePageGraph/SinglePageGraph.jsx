@@ -23,21 +23,21 @@ import {
 import Spinner from '../Spinner';
 
 
-const data = [
-    { name: 'Jan', Volume: 5000, price: 580 },
-    { name: 'Jan', Volume: 4000, price: 580 },
-    { name: 'Feb', Volume: 3000 },
-    { name: 'Mar', Volume: 2000 },
-    { name: 'Apr', Volume: 2780, price: 1500 },
-    { name: 'May', Volume: 1890 },
-    { name: 'Jun', Volume: 2390 },
-    { name: 'Jul', Volume: 3880 },
-    { name: 'Aug', Volume: 200 },
-    { name: 'Sep', Volume: 2780 },
-    { name: 'Oct', Volume: 1890, price: 780 },
-    { name: 'Nov', Volume: 2390 },
-    { name: 'Dec', Volume: 3490, price: 25 },
-];
+// const data = [
+//     { name: 'Jan', Volume: 5000, price: 580 },
+//     { name: 'Jan', Volume: 4000, price: 580 },
+//     { name: 'Feb', Volume: 3000 },
+//     { name: 'Mar', Volume: 2000 },
+//     { name: 'Apr', Volume: 2780, price: 1500 },
+//     { name: 'May', Volume: 1890 },
+//     { name: 'Jun', Volume: 2390 },
+//     { name: 'Jul', Volume: 3880 },
+//     { name: 'Aug', Volume: 200 },
+//     { name: 'Sep', Volume: 2780 },
+//     { name: 'Oct', Volume: 1890, price: 780 },
+//     { name: 'Nov', Volume: 2390 },
+//     { name: 'Dec', Volume: 3490, price: 25 },
+// ];
 
 const tableData = [
     {

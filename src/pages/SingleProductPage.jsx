@@ -145,19 +145,29 @@ function SingleProductPage() {
             return
           }
         }
-
         var NewcCrtArray = [];
         var cartData = localStorage.getItem("cartData");
-
+        
         if (!cartData) {
+          // If cartData doesn't exist, add singleProduct directly
           NewcCrtArray.push(singleProduct);
         } else {
           NewcCrtArray = JSON.parse(cartData);
-          NewcCrtArray.push(singleProduct);
+          // Check if singleProduct already exists in NewcCrtArray
+          var productExists = NewcCrtArray.some(item => item._id === singleProduct._id);
+          if (!productExists) {
+            // If singleProduct doesn't exist, add it to NewcCrtArray
+            NewcCrtArray.push(singleProduct);
+          } else {
+            // If singleProduct already exists, handle accordingly (optional)
+            toast.error("Already in Cart")
+            navigate('/Marketplace')
+            return
+          }
         }
-
+        
         localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
-
+        toast.success("Successfully added in Cart")
         navigate('/Marketplace')
 
       } else {

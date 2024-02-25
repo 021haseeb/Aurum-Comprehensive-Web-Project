@@ -260,7 +260,7 @@ const orderSlice = createSlice({
       .addCase(placeOrderForEmail.fulfilled, (state, action) => {
         state.isLoading = false;
         state.isSuccess = true;
-        state.orders.push(action.payload);
+        // state.orders.push(action.payload);
         // Handle the fulfilled order, if needed
       })
       .addCase(placeOrderForEmail.rejected, (state, action) => {
