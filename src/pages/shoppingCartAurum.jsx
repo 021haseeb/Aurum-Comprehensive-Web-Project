@@ -20,6 +20,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { placeOrderForEmail, placeOrderWithAurumPay, resetOrders } from "../features/order/orderSlice";
 import Spinner from "../components/Spinner";
 import AurumPayModel from "../components/AurumPay/AurumPayModel";
+import { useNavigate } from "react-router-dom";
 const orderNumber = "123456789";
 
 
@@ -33,6 +34,7 @@ const AurumCart = () => {
     JSON.parse(localStorage.getItem("user"))
   );
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { orders, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.orders
   );
@@ -49,11 +51,11 @@ const AurumCart = () => {
     //   window.Checkout.showPaymentPage()
     // }
     if (isSuccess) {
-
       localStorage.removeItem("cartData");
       if (IsAurumPayModel) {
         setAurumPayModel(false);
         toast.success("Your Order Created Sucessfully")
+        navigate('/Assets')
       } else {
         setOrderConfirmationVisibility(true);
         dispatch(resetOrders());
@@ -68,15 +70,15 @@ const AurumCart = () => {
 
   useEffect(() => {
     // if (JSON.parse(localStorage.getItem("cartData"))?.length) {
-      // setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
-      // var total = 0;
-      const total = order?.reduce((accumulator, item) => {
-        // Assuming the "price" property is a string like "$100", you may need to parse it to a number
-        const price = parseFloat(item.price) || 0;
-        return accumulator + price;
-      }, 0);
-      setProductTotal(total);
-    }, [order]);
+    // setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
+    // var total = 0;
+    const total = order?.reduce((accumulator, item) => {
+      // Assuming the "price" property is a string like "$100", you may need to parse it to a number
+      const price = parseFloat(item.price) || 0;
+      return accumulator + price;
+    }, 0);
+    setProductTotal(total);
+  }, [order]);
 
   const submitOrderForEmail = () => {
     if (productTotal > 0) {
@@ -157,7 +159,7 @@ const AurumCart = () => {
 
   const handleRemoveItem = (id) => {
     var remainingOrder = order.filter((item) => item._id !== id);
-    
+
     localStorage.setItem("cartData", JSON.stringify(remainingOrder));
     debugger
     setorder(remainingOrder);

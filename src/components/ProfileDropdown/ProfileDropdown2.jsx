@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { logout, reset } from "../../features/auth/authSlice";
+import { getCurrentUserDetails, logout, reset } from "../../features/auth/authSlice";
 import { toast } from "react-toastify";
 import './index.css'
 import {
@@ -25,6 +25,10 @@ function ProfileDropdown2({ login }) {
         toast.success("Successfully Logged Out")
         window.location.href = "/"
     };
+
+    const handleApiCall = () => {
+        dispatch(getCurrentUserDetails());
+    }
 
     return (
 
@@ -72,7 +76,7 @@ function ProfileDropdown2({ login }) {
                             <li className="font-medium" >
                                 <Link to="/Assets"
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-yellow-500"
-                                >
+                                    onClick={handleApiCall} >
                                     <div className="mr-3">
                                         <DeploymentUnitOutlined className="w-6 h-6" />
                                     </div>

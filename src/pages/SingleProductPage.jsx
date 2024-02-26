@@ -8,7 +8,7 @@ import AddToCart from "../components/button/AddToCart";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getSinglePageProducts } from "../features/product/productSlice";
-import { getCurrentUserDetails } from "../features/auth/authSlice";
+// import { getCurrentUserDetails } from "../features/auth/authSlice";
 import "react-multi-carousel/lib/styles.css";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
@@ -32,31 +32,31 @@ function SingleProductPage() {
   const { productId } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { getSinglePageProductsData,isLoading, isError, isSuccess } = useSelector((state) => state.products);
+  const { getSinglePageProductsData, isLoading, isError, isSuccess } = useSelector((state) => state.products);
   const { user, } = useSelector((state) => state.auth);
-  const [singleProduct, SetSingleProduct] = useState({});  
+  const [singleProduct, SetSingleProduct] = useState({});
   const [graphHistory, setgraphHistory] = useState([]);
+
   useEffect(() => {
-    var filter={
-      productId:productId
+    var filter = {
+      productId: productId
     }
     dispatch(getSinglePageProducts(filter));
-    dispatch(getCurrentUserDetails());
-    
-
+    // dispatch(getCurrentUserDetails());
   }, []);
+
   useEffect(() => {
     SetSingleProduct(
-      getSinglePageProductsData?.singleProduct??[]
+      getSinglePageProductsData?.singleProduct ?? []
     );
     setgraphHistory(
-      getSinglePageProductsData?.saleHistory??[]
+      getSinglePageProductsData?.saleHistory ?? []
     );
     const userString = localStorage.getItem("user");
     if (userString) {
       setIsLoggedIn(true);
     }
-  }, [productId, dispatch,isError,isLoading,isSuccess,getSinglePageProductsData]);
+  }, [productId, dispatch, isError, isLoading, isSuccess, getSinglePageProductsData]);
 
   const handleOnOfferClose = () => setOfferModel(false);
   // useEffect(() => {
@@ -147,7 +147,7 @@ function SingleProductPage() {
         }
         var NewcCrtArray = [];
         var cartData = localStorage.getItem("cartData");
-        
+
         if (!cartData) {
           // If cartData doesn't exist, add singleProduct directly
           NewcCrtArray.push(singleProduct);
@@ -165,7 +165,7 @@ function SingleProductPage() {
             return
           }
         }
-        
+
         localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
         toast.success("Successfully added in Cart")
         navigate('/Marketplace')

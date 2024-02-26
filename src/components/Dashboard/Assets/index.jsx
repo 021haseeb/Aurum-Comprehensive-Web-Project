@@ -6,11 +6,14 @@ import { IoIosArrowDown } from "react-icons/io";
 import DepositModel from './DepositModel';
 import WithDrawModel from './WithDrawModel';
 import TransferModel from './TransferModel';
-import { useSelector ,useDispatch} from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { toast } from 'react-toastify';
 import { reset } from '../../../features/account/accountSlice';
 import Spinner from '../../Spinner';
 import ListOfAssets from './ListOfAssets';
+import { getCurrentUserDetails } from '../../../features/auth/authSlice';
+
+
 const currencies = ['BHD', 'AED', 'PKR', 'USD', 'INR', 'SAR', 'OMR', 'KWD', 'PHP'];
 
 
@@ -18,6 +21,7 @@ function Assets() {
     const dispatch = useDispatch();
     const [isEyeOpen, SetEyeOpen] = useState(false);
     const [isArrow, setIsArrow] = useState(false);
+    const { user, } = useSelector((state) => state.auth);
 
     const [isDeposit, setIsDeposit] = useState(false);
     const [isWithdrawl, setIsWithdrawl] = useState(false);
@@ -32,7 +36,15 @@ function Assets() {
     const handleOnWithdrawlClose = () => setIsWithdrawl(false);
     const handleOnTransferClose = () => setIsTransfer(false);
 
+    // useEffect(() => {
+    //     debugger
+    //     dispatch(getCurrentUserDetails());
+    // }, []);
+
+
     useEffect(() => {
+        localStorage.setItem("user", JSON.stringify(user));
+
         if (JSON.parse(localStorage.getItem("user"))) {
             if (JSON.parse(localStorage.getItem("user"))?.estimatedBalance) {
                 const balance = JSON.parse(localStorage.getItem("user"))?.estimatedBalance;
@@ -40,7 +52,8 @@ function Assets() {
                 setOriginalBalance(balance); // Set original balance here
             }
         }
-    }, [])
+    }, [JSON.parse(localStorage.getItem("user"))])
+
     const { account, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.account
     );
@@ -60,6 +73,7 @@ function Assets() {
         fetch('https://api.exchangerate-api.com/v4/latest/BHD') // Replace with your API
             .then(response => response.json())
             .then(data => setConversionRates(data.rates));
+        // dispatch(getCurrentUserDetails());
     }, []);
 
     // Convert the balance when the selected currency changes
@@ -122,7 +136,7 @@ function Assets() {
             </div>
 
 
-          <ListOfAssets/>
+            <ListOfAssets />
         </DefaultLayout>
     )
 }
