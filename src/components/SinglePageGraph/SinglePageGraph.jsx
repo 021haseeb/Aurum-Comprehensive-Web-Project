@@ -155,7 +155,7 @@ function SinglePageGraph({data}) {
                     {showtable &&
                         <div className="flex flex-col ">
                             <hr className="border border-gray-800" />
-                            <div className="max-w-full overflow-auto pt-3  scrollbar-hide lg:h-[47vh] 2xl:h-[50vh] h-[30vh]">
+                            <div className="max-w-full overflow-auto pt-3  scrollbar-hide lg:h-[47vh] 2xl:h-[32.5vh] h-[30vh]">
                                 <table className="">
                                     <thead className="h-10 w-full ">
                                         <tr className="bg-[#414141] text-center ">

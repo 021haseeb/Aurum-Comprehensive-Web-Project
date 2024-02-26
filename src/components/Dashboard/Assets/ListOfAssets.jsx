@@ -13,19 +13,19 @@ function ListOfAssets() {
   useEffect(() => {
     if (isSuccess) {
       console.log(asset);
-      setUserAsset(asset?.Assets??[]);
+      setUserAsset(asset?.Assets ?? []);
     }
   }, [asset, dispatch, isError, isLoading, isSuccess, message]);
   useEffect(() => {
     var filte = {
-      userId: "65ba67a2475990d1de0cbb26",
+      userId: JSON.parse(localStorage.getItem("user"))?._id,
     };
     dispatch(currentUserAsset(filte));
   }, [dispatch]);
 
   return (
     <div>
-      {userAsset.map(({product}, index) => (
+      {userAsset.map(({ product }, index) => (
         <div className="lg:px-2 2xl:p-1 flex justify-center" key={index}>
           <AssetCard
             key={product._id}
