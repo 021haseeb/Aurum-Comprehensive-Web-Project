@@ -55,7 +55,9 @@ const AurumCart = () => {
       if (IsAurumPayModel) {
         setAurumPayModel(false);
         toast.success("Your Order Created Sucessfully")
-        navigate('/Assets')
+        setOrderConfirmationVisibility(false);
+        dispatch(resetOrders());
+        navigate('/')
       } else {
         setOrderConfirmationVisibility(true);
         dispatch(resetOrders());
