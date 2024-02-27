@@ -21,7 +21,6 @@ function Assets() {
     const dispatch = useDispatch();
     const [isEyeOpen, SetEyeOpen] = useState(false);
     const [isArrow, setIsArrow] = useState(false);
-    const { user, } = useSelector((state) => state.auth);
 
     const [isDeposit, setIsDeposit] = useState(false);
     const [isWithdrawl, setIsWithdrawl] = useState(false);
@@ -36,10 +35,9 @@ function Assets() {
     const handleOnWithdrawlClose = () => setIsWithdrawl(false);
     const handleOnTransferClose = () => setIsTransfer(false);
 
-    // useEffect(() => {
-    //     debugger
-    //     dispatch(getCurrentUserDetails());
-    // }, []);
+    useEffect(() => {
+        dispatch(getCurrentUserDetails());
+    });
 
 
     useEffect(() => {
@@ -111,7 +109,7 @@ function Assets() {
                                         <div className="absolute rounded-md shadow w-12 z-50 bg-[#474747]">
                                             <ul className="p-1 text-sm text-white text-center">
                                                 {currencies.map(currency => (
-                                                    <li onClick={() => setSelectedCurrency(currency)}>
+                                                    <li onClick={() => setSelectedCurrency(currency)} key={currency}>
                                                         <p className="hover:text-yellow-500 text-white font-mono" onClick={() => setIsArrow(!isArrow)}>{currency}</p>
                                                     </li>
                                                 ))}

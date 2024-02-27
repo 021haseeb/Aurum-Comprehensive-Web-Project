@@ -68,8 +68,9 @@ const deleteProduct = async (productId) => {
 
 // update product
 const updateProduct = async (id, productData) => {
-  
+  debugger
   const response = await axios.put(API_URL + id, productData);
+  debugger
   return response.data;
 };
 

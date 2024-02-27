@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
 
-function ShippingModel({ visible, onClose }) {
+function ShippingModel({ visible, onClose,productId }) {
 
     if (!visible) return null;
     const handleOnClose = () => { onClose() }

@@ -60,6 +60,7 @@ import CheckoutWithAurumPay from "./components/AurumPay/CheckoutWithAurumPay";
 import ForgotPassword from "./pages/ForgotPassword";
 import ShippingForm from "./components/Dashboard/OrderHistoryComponent/ShippingForm";
 import DeliveryForm from "./components/Dashboard/OrderHistoryComponent/DeliveryForm";
+import TestPayment from "./pages/TestPayment";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -164,6 +165,7 @@ function App() {
             <Route path="/SingleProductPage/:productId" element={<SingleProductPage />} />
             <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/testPayment" element={<TestPayment />} />
             <Route path="/ForgotPassword" element={<ForgotPassword />} />
             <Route path="/KYC" element={<KYC />} />
             <Route path="/AccountCreated" element={<AccountCreated />} />

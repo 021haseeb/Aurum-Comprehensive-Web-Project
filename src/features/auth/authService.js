@@ -64,9 +64,8 @@ const getCurrentUserDetails = async (token) => {
       Authorization: `Bearer ${token}`,
     },
   };
-  debugger
   const response = await axios.get(API_URL + 'currentUserDetails', config);
-  debugger
+  localStorage.setItem("user", JSON.stringify(response.data));
   return response.data;
 };
 // Get all products

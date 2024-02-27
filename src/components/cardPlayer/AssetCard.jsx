@@ -18,7 +18,8 @@ export default function AssetCard(
     cardBgColor = 'white',
     PricetextColor,
     children,
-    ProductDetail, Shippment, ReSale, onClickShippment, onClickReSale
+    ProductDetail, Shippment, ReSale, onClickShippment, onClickReSale,
+
   }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [shippingModel, setShippingModel] = useState(false);
@@ -38,9 +39,6 @@ export default function AssetCard(
       setIsLoggedIn(true);
     }
   }, []); // Run this effect only once on component mount
-
-  const wishlistIds = JSON.parse(localStorage.getItem('wishlist')) || [];
-
 
   const isWhiteBg = cardBgColor === 'white';
   const cardStyle = {
@@ -75,7 +73,7 @@ export default function AssetCard(
       >
         <div className="relative">
 
-          <img src={PlayerImg} alt="card-image" className="h-[240px] w-[307px] rounded-lg shadow-2xl object-center" />
+          <img src={PlayerImg} alt="card-data" className="h-[240px] w-[307px] rounded-lg shadow-2xl object-center" />
 
           <div className="absolute top-2 right-2.5 text-yellow-400">
             {starIcon === 'FaStar' ? (
@@ -130,8 +128,8 @@ export default function AssetCard(
 
         </div>
       </div>
-      <ShippingModel visible={shippingModel} onClose={handleOnShippingClose} />
-      <OfferModel visible={assetOfferModel} onClose={handleAssetOfferClose} />
+      <ShippingModel visible={shippingModel} onClose={handleOnShippingClose} productId={ProductId} />
+      <OfferModel visible={assetOfferModel} onClose={handleAssetOfferClose} productId={ProductId}/>
 
       {/* Render the login prompt modal if showLoginPrompt is true */}
       {showLoginPrompt && <LoginPromptModal onClose={() => setShowLoginPrompt(false)} />}

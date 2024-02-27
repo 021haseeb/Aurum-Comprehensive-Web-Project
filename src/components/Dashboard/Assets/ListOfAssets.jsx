@@ -2,22 +2,16 @@ import React, { useEffect, useState } from "react";
 import AssetCard from "../../cardPlayer/AssetCard";
 import { useSelector, useDispatch } from "react-redux";
 import { currentUserAsset } from "../../../features/asset/assetSlice";
-import ShippingModel from "../OrderHistoryComponent/ShippingModel";
 
 function ListOfAssets() {
 
   const [userAsset, setUserAsset] = useState([]);
   const dispatch = useDispatch();
-
- 
-
   const { asset, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.asset
   );
-  console.log(userAsset)
   useEffect(() => {
     if (isSuccess) {
-      console.log(asset);
       setUserAsset(asset?.Assets ?? []);
     }
   }, [asset, dispatch, isError, isLoading, isSuccess, message]);
@@ -36,7 +30,7 @@ function ListOfAssets() {
           <div className="lg:px-2 2xl:p-1" key={index}>
             <AssetCard
               key={product._id}
-              Status={product.soldItem === "yes" ? "it is Yours" : "Available"}
+              Status={product.soldItem === "yes" ? "it is Yours" : "New Price"}
               PlayerImg={product.imageURL}
               Heading={product.heading}
               price={product.price}

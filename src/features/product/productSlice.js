@@ -144,8 +144,9 @@ export const createProduct = createAsyncThunk(
 // upadte product
 export const updateProduct = createAsyncThunk(
   "products/updateProduct",
-  async ({ id, productData, thunkAPI }) => {
+  async ({ id, productData },thunkAPI ) => {
     try {
+      debugger
       return await productService.updateProduct(id, productData);
     } catch (error) {
       const message =
@@ -245,14 +246,14 @@ const productSlice = createSlice({
         state.isLoading = false;
         state.isSuccess = true;
 
-        const index = state.products.findIndex(
-          (product) => product._id === action.payload._id
-        );
+        // const index = state.products.findIndex(
+        //   (product) => product._id === action.payload._id
+        // );
 
         // If the product was found, update it in the array
-        if (index !== -1) {
-          state.products[index] = action.payload;
-        }
+        // if (index !== -1) {
+        //   state.products[index] = action.payload;
+        // }
       })
       .addCase(updateProduct.rejected, (state, action) => {
         state.isLoading = false;
