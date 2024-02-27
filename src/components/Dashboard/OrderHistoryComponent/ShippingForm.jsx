@@ -14,7 +14,7 @@ import './Order.css'
 
 
 function ShippingForm() {
-
+    const [selected, setSelected] = useState("");
     const [IsModalTAndC, setModalTAndC] = useState(false);
     const [userModal, setUserModal] = useState(false);
     const [isChecked, setIsChecked] = useState({
@@ -57,25 +57,25 @@ function ShippingForm() {
         (state) => state.auth
     );
 
-    useEffect(() => {
-        if (isError) {
-            toast.error(message);
-            dispatch(reset());
-        }
+    // useEffect(() => {
+    //     if (isError) {
+    //         toast.error(message);
+    //         dispatch(reset());
+    //     }
 
-        if (isSuccess) {
-            navigate("/OtpVerification", { state: { userId: user.userId, lastPage: "Register" } });
-        }
+    //     if (isSuccess) {
+    //         navigate("/OtpVerification", { state: { userId: user.userId, lastPage: "Register" } });
+    //     }
 
-        if (referralId) {
+    //     if (referralId) {
 
-            setFormData((prevState) => ({
-                ...prevState,
-                referralCode: referralId,
-            }));
-            // setFormData({referralCode:referralId})
-        }
-    }, [user, isError, isSuccess, message, navigate, dispatch, referralId]);
+    //         setFormData((prevState) => ({
+    //             ...prevState,
+    //             referralCode: referralId,
+    //         }));
+    //         // setFormData({referralCode:referralId})
+    //     }
+    // }, [user, isError, isSuccess, message, navigate, dispatch, referralId]);
 
     const onChangePhoneNumber = (e) => {
 
@@ -93,6 +93,7 @@ function ShippingForm() {
     };
 
     const onSubmit = (e) => {
+        debugger
         e.preventDefault();
 
         if (!isChecked.agreeOnTandC) {
@@ -189,7 +190,9 @@ function ShippingForm() {
                                 <div className='md:w-[45%]  text-gray-500 border-0 border-b-2 border-gray-300'>
                                     <ReactFlagsSelect
                                         // selected={selected}
-                                        // onSelect={(code) => handleChangeNationality(code)}
+                                        // onSelect={(code) => handleChangeNatinonality(code)}
+                                        selected={selected}
+                                        onSelect={(code) => setSelected(code)}
                                         searchable
                                         placeholder="Country"
                                         className="menu-flags"
@@ -199,7 +202,7 @@ function ShippingForm() {
                             </div>
 
 
-                            <div className="mb-2 text-gray-500 border-0 border-b-2 border-gray-300">
+                            <div className="mb-2 text-gray-500 border-0 border-b-2 border-gray-300 ">
                                 <PhoneInput
                                     country={Number}
                                     placeholder="Enter Phone Number"
@@ -208,7 +211,7 @@ function ShippingForm() {
                                         background: 'rgba(0, 0, 0, 0)',
                                         border: '0',
                                         // borderBottom: '2px solid white', // Add this line
-                                        borderRadius: '5px', // Add this line
+                                        // borderRadius: '5px', // Add this line
                                         fontFamily: 'Poppins, sans-serif',
                                         fontSize: '14px',
                                         width: '100%',
@@ -229,7 +232,7 @@ function ShippingForm() {
                                 name="additionalNotes"
                                 label="Additional Notes"
                                 onChange={onChange}
-                                type={"email"}
+                                type={"text"}
                                 errorMessage="Additional Notes is required"
                             />
 

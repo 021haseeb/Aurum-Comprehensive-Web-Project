@@ -4,6 +4,8 @@ import { GoStar } from 'react-icons/go';
 import LoginPromptModal from '../LoginPromptModal ';
 import { FaStar } from 'react-icons/fa';
 import { getWishlistIdsFromLocalStorage } from '../../utils/localStorageUtils';
+import ShippingModel from '../Dashboard/OrderHistoryComponent/ShippingModel';
+import OfferModel from '../OfferModel/OfferModel';
 
 export default function AssetCard(
   {
@@ -16,13 +18,17 @@ export default function AssetCard(
     cardBgColor = 'white',
     PricetextColor,
     children,
-    ProductDetail
+    ProductDetail, Shippment, ReSale, onClickShippment, onClickReSale
   }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [shippingModel, setShippingModel] = useState(false);
+  const [assetOfferModel, setAssetOfferModel] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   // const navigate = useNavigate();
   const [starIcon, setStarIcon] = useState(starColor);
 
+  const handleOnShippingClose = () => setShippingModel(false);
+  const handleAssetOfferClose = () => setAssetOfferModel(false);
 
   useEffect(() => {
     // Check if user object is present in localStorage
@@ -63,14 +69,14 @@ export default function AssetCard(
   return (
     <>
       <div
-        className={`mr-0 p-4 hover:cursor-pointer  hover:shadow-amber-400 relative  w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md`}
+        className={` mr-0 p-4 hover:cursor-pointer  hover:shadow-amber-400 relative  w-[310px] flex flex-col items-center justify-center rounded-xl overflow-hidden shadow-md`}
         key={ProductId}
         style={cardStyle}
       >
         <div className="relative">
-         
-            <img src={PlayerImg} alt="card-image" className="h-[240px] w-[307px] rounded-lg shadow-2xl object-center" />
-          
+
+          <img src={PlayerImg} alt="card-image" className="h-[240px] w-[307px] rounded-lg shadow-2xl object-center" />
+
           <div className="absolute top-2 right-2.5 text-yellow-400">
             {starIcon === 'FaStar' ? (
               <FaStar
@@ -102,19 +108,30 @@ export default function AssetCard(
         </div>
 
 
-        <div className="mt-3 w-full" key={ProductId}>
-         
-            <button
-              className={`w-full hover:scale-105 duration-200 flex justify-center items-center gap-10 rounded-lg 
-                        border-2 border-[#FEBA12] px-6 py-3 text-center text-lg text-white font-semibold
+        <div className="mt-3 w-full flex justify-between gap-2" key={ProductId}>
+
+          <button
+            className={`w-[50%] hover:scale-105 duration-200 flex justify-center items-center rounded-lg 
+                        border-2 border-[#FEBA12] py-2 text-center text-lg text-white font-semibold
                          capitalize  hover:bg-[#FEBA12] hover:text-black transition-all`}
-              type="button"
-            >
-              Resale/demo
-            </button>
-        
+            type="button"
+            onClick={() => setAssetOfferModel(true)}>
+            {ReSale}
+          </button>
+          <button
+            className={`w-[50%] hover:scale-105 duration-200 flex justify-center items-center gap-10 rounded-lg 
+                        border-2 border-[#FEBA12] py-2 text-center text-lg text-white font-semibold
+                         capitalize  hover:bg-[#FEBA12] hover:text-black transition-all`}
+            type="button"
+            onClick={() => setShippingModel(true)}
+          >
+            {Shippment}
+          </button>
+
         </div>
       </div>
+      <ShippingModel visible={shippingModel} onClose={handleOnShippingClose} />
+      <OfferModel visible={assetOfferModel} onClose={handleAssetOfferClose} />
 
       {/* Render the login prompt modal if showLoginPrompt is true */}
       {showLoginPrompt && <LoginPromptModal onClose={() => setShowLoginPrompt(false)} />}

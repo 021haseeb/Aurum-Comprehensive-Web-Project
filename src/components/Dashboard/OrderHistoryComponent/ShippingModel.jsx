@@ -14,7 +14,7 @@ function ShippingModel({ visible, onClose }) {
                 <div className="w-full  transition-all transform sm:max-w-2xl">
                     <div className="modal-box rounded-md flex flex-col justify-center items-center">
                         <button
-                            className="bg-[#444444] p-1 w-7 font-bold rounded-full absolute right-4 top-4"
+                            className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
                             onClick={handleOnClose}> ✕  </button>
 
                         <div className="w-full p-10 mt-5  flex-col justify-center items-center">
@@ -37,7 +37,7 @@ function ShippingModel({ visible, onClose }) {
                             </h1> */}
                             </div>
                             <div className="flex justify-between w-full gap-5 mt-10">
-                                <Link to="/DeliveryForm" className='w-full'>
+                                {/* <Link to="/DeliveryForm" className='w-full'>
                                     <button
                                         type="button"
                                         className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
@@ -45,15 +45,14 @@ function ShippingModel({ visible, onClose }) {
                                     >
                                         Click & Collect
                                     </button>
-                                </Link>
+                                </Link> */}
 
                                 <Link to="/ShippingForm" className='w-full'>
                                     <button
                                         type="button"
                                         className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
                                     // onClick={submitOrderwithAurumPay}
-                                    >
-                                        Shipment
+                                    >Fill Shipment Form
                                     </button>
                                 </Link>
 

@@ -100,7 +100,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
                   OnChange={handleChangeInputFields}
                   value={kycDetails.countryOrRegion}
                 />
-                
+
                 <KycSelector Label="Document" name={"document"} OnChange={handleChangeInputFields} />
                 <div className="text-white  my-2">
                   <input
@@ -130,7 +130,7 @@ function ProofAddress({ kycDetails, setKycDetails }) {
                   </h1>
                   <Requriment text="Name on document must be same as submitted ID" />
                   <Requriment text="Address on document must be same as inputted residential address" />
-                  <Requriment text="Document i must not be older than 3 months" />
+                  <Requriment text="Document must not be older than 3 months" />
                 </div>
               </form>
             </div>

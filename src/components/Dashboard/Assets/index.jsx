@@ -43,7 +43,7 @@ function Assets() {
 
 
     useEffect(() => {
-        localStorage.setItem("user", JSON.stringify(user));
+
 
         if (JSON.parse(localStorage.getItem("user"))) {
             if (JSON.parse(localStorage.getItem("user"))?.estimatedBalance) {
@@ -52,7 +52,7 @@ function Assets() {
                 setOriginalBalance(balance); // Set original balance here
             }
         }
-    }, [JSON.parse(localStorage.getItem("user"))])
+    },[])
 
     const { account, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.account
@@ -108,7 +108,7 @@ function Assets() {
                                 <div className='cursor-pointer text-yellow-500'>
                                     <IoIosArrowDown className='w-4 h-4 ' onClick={() => setIsArrow(!isArrow)} />
                                     {isArrow &&
-                                        <div className="absolute rounded-md shadow w-12 bg-[#474747]">
+                                        <div className="absolute rounded-md shadow w-12 z-50 bg-[#474747]">
                                             <ul className="p-1 text-sm text-white text-center">
                                                 {currencies.map(currency => (
                                                     <li onClick={() => setSelectedCurrency(currency)}>

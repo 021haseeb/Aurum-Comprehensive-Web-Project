@@ -117,9 +117,9 @@ function OrderTable({ title }) {
                                 <th className="lg:w-[10%] py-4 px-4 font-medium text-white">
                                     Status
                                 </th>
-                                <th className="lg:w-[10%]py-4 px-4 font-medium text-white">
+                                {/* <th className="lg:w-[10%]py-4 px-4 font-medium text-white">
                                     Action
-                                </th>
+                                </th> */}
                             </tr>
                         </thead>
                         <tbody className="">
@@ -175,7 +175,7 @@ function OrderTable({ title }) {
                                             {brand.paymentStatus}
                                         </p>
                                     </td>
-                                    <td className=" text-center  py-2  w-[10rem]  lg:w-[5%]">
+                                    {/* <td className=" text-center  py-2  w-[10rem]  lg:w-[5%]">
                                         <div className="flex justify-between items-center gap-1">
                                             <div className="p-1 bg-[#474747] rounded  hover:shadow-sm
                                              hover:shadow-yellow-500 text-xs" onClick={() => setShippingModel(true)}>Shipping</div>
@@ -183,14 +183,14 @@ function OrderTable({ title }) {
                                              hover:shadow-yellow-500 text-xs" onClick={() => setWalletModel(true)}>Wallet</div>
 
                                         </div>
-                                    </td>
+                                    </td> */}
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                <ShippingModel visible={shippingModel} onClose={handleOnShippingClose} />
-                <WalletModel visible={walletModel} onClose={handleOnWalletClose} />
+                {/* <ShippingModel visible={shippingModel} onClose={handleOnShippingClose} /> */}
+                {/* <WalletModel visible={walletModel} onClose={handleOnWalletClose} /> */}
 
             </div>
         </div>
