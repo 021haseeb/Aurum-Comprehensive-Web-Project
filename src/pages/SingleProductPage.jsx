@@ -8,7 +8,8 @@ import AddToCart from "../components/button/AddToCart";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { getSinglePageProducts } from "../features/product/productSlice";
-// import { getCurrentUserDetails } from "../features/auth/authSlice";
+import { getCurrentUserDetails } from "../features/auth/authSlice";
+import { createNewOffer } from "../features/offer/offerSlice";
 import "react-multi-carousel/lib/styles.css";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
@@ -22,7 +23,7 @@ function SingleProductPage() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [showgraph, setShowgrapg] = useState(true)
-
+  const [newOfferPrice, setNewOfferPrice] = useState(1);
   const handlegraph = (event) => {
     event.stopPropagation(); // This prevents the click from affecting parent elements
     setShowgrapg(!showgraph); // Toggles the visibility of the graph
@@ -42,7 +43,7 @@ function SingleProductPage() {
       productId: productId
     }
     dispatch(getSinglePageProducts(filter));
-    // dispatch(getCurrentUserDetails());
+    dispatch(getCurrentUserDetails());
   }, []);
 
   useEffect(() => {
@@ -202,6 +203,25 @@ function SingleProductPage() {
       setShowLoginPrompt(true);
     }
   };
+
+  const submitNewOfferPrice = () => {
+    // console.log(newPrice, productId);
+
+    if(user?._id){
+      var productData = {
+        price: newOfferPrice,
+        productId:productId,
+        userId:user._id
+      };
+
+      dispatch(createNewOffer(productData));
+      handleOnOfferClose();
+
+    }
+   
+
+   
+  };
   return (
     <section className="">
       <div className=" lg:px-10 2xl:px-32 lg:py-5 ">
@@ -251,7 +271,14 @@ function SingleProductPage() {
                   />
                 </div>
               </div>
-              <OfferModel visible={offertModel} onClose={handleOnOfferClose} />
+              
+              <OfferModel
+        visible={offertModel}
+        onClose={handleOnOfferClose}
+        setNewPrice={setNewOfferPrice}
+        newPrice={newOfferPrice}
+        submitNewOffer={submitNewOfferPrice}
+      />
               <div>
                 {/* <AddToCart text="Add to cart" pageLink="/shoppingCartAurum" */}
                 <AddToCart

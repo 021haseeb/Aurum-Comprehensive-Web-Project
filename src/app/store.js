@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "../features/auth/authSlice";
 import assetReducer from "../features/asset/assetSlice";
 import accountReducer from "../features/account/accountSlice";
+import offerReducer from "../features/offer/offerSlice";
 import sellItemReducer from "../features/sellItem/sellItemSlice";
 import kycReducer from "../features/kyc/kycSlice";
 import goalReducer from "../features/goals/goalSlice";
@@ -23,6 +24,7 @@ export const store = configureStore({
     auth: authReducer,
     asset: assetReducer,
     account: accountReducer,
+    offer: offerReducer,
     sellItem: sellItemReducer,
     kyc: kycReducer,
     goals: goalReducer,

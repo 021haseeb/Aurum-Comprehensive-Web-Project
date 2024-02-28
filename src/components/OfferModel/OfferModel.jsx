@@ -1,28 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import InputField from "../sellItem/inputFieldWithlabel";
-import { useDispatch, useSelector } from "react-redux";
-import { updateProduct } from "../../features/product/productSlice";
-import { useEffect } from "react";
-import { currentUserAsset } from "../../features/asset/assetSlice";
 
-
-const OfferModel = ({ visible, onClose, productId }) => {
-  const dispatch = useDispatch();
-  const [newPrice, setNewPrice] = useState(1);
-  const { isLoading } = useSelector(
-    (state) => state.products
-  );
-  useEffect(() => {
-
-if(!isLoading){
-    var filte = {
-        userId: JSON.parse(localStorage.getItem("user"))?._id,
-      };
-      dispatch(currentUserAsset(filte));
-}
- 
-  }, [dispatch,isLoading]);
-
+const OfferModel = ({ visible, onClose, setNewPrice,newPrice,submitNewOffer }) => {
   if (!visible) return null;
   const handleOnClose = () => {
     onClose();
@@ -30,16 +9,7 @@ if(!isLoading){
   const handlePriceChange = (e) => {
     setNewPrice(e.target.value);
   };
-  const submitNewOffer = () => {
-    console.log(newPrice, productId);
-    var productData = {
-        price: newPrice,
-        soldItem:'no'
-    };
-    var id=productId
-    dispatch(updateProduct({ id, productData }));
-    handleOnClose()
-  };
+ 
   return (
     <div className="mx-1 fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
       <div
