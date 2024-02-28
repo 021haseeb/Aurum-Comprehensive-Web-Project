@@ -100,12 +100,36 @@ function SinglePageGraph({ data }) {
     (state) => state.offer
   );
 
+
   const [tableData, setTableData] = useState([]);
 
-  useEffect(() => {
-    var filters = {
-      productId,
+    // const [tableData, setTableData] = useState([]);
+
+    useEffect(() => {
+        var newData = [];
+        data.forEach((item) => {
+            // Assuming item.createdAt is already in a parseable format, you can directly create a new Date object
+            var date = new Date(item.createdAt);
+            newData.push({
+                name: `${date.getFullYear() + "/" + date.getDate() + "/" + date.getHours() + ":" + date.getMinutes()}`, // Adding 1 to get month in range 1-12
+                Volume: item.soldAt
+            });
+        });
+        setGraphData(newData);
+    }, [data]);
+
+
+
+
+
+    const handlegraph = (event) => {
+        event.stopPropagation(); // This prevents the click from affecting parent elements
+        setShowgrapg(!showgraph); // Toggles the visibility of the graph
     };
+    useEffect(() => {
+        var filters = {
+          productId,
+        }
     dispatch(fetchOffer(filters));
   }, [productId]);
   useEffect(() => {
@@ -140,10 +164,10 @@ function SinglePageGraph({ data }) {
     setGraphData(newData);
   }, [data]);
 
-  const handlegraph = (event) => {
-    event.stopPropagation(); // This prevents the click from affecting parent elements
-    setShowgrapg(!showgraph); // Toggles the visibility of the graph
-  };
+//   const handlegraph = (event) => {
+//     event.stopPropagation(); // This prevents the click from affecting parent elements
+//     setShowgrapg(!showgraph); // Toggles the visibility of the graph
+//   };
 
   const handletable = (event) => {
     event.stopPropagation(); // This prevents the click from affecting parent elements

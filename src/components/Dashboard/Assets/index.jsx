@@ -41,7 +41,7 @@ function Assets() {
 
 
     useEffect(() => {
-
+        // localStorage.setItem("user", JSON.stringify(user));
 
         if (JSON.parse(localStorage.getItem("user"))) {
             if (JSON.parse(localStorage.getItem("user"))?.estimatedBalance) {
@@ -50,7 +50,10 @@ function Assets() {
                 setOriginalBalance(balance); // Set original balance here
             }
         }
-    },[])
+    }, 
+    []
+    // [JSON.parse(localStorage.getItem("user"))]
+    )
 
     const { account, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.account
