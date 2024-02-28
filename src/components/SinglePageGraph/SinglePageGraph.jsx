@@ -91,7 +91,7 @@ const tableData = [
 
 ];
 
-function SinglePageGraph({data}) {
+function SinglePageGraph({ data }) {
     const [showgraph, setShowgrapg] = useState(true)
     const [showtable, setShowTable] = useState(true)
     const [graphData, setGraphData] = useState([])
@@ -104,8 +104,8 @@ function SinglePageGraph({data}) {
         data.forEach((item) => {
             // Assuming item.createdAt is already in a parseable format, you can directly create a new Date object
             var date = new Date(item.createdAt);
-            newData.push({ 
-                name: `${date.getFullYear()+"/"+date.getDate()+"/"+date.getHours()+":"+ date.getMinutes()}`, // Adding 1 to get month in range 1-12
+            newData.push({
+                name: `${date.getFullYear() + "/" + date.getDate() + "/" + date.getHours() + ":" + date.getMinutes()}`, // Adding 1 to get month in range 1-12
                 Volume: item.soldAt
             });
         });
@@ -155,7 +155,7 @@ function SinglePageGraph({data}) {
                     {showtable &&
                         <div className="flex flex-col ">
                             <hr className="border border-gray-800" />
-                            <div className="max-w-full overflow-auto pt-3  scrollbar-hide lg:h-[47vh] 2xl:h-[32.5vh] h-[30vh]">
+                            <div className="max-w-full overflow-auto py-3  lg:h-[47vh] 2xl:h-[32.5vh] h-[30vh]">
                                 <table className="">
                                     <thead className="h-10 w-full ">
                                         <tr className="bg-[#414141] text-center ">
