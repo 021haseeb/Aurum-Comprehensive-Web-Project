@@ -61,6 +61,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ShippingForm from "./components/Dashboard/OrderHistoryComponent/ShippingForm";
 import DeliveryForm from "./components/Dashboard/OrderHistoryComponent/DeliveryForm";
 import TestPayment from "./pages/TestPayment";
+import AurumBalance from "./components/Dashboard/Assets/AurumBalance";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
@@ -193,7 +194,8 @@ function App() {
             <Route path="/ShippingForm" exact element={<ShippingForm />} />
             <Route path="/DeliveryForm" exact element={<DeliveryForm />} />
             <Route path="/Referral" exact element={<Referral />} />
-            <Route path="/Assets" exact element={<Assets />} />
+            <Route path="/MyAssets" exact element={<Assets />} />
+            <Route path="/AurumBalance" exact element={<AurumBalance />} />
             <Route path="/CheckoutWithAurumPay" exact element={<CheckoutWithAurumPay />} />
             <Route path="/OrderHistory/:orderId" exact element={<OrderHistory />} />
 

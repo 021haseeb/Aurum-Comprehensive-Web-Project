@@ -8,13 +8,10 @@ import { useParams } from "react-router-dom";
 import { useState } from "react";
 import { toast } from "react-toastify";
 import Spinner from "../../Spinner";
-import ShippingModel from "./ShippingModel";
-import WalletModel from "./WalletModel";
+
 
 
 function OrderTable({ title }) {
-    const [shippingModel, setShippingModel] = useState(false);
-    const [walletModel, setWalletModel] = useState(false);
     const dispatch = useDispatch();
     const { orderId } = useParams();
     const [seletedOrer, setSelectedOrder] = useState(null);
@@ -22,9 +19,6 @@ function OrderTable({ title }) {
     const { orders, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.orders
     );
-
-    const handleOnShippingClose = () => setShippingModel(false);
-    const handleOnWalletClose = () => setWalletModel(false);
 
     useEffect(() => {
 
@@ -175,22 +169,12 @@ function OrderTable({ title }) {
                                             {brand.paymentStatus}
                                         </p>
                                     </td>
-                                    {/* <td className=" text-center  py-2  w-[10rem]  lg:w-[5%]">
-                                        <div className="flex justify-between items-center gap-1">
-                                            <div className="p-1 bg-[#474747] rounded  hover:shadow-sm
-                                             hover:shadow-yellow-500 text-xs" onClick={() => setShippingModel(true)}>Shipping</div>
-                                            <div className="p-1 bg-[#474747] rounded  hover:shadow-sm
-                                             hover:shadow-yellow-500 text-xs" onClick={() => setWalletModel(true)}>Wallet</div>
 
-                                        </div>
-                                    </td> */}
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                {/* <ShippingModel visible={shippingModel} onClose={handleOnShippingClose} /> */}
-                {/* <WalletModel visible={walletModel} onClose={handleOnWalletClose} /> */}
 
             </div>
         </div>

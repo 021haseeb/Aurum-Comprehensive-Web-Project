@@ -1,8 +1,9 @@
 import React from 'react'
 import CancelAndCountinue from './CancelAndCountinue';
 import { useDispatch } from "react-redux";
-import {  transferRequest } from "../../../features/account/accountSlice";
+import { transferRequest } from "../../../features/account/accountSlice";
 import { toast } from 'react-toastify';
+import InputField from '../../sellItem/inputFieldWithlabel';
 
 function TransferModel({ visible, onClose }) {
     const dispatch = useDispatch();
@@ -13,7 +14,7 @@ function TransferModel({ visible, onClose }) {
         if (!JSON.parse(localStorage.getItem("user"))) {
             toast.error("Login First");
             return
-          }
+        }
 
         const userData = {
             accountNumber: JSON.parse(localStorage.getItem("user"))?._id,
@@ -22,6 +23,9 @@ function TransferModel({ visible, onClose }) {
         handleOnClose()
     }
 
+    const handlePriceChange = (e) => {
+        let price = e.target.value;
+    };
 
 
     if (!visible) return null;
@@ -38,7 +42,7 @@ function TransferModel({ visible, onClose }) {
                             className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
                             onClick={handleOnClose}> ✕  </button>
 
-                        <div className="w-full p-5 md:p-10 mt-10 md:mt-5 flex-col justify-center items-center">
+                        <form className="w-full p-5 md:p-10 mt-10 md:mt-5 flex-col justify-center items-center">
                             <h1 className="text-white text-2xl md:text-3xl font-semibold mb-3">
                                 Transferring<span className="text-yellow-500"> Credit ?</span>
                             </h1>
@@ -54,11 +58,40 @@ function TransferModel({ visible, onClose }) {
                                 </ul>
 
                                 <p className=' text-yellow-500 my-3'>Please note, processing may take 3-5 business days. </p>
+
+                                <div className="text-sm md:text-base my-5 flex justify-between ">
+                                    <div className='w-[60%]'>
+                                        <InputField
+                                            name="number"
+                                            label="Enter the price here that you want to Transfer"
+                                            onChange={handlePriceChange}
+                                            type={"Number"}
+                                            value={""}
+                                            errorMessage="Password is Required"
+                                        />
+                                    </div>
+                                    <div className='w-[35%]'>
+                                        <InputField
+                                            name="referralCode"
+                                            label="Referral Code"
+                                            // onChange={onChange}
+                                            type={"text"}
+                                            value={""}
+                                            // value={formData.referralCode}
+                                            errorMessage="Referral Code is Required"
+                                        />
+                                    </div>
+                                </div>
+
+
+
+
+
                                 <p className='my-3'>A confirmation email will be sent to both parties once the transfer has been completed.</p>
                             </div>
 
                             <CancelAndCountinue onClick={handleOnClose} onClickAPI={handleGetData} />
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>

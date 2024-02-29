@@ -3,6 +3,9 @@ import CancelAndCountinue from './CancelAndCountinue';
 import { useDispatch } from "react-redux";
 import { withdrawRequest } from "../../../features/account/accountSlice";
 import { toast } from 'react-toastify';
+import InputField from '../../sellItem/inputFieldWithlabel';
+
+
 function WithDrawModel({ visible, onClose }) {
     const dispatch = useDispatch();
     const handleOnClose = () => { onClose() }
@@ -11,7 +14,7 @@ function WithDrawModel({ visible, onClose }) {
         if (!JSON.parse(localStorage.getItem("user"))) {
             toast.error("Login First");
             return
-          }
+        }
 
         const userData = {
             accountNumber: JSON.parse(localStorage.getItem("user"))?._id,
@@ -24,6 +27,9 @@ function WithDrawModel({ visible, onClose }) {
 
     if (!visible) return null;
 
+    const handlePriceChange = (e) => {
+        let price = e.target.value;
+    };
 
     return (
         <div className="mx-1 fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
@@ -51,9 +57,21 @@ function WithDrawModel({ visible, onClose }) {
                                 </ul>
 
                                 <p className='text-yellow-500 my-3'>Please note, processing may take 3-5 business days! </p>
+
+
+                                <div className="text-sm md:text-base my-5">
+                                    <InputField
+                                        name="number"
+                                        label="Enter the price here that you want to withdraw"
+                                        onChange={handlePriceChange}
+                                        type={"Number"}
+                                        value={""}
+                                        errorMessage="Password is Required"
+                                    />
+                                </div>
                                 <p className='my-3'>Our Team will send you a confirmation email once transaction has been completed!</p>
                             </div>
-                            
+
                             <CancelAndCountinue onClick={handleOnClose} onClickAPI={handleGetData} />
                         </div>
                     </div>

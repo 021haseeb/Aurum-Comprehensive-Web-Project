@@ -1,15 +1,16 @@
 import React from "react";
 import InputField from "../sellItem/inputFieldWithlabel";
 
-const OfferModel = ({ visible, onClose, setNewPrice,newPrice,submitNewOffer }) => {
+const OfferModel = ({ visible, onClose, setNewPrice, newPrice, submitNewOffer }) => {
   if (!visible) return null;
   const handleOnClose = () => {
     onClose();
   };
+  
   const handlePriceChange = (e) => {
     setNewPrice(e.target.value);
   };
- 
+
   return (
     <div className="mx-1 fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
       <div
@@ -22,10 +23,7 @@ const OfferModel = ({ visible, onClose, setNewPrice,newPrice,submitNewOffer }) =
             <button
               className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
               onClick={handleOnClose}
-            >
-              {" "}
-              ✕{" "}
-            </button>
+            >✕</button>
 
             <div className="w-full p-10 mt-3 flex-col justify-center items-center">
               <h1 className="text-white text-center text-2xl md:text-3xl font-semibold mb-5">

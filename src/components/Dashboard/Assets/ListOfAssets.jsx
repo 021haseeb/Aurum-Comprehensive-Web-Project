@@ -23,9 +23,9 @@ function ListOfAssets() {
   }, [dispatch]);
 
   return (
-    <>
-      <h1 className="text-white text-center font-semibold text-3xl my-5">Your Assets Products</h1>
-      <div className="flex justify-center md:flex md:justify-start items-center my-5">
+    <div className="">
+      <h1 className="text-white text-center font-semibold text-3xl ">Your Assets Products</h1>
+      <div className="flex justify-center md:flex md:justify-start flex-wrap gap-5 items-center md:my-8">
         {userAsset.map(({ product }, index) => (
           <div className="lg:px-2 2xl:p-1" key={index}>
             <AssetCard
@@ -41,14 +41,14 @@ function ListOfAssets() {
               ProductDetail={product}
               Shippment={"Shippment"}
               ReSale={"Re-Sale"}
-           
+
 
             />
           </div>
         ))}
       </div>
-     
-    </>
+
+    </div>
   );
 }
 
