@@ -74,7 +74,7 @@ function App() {
 
   useEffect(() => {
     Aos.init({ duration: 2000 });
-    if (!userSubscribed) {
+    if (!JSON.parse(localStorage.getItem('user'))?._id) {
       setShowPopup(true);
     }
     else {
