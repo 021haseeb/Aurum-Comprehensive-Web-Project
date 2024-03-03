@@ -210,7 +210,7 @@ function SinglePageGraph({ data }) {
                                     <thead className="h-10 w-full ">
                                         <tr className="bg-[#414141] text-center ">
                                             <th className="lg:w-[15%] w-[20rem] px-4  text-white"> Name </th>
-                                            <th className="lg:w-[20%]  px-4  text-white">Email</th>
+                                            {/* <th className="lg:w-[20%]  px-4  text-white">Email</th> */}
                                             <th className="lg:w-[5%] px-4  text-white">Price</th>
                                             <th className="lg:w-[20%]  px-4  text-white">to</th>
                                             <th className="lg:w-[15%] md:w-[17%] px-4  text-white">
@@ -233,14 +233,14 @@ function SinglePageGraph({ data }) {
                                                         </p>
                                                     </div>
                                                 </td>
-                                                <td td className="text-center py-3">
+                                                {/* <td td className="text-center py-3">
                                                     <div className="flex items-center gap-2">
                                                         {brand.icon}
                                                         <p className="text-white sm:block">
                                                             {brand.client.email}
                                                         </p>
-                                                    </div>
-                                                </td>
+                                                    </div> 
+                                                </td>*/}
                                                 <td className="text-center ">
                                                     <h5 className="text-white pl-5 lg:pl-0">
                                                         {brand.price}

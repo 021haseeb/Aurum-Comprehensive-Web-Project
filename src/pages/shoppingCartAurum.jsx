@@ -68,9 +68,16 @@ const AurumCart = () => {
       });
       window.Checkout.showPaymentPage()
       }else if(pg==="BENEFIT"){
+
+
         localStorage.removeItem("cartData");
+
+        debugger 
+        console.log(orders)
+        debugger
+        window.location.href = orders.response[0].result
       }
-      // window.location.href = ("/")
+      // 
     }
     if (isError) {
       toast.error(message);
@@ -142,13 +149,14 @@ const AurumCart = () => {
         const orderData = {
           productIds,
           userId,
-          price: productTotal,
+          price: productTotal.toString(),
           cardType:"D",
-          currency: "BHD",
-          amount: "",
-          description: "",
-          reference: "",
+          // currency: "BHD",
+          // amount: "",
+          // description: "",
+          // reference: "",
         };
+        debugger
         dispatch(placeOrderWithBenefit(orderData));
         setPG("BENEFIT")
         // dispatch(placeOrderForEmail(orderData));
