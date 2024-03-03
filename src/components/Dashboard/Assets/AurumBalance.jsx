@@ -14,6 +14,7 @@ import { getCurrentUserDetails } from '../../../features/auth/authSlice';
 import Profile from "../../../assets/Profile.png";
 import { fetchOrders, checkPaymentStatus } from "../../../features/order/orderSlice";
 import { useParams } from "react-router-dom";
+import AurumBalanceTable from './AurumBalanceTable';
 
 const currencies = ['BHD', 'AED', 'PKR', 'USD', 'INR', 'SAR', 'OMR', 'KWD', 'PHP'];
 
@@ -208,101 +209,11 @@ function AurumBalance({ title }) {
                 <WithDrawModel visible={isWithdrawl} onClose={handleOnWithdrawlClose} />
             </div>
 
-            <div className='my-5'>
-                <h1 className="text-white text-center font-semibold text-2xl ">Aurum Balance History</h1>
-
-                <div className="rounded-md bg-[#272727] text-white px-5 my-5 py-5 shadow-default  sm:px-7.5 ">
-                    {isLoading && <Spinner />}
-                    <div className="flex flex-col overflow-auto  scrollbar-hide lg:h-[50vh] 2xl:h-[60vh] h-[60vh]">
-                        <div className="max-w-full overflow-x-auto  scrollbar-hide">
-                            <table className="w-full table-auto">
-                                <thead className="">
-                                    <tr className="bg-[#414141] text-center  rounded-md">
-                                        <th className="lg:w-[15%] w-[20rem] py-4 px-4  font-medium text-white">
-                                            Profile
-                                        </th>
-                                        <th className="lg:w-[5%] py-4 px-4 font-medium text-white">
-                                            Price
-                                        </th>
-                                        <th className="lg:w-[20%] py-4 px-4 font-medium text-white">
-                                            User ID
-                                        </th>
-                                        <th className="lg:w-[20%] py-4 px-4 font-medium text-white">
-                                            Date
-                                        </th>
-                                        <th className="lg:w-[15%] md:w-[17%]  py-4 px-4 font-medium text-white">
-                                            Balance Status
-                                        </th>
-                                        <th className="lg:w-[10%] py-4 px-4 font-medium text-white">
-                                            Status
-                                        </th>
-                                        {/* <th className="lg:w-[10%]py-4 px-4 font-medium text-white">
-                                    Action
-                                </th> */}
-                                    </tr>
-                                </thead>
-                                <tbody className="">
-                                    {tableData?.map((brand, key) => (
-                                        <tr className={`cursor-pointer mx-10 border-b border-gray-700  ${key === tableData.length - 1 ? "" : ""}`} key={key}>
-                                            <td className="text-center py-3">
-                                                <div className="flex items-center gap-2">
-                                                    <img
-                                                        src={Profile}
-                                                        alt=""
-                                                        className="bg-gray-700 rounded-full w-10 h-10"
-                                                    />
-                                                    <p className="text-sm text-white sm:block">
-                                                        {brand.client?.firstName.toUpperCase()}
-                                                    </p>
-                                                </div>
-                                            </td>
-                                            <td className=" text-center ">
-                                                <h5 className="font-medium text-white pl-5 lg:pl-0">
-                                                    {brand.price}
-                                                </h5>
-                                            </td>
-                                            <td className=" text-center">
-                                                <h5 className="font-medium text-white">
-                                                    {brand._id}
-                                                </h5>
-                                            </td>
-                                            <td className=" text-center ">
-                                                <h5 className="font-medium text-white w-[7rem] lg:w-full">
-                                                    {new Date(brand.createdAt).toLocaleDateString("en-US", {
-                                                        year: "numeric",
-                                                        month: "short",
-                                                        day: "numeric",
-                                                        hour: "2-digit",
-                                                        minute: "2-digit",
-                                                        second: "2-digit",
-                                                        hour12: true,
-                                                    })}
-                                                </h5>
-                                            </td>
-                                            <td className=" text-center">
-                                                <p className="text-white">
-                                                    {brand.orderStatus}
-                                                </p>
-                                            </td>
-                                            <td className=" text-center ">
-                                                <p className={`inline-flex rounded-full bg-opacity-10 py-1 px-3 text-sm font-medium ${brand.paymentStatus === "Paid"
-                                                    ? "bg-green-700 text-green-500"
-                                                    : brand.paymentStatus === "Unpaid"
-                                                        ? "bg-red-700 text-red-500"
-                                                        : "bg-yellow-700 text-yellow-500"
-                                                    }`} >
-                                                    {brand.paymentStatus}
-                                                </p>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
+           
+            <h1 className="text-white text-center font-semibold text-2xl mt-3">Balance History</h1>
+            <div className='my-3'>
+                <AurumBalanceTable />
             </div>
-
         </DefaultLayout>
     )
 }

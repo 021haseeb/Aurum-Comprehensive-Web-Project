@@ -39,7 +39,7 @@ function ListOfAssets() {
               starColor={"FaStar"}
               ProductId={product._id}
               ProductDetail={product}
-              Shippment={"Shippment"}
+              Shippment={"Shipment"}
               ReSale={"Re-Sale"}
 
 

@@ -22,6 +22,25 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
                             <h1 className="text-white text-3xl font-semibold mb-3">
                                 Prefer using <span className="text-yellow-500"> AurumPay?</span>
                             </h1>
+
+                            <div className="flex flex-col justify-center items-center gap-2 my-8">
+                                <p className="flex justify-between  w-[70%]">
+                                    <h1 className="text-lg ">Product Price</h1>
+                                    <h1 className="text-xl  text-yellow-500">300.00</h1>
+                                </p>
+                                <p className="flex justify-between  w-[70%]">
+                                    <h1 className="text-lg ">Aurum Balance</h1>
+                                    <h1 className="text-xl  ">200.00</h1>
+                                </p>
+                                <hr className="border-[0.2px] border-yellow-500 w-[70%] " />
+                                <p className="flex justify-between  w-[70%]">
+                                    <h1 className="text-lg ">Remaining Balance</h1>
+                                    <h1 className="text-xl font-semibold  text-red-500 ">-100.00</h1>
+                                </p>
+
+                            </div>
+
+
                             <h1 className="text-white text-lg ">
                                 <ol className="ps-8 text-sm">
                                     <li className="list-decimal">
@@ -34,6 +53,7 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
                                         Your purchase will be refelcted shortly in your dashboard.
                                     </li>
                                 </ol>
+
                             </h1>
                             <div className="flex justify-between w-full gap-5 mt-5">
                                 <button
