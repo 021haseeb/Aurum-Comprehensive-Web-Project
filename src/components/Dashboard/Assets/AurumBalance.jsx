@@ -56,7 +56,7 @@ function AurumBalance({ title }) {
                 setOriginalBalance(balance); // Set original balance here
             }
         }
-    }, [])
+    }, [isLoading])
 
 
     useEffect(() => {
