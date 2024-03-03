@@ -143,6 +143,7 @@ const AurumCart = () => {
           productIds,
           userId,
           price: productTotal,
+          cardType:"D",
           currency: "BHD",
           amount: "",
           description: "",
