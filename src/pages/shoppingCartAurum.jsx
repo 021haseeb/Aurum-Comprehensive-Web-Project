@@ -17,7 +17,7 @@ import AddToCartBar from "../components/AddToCartBar/AddToCartBar";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import WishList from "../components/wishlist/WishList";
 import { useSelector, useDispatch } from "react-redux";
-import { placeOrderForEmail, placeOrderWithAurumPay, resetOrders } from "../features/order/orderSlice";
+import { placeOrderForEmail, placeOrderWithAurumPay, resetOrders,placeOrder,placeOrderWithBenefit} from "../features/order/orderSlice";
 import Spinner from "../components/Spinner";
 import AurumPayModel from "../components/AurumPay/AurumPayModel";
 import { useNavigate } from "react-router-dom";
@@ -30,6 +30,7 @@ const AurumCart = () => {
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] = useState(false);
   const [productTotal, setProductTotal] = useState("");
   const [isWishlist, SetIsWishlist] = useState(false);
+  const [pg, setPG] = useState("");
   const [currentUser, setCurrentUser] = useState(
     JSON.parse(localStorage.getItem("user"))
   );
@@ -42,25 +43,32 @@ const AurumCart = () => {
   const handleOnClose = () => setAurumPayModel(false);
 
   useEffect(() => {
-    // if (isSuccess && orders?.length) {
-    //   window.Checkout.configure({
-    //     session: {
-    //       id: orders[0]?.sessionRes?.session.id,
-    //     },
-    //   });
-    //   window.Checkout.showPaymentPage()
-    // }
+    
     if (isSuccess) {
-      localStorage.removeItem("cartData");
+      
       if (IsAurumPayModel) {
+        localStorage.removeItem("cartData");
         setAurumPayModel(false);
         toast.success("Your Order Created Sucessfully")
         setOrderConfirmationVisibility(false);
         dispatch(resetOrders());
         navigate('/')
-      } else {
+      } else if(pg==="BANK"){
+        localStorage.removeItem("cartData");
         setOrderConfirmationVisibility(true);
         dispatch(resetOrders());
+      }
+      else if(pg==="AFS"){
+        debugger
+        localStorage.removeItem("cartData");
+      window.Checkout.configure({
+        session: {
+          id: orders?.sessionRes?.session.id,
+        },
+      });
+      window.Checkout.showPaymentPage()
+      }else if(pg==="BENEFIT"){
+        localStorage.removeItem("cartData");
       }
       // window.location.href = ("/")
     }
@@ -108,6 +116,75 @@ const AurumCart = () => {
         };
         // dispatch(placeOrder(orderData));
         dispatch(placeOrderForEmail(orderData));
+        setPG("BANK")
+      } else {
+        console.error("Invalid userId or empty productIds");
+      }
+    } else {
+      toast.warning("Total Can Not Be Zero");
+    }
+  };
+  const submitOrderForBenefitPay = () => {
+    if (productTotal > 0) {
+      var productIds = [];
+      var userId = "";
+      if (order.length > 0) {
+        order.forEach((item) => productIds.push(item._id));
+      }
+
+      // Check if user is logged in
+      if (localStorage.getItem("user")) {
+        userId = JSON.parse(localStorage.getItem("user"))._id || "";
+      }
+
+      // Check if userId and productIds are not empty before dispatching the action
+      if (userId && productIds.length > 0) {
+        const orderData = {
+          productIds,
+          userId,
+          price: productTotal,
+          currency: "BHD",
+          amount: "",
+          description: "",
+          reference: "",
+        };
+        dispatch(placeOrderWithBenefit(orderData));
+        setPG("BENEFIT")
+        // dispatch(placeOrderForEmail(orderData));
+      } else {
+        console.error("Invalid userId or empty productIds");
+      }
+    } else {
+      toast.warning("Total Can Not Be Zero");
+    }
+  };
+  const submitOrderForAFS = () => {
+    if (productTotal > 0) {
+      var productIds = [];
+      var userId = "";
+      if (order.length > 0) {
+        order.forEach((item) => productIds.push(item._id));
+      }
+
+      // Check if user is logged in
+      if (localStorage.getItem("user")) {
+        userId = JSON.parse(localStorage.getItem("user"))._id || "";
+      }
+
+      // Check if userId and productIds are not empty before dispatching the action
+      if (userId && productIds.length > 0) {
+        const orderData = {
+          productIds,
+          userId,
+          price: productTotal,
+          currency: "BHD",
+          amount: "",
+          description: "",
+          reference: "",
+        };
+        dispatch(placeOrder(orderData));
+        setPG("AFS")
+        // dispatch(placeOrderForEmail(orderData));
       } else {
         console.error("Invalid userId or empty productIds");
       }
@@ -144,6 +221,7 @@ const AurumCart = () => {
         };
         // dispatch(placeOrder(orderData));
         dispatch(placeOrderWithAurumPay(orderData));
+        setPG("AURUM")
       } else {
         console.error("Invalid userId or empty productIds");
       }
@@ -230,12 +308,17 @@ const AurumCart = () => {
                 </div>
               </div>
               <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
-                {/* <AddToCart
-                    text={" Pay  With Credit Card "}
-                  onClick={submitOrder}
+                <AddToCart
+                    text={" AFS Pay "}
+                  onClick={submitOrderForAFS}
                   bgColor="#FEBA12"
                 />
-                <h1>Or</h1> */}
+                <AddToCart
+                    text={" Benefit Pay "}
+                  onClick={submitOrderForBenefitPay}
+                  bgColor="#FEBA12"
+                />
+              
                 <AddToCart
                   text={" Click Here to Bank Transfer"}
                   onClick={submitOrderForEmail}

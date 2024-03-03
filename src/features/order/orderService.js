@@ -14,23 +14,30 @@ const updateOrderStatus = async (orderId, status) => {
 };
 
 // Place an order
+const placeOrderWithBenefit = async (data) => {
+  debugger
+  const response = await axios.post(API_URL+"benefitPay", data);
+  debugger
+  return response.data;
+};
+// Place an order
 const placeOrder = async (data) => {
-
+  debugger
   const response = await axios.post(API_URL, data);
-
+  debugger
   return response.data;
 };
 // place Order ForEmail
 const placeOrderForEmail = async (data) => {
 
-  const response = await axios.post(API_URL+"forEmail", data);
+  const response = await axios.post(API_URL + "forEmail", data);
 
   return response.data;
 };
 // place Order With AurumPay
 const placeOrderWithAurumPay = async (data) => {
 
-  const response = await axios.post(API_URL+"aurumPay", data);
+  const response = await axios.post(API_URL + "aurumPay", data);
 
   return response.data;
 };
@@ -59,11 +66,11 @@ const fetchAllOrders = async (filters) => {
 // Get all orders
 const checkPaymentStatus = async (filters) => {
 
-  const response = await axios.get(API_URL+"checkPaymentStatus",
+  const response = await axios.get(API_URL + "checkPaymentStatus",
     {
       params: filters,
     });
- 
+
   return response.data;
 };
 
@@ -77,6 +84,7 @@ const checkPaymentStatus = async (filters) => {
 
 const orderService = {
   placeOrder,
+  placeOrderWithBenefit,
   placeOrderForEmail,
   placeOrderWithAurumPay,
   getOrderById,
