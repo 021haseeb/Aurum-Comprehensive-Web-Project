@@ -2,7 +2,7 @@ import React from 'react'
 
 function SearchBar() {
     return (
-        <div>
+        <div className='w-full'>
             <form>
                 <label htmlFor="default-search" className="mb-2 text-sm font-medium text-gray-900 sr-only dark:text-white">Search</label>
                 <div className="relative">
@@ -12,7 +12,7 @@ function SearchBar() {
                         </svg>
                     </div>
                     <input type="search" id="default-search" className="block w-full p-4 ps-10 text-sm  rounded-lg  focus:ring-yellow-500 focus:border-yellow-500 bg-transparent border-gray-600 placeholder-gray-400 text-white " placeholder="Search" required />
-                    <button type="submit" className="text-black absolute end-2.5 bottom-2.5 bg-yellow-500 hover:bg-yellow-400  font-medium rounded-lg text-sm px-4 py-2 ">Filter</button>
+                    <button type="submit" className="text-black absolute end-2.5 bottom-2.5 bg-yellow-500 hover:bg-yellow-400  font-medium rounded-lg text-sm px-4 py-2 ">Search</button>
                 </div>
             </form>
         </div>
