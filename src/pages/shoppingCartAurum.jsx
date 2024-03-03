@@ -21,6 +21,7 @@ import { placeOrderForEmail, placeOrderWithAurumPay, resetOrders,placeOrder,plac
 import Spinner from "../components/Spinner";
 import AurumPayModel from "../components/AurumPay/AurumPayModel";
 import { useNavigate } from "react-router-dom";
+import { getCurrentUserDetails } from "../features/auth/authSlice";
 const orderNumber = "123456789";
 
 
@@ -41,7 +42,9 @@ const AurumCart = () => {
   );
 
   const handleOnClose = () => setAurumPayModel(false);
-
+  useEffect(() => {
+    dispatch(getCurrentUserDetails());
+});
   useEffect(() => {
     
     if (isSuccess) {
@@ -342,7 +345,7 @@ const AurumCart = () => {
 
                 />
 
-                <AurumPayModel visible={IsAurumPayModel} onClose={handleOnClose} submitOrderwithAurumPay={submitOrderwithAurumPay} />
+                <AurumPayModel visible={IsAurumPayModel} onClose={handleOnClose} submitOrderwithAurumPay={submitOrderwithAurumPay} bill= {productTotal} />
 
                 {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (
