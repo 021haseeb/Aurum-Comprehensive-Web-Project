@@ -1,10 +1,23 @@
 import React from "react";
+import { useState } from "react";
+import { useEffect } from "react";
 
-function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
+function AurumPayModel({ visible, onClose, submitOrderwithAurumPay ,bill }) {
+    const [currentBill,setCurrentBill]=useState(bill)
+    const [currentBalance,setCurrentBalace]=useState( JSON.parse(localStorage.getItem("user"))?.estimatedBalance)
+    useEffect(()=>{
+
+        setCurrentBill(bill)
+        setCurrentBalace( JSON.parse(localStorage.getItem("user"))?.estimatedBalance)
+
+    },[bill])
+    const handleOnClose = () => { onClose() }
+
 
     if (!visible) return null;
 
-    const handleOnClose = () => { onClose() }
+    
+
 
     return (
         <div className="fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
@@ -26,16 +39,16 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
                             <div className="flex flex-col justify-center items-center gap-2 my-8">
                                 <p className="flex justify-between  w-[70%]">
                                     <h1 className="text-lg ">Product Price</h1>
-                                    <h1 className="text-xl  text-yellow-500">300.00</h1>
+                                    <h1 className="text-xl  text-yellow-500">{currentBill}</h1>
                                 </p>
                                 <p className="flex justify-between  w-[70%]">
                                     <h1 className="text-lg ">Aurum Balance</h1>
-                                    <h1 className="text-xl  ">200.00</h1>
+                                    <h1 className="text-xl  ">{currentBalance}</h1>
                                 </p>
                                 <hr className="border-[0.2px] border-yellow-500 w-[70%] " />
                                 <p className="flex justify-between  w-[70%]">
                                     <h1 className="text-lg ">Remaining Balance</h1>
-                                    <h1 className="text-xl font-semibold  text-red-500 ">-100.00</h1>
+                                    <h1 className="text-xl font-semibold  text-red-500 ">{currentBalance-currentBill}</h1>
                                 </p>
 
                             </div>
@@ -56,12 +69,12 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay }) {
 
                             </h1>
                             <div className="flex justify-between w-full gap-5 mt-5">
-                                <button
+                               { currentBalance-currentBill >0? <button
                                     type="button"
                                     className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
                                     onClick={submitOrderwithAurumPay} >
                                     Continue
-                                </button>
+                                </button>:<button>You can't buy</button>}
                             </div>
                         </div>
                     </div>
