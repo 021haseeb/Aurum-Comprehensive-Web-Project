@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
 
-function ShippingModel({ visible, onClose,productId }) {
+function ShippingModel({ visible, onClose, productId }) {
 
     if (!visible) return null;
     const handleOnClose = () => { onClose() }
@@ -19,7 +19,7 @@ function ShippingModel({ visible, onClose,productId }) {
 
                         <div className="w-full p-10 mt-5  flex-col justify-center items-center">
                             <h1 className="text-white text-2xl md:text-3xl font-semibold mb-3">
-                                Shipping Process of<span className="text-yellow-500"> Aurum.</span>
+                                Ship Process of<span className="text-yellow-500"> Aurum.</span>
                             </h1>
                             <div className='ps-3 text-sm md:text-base'>
                                 {/* <h1 className="text-white text-lg ">
@@ -45,14 +45,14 @@ function ShippingModel({ visible, onClose,productId }) {
                                     >
                                         Click & Collect
                                     </button>
-                                </Link> */}
+                                </Link> */} 
 
-                                <Link to="/ShippingForm" className='w-full'>
+                                <Link to="/ShipForm" className='w-full'>
                                     <button
                                         type="button"
                                         className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
                                     // onClick={submitOrderwithAurumPay}
-                                    >Fill Shipment Form
+                                    >Fill Ship Form
                                     </button>
                                 </Link>
 

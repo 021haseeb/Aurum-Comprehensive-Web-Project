@@ -163,7 +163,7 @@ function AurumBalance({ title }) {
 
     return (
         <DefaultLayout>
-            <div className=' flex flex-col md:flex md:flex-row  items-center justify-between md:gap-10 gap-5 text-white' >
+            <div className='flex flex-col md:flex md:flex-row  items-center justify-between md:gap-10 gap-5 text-white' >
                 <div className="rounded-xl bg-[#272727] py-6 px-7.5 shadow-default w-full px-5">
 
                     <div className='w-full flex flex-col md:flex md:flex-row justify-between gap-5 items-start'>
@@ -209,7 +209,7 @@ function AurumBalance({ title }) {
                 <WithDrawModel visible={isWithdrawl} onClose={handleOnWithdrawlClose} />
             </div>
 
-           
+
             <h1 className="text-white text-center font-semibold text-2xl mt-3">Balance History</h1>
             <div className='my-3'>
                 <AurumBalanceTable />

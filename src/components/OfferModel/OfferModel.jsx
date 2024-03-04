@@ -6,7 +6,7 @@ const OfferModel = ({ visible, onClose, setNewPrice, newPrice, submitNewOffer })
   const handleOnClose = () => {
     onClose();
   };
-  
+
   const handlePriceChange = (e) => {
     setNewPrice(e.target.value);
   };
@@ -32,7 +32,7 @@ const OfferModel = ({ visible, onClose, setNewPrice, newPrice, submitNewOffer })
               <div className="text-sm md:text-base">
                 <InputField
                   name="number"
-                  label="Enter New Price"
+                  label="Enter New Amount"
                   onChange={handlePriceChange}
                   type={"Number"}
                   value={newPrice}

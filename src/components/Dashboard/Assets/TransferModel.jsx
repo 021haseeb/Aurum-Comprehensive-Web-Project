@@ -63,7 +63,7 @@ function TransferModel({ visible, onClose }) {
                                     <div className='w-[60%]'>
                                         <InputField
                                             name="number"
-                                            label="Enter the price here that you want to Transfer"
+                                            label="Enter the amount here that you want to Transfer"
                                             onChange={handlePriceChange}
                                             type={"Number"}
                                             value={""}

@@ -81,3 +81,9 @@
     outline: none;
     transition: all 0.2s;
 }
+
+
+/* Customizing the width of the scrollbar in your table */
+.custom-scrollbar-width .ant-table-scrollbar {
+    width: 10px; /* Adjust the width as needed */
+  }

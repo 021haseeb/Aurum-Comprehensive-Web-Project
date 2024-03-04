@@ -109,7 +109,7 @@ export default function Trade() {
         All products must include text.
       </div> */}
       <div className='flex justify-end mt-5 mx-9'>
-        <div className='w-[40%]'>
+        <div className='w-[25%]'>
           <SearchBar />
         </div>
       </div>

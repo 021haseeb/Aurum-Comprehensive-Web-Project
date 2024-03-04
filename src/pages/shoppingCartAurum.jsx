@@ -17,7 +17,7 @@ import AddToCartBar from "../components/AddToCartBar/AddToCartBar";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import WishList from "../components/wishlist/WishList";
 import { useSelector, useDispatch } from "react-redux";
-import { placeOrderForEmail, placeOrderWithAurumPay, resetOrders,placeOrder,placeOrderWithBenefit} from "../features/order/orderSlice";
+import { placeOrderForEmail, placeOrderWithAurumPay, resetOrders, placeOrder, placeOrderWithBenefit } from "../features/order/orderSlice";
 import Spinner from "../components/Spinner";
 import AurumPayModel from "../components/AurumPay/AurumPayModel";
 import { useNavigate } from "react-router-dom";
@@ -44,11 +44,11 @@ const AurumCart = () => {
   const handleOnClose = () => setAurumPayModel(false);
   useEffect(() => {
     dispatch(getCurrentUserDetails());
-});
+  });
   useEffect(() => {
-    
+
     if (isSuccess) {
-      
+
       if (IsAurumPayModel) {
         localStorage.removeItem("cartData");
         setAurumPayModel(false);
@@ -56,26 +56,26 @@ const AurumCart = () => {
         setOrderConfirmationVisibility(false);
         dispatch(resetOrders());
         navigate('/')
-      } else if(pg==="BANK"){
+      } else if (pg === "BANK") {
         localStorage.removeItem("cartData");
         setOrderConfirmationVisibility(true);
         dispatch(resetOrders());
       }
-      else if(pg==="AFS"){
+      else if (pg === "AFS") {
         debugger
         localStorage.removeItem("cartData");
-      window.Checkout.configure({
-        session: {
-          id: orders?.sessionRes?.session.id,
-        },
-      });
-      window.Checkout.showPaymentPage()
-      }else if(pg==="BENEFIT"){
+        window.Checkout.configure({
+          session: {
+            id: orders?.sessionRes?.session.id,
+          },
+        });
+        window.Checkout.showPaymentPage()
+      } else if (pg === "BENEFIT") {
 
 
         localStorage.removeItem("cartData");
 
-        debugger 
+        debugger
         console.log(orders)
         debugger
         window.location.href = orders.response[0].result
@@ -153,7 +153,7 @@ const AurumCart = () => {
           productIds,
           userId,
           price: productTotal.toString(),
-          cardType:"D",
+          cardType: "D",
           // currency: "BHD",
           // amount: "",
           // description: "",
@@ -321,22 +321,22 @@ const AurumCart = () => {
               </div>
               <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
                 <AddToCart
-                    text={" AFS Pay "}
+                  text={" AFS Pay "}
                   onClick={submitOrderForAFS}
                   bgColor="#FEBA12"
                 />
                 <AddToCart
-                    text={" Benefit Pay "}
+                  text={" Benefit Pay "}
                   onClick={submitOrderForBenefitPay}
                   bgColor="#FEBA12"
                 />
-              
-                <AddToCart
+
+                {/* <AddToCart
                   text={" Click Here to Bank Transfer"}
                   onClick={submitOrderForEmail}
                   // onClick={showBankDetails}
                   bgColor="#FEBA12"
-                />
+                /> */}
 
                 <AddToCart
                   text={" Click Here to Aurum Pay"}
@@ -345,7 +345,7 @@ const AurumCart = () => {
 
                 />
 
-                <AurumPayModel visible={IsAurumPayModel} onClose={handleOnClose} submitOrderwithAurumPay={submitOrderwithAurumPay} bill= {productTotal} />
+                <AurumPayModel visible={IsAurumPayModel} onClose={handleOnClose} submitOrderwithAurumPay={submitOrderwithAurumPay} bill={productTotal} />
 
                 {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (

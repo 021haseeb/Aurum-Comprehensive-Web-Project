@@ -62,7 +62,7 @@ function WithDrawModel({ visible, onClose }) {
                                 <div className="text-sm md:text-base my-5">
                                     <InputField
                                         name="number"
-                                        label="Enter the price here that you want to withdraw"
+                                        label="Enter the amount here that you want to withdraw"
                                         onChange={handlePriceChange}
                                         type={"Number"}
                                         value={""}

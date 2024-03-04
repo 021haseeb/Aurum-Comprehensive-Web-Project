@@ -191,7 +191,7 @@ function App() {
             <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
             <Route path="/Identification" exact element={<DashboadIdentification />} />
             <Route path="/OrderHistory" exact element={<OrderHistory />} />
-            <Route path="/ShippingForm" exact element={<ShippingForm />} />
+            <Route path="/ShipForm" exact element={<ShippingForm />} />
             <Route path="/DeliveryForm" exact element={<DeliveryForm />} />
             <Route path="/Referral" exact element={<Referral />} />
             <Route path="/MyAssets" exact element={<Assets />} />

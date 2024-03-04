@@ -14,7 +14,7 @@ const DefaultLayout = ({ children }) => {
         {/* <!-- ===== Sidebar End ===== --> */}
 
         {/* <!-- ===== Content Area Start ===== --> */}
-        <div className="relative flex flex-1 flex-col overflow-y-auto scrollbar-hide  overflow-x-hidden 2xl:mr-[4rem]">
+        <div className="relative flex flex-1 flex-col overflow-y-auto overflow-x-hidden 2xl:mr-[4rem]">
           {/* <!-- ===== Header Start ===== --> */}
           {/* <Navbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} /> */}
           {/* <!-- ===== Header End ===== --> */}

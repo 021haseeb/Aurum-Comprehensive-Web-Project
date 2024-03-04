@@ -84,12 +84,12 @@ function OrderTable({ title }) {
 
     return (
         <div className="rounded-md bg-[#272727] text-white px-5 py-5 shadow-default  sm:px-7.5 ">
-            <div className='mb-5 md:w-[40%]'>
+            <div className='mb-5 md:w-[35%]'>
                 <SearchBar />
             </div>
             {isLoading && <Spinner />}
-            <div className="flex flex-col overflow-auto  scrollbar-hide lg:h-[50vh] 2xl:h-[60vh] h-[60vh]">
-                <div className="max-w-full overflow-x-auto  scrollbar-hide">
+            <div className="flex flex-col lg:h-[50vh] 2xl:h-[60vh] h-[60vh]">
+                <div className="max-w-full overflow-auto ">
                     <table className="w-full table-auto">
                         <thead className="">
                             <tr className="bg-[#414141] text-center  rounded-md">

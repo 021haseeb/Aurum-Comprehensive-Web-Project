@@ -317,6 +317,13 @@ const AurumBalanceTable = () => {
 
 
 
-    return <Table columns={columns} dataSource={data} pagination={paginationConfig} />;
+    return <Table
+        columns={columns}
+        dataSource={data}
+        pagination={paginationConfig}
+        scroll={{ x: true, y: 300 }}
+        className="custom-scrollbar-width"
+    />
+
 };
 export default AurumBalanceTable;

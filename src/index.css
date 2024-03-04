@@ -10,7 +10,7 @@
 
 /* website scroll bar customize start */
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
 ::-webkit-scrollbar-track {

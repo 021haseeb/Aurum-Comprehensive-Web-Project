@@ -130,7 +130,7 @@ function ShippingForm() {
             <div className="flex justify-center items-center my-10">
                 <div className="p-6 space-y-4 md:space-y-6 sm:p-8 rounded-lg shadow  bg-[#1B1B1B]  w-[550px]">
 
-                    <h1 className="text-xl text-center font-bold text-white md:text-3xl leading-5 "> Shipping Request Form. </h1>
+                    <h1 className="text-xl text-center font-bold text-white md:text-3xl leading-5 "> Ship Request Form. </h1>
 
                     <hr className=" border border-[#FEBA12]" />
                     {isLoading ? <Spinner /> :
