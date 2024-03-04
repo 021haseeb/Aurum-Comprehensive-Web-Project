@@ -1,9 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-function SearchBar() {
+function SearchBar({setFilters}) {
+    const [searchText, setSearchText] = useState("");
+    const handleTextChange =(e)=>{
+        console.log(e.target.value)
+        setSearchText(e.target.value)
+        if(!e.target.value){
+            setFilters({title:""})
+        }
+
+    }
     const handleFormSubmit = (event) => {
         event.preventDefault();
         // Add your search logic here
+        setFilters({title:searchText})
         console.log('Search button clicked!');
     };
 
@@ -37,6 +47,8 @@ function SearchBar() {
                         className="block w-full p-4 ps-10 text-sm rounded-lg focus:ring-yellow-500 focus:border-yellow-500 bg-transparent border-gray-600 placeholder-gray-400 text-white "
                         placeholder="Search"
                         required
+                        onChange={handleTextChange}
+                        value={searchText}
                     />
                     <button
                         type="submit"

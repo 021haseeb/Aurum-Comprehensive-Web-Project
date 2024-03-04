@@ -73,7 +73,7 @@ function PaymentResponse() {
   return (
     <div className="fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
 
-      <div className="flex flex-col justify-center items-center gap-2">
+     {resCode==="00"? <div className="flex flex-col justify-center items-center gap-2">
         <img
           src={confirmtick}
           alt=""
@@ -95,7 +95,25 @@ function PaymentResponse() {
         <Link to="/Marketplace" >
           <LoginAndSign Text="Continue shopping" />
         </Link>
+      </div>:
+      
+      <div className="flex flex-col justify-center items-center gap-2">
+        <img
+          src={confirmtick}
+          alt=""
+          className="w-[50px] h-[50px]"
+        />
+        <h1 className="text-2xl font-semibold leading-8 tracking-tight md:text-3xl text-center text-white">
+          {showResponse}
+        </h1>
+        
+        <Link to="/Marketplace" >
+          <LoginAndSign Text="Continue shopping" />
+        </Link>
       </div>
+      
+      
+      }
     </div>
 
 

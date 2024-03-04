@@ -1,8 +1,44 @@
 import React from "react";
 import InputField from "../sellItem/inputFieldWithlabel";
-
+import {  useSelector } from "react-redux";
+import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 const OfferModel = ({ visible, onClose, setNewPrice, newPrice, submitNewOffer }) => {
-  if (!visible) return null;
+  
+  const { user, } = useSelector((state) => state.auth);
+  const navigate = useNavigate();
+  
+useEffect(()=>{
+if(visible){
+  if (user?.kycVerified) {
+    localStorage.setItem("user", JSON.stringify(user));
+    if (user.kycVerified === 'Rejected') {
+      toast.error('Your KYC Is Rejected ')
+      // navigate("/")
+      handleOnClose()
+      return null;
+    }
+    if (user?.kycVerified === 'Pending') {
+      toast.warning('Compelete Your KYC now it is pending.')
+      navigate("/KYC")
+    }
+    if (user?.kycVerified === 'in Review') {
+      toast.warning('Your KYC is Under Review. ')
+      // navigate("/")
+      handleOnClose()
+      return null;
+    }
+
+  } else {
+    if (!user?.kycVerified) {
+      toast.warning('Add Your KYC.')
+      navigate("/KYC")
+    }
+  }
+}
+},[visible])
+if (!visible) return null;
   const handleOnClose = () => {
     onClose();
   };

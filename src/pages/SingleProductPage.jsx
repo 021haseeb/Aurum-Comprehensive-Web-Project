@@ -121,31 +121,7 @@ function SingleProductPage() {
           navigate("/")
           return
         }
-        if (user?.kycVerified) {
-          localStorage.setItem("user", JSON.stringify(user));
-          if (user.kycVerified === 'Rejected') {
-            toast.error('You cant buy any Item.')
-            navigate("/")
-            return
-          }
-          if (user?.kycVerified === 'Pending') {
-            toast.warning('Compelete Your KYC now it is pending.')
-            navigate("/KYC")
-            return
-          }
-          if (user?.kycVerified === 'in Review') {
-            toast.warning('Your KYC is Under Review. ')
-            navigate("/")
-            return
-          }
-
-        } else {
-          if (!user?.kycVerified) {
-            toast.warning('Add Your KYC.')
-            navigate("/KYC")
-            return
-          }
-        }
+      
         var NewcCrtArray = [];
         var cartData = localStorage.getItem("cartData");
 

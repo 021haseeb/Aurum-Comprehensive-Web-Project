@@ -31,6 +31,7 @@ export default function Trade() {
     itemType: [],
     certification: [],
     soldItem: [],
+    title:"" ,
     limit: 12,
     page: 1,
   });
@@ -110,7 +111,7 @@ export default function Trade() {
       </div> */}
       <div className='flex justify-end mt-5 mx-9'>
         <div className='w-[25%]'>
-          <SearchBar />
+          <SearchBar setFilters={setFilters} />
         </div>
       </div>
       <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center 2xl:mx-[48px] gap-4  2xl:gap-0 ">
