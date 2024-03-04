@@ -320,22 +320,17 @@ const AurumCart = () => {
                 </div>
               </div>
               <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
-                <div className="flex w-full justify-between gap-5">
-                  <div className="w-[50%]">
-                    <AddToCart
-                      text={"AFS Pay"}
-                      onClick={submitOrderForAFS}
-                      bgColor="#FEBA12"
-                    />
-                  </div>
-                  <div className="w-[50%]">
-                    <AddToCart
-                      text={"Benefit Pay"}
-                      onClick={submitOrderForBenefitPay}
-                      bgColor="#FEBA12"
-                    />
-                  </div>
-                </div>
+                <AddToCart
+                  text={"AFS Pay"}
+                  onClick={submitOrderForAFS}
+                  bgColor="#FEBA12"
+                />
+                <AddToCart
+                  text={"Benefit Pay"}
+                  onClick={submitOrderForBenefitPay}
+                  bgColor="#FEBA12"
+                />
+
                 {/* <AddToCart
                   text={" Click Here to Bank Transfer"}
                   onClick={submitOrderForEmail}
