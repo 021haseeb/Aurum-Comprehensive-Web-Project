@@ -1,34 +1,24 @@
-.people__slide {
-  .swiper-slide {
-    margin-right: 4%;
-    width: 297px;
-    transform: scale(0.75);
-    transition: 0.3s;
-
-    &:nth-child(even) .people__card {
-      transform: rotate(0deg);
-    }
-
-    &:nth-child(odd) .people__card {
-      transform: rotate(0deg);
-    }
-  }
-
-  .swiper-slide-active {
-    animation-name: elastic1;
-    animation-duration: 0.6s;
-    animation-fill-mode: forwards;
-    animation-timing-function: ease-in-out;
-  }
-
-  .swiper-slide-active {
-    animation-name: elastic1_sp;
-  }
+.people__slide .swiper-slide {
+  margin-right: 4%;
+  width: 297px;
+  transform: scale(0.75);
+  transition: 0.3s;
 }
 
+.people__slide .swiper-slide:nth-child(even) .people__card {
+  transform: rotate(0deg);
+}
 
+.people__slide .swiper-slide:nth-child(odd) .people__card {
+  transform: rotate(0deg);
+}
 
-
+.people__slide .swiper-slide-active {
+  animation-name: elastic1;
+  animation-duration: 0.6s;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-in-out;
+}
 
 @keyframes elastic1 {
   0% {
@@ -54,6 +44,10 @@
   100% {
     transform: scale(1.33);
   }
+}
+
+.people__slide .swiper-slide-active {
+  animation-name: elastic1_sp;
 }
 
 @keyframes elastic1_sp {

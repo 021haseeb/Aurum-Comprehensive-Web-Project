@@ -79,7 +79,7 @@ function Footer() {
               <HiOutlineMailOpen className="h-6 w-6 mr-2 text-[#FEBA00]" />{" "}
               <a
                 className="py-2 text-white"
-                href="mailto:sales@rushordertees.com"
+                href="mailto:info@aurummt.com"
               >
                 info@aurummt.com
               </a>

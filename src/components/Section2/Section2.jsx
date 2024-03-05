@@ -27,7 +27,7 @@ function Section2() {
         </div>
       </div>
       {/* for web page */}
-      <div className={`lg:h-[513px] hidden 2xl:h-[60rem] 2xl:my-28 lg:my-28 lg:flex lg:flex-row-reverse justify-center items-center`}
+      <div className={`lg:h-[513px] hidden 2xl:h-[60rem] 2xl:my-28 boder border-transparent lg:my-28 lg:flex lg:flex-row-reverse justify-center items-center`}
         style={{
           backgroundImage: `url(${BgSection2})`,
           backgroundSize: '100% ',
@@ -37,7 +37,7 @@ function Section2() {
           marginRight: '40px'
         }}>
 
-        <div className="lg:w-[50%] mx-[2.5rem] 2xl:px-10 flex-col justify-center items-center">
+        <div className="lg:w-[50%]  mx-[2.5rem] 2xl:px-10 flex-col justify-center items-center">
           <HTD
             heading="Aurum"
             title="Unveiling the World of Aurum Memorabilia"

@@ -17,9 +17,11 @@ function ForgotPassword() {
     const { email, password, confirmPassword } = formData;
     const navigate = useNavigate();
     const dispatch = useDispatch();
+    
     const { user, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.auth
     );
+
     useEffect(() => {
         if (isError) {
             toast.error(message);
@@ -40,11 +42,10 @@ function ForgotPassword() {
     };
 
     const onSubmit = async (e) => {
-        debugger
         e.preventDefault();
         const userData = {
             email,
-            newPassword:password,
+            newPassword: password,
         };
         if (password === confirmPassword) {
             dispatch(ForgetPasword(userData));

@@ -6,10 +6,9 @@ import { fetchOrders, checkPaymentStatus } from "../../../features/order/orderSl
 import SearchBar from '../OrderHistoryComponent/SearchBar'
 import { useParams } from "react-router-dom";
 import { useState } from "react";
-
-import ActionModel from "./ActionModel";
 import { toast } from "react-toastify";
 import Spinner from "../../Spinner";
+
 
 
 function OrderTable({ title }) {
@@ -20,6 +19,7 @@ function OrderTable({ title }) {
     const { orders, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.orders
     );
+
     useEffect(() => {
 
         var currentUser = JSON.parse(localStorage.getItem('user'))?._id
@@ -84,16 +84,16 @@ function OrderTable({ title }) {
 
     return (
         <div className="rounded-md bg-[#272727] text-white px-5 py-5 shadow-default  sm:px-7.5 ">
-            <div className='mb-5 md:w-[40%]'>
+            <div className='mb-5 md:w-[35%]'>
                 <SearchBar />
             </div>
             {isLoading && <Spinner />}
-            <div className="flex flex-col overflow-auto ">
-                <div className="max-w-full overflow-x-auto">
+            <div className="flex flex-col lg:h-[50vh] 2xl:h-[60vh] h-[60vh]">
+                <div className="max-w-full overflow-auto ">
                     <table className="w-full table-auto">
-                        <thead className=" ">
+                        <thead className="">
                             <tr className="bg-[#414141] text-center  rounded-md">
-                                <th className="lg:w-[15%] w-[20rem] py-4 px-4  font-medium text-white xl:pl-11">
+                                <th className="lg:w-[15%] w-[20rem] py-4 px-4  font-medium text-white">
                                     Profile
                                 </th>
                                 <th className="lg:w-[5%] py-4 px-4 font-medium text-white">
@@ -111,14 +111,14 @@ function OrderTable({ title }) {
                                 <th className="lg:w-[10%] py-4 px-4 font-medium text-white">
                                     Status
                                 </th>
-                                <th className="lg:w-[10%]py-4 px-4 font-medium text-white">
+                                {/* <th className="lg:w-[10%]py-4 px-4 font-medium text-white">
                                     Action
-                                </th>
+                                </th> */}
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody className="">
                             {tableData?.map((brand, key) => (
-                                <tr className={` cursor-pointer  hover:bg-[#414141]/80  ${key === tableData.length - 1 ? "" : "-b -gray-700"}`} key={key} >
+                                <tr className={`cursor-pointer mx-10 border-b border-gray-700  ${key === tableData.length - 1 ? "" : ""}`} key={key}>
                                     <td className="text-center py-3">
                                         <div className="flex items-center gap-2">
                                             <img
@@ -169,15 +169,12 @@ function OrderTable({ title }) {
                                             {brand.paymentStatus}
                                         </p>
                                     </td>
-                                    <td className=" text-center  py-2  w-[10rem]  lg:w-[5%]">
-                                        <ActionModel />
-                                    </td>
+
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-
 
             </div>
         </div>

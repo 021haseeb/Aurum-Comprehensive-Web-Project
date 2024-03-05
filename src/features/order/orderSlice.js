@@ -44,6 +44,23 @@ export const updateOrderStatus = createAsyncThunk(
   }
 );
 
+// Place Order With Benefit
+export const placeOrderWithBenefit = createAsyncThunk(
+  "orders/placeOrderWithBenefit",
+  async (data, thunkAPI) => {
+    try {
+      return await orderService.placeOrderWithBenefit(data);
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 // Place an order
 export const placeOrder = createAsyncThunk(
   "orders/placeOrder",
@@ -244,10 +261,28 @@ const orderSlice = createSlice({
       .addCase(placeOrder.fulfilled, (state, action) => {
         state.isLoading = false;
         state.isSuccess = true;
-        state.orders.push(action.payload);
+        state.orders = action.payload;
+        // state.orders.push(action.payload);
         // Handle the fulfilled order, if needed
       })
       .addCase(placeOrder.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.message = action.payload;
+      })
+      .addCase(placeOrderWithBenefit.pending, (state) => {
+        state.isLoading = true;
+        state.isError = false;
+        state.isSuccess = false;
+      })
+      .addCase(placeOrderWithBenefit.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.orders = action.payload;
+        // state.orders.push(action.payload);
+        // Handle the fulfilled order, if needed
+      })
+      .addCase(placeOrderWithBenefit.rejected, (state, action) => {
         state.isLoading = false;
         state.isError = true;
         state.message = action.payload;
@@ -260,7 +295,7 @@ const orderSlice = createSlice({
       .addCase(placeOrderForEmail.fulfilled, (state, action) => {
         state.isLoading = false;
         state.isSuccess = true;
-        state.orders.push(action.payload);
+        // state.orders.push(action.payload);
         // Handle the fulfilled order, if needed
       })
       .addCase(placeOrderForEmail.rejected, (state, action) => {

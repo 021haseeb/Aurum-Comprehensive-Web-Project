@@ -17,9 +17,11 @@ import AddToCartBar from "../components/AddToCartBar/AddToCartBar";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import WishList from "../components/wishlist/WishList";
 import { useSelector, useDispatch } from "react-redux";
-import { placeOrderForEmail, placeOrderWithAurumPay, resetOrders } from "../features/order/orderSlice";
+import { placeOrderForEmail, placeOrderWithAurumPay, resetOrders, placeOrder, placeOrderWithBenefit } from "../features/order/orderSlice";
 import Spinner from "../components/Spinner";
 import AurumPayModel from "../components/AurumPay/AurumPayModel";
+import { useNavigate } from "react-router-dom";
+import { getCurrentUserDetails } from "../features/auth/authSlice";
 const orderNumber = "123456789";
 
 
@@ -29,35 +31,56 @@ const AurumCart = () => {
   const [isOrderConfirmationVisible, setOrderConfirmationVisibility] = useState(false);
   const [productTotal, setProductTotal] = useState("");
   const [isWishlist, SetIsWishlist] = useState(false);
+  const [pg, setPG] = useState("");
   const [currentUser, setCurrentUser] = useState(
     JSON.parse(localStorage.getItem("user"))
   );
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { orders, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.orders
   );
 
   const handleOnClose = () => setAurumPayModel(false);
-
   useEffect(() => {
-    // if (isSuccess && orders?.length) {
-    //   window.Checkout.configure({
-    //     session: {
-    //       id: orders[0]?.sessionRes?.session.id,
-    //     },
-    //   });
-    //   window.Checkout.showPaymentPage()
-    // }
-    if (isSuccess && orders?.length) {
+    dispatch(getCurrentUserDetails());
+  });
+  useEffect(() => {
 
-      localStorage.removeItem("cartData");
+    if (isSuccess) {
+
       if (IsAurumPayModel) {
+        localStorage.removeItem("cartData");
         setAurumPayModel(false);
         toast.success("Your Order Created Sucessfully")
-      } else {
+        setOrderConfirmationVisibility(false);
+        dispatch(resetOrders());
+        navigate('/')
+      } else if (pg === "BANK") {
+        localStorage.removeItem("cartData");
         setOrderConfirmationVisibility(true);
+        dispatch(resetOrders());
       }
-      window.location.href = ("/")
+      else if (pg === "AFS") {
+        debugger
+        localStorage.removeItem("cartData");
+        window.Checkout.configure({
+          session: {
+            id: orders?.sessionRes?.session.id,
+          },
+        });
+        window.Checkout.showPaymentPage()
+      } else if (pg === "BENEFIT") {
+
+
+        localStorage.removeItem("cartData");
+
+        debugger
+        console.log(orders)
+        debugger
+        window.location.href = orders.response[0].result
+      }
+      // 
     }
     if (isError) {
       toast.error(message);
@@ -66,17 +89,16 @@ const AurumCart = () => {
   }, [orders, isLoading, isError, isSuccess, message, dispatch]);
 
   useEffect(() => {
-    if (JSON.parse(localStorage.getItem("cartData"))?.length) {
-      setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
-      // var total = 0;
-      const total = order?.reduce((accumulator, item) => {
-        // Assuming the "price" property is a string like "$100", you may need to parse it to a number
-        const price = parseFloat(item.price) || 0;
-        return accumulator + price;
-      }, 0);
-      setProductTotal(total);
-    }
-  }, [order, productTotal]);
+    // if (JSON.parse(localStorage.getItem("cartData"))?.length) {
+    // setorder(JSON.parse(localStorage.getItem("cartData")) ?? []);
+    // var total = 0;
+    const total = order?.reduce((accumulator, item) => {
+      // Assuming the "price" property is a string like "$100", you may need to parse it to a number
+      const price = parseFloat(item.price) || 0;
+      return accumulator + price;
+    }, 0);
+    setProductTotal(total);
+  }, [order]);
 
   const submitOrderForEmail = () => {
     if (productTotal > 0) {
@@ -104,6 +126,77 @@ const AurumCart = () => {
         };
         // dispatch(placeOrder(orderData));
         dispatch(placeOrderForEmail(orderData));
+        setPG("BANK")
+      } else {
+        console.error("Invalid userId or empty productIds");
+      }
+    } else {
+      toast.warning("Total Can Not Be Zero");
+    }
+  };
+  const submitOrderForBenefitPay = () => {
+    if (productTotal > 0) {
+      var productIds = [];
+      var userId = "";
+      if (order.length > 0) {
+        order.forEach((item) => productIds.push(item._id));
+      }
+
+      // Check if user is logged in
+      if (localStorage.getItem("user")) {
+        userId = JSON.parse(localStorage.getItem("user"))._id || "";
+      }
+
+      // Check if userId and productIds are not empty before dispatching the action
+      if (userId && productIds.length > 0) {
+        const orderData = {
+          productIds,
+          userId,
+          price: productTotal.toString(),
+          cardType: "D",
+          // currency: "BHD",
+          // amount: "",
+          // description: "",
+          // reference: "",
+        };
+        debugger
+        dispatch(placeOrderWithBenefit(orderData));
+        setPG("BENEFIT")
+        // dispatch(placeOrderForEmail(orderData));
+      } else {
+        console.error("Invalid userId or empty productIds");
+      }
+    } else {
+      toast.warning("Total Can Not Be Zero");
+    }
+  };
+  const submitOrderForAFS = () => {
+    if (productTotal > 0) {
+      var productIds = [];
+      var userId = "";
+      if (order.length > 0) {
+        order.forEach((item) => productIds.push(item._id));
+      }
+
+      // Check if user is logged in
+      if (localStorage.getItem("user")) {
+        userId = JSON.parse(localStorage.getItem("user"))._id || "";
+      }
+
+      // Check if userId and productIds are not empty before dispatching the action
+      if (userId && productIds.length > 0) {
+        const orderData = {
+          productIds,
+          userId,
+          price: productTotal,
+          currency: "BHD",
+          amount: "",
+          description: "",
+          reference: "",
+        };
+        dispatch(placeOrder(orderData));
+        setPG("AFS")
+        // dispatch(placeOrderForEmail(orderData));
       } else {
         console.error("Invalid userId or empty productIds");
       }
@@ -140,6 +233,7 @@ const AurumCart = () => {
         };
         // dispatch(placeOrder(orderData));
         dispatch(placeOrderWithAurumPay(orderData));
+        setPG("AURUM")
       } else {
         console.error("Invalid userId or empty productIds");
       }
@@ -157,7 +251,9 @@ const AurumCart = () => {
 
   const handleRemoveItem = (id) => {
     var remainingOrder = order.filter((item) => item._id !== id);
+
     localStorage.setItem("cartData", JSON.stringify(remainingOrder));
+    debugger
     setorder(remainingOrder);
   };
 
@@ -224,18 +320,23 @@ const AurumCart = () => {
                 </div>
               </div>
               <div className="md:mt-10 flex flex-col gap-3 lg:mt-8">
-                {/* <AddToCart
-                    text={" Pay  With Credit Card "}
-                  onClick={submitOrder}
+                <AddToCart
+                  text={"AFS Pay"}
+                  onClick={submitOrderForAFS}
                   bgColor="#FEBA12"
                 />
-                <h1>Or</h1> */}
-                <AddToCart
+                {/* <AddToCart
+                  text={"Benefit Pay"}
+                  onClick={submitOrderForBenefitPay}
+                  bgColor="#FEBA12"
+                /> */}
+
+                {/* <AddToCart
                   text={" Click Here to Bank Transfer"}
                   onClick={submitOrderForEmail}
                   // onClick={showBankDetails}
                   bgColor="#FEBA12"
-                />
+                /> */}
 
                 <AddToCart
                   text={" Click Here to Aurum Pay"}
@@ -244,7 +345,7 @@ const AurumCart = () => {
 
                 />
 
-                <AurumPayModel visible={IsAurumPayModel} onClose={handleOnClose} submitOrderwithAurumPay={submitOrderwithAurumPay} />
+                <AurumPayModel visible={IsAurumPayModel} onClose={handleOnClose} submitOrderwithAurumPay={submitOrderwithAurumPay} bill={productTotal} />
 
                 {/* /// Order Confirmation Modal  */}
                 {isOrderConfirmationVisible && (

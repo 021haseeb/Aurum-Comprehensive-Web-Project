@@ -103,12 +103,12 @@ const AccordionItem = ({ header, text }) => {
     setActive(!active);
   };
   return (
-    <div className="single-faq mb-5 sm:mb-8 w-full rounded-[15px] border border-[#FEBA12] py-3 sm:py-0 sm:p-3 lg:px-6 lg:py-3 2xl:py-3 2xl:px-8 shadow-xl hover:shadow-[#FEBA12]/10">
+    <div className="single-faq mb-5 sm:mb-8 w-full rounded-xl border border-[#FEBA12] py-3 sm:py-0 sm:p-3 lg:px-6 lg:py-3 2xl:py-3 2xl:px-8 shadow-xl hover:shadow-[#FEBA12]/10">
       <button
         className={`faq-btn flex w-full text-left justify-center items-center`}
         onClick={() => handleToggle()}
       >
-        <div className="sm:mr-5 flex h-10 w-full max-w-[40px] items-center justify-center rounded-lg bg-primary bg-opacity-5 text-primary">
+        <div className="sm:mr-5 flex h-10 w-full max-w-[40px] items-center justify-center rounded-md bg-primary bg-opacity-5 text-primary">
           <svg
             className={`duration-200 ease-in-out fill-[#FEBA12] stroke-[#FEBA12] ${active ? "rotate-180" : ""
               }`}

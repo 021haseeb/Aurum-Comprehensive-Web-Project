@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Bgreferal from "../../../assets/Bgreferal.png";
-import bgModel from "../../../assets/bg-Model.png";
 import LoginAndSign from "../../button/LoginAndSign";
 import CardDataStats from "./CardDataStats";
-import { RiMedal2Line } from "react-icons/ri";
 import { useSelector, useDispatch } from "react-redux";
 import { getReferrals } from "../../../features/auth/authSlice";
 import ReferalInvite from '../ReferralComponent/ReferalInvite'
@@ -16,11 +14,10 @@ import Svg from "../ReferralComponent/Svg";
 function Referral() {
   const [showMyModel, setShowMyModel] = useState(false);
   const dispatch = useDispatch();
-  const [modal, setModal] = useState(false);
   const [accountRef, setAccountRef] = useState([]);
   const [refCount, setRefCount] = useState(0);
   const [logedUser, setLogedUser] = useState({});
-
+  console.log(accountRef)
   const handleOnClose = () => setShowMyModel(false);
 
   const { users, isLoading, isError, isSuccess, message } = useSelector(
@@ -103,7 +100,7 @@ function Referral() {
             <hr class="h-16 border border-yellow-500 rounded-full "></hr>
             <CardDataStats UserId="Total Referrals" IdNumber={refCount} />
           </div>
-        </div>  
+        </div>
 
         <ReferralModel visible={showMyModel} onClose={handleOnClose} />
       </div>

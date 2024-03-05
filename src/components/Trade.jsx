@@ -16,6 +16,7 @@ import TopTabs from "./TopTabs/TopTabs";
 import TradeCheckBox from "./CheckBox/TradeCheckBox";
 
 import { useNavigate } from "react-router-dom";
+import SearchBar from "./Dashboard/OrderHistoryComponent/SearchBar";
 
 export default function Trade() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -30,6 +31,7 @@ export default function Trade() {
     itemType: [],
     certification: [],
     soldItem: [],
+    title:"" ,
     limit: 12,
     page: 1,
   });
@@ -104,8 +106,16 @@ export default function Trade() {
           </h1>
         </div>
       </div>
-      <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center 2xl:mx-[48px] gap-4  2xl:gap-0 mt-8">
-        <div className=" w-full lg:flex lg:justify-start lg:items-start justify-center  space-y-5 lg:space-y-0 items-center lg:mx-[1rem] 2xl:mx-[2rem] lg:gap-0 2xl:gap-2 mt-8">
+      {/* <div className="bg-[#FEBA12] h-10 w-full flex justify-center items-center font-semibold text-lg tracking-wider capitalize">
+        All products must include text.
+      </div> */}
+      <div className='flex justify-end mt-5 mx-9'>
+        <div className='w-[25%]'>
+          <SearchBar setFilters={setFilters} />
+        </div>
+      </div>
+      <div className="lg:flex lg:justify-start lg:items-start justify-center space-y-5 lg:space-y-0 items-center 2xl:mx-[48px] gap-4  2xl:gap-0 ">
+        <div className=" w-full lg:flex lg:justify-start lg:items-start justify-center  space-y-5 lg:space-y-0 items-center lg:mx-[1rem] 2xl:mx-[2rem] lg:gap-0 2xl:gap-2 mt-5">
           {/* Left side start */}
           <div className="lg:w-[35%] 2xl:w-[25%] w-full">
             <div className=" flex-col lg:w-full  lg:space-y-3 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">

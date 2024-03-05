@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import "./index.css";
 import LoginAndSign from "../button/LoginAndSign";
 import EmailVerification from "./EmailVerification";
-import SmsVerification from "./SmsVerification";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { toast } from "react-toastify";
@@ -12,6 +11,7 @@ import {
   confirmLoginOTP,
   resendLoginOTP,
 } from "../../features/auth/authSlice";
+
 import Spinner from "../Spinner";
 function OtpVerification() {
   const [phoneOtp, setPhoneOtp] = useState(new Array(4).fill(""));
@@ -46,17 +46,15 @@ function OtpVerification() {
     }
   }, [dispatch, isError, isSuccess, message, navigate, user]);
 
+  
+
   const handleSubmit = (e) => {
-    console.log(location.state);
-
+    // console.log(location.state);
     e.preventDefault();
-
-    // const phoneOTP = phoneOtp.join("");
     const emailOTP = emailOtp.join("");
 
     if (emailOTP.length) {
       const userData = {
-
         emailOTP,
         userId: location.state.userId,
         // userId:"65b8dddb4f3317c205f5c9e3"
@@ -72,6 +70,8 @@ function OtpVerification() {
       toast.error("OPTs are Required");
     }
   };
+
+
   const reSendOTPs = () => {
     console.log(location.state.userId);
     if (location.state.userId) {

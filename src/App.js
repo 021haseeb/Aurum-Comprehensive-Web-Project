@@ -55,23 +55,26 @@ import OtpVerification from "./components/VerificationCAndE/OtpVerification";
 import Referral from "./components/Dashboard/DashboadComponents/Referral";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import UserGuidence from "./pages/UserGuidence";
-import DashboardMobileNav from "./components/navbar/DashboardMobileNav";
 import Assets from "./components/Dashboard/Assets";
 import CheckoutWithAurumPay from "./components/AurumPay/CheckoutWithAurumPay";
 import ForgotPassword from "./pages/ForgotPassword";
+import ShippingForm from "./components/Dashboard/OrderHistoryComponent/ShippingForm";
+import DeliveryForm from "./components/Dashboard/OrderHistoryComponent/DeliveryForm";
+import PaymentResponse from "./pages/PaymentResponse";
+import AurumBalance from "./components/Dashboard/Assets/AurumBalance";
 
 function App() {
   const [runAnimation, setRunAnimation] = useState(true);
   const [isShowPopup, setShowPopup] = useState(true);
   var userSubscribed = false;
   // useEffect(() => {
-   
+
 
   // }, []);
 
   useEffect(() => {
     Aos.init({ duration: 2000 });
-    if (!userSubscribed) {
+    if (!JSON.parse(localStorage.getItem('user'))?._id) {
       setShowPopup(true);
     }
     else {
@@ -163,6 +166,7 @@ function App() {
             <Route path="/SingleProductPage/:productId" element={<SingleProductPage />} />
             <Route path="/DetailTestimonial" element={<DetailTestimonial />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/paymentResponse/:resCode" element={<PaymentResponse />} />
             <Route path="/ForgotPassword" element={<ForgotPassword />} />
             <Route path="/KYC" element={<KYC />} />
             <Route path="/AccountCreated" element={<AccountCreated />} />
@@ -187,8 +191,11 @@ function App() {
             <Route path="/DashboadProfile" exact element={<DashboadProfile />} />
             <Route path="/Identification" exact element={<DashboadIdentification />} />
             <Route path="/OrderHistory" exact element={<OrderHistory />} />
+            <Route path="/ShipForm" exact element={<ShippingForm />} />
+            <Route path="/DeliveryForm" exact element={<DeliveryForm />} />
             <Route path="/Referral" exact element={<Referral />} />
-            <Route path="/Assets" exact element={<Assets />} />
+            <Route path="/MyAssets" exact element={<Assets />} />
+            <Route path="/AurumBalance" exact element={<AurumBalance />} />
             <Route path="/CheckoutWithAurumPay" exact element={<CheckoutWithAurumPay />} />
             <Route path="/OrderHistory/:orderId" exact element={<OrderHistory />} />
 

@@ -1,0 +1,84 @@
+import React from 'react'
+import CancelAndCountinue from './CancelAndCountinue';
+import { useDispatch } from "react-redux";
+import { withdrawRequest } from "../../../features/account/accountSlice";
+import { toast } from 'react-toastify';
+import InputField from '../../sellItem/inputFieldWithlabel';
+
+
+function WithDrawModel({ visible, onClose }) {
+    const dispatch = useDispatch();
+    const handleOnClose = () => { onClose() }
+    const handleGetData = (e) => {
+        e.preventDefault();
+        if (!JSON.parse(localStorage.getItem("user"))) {
+            toast.error("Login First");
+            return
+        }
+
+        const userData = {
+            accountNumber: JSON.parse(localStorage.getItem("user"))?._id,
+        }
+        dispatch(withdrawRequest(userData));
+        handleOnClose()
+    }
+
+
+
+    if (!visible) return null;
+
+    const handlePriceChange = (e) => {
+        let price = e.target.value;
+    };
+
+    return (
+        <div className="mx-1 fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-50 flex justify-center items-center ">
+            <div
+                className={`rounded-xl modal inset-0 z-10 flex 
+            flex-col items-center justify-center  
+            shadow-lg  transform transition-all bg-[#272727] `} >
+                <div className="w-full  transition-all transform sm:max-w-2xl">
+                    <div className="modal-box rounded-md flex flex-col justify-center items-center">
+                        <button
+                            className="bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
+                            onClick={handleOnClose}> ✕  </button>
+
+                        <div className="w-full p-5 md:p-10 mt-10 md:mt-5  flex-col justify-center items-center">
+                            <h1 className="text-white text-2xl md:text-3xl font-semibold mb-3">
+                                Claiming your <span className="text-yellow-500"> Credits ?</span>
+                            </h1>
+                            <div className='text-sm md:text-base'>
+                                <p className='my-3'>Please email <a className='text-yellow-500 font-semibold'
+                                    href="mailto:accounts@aurummt.com" > accounts@aurummt.com </a>
+                                    with the following information:</p>
+                                <ul className="ps-8 text-sm">
+                                    <li className="list-disc text-md ">Your Referral Code.</li>
+                                    <li className="list-disc text-md ">Amount you wish to withdraw.</li>
+                                </ul>
+
+                                <p className='text-yellow-500 my-3'>Please note, processing may take 3-5 business days! </p>
+
+
+                                <div className="text-sm md:text-base my-5">
+                                    <InputField
+                                        name="number"
+                                        label="Enter the amount here that you want to withdraw"
+                                        onChange={handlePriceChange}
+                                        type={"Number"}
+                                        value={""}
+                                        errorMessage="Password is Required"
+                                    />
+                                </div>
+                                <p className='my-3'>Our Team will send you a confirmation email once transaction has been completed!</p>
+                            </div>
+
+                            <CancelAndCountinue onClick={handleOnClose} onClickAPI={handleGetData} />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default WithDrawModel

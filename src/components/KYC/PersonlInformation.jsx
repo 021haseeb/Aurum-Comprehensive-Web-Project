@@ -65,7 +65,7 @@ function PersonlInformation({ kycDetails, setKycDetails }) {
                                 desc="Identity Information"
                             />
                             <form className=" my-5 flex flex-col justify-between  gap-5">
-                                <div className="">
+                                <div className="border border-[#262626] rounded-md">
                                     <ReactFlagsSelect
                                         selected={selected}
                                         onSelect={(code) => handleChangeNationality(code)}

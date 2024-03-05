@@ -48,8 +48,7 @@ function Register() {
     phone: "",
     referralCode: "",
   });
-  // firstName,
-  // lastName,
+  console.log(setNumber)
   const { firstName, lastName, email, password, password2, phone, referralCode } = formData;
 
   const navigate = useNavigate();

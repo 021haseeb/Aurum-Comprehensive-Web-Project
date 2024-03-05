@@ -16,6 +16,7 @@ import { createKyc, reset } from "../../features/kyc/kycSlice";
 import UnderReview from "./UnderReview";
 import DefaultLayout from "../../layout/DefaultLayout";
 import Spinner from "../Spinner";
+import UploadIBAN from "./UploadIBAN";
 
 function KYC() {
   const dispatch = useDispatch();
@@ -39,109 +40,131 @@ function KYC() {
     countryOrRegion: "",
     document: "",
     documImage: "",
+    IBANCertification: "",
   });
   const [formStep, setFormStep] = React.useState(0);
   const NextFormStep = () => {
-      switch (formStep) {
-        case 0:
-          setFormStep((cur) => cur + 1); 
-          console.log('Banana is yellow. 0',formStep);
-          break;
-        case 1:
-          if(!kycDetails.countryOfResidence){
-            toast.warning("Country Of Residence is required Filed")
-            return
-          }
-            setFormStep((cur) => cur + 1); 
-          break;
-        case 2:
-          if(!kycDetails.nationality){
-            toast.warning("Nationality is required Filed")
-            return
-          } 
-          
-          if(!kycDetails.fullName){
-            toast.warning("Full Name is required Filed")
-            return
-          } 
-          if(!kycDetails.phoneNumber){
-            toast.warning("PhoneNumber is required Filed")
-            return
-          } 
-          if(!kycDetails.dateOfBirth){
-            toast.warning("Date Of Birth is required Filed")
-            return
-          } 
-          setFormStep((cur) => cur + 1); 
-          
-          break;
-        case 3:    
-         setFormStep((cur) => cur + 1); 
-          break;
-        case 4:
-          if(!kycDetails.passport){
-            toast.warning("Passport is required Filed")
-            return
-          }  setFormStep((cur) => cur + 1); 
-          break;
-        case 5:
-          if(!kycDetails.CNICFront){
-            toast.warning("CNIC Front is required Filed")
-            return
-          }
-          if(!kycDetails.CNICBack){
-            toast.warning("CNIC Back is required Filed")
-            return
-          } 
-          setFormStep((cur) => cur + 1); 
-          break;
-        case 6:
-          setFormStep((cur) => cur + 1); 
-          break;
-        case 7:
-          if(!kycDetails.facialRecognition){
-            toast.warning("Facial Recognition is required Filed")
-            return
-          } setFormStep((cur) => cur + 1); 
-          break;
-        case 8:
-          if(!kycDetails.residentialAddress){
-            toast.warning("Residential Address required Filed")
-            return
-          } 
-          if(!kycDetails.city){
-            toast.warning("City is required Filed")
-            return
-          }
-          if(!kycDetails.zipCode){
-            toast.warning("Postal Code is required Filed")
-            return
-          }
-          if(!kycDetails.countryOrRegion){
-            toast.warning("Country Or Region is required Filed")
-            return
-          }
-          if(!kycDetails.document){
-            toast.warning("Select Documet is required Filed")
-            return
-          }
-          if(!kycDetails.documImage){
-            toast.warning("Document image is required Filed")
-            return
-          }         
-          submitKYC();
-          break;
-        default:
-          console.log('Unknown fruit.');
-      }
+    switch (formStep) {
+      case 0:
+        setFormStep((cur) => cur + 1);
+        console.log('Banana is yellow. 0', formStep);
+        break;
+
+
+      case 1:
+        if (!kycDetails.countryOfResidence) {
+          toast.warning("Country Of Residence is required Filed")
+          return
+        }
+        setFormStep((cur) => cur + 1);
+        break;
+
+
+      case 2:
+        if (!kycDetails.nationality) {
+          toast.warning("Nationality is required Filed")
+          return
+        }
+        if (!kycDetails.fullName) {
+          toast.warning("Full Name is required Filed")
+          return
+        }
+        if (!kycDetails.phoneNumber) {
+          toast.warning("PhoneNumber is required Filed")
+          return
+        }
+        if (!kycDetails.dateOfBirth) {
+          toast.warning("Date Of Birth is required Filed")
+          return
+        }
+        setFormStep((cur) => cur + 1);
+        break;
+
+
+      case 3:
+        setFormStep((cur) => cur + 1);
+        break;
+
+
+      case 4:
+        if (!kycDetails.passport) {
+          toast.warning("Passport is required Filed")
+          return
+        } setFormStep((cur) => cur + 1);
+        break;
+
+
+      case 5:
+        if (!kycDetails.CNICFront) {
+          toast.warning("CNIC Front is required Filed")
+          return
+        }
+        if (!kycDetails.CNICBack) {
+          toast.warning("CNIC Back is required Filed")
+          return
+        }
+        setFormStep((cur) => cur + 1);
+        break;
+
+
+      case 6:
+        setFormStep((cur) => cur + 1);
+        break;
+
+      case 7:
+        if (!kycDetails.facialRecognition) {
+          toast.warning("Facial Recognition is required Filed")
+          return
+        } setFormStep((cur) => cur + 1);
+        break;
+
+      case 8:
+        if (!kycDetails.residentialAddress) {
+          toast.warning("Residential Address required Filed")
+          return
+        }
+        if (!kycDetails.city) {
+          toast.warning("City is required Filed")
+          return
+        }
+        if (!kycDetails.zipCode) {
+          toast.warning("Postal Code is required Filed")
+          return
+        }
+        if (!kycDetails.countryOrRegion) {
+          toast.warning("Country Or Region is required Filed")
+          return
+        }
+        if (!kycDetails.document) {
+          toast.warning("Select Documet is required Filed")
+          return
+        }
+        if (!kycDetails.documImage) {
+          toast.warning("Document image is required Filed")
+          return
+        }
+        submitKYC();
+        break;
+
+      case 9:
+        if (!kycDetails.IBANCertification) {
+          toast.warning("IBAN Certification is required Filed")
+          return
+        } setFormStep((cur) => cur + 1);
+        break;
+
+      default:
+
+        console.log('Unknown fruit.');
+    }
   };
   const submitKYC = () => {
-    
+
     var data = {
       ...kycDetails,
       CNIC: [kycDetails.CNICFront, kycDetails.CNICBack],
       documentImage: [kycDetails.documImage],
-      userId:JSON.parse(localStorage.getItem('user'))?._id
+      userId: JSON.parse(localStorage.getItem('user'))?._id
     };
 
     dispatch(createKyc(data));
@@ -150,7 +173,7 @@ function KYC() {
     setFormStep((cur) => cur - 1);
   };
   const renderButton = () => {
-    if (formStep > 8) {
+    if (formStep > 9) {
       return undefined;
     } else {
       return (
@@ -182,7 +205,7 @@ function KYC() {
     }
 
     if (isSuccess && kyc.message) {
-        toast.success(kyc.message)
+      toast.success(kyc.message)
       setFormStep((cur) => cur + 1);
       dispatch(reset());
 
@@ -231,20 +254,26 @@ function KYC() {
                     setKycDetails={setKycDetails}
                   />
                 )}
-                {formStep === 8 && (   
+                {formStep === 8 && (
                   <ProofAddress
+                    kycDetails={kycDetails}
+                    setKycDetails={setKycDetails}
+                  />
+                )}
+                {formStep === 9 && (
+                  <UploadIBAN
                     kycDetails={kycDetails}
                     setKycDetails={setKycDetails}
                   />
                 )}
                 {/* {formStep === 8 && <ProofAddressDoc />} */}
                 {/* {formStep === 12 && <WealthDeclaration />} */}
-                {formStep === 9 && <UnderReview />}
+                {formStep === 10 && <UnderReview />}
                 <div className="flex justify-between w-full gap-10 md:px-6">
                   {renderButton()}
                 </div>
               </div>
-              {isLoading && <Spinner/> }
+              {isLoading && <Spinner />}
             </div>
           </div>
         </div>

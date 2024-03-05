@@ -19,7 +19,7 @@ function ReferalLink({ text, Value, placeholder, }) {
 
     return (
         <div className=''>
-            <input type="hidden" id="hs-clipboard-tooltip-on-hover-Link" value={Value} placeholder="Referral Id" />
+            <input type="hidden" id="hs-clipboard-tooltip-on-hover-Link" value={Value} placeholder="Link" />
             <button type="button" className="js-clipboard-link text-xs md:text-base [--is-toggle-tooltip:false] hs-tooltip relative
              w-full py-3 px-4 inline-flex justify-between items-center gap-x-2 text-sm font-mono rounded-lg 
                 disabled:opacity-50 disabled:pointer-events-none bg-[#414141] 

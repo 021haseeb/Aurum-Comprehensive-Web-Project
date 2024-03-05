@@ -7,19 +7,23 @@ import CrousalProduct from "../components/singlepagecrousal/CrousalProduct";
 import AddToCart from "../components/button/AddToCart";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts } from "../features/product/productSlice";
+import { getSinglePageProducts } from "../features/product/productSlice";
 import { getCurrentUserDetails } from "../features/auth/authSlice";
+import { createNewOffer } from "../features/offer/offerSlice";
 import "react-multi-carousel/lib/styles.css";
 import RCarousel from "../components/RecommendedCarousel/RCarousel";
 import { getWishlistIdsFromLocalStorage } from "../utils/localStorageUtils";
 import LoginPromptModal from "../components/LoginPromptModal ";
 import { toast } from "react-toastify";
+import SinglePageGraph from "../components/SinglePageGraph/SinglePageGraph";
+import OfferModel from "../components/OfferModel/OfferModel";
 
 function SingleProductPage() {
+  const [offertModel, setOfferModel] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [showgraph, setShowgrapg] = useState(true)
-
+  const [newOfferPrice, setNewOfferPrice] = useState(1);
   const handlegraph = (event) => {
     event.stopPropagation(); // This prevents the click from affecting parent elements
     setShowgrapg(!showgraph); // Toggles the visibility of the graph
@@ -29,27 +33,33 @@ function SingleProductPage() {
   const { productId } = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { products } = useSelector((state) => state.products);
-  const { user, isLoading, isError, isSuccess } = useSelector((state) => state.auth);
+  const { getSinglePageProductsData, isLoading, isError, isSuccess } = useSelector((state) => state.products);
+  const { user, } = useSelector((state) => state.auth);
   const [singleProduct, SetSingleProduct] = useState({});
+  const [graphHistory, setgraphHistory] = useState([]);
+
   useEffect(() => {
+    var filter = {
+      productId: productId
+    }
+    dispatch(getSinglePageProducts(filter));
     dispatch(getCurrentUserDetails());
   }, []);
+
   useEffect(() => {
-
-    if (!products?.products?.length) {
-      dispatch(fetchProducts());
-    }
-
     SetSingleProduct(
-      products?.products?.find((item) => item._id === productId)
+      getSinglePageProductsData?.singleProduct ?? []
+    );
+    setgraphHistory(
+      getSinglePageProductsData?.saleHistory ?? []
     );
     const userString = localStorage.getItem("user");
     if (userString) {
       setIsLoggedIn(true);
     }
-  }, [productId, dispatch]);
+  }, [productId, dispatch, isError, isLoading, isSuccess, getSinglePageProductsData]);
 
+  const handleOnOfferClose = () => setOfferModel(false);
   // useEffect(() => {
   //   debugger
   //   if (isError) {
@@ -99,61 +109,47 @@ function SingleProductPage() {
 
   const handleAddToCart = () => {
     if (isLoggedIn) {
-    if(singleProduct.soldItem==="no"){
-      if (isError) {
-        localStorage.clear()
-        toast.warning('Please Login again')
-        navigate("/")
-        return
-      }
-      if(!JSON.parse(localStorage.getItem("user"))){
-        toast.warning("Please Login First")
-        navigate("/")
-        return 
-      }
-      if (user?.kycVerified) {
-        localStorage.setItem("user", JSON.stringify(user));
-        if (user.kycVerified === 'Rejected') {
-          toast.error('You cant buy any Item.')
+      if (singleProduct.soldItem === "no") {
+        if (isError) {
+          localStorage.clear()
+          toast.warning('Please Login again')
           navigate("/")
           return
         }
-        if (user?.kycVerified === 'Pending') {
-          toast.warning('Compelete Your KYC now it is pending.')
-          navigate("/KYC")
-          return
-        }
-        if (user?.kycVerified === 'in Review') {
-          toast.warning('Your KYC is Under Review. ')
+        if (!JSON.parse(localStorage.getItem("user"))) {
+          toast.warning("Please Login First")
           navigate("/")
           return
         }
-  
-      } else {
-        if (!user?.kycVerified) {
-          toast.warning('Add Your KYC.')
-          navigate("/KYC")
-          return
+      
+        var NewcCrtArray = [];
+        var cartData = localStorage.getItem("cartData");
+
+        if (!cartData) {
+          // If cartData doesn't exist, add singleProduct directly
+          NewcCrtArray.push(singleProduct);
+        } else {
+          NewcCrtArray = JSON.parse(cartData);
+          // Check if singleProduct already exists in NewcCrtArray
+          var productExists = NewcCrtArray.some(item => item._id === singleProduct._id);
+          if (!productExists) {
+            // If singleProduct doesn't exist, add it to NewcCrtArray
+            NewcCrtArray.push(singleProduct);
+          } else {
+            // If singleProduct already exists, handle accordingly (optional)
+            toast.error("Already in Cart")
+            navigate('/Marketplace')
+            return
+          }
         }
-      }
 
-      var NewcCrtArray = [];
-      var cartData = localStorage.getItem("cartData");
+        localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
+        toast.success("Successfully added in Cart")
+        navigate('/Marketplace')
 
-      if (!cartData) {
-        NewcCrtArray.push(singleProduct);
       } else {
-        NewcCrtArray = JSON.parse(cartData);
-        NewcCrtArray.push(singleProduct);
+        toast.warning("This Product is Already Sold")
       }
-
-      localStorage.setItem("cartData", JSON.stringify(NewcCrtArray));
-
-      navigate('/Marketplace')
-
-    }else{
-      toast.warning("This Product is Already Sold")
-    }
 
     } else {
       setShowLoginPrompt(true);
@@ -182,6 +178,25 @@ function SingleProductPage() {
     } else {
       setShowLoginPrompt(true);
     }
+  };
+
+  const submitNewOfferPrice = () => {
+    // console.log(newPrice, productId);
+
+    if(user?._id){
+      var productData = {
+        price: newOfferPrice,
+        productId:productId,
+        userId:user._id
+      };
+
+      dispatch(createNewOffer(productData));
+      handleOnOfferClose();
+
+    }
+   
+
+   
   };
   return (
     <section className="">
@@ -214,14 +229,32 @@ function SingleProductPage() {
               {/* Use it like this */}
             </div>
             <div className="lg:flex flex-col   lg:gap-3 2xl:gap-5 lg:justify-between ">
-              <div className="my-4 lg:my-0">
-                <AddToCart
-                  text="Add to Wish List"
-                  boderColor="#FEBA12"
-                  textColor="#FEBA12"
-                  onClick={() => handleStarClick(productId)}
-                />
+              <div className="flex justify-between my-4 lg:my-0 gap-5">
+                <div className="w-[50%]">
+                  <AddToCart
+                    text="Make Offer"
+                    boderColor="#FEBA12"
+                    textColor="#FEBA12"
+                    onClick={() => setOfferModel(true)}
+                  />
+                </div>
+                <div className="w-[50%]">
+                  <AddToCart
+                    text="Add to Wish List"
+                    boderColor="#FEBA12"
+                    textColor="#FEBA12"
+                    onClick={() => handleStarClick(productId)}
+                  />
+                </div>
               </div>
+              
+              <OfferModel
+        visible={offertModel}
+        onClose={handleOnOfferClose}
+        setNewPrice={setNewOfferPrice}
+        newPrice={newOfferPrice}
+        submitNewOffer={submitNewOfferPrice}
+      />
               <div>
                 {/* <AddToCart text="Add to cart" pageLink="/shoppingCartAurum" */}
                 <AddToCart
@@ -234,6 +267,7 @@ function SingleProductPage() {
             </div>
           </div>
         </div>
+        <SinglePageGraph data={graphHistory} />
         <div>
           <RCarousel selectedProduct={productId} />
         </div>
@@ -248,6 +282,3 @@ function SingleProductPage() {
 }
 
 export default SingleProductPage;
-<style>
-
-</style>

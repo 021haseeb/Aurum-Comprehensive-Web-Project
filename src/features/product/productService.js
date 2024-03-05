@@ -31,12 +31,21 @@ const createProduct = async (productData) => {
 
 // Get all products
 const fetchProducts = async (filters) => {
-
+debugger
   const response = await axios.get(API_URL,
     {
       params: filters,
     });
   
+  return response.data;
+};
+const getSinglePageProducts = async (filters) => {
+  debugger
+  const response = await axios.get(API_URL+"singlePageProductData",
+    {
+      params: filters,
+    });
+  debugger
   return response.data;
 };
 // Get fetchRecommendedProducts products
@@ -59,14 +68,16 @@ const deleteProduct = async (productId) => {
 
 // update product
 const updateProduct = async (id, productData) => {
-  
+  debugger
   const response = await axios.put(API_URL + id, productData);
+  debugger
   return response.data;
 };
 
 const productService = {
   createProduct,
   fetchProducts,
+  getSinglePageProducts,
   fetchRecommendedProducts,
   deleteProduct,
   updateProduct,

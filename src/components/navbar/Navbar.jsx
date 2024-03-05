@@ -17,6 +17,23 @@ import DashboardMobileNav from "./DashboardMobileNav";
 import { CgMenuRight } from "react-icons/cg";
 
 const Navbar = () => {
+  const [Isheader, setIsHeader] = useState(false);
+  const scrollHeader = () => {
+    if (window.scrollY >= 20) {
+      setIsHeader(true)
+    } else {
+      setIsHeader(false)
+    }
+  }
+
+  useEffect(() => {
+    window.addEventListener('scroll', scrollHeader)
+
+    return () => {
+      window.addEventListener('scroll', scrollHeader)
+    }
+  }, [])
+
   const [currentUser, setCurrentUser] = useState(
     JSON.parse(localStorage.getItem("user")));
   const [openProfile, setOpenProfile] = useState(false);
@@ -51,7 +68,8 @@ const Navbar = () => {
     window.location.href = "/"
   };
   return (
-    <nav className={` shadow-md shadow-bottom lg:px-0 px-2 md:px-4 ${bgColor}`}>
+    // <div className={Isheader ? " w-full bg-black  z-50 top-0 shadow-lg shadow-yellow-500" : "bg-transparent"}>
+    <nav className="shadow-md shadow-bottom lg:px-0 px-2 md:px-4">
       <div className="lg:px-16 2xl:px-32 ">
         <div className="flex justify-between items-center lg:py-0 py-2">
           <div className=" flex justify-center items-center">
@@ -64,7 +82,7 @@ const Navbar = () => {
             <div className="relative">
               <Link
                 to="/OurEssence"
-                className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm  ${textColor}`}
+                className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-md  ${textColor}`}
               >
                 Our Essence
               </Link>
@@ -72,33 +90,33 @@ const Navbar = () => {
             {/* {login && */}
             <Link
               to="/Marketplace"
-              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
+              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-md ${textColor}`}
             >
               Marketplace
             </Link>
             {/* } */}
             <Link
               to="/Verification"
-              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
+              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-md ${textColor}`}
             >
               Verification
             </Link>
             <Link
               to="/News"
-              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
+              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-md ${textColor}`}
             >
               News
             </Link>
 
             <Link
               to="https://storage.net-fs.com/hosting/6160920/57/"
-              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
+              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-md ${textColor}`}
               target="_blank">
               Virtual Tour
             </Link>
             <Link
               to="/ReachUs"
-              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-sm ${textColor}`}
+              className={`block  hover:text-[#FEBA12] hover:font-bold py-7 2xl:text-lg lg:text-md ${textColor}`}
             >
               Reach Us
             </Link>
@@ -281,6 +299,7 @@ const Navbar = () => {
         {/* Mobile menu  end*/}
       </div>
     </nav >
+
   );
 };
 

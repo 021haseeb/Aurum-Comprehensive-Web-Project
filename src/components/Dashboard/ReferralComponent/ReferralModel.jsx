@@ -7,7 +7,7 @@ function ReferralModel({ visible, onClose }) {
     const dispatch = useDispatch();
     const [accountRef, setAccountRef] = useState([]);
     const [refCount, setRefCount] = useState(0);
-
+    console.log(refCount)
     const { users, isLoading, isError, isSuccess, message } = useSelector(
         (state) => state.auth);
 
@@ -24,17 +24,18 @@ function ReferralModel({ visible, onClose }) {
 
     console.log(users, isLoading, isError, isSuccess, message)
     return (
-        <div onClick={handleOnClose} className="fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-10 flex justify-center items-center">
+        <div className="fixed inset-0 text-white bg-black bg-opacity-30 backdrop-blur-sm z-10 flex justify-center items-center">
             <div
                 id="my_modal_3"
                 className={`rounded-xl modal inset-0 z-10 flex 
                     flex-col items-center justify-center  
-                    shadow-lg  transform transition-all bg-[#272727]  duration-300 `}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="modal-headline" >
+                    shadow-lg  transform transition-all bg-[#272727]  duration-300 `} >
+                <button
+                    className="z-10 bg-[#444444] p-1 w-8 font-bold rounded-full absolute right-4 top-4"
+                    onClick={handleOnClose}> ✕  </button>
+
                 <div className="w-full  transition-all transform sm:max-w-2xl rounded-lg">
-                    <div className="modal-box rounded-md flex flex-col justify-center items-center">
+                    <div className=" rounded-md flex flex-col justify-center items-center">
                         <div
                             className={`w-[25rem] md:w-[35rem] h-[12rem] md:h-[15rem] 2xl:h-[17rem] rounded-xl  flex justify-center items-center`}
                             style={{

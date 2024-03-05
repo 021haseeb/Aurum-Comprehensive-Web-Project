@@ -5,6 +5,7 @@ import productService from "../product/productService";
 
 const initialState = {
   products: [],
+  getSinglePageProductsData: [],
   productsByCategory: [],
   productDetails: {},
   isError: false,
@@ -85,6 +86,24 @@ export const fetchProducts = createAsyncThunk(
     }
   }
 );
+export const getSinglePageProducts = createAsyncThunk(
+  "products/getSinglePageProducts",
+  async (_, thunkAPI) => {
+
+    debugger
+    try {
+      return await productService.getSinglePageProducts(_);
+    } catch (error) {
+      const message =
+        (error.response &&
+          error.response.data &&
+          error.response.data.message) ||
+        error.message ||
+        error.toString();
+      return thunkAPI.rejectWithValue(message);
+    }
+  }
+);
 // get Recommended Products
 export const fetchRecommendedProducts = createAsyncThunk(
   "products/fetchRecommendedProducts",
@@ -125,8 +144,9 @@ export const createProduct = createAsyncThunk(
 // upadte product
 export const updateProduct = createAsyncThunk(
   "products/updateProduct",
-  async ({ id, productData, thunkAPI }) => {
+  async ({ id, productData },thunkAPI ) => {
     try {
+      debugger
       return await productService.updateProduct(id, productData);
     } catch (error) {
       const message =
@@ -167,6 +187,19 @@ const productSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
+      .addCase(getSinglePageProducts.pending, (state) => {
+        state.isLoading = true;
+      })
+      .addCase(getSinglePageProducts.fulfilled, (state, action) => {
+        state.isLoading = false;
+        state.isSuccess = true;
+        state.getSinglePageProductsData = action.payload;
+      })
+      .addCase(getSinglePageProducts.rejected, (state, action) => {
+        state.isLoading = false;
+        state.isError = true;
+        state.message = action.payload;
+      })
       .addCase(fetchProducts.pending, (state) => {
         state.isLoading = true;
       })
@@ -213,14 +246,14 @@ const productSlice = createSlice({
         state.isLoading = false;
         state.isSuccess = true;
 
-        const index = state.products.findIndex(
-          (product) => product._id === action.payload._id
-        );
+        // const index = state.products.findIndex(
+        //   (product) => product._id === action.payload._id
+        // );
 
         // If the product was found, update it in the array
-        if (index !== -1) {
-          state.products[index] = action.payload;
-        }
+        // if (index !== -1) {
+        //   state.products[index] = action.payload;
+        // }
       })
       .addCase(updateProduct.rejected, (state, action) => {
         state.isLoading = false;

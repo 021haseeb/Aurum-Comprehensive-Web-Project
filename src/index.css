@@ -6,7 +6,38 @@
   border: none;
 }
 
-/*  */
+
+
+/* website scroll bar customize start */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #FEBA12;
+  border-radius: 10px;
+
+}
+
+/* website scroll bar customize end */
+
+
+/* input counter spinner remove start */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+
+/* input counter spinner remove end */
+
+
+
 
 .ant-picker .ant-picker-suffix {
   color: #797979;
