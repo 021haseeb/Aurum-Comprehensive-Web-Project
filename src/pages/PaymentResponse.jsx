@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import confirmtick from "../assets/ConfirmProduct.svg";
+import UnConfirmProduct from "../assets/UnConfirmProduct.svg";
 import LoginAndSign from "../components/button/LoginAndSign";
 
 function PaymentResponse() {
@@ -11,7 +12,7 @@ function PaymentResponse() {
     let response = "";
     switch (resCode) {
       case '00':
-        response = 'Payment successfully done';
+        response = 'Your Payment has been successfully processed!';
         break;
       case '05':
         response = 'Please contact issuer';
@@ -83,14 +84,14 @@ function PaymentResponse() {
           {showResponse}
         </h1>
         <p className=" lg:w-[593.53px] text-white  text-xl leading-relaxed text-center">
-          Within a short while, you will receive an email confirming the payment transaction.
-          <a
+        Your order is now confirmed and can be found in your Dashboard under “Orders”.
+          {/* <a
             href="mailto:acquisitions@aurummt.com"
             className="text-yellow-400 text-xl font-bold leading-relaxed">
             {" "}acquisitions@aurummt.com!
-          </a>
-
-          <h5 className="my-5 text-4xl text-center">Thank you!</h5>
+          </a> */}
+  <br/>
+          <strong>Thank you for choosing Aurum- we hope you enjoy your order!</strong>
         </p>
         <Link to="/Marketplace" >
           <LoginAndSign Text="Continue shopping" />
@@ -99,14 +100,22 @@ function PaymentResponse() {
       
       <div className="flex flex-col justify-center items-center gap-2">
         <img
-          src={confirmtick}
+          src={UnConfirmProduct}
           alt=""
           className="w-[50px] h-[50px]"
         />
         <h1 className="text-2xl font-semibold leading-8 tracking-tight md:text-3xl text-center text-white">
-          {showResponse}
+          {/* {showResponse} */}
+          Unfortunately, <br/> Your payment was not processed successfully on Aurum. 
         </h1>
-        
+        <p className=" lg:w-[593.53px] text-white  text-xl leading-relaxed text-center">
+        Please review your payment information and attempt the transaction again. 
+        <br/>
+        Our team is available to assist you with any issues. 
+        <br/>
+          <strong >We regret any inconvenience this may have caused and look forward to completing your order.</strong>
+          {/* <h5 className="my-5 text-4xl text-center">We regret any inconvenience this may have caused and look forward to completing your order.</h5> */}
+        </p>
         <Link to="/Marketplace" >
           <LoginAndSign Text="Continue shopping" />
         </Link>
