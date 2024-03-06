@@ -3,6 +3,7 @@ import authReducer from "../features/auth/authSlice";
 import assetReducer from "../features/asset/assetSlice";
 import accountReducer from "../features/account/accountSlice";
 import offerReducer from "../features/offer/offerSlice";
+import shippingReducer from "../features/shipping/shippingSlice";
 import sellItemReducer from "../features/sellItem/sellItemSlice";
 import kycReducer from "../features/kyc/kycSlice";
 import goalReducer from "../features/goals/goalSlice";
@@ -25,6 +26,7 @@ export const store = configureStore({
     asset: assetReducer,
     account: accountReducer,
     offer: offerReducer,
+    shipping: shippingReducer,
     sellItem: sellItemReducer,
     kyc: kycReducer,
     goals: goalReducer,
