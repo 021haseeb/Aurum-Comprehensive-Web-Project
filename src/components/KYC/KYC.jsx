@@ -44,7 +44,9 @@ function KYC() {
   });
   const [formStep, setFormStep] = React.useState(0);
   const NextFormStep = () => {
+
     switch (formStep) {
+      
       case 0:
         setFormStep((cur) => cur + 1);
         console.log('Banana is yellow. 0', formStep);
@@ -174,9 +176,10 @@ function KYC() {
     setFormStep((cur) => cur - 1);
   };
   const renderButton = () => {
-    if (formStep > 9) {
+    if (formStep > 10) {
       return undefined;
-    } else {
+    } 
+    else {
       return (
         <div className="flex justify-between w-full gap-10">
           {formStep >= 1 && (
