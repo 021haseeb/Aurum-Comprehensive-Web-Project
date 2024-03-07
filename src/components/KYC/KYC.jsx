@@ -143,14 +143,15 @@ function KYC() {
           toast.warning("Document image is required Filed")
           return
         }
-        submitKYC();
+        setFormStep((cur) => cur + 1);
+     
         break;
 
       case 9:
         if (!kycDetails.IBANCertification) {
           toast.warning("IBAN Certification is required Filed")
           return
-        } setFormStep((cur) => cur + 1);
+        }    submitKYC();
         break;
 
       default:
