@@ -119,7 +119,7 @@ export default function Trade() {
           {/* Left side start */}
           <div className="lg:w-[35%] 2xl:w-[25%] w-full">
             <div className=" flex-col lg:w-full  lg:space-y-3 flex items-center mx-auto lg:flex-col justify-center lg:justify-start">
-              <div className="hidden lg:block ">
+              {/* <div className="hidden lg:block ">
                 <TopTabs />
               </div>
               <div className="hidden  lg:flex flex-col lg:gap-5  w-[87%]  py-2 mt-2">
@@ -128,7 +128,7 @@ export default function Trade() {
               </div>
               <div className="">
                 <Filter />
-              </div>
+              </div> */}
               <Sidebar setFilters={setFilters} filters={filters} />
             </div>
           </div>
