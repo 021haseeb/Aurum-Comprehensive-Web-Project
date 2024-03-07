@@ -11,13 +11,14 @@ import { toast } from "react-toastify";
 import { reset } from "../../../features/account/accountSlice";
 import Spinner from "../../Spinner";
 import { getCurrentUserDetails } from "../../../features/auth/authSlice";
-import Profile from "../../../assets/Profile.png";
+import { useNavigate } from "react-router-dom";
+// import Profile from "../../../assets/Profile.png";
 import {
   fetchOrders,
   checkPaymentStatus,
 } from "../../../features/order/orderSlice";
 import { useParams } from "react-router-dom";
-import AurumBalanceTable from "./AurumBalanceTable";
+// import AurumBalanceTable from "./AurumBalanceTable";
 
 const currencies = [
   "BHD",
@@ -33,6 +34,7 @@ const currencies = [
 
 function AurumBalance({ title }) {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [isEyeOpen, SetEyeOpen] = useState(false);
   const [isArrow, setIsArrow] = useState(false);
   const [isDeposit, setIsDeposit] = useState(false);
@@ -49,7 +51,7 @@ function AurumBalance({ title }) {
   const { orders, isLoading, isError, isSuccess, message } = useSelector(
     (state) => state.orders
   );
-
+  console.log(tableData);
   const { account } = useSelector((state) => state.account);
   const handleOnDepositClose = () => setIsDeposit(false);
   const handleOnWithdrawlClose = () => setIsWithdrawl(false);
@@ -101,7 +103,7 @@ function AurumBalance({ title }) {
       }
       setEstimatedBalance(newBalance);
     }
-  }, [selectedCurrency]);
+  }, [conversionRates, originalBalance, selectedCurrency]);
   // currency functionality end
 
   // // Table functionality start
@@ -137,28 +139,59 @@ function AurumBalance({ title }) {
     }
   }, [seletedOrer, orders, isLoading, isError, isSuccess, message, dispatch]);
 
-  const onClichPaymentStatus = (id) => {
-    var currentUser = JSON.parse(localStorage.getItem("user"))?._id;
-    if (id && currentUser) {
-      var filter = {
-        OrderId: id,
-        userId: currentUser,
-      };
-      setSelectedOrder(id);
-      dispatch(checkPaymentStatus(filter));
+  const handleAction = (action) => {
+    console.log(action);
+    switch (action) {
+      case "Withdraw":
+        if (!kycStatus()) {
+          setIsWithdrawl(true);
+        }
+
+        break;
+      case "Deposit":
+        if (!kycStatus()) {
+          setIsDeposit(true);
+        }
+
+        break;
+      case "Transfer":
+        if (!kycStatus()) {
+          setIsTransfer(true);
+        }
+
+        break;
+      default:
+        // response = 'Issuer is inoperative';
+        break;
     }
   };
+  const kycStatus = () => {
+    if (JSON.parse(localStorage.getItem("user"))) {
+      if (JSON.parse(localStorage.getItem("user"))?.estimatedBalance) {
+        var isKyc = JSON.parse(localStorage.getItem("user"))?.kycVerified;
 
-  const packageData = [
-    {
-      name: "Free package",
-      price: 0.0,
-      invoiceDate: `Jan 13,2023`,
-      status: "Paid",
-    },
-  ];
-
-  // Table functionality end
+        if (isKyc === "Rejected") {
+          toast.error("Your KYC Is Rejected ");
+          // navigate("/")
+          return true;
+        }
+        if (isKyc === "Pending") {
+          toast.warning("Compelete Your KYC now it is pending.");
+          navigate("/KYC");
+        }
+        if (isKyc === "in Review") {
+          toast.warning("Your KYC is Under Review. ");
+          // navigate("/")
+          return true;
+        }
+      } else {
+        if (!isKyc) {
+          toast.warning("Add Your KYC.");
+          navigate("/KYC");
+        }
+      }
+    }
+  };
 
   return (
     <DefaultLayout>
@@ -223,14 +256,17 @@ function AurumBalance({ title }) {
               </h1>
             </div>
             <div className=" flex justify-between items-center gap-5 ">
-              <AssetsButton text="Deposit" onClick={() => setIsDeposit(true)} />
+              <AssetsButton
+                text="Deposit"
+                onClick={() => handleAction("Deposit")}
+              />
               <AssetsButton
                 text="Withdraw"
-                onClick={() => setIsWithdrawl(true)}
+                onClick={() => handleAction("Withdraw")}
               />
               <AssetsButton
                 text="Transfer"
-                onClick={() => setIsTransfer(true)}
+                onClick={() => handleAction("Transfer")}
               />
             </div>
           </div>
@@ -246,8 +282,7 @@ function AurumBalance({ title }) {
 
 export default AurumBalance;
 
-  /* <h1 className="text-white text-center font-semibold text-2xl mt-3">Balance History</h1>
+/* <h1 className="text-white text-center font-semibold text-2xl mt-3">Balance History</h1>
             <div className='my-3'>
                 <AurumBalanceTable />
             </div> */
-
