@@ -1,6 +1,6 @@
 // const HOST = "http://65.21.125.16:5000"
-const environment = 'Testing';
-// const environment = 'Live';
+// const environment = 'Testing';
+const environment = 'Live';
 const config = {
   Testing: {
     HOST : "https://testingaurumnbackend-bb18831d7906.herokuapp.com",
