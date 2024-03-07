@@ -167,7 +167,7 @@ function AurumBalance({ title }) {
   };
   const kycStatus = () => {
     if (JSON.parse(localStorage.getItem("user"))) {
-      if (JSON.parse(localStorage.getItem("user"))?.estimatedBalance) {
+      if (JSON.parse(localStorage.getItem("user"))?.kycVerified) {
         var isKyc = JSON.parse(localStorage.getItem("user"))?.kycVerified;
 
         if (isKyc === "Rejected") {
@@ -190,6 +190,8 @@ function AurumBalance({ title }) {
           navigate("/KYC");
         }
       }
+    }else{
+      toast.warning("Login First")
     }
   };
 
