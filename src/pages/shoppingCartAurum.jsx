@@ -325,11 +325,11 @@ const AurumCart = () => {
                   onClick={submitOrderForAFS}
                   bgColor="#FEBA12"
                 />
-                {/* <AddToCart
+                <AddToCart
                   text={"Benefit Pay"}
                   onClick={submitOrderForBenefitPay}
                   bgColor="#FEBA12"
-                /> */}
+                />
 
                 {/* <AddToCart
                   text={" Click Here to Bank Transfer"}

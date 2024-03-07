@@ -9,7 +9,7 @@ function UploadIBAN({ kycDetails, setKycDetails }) {
     const handleIBANImage = (iBANURL) => {
         setKycDetails((prevState) => ({
             ...prevState,
-            iBAN: iBANURL,
+            IBANCertification: iBANURL,
         }));
     }
     // upload image

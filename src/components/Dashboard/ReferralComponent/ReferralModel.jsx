@@ -54,7 +54,7 @@ function ReferralModel({ visible, onClose }) {
                                 </h1>
                             </div>
                         </div>
-                        <div className="bg-[#1b1b1b] my-5 h-[25rem] md:h-[25rem] 2xl:h-[30rem] w-[90%] -mt-10 rounded-md overflow-y-scroll scrollbar-hide">
+                        <div className="bg-[#1b1b1b] my-5 h-[25rem] md:h-[25rem] 2xl:h-[30rem] w-[90%] -mt-10 rounded-md overflow-y-scroll">
                             <ol className="m-5 divide-y divide-gray-700 text-white font-mono">
                                 {accountRef?.map((item, index) => (
                                     <li key={index} className="py-1">
