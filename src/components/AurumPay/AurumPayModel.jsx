@@ -75,7 +75,7 @@ function AurumPayModel({ visible, onClose, submitOrderwithAurumPay, bill }) {
                 </ol>
               </h1>
               <div className="flex justify-between w-full gap-5 mt-5">
-                {currentBalance - currentBill > 0 ? (
+                {currentBalance - currentBill >= 0 ? (
                   <button
                     type="button"
                     className="w-full  font-semibold capitalize text-[#262626] bg-[#FEBA12]  rounded-lg text-sm px-5 py-2 text-center hover:scale-105 duration-300 "
