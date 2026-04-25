@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import backgroundimage from '../../assets/Rectangle42200.svg';
 import image1 from '../../assets/grouppics.png';

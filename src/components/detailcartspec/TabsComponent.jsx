@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 const TabsComponent = ({ description, details }) => {
   const { title, descriptionContent } = description || {};
-  const { material, color, weight } = details || {};
+  const { material, color } = details || {};
   const [activeTab, setActiveTab] = useState('profile'); // Set 'profile' as the initial active tab
 
   const handleTabClick = (tabName) => {

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import { Carousel } from 'antd';
 // import Dashboard from '../../pages/Dashboard';

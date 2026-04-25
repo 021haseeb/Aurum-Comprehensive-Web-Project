@@ -12,13 +12,11 @@ import { reset } from "../../../features/account/accountSlice";
 import Spinner from "../../Spinner";
 import { getCurrentUserDetails } from "../../../features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
-// import Profile from "../../../assets/Profile.png";
 import {
   fetchOrders,
   checkPaymentStatus,
 } from "../../../features/order/orderSlice";
 import { useParams } from "react-router-dom";
-// import AurumBalanceTable from "./AurumBalanceTable";
 
 const currencies = [
   "BHD",
@@ -43,7 +41,7 @@ function AurumBalance({ title }) {
   const [estimatedBalance, setEstimatedBalance] = useState(0);
   const [selectedCurrency, setSelectedCurrency] = useState("BHD");
   const [conversionRates, setConversionRates] = useState({});
-  const [originalBalance, setOriginalBalance] = useState(0); // New state for original balance
+  const [originalBalance, setOriginalBalance] = useState(0);
 
   const { orderId } = useParams();
   const [seletedOrer, setSelectedOrder] = useState(null);
@@ -57,10 +55,10 @@ function AurumBalance({ title }) {
   const handleOnWithdrawlClose = () => setIsWithdrawl(false);
   const handleOnTransferClose = () => setIsTransfer(false);
 
-  // currency functionality start
   useEffect(() => {
     dispatch(getCurrentUserDetails());
-  });
+  }, [dispatch]);
+
   useEffect(() => {
     if (JSON.parse(localStorage.getItem("user"))) {
       if (JSON.parse(localStorage.getItem("user"))?.estimatedBalance) {
@@ -68,7 +66,7 @@ function AurumBalance({ title }) {
           localStorage.getItem("user")
         )?.estimatedBalance;
         setEstimatedBalance(balance);
-        setOriginalBalance(balance); // Set original balance here
+        setOriginalBalance(balance);
       }
     }
   }, [isLoading]);
@@ -80,44 +78,38 @@ function AurumBalance({ title }) {
     }
 
     if (isSuccess) {
-      // Add !isLoading check
       toast.success(account);
       dispatch(reset());
     }
   }, [account, dispatch, isError, isLoading, isSuccess, message]);
-  // Fetch conversion rates when the component mounts
+
   useEffect(() => {
-    fetch("https://api.exchangerate-api.com/v4/latest/BHD") // Replace with your API
+    fetch("https://api.exchangerate-api.com/v4/latest/BHD")
       .then((response) => response.json())
       .then((data) => setConversionRates(data.rates));
-    // dispatch(getCurrentUserDetails());
   }, []);
 
-  // Convert the balance when the selected currency changes
   useEffect(() => {
     if (conversionRates[selectedCurrency]) {
       let newBalance = originalBalance * conversionRates[selectedCurrency];
-      // Check if the balance has a decimal part
       if (newBalance % 1 !== 0) {
-        newBalance = newBalance.toFixed(5); // Round to 5 decimal places
+        newBalance = newBalance.toFixed(5);
       }
       setEstimatedBalance(newBalance);
     }
   }, [conversionRates, originalBalance, selectedCurrency]);
-  // currency functionality end
 
-  // // Table functionality start
   useEffect(() => {
-    var currentUser = JSON.parse(localStorage.getItem("user"))?._id;
+    const currentUser = JSON.parse(localStorage.getItem("user"))?._id;
     if (orderId && currentUser && seletedOrer === null) {
-      var filter = {
+      const filter = {
         OrderId: orderId,
         userId: currentUser,
       };
       dispatch(checkPaymentStatus(filter));
     }
     if (currentUser && seletedOrer === null) {
-      var currentUserId = {
+      const currentUserId = {
         userId: currentUser,
       };
       dispatch(fetchOrders(currentUserId));
@@ -135,8 +127,6 @@ function AurumBalance({ title }) {
     if (isError) {
       toast.error(message);
     }
-    if (isLoading) {
-    }
   }, [seletedOrer, orders, isLoading, isError, isSuccess, message, dispatch]);
 
   const handleAction = (action) => {
@@ -146,33 +136,29 @@ function AurumBalance({ title }) {
         if (!kycStatus()) {
           setIsWithdrawl(true);
         }
-
         break;
       case "Deposit":
         if (!kycStatus()) {
           setIsDeposit(true);
         }
-
         break;
       case "Transfer":
         if (!kycStatus()) {
           setIsTransfer(true);
         }
-
         break;
       default:
-        // response = 'Issuer is inoperative';
         break;
     }
   };
+
   const kycStatus = () => {
     if (JSON.parse(localStorage.getItem("user"))) {
       if (JSON.parse(localStorage.getItem("user"))?.kycVerified) {
-        var isKyc = JSON.parse(localStorage.getItem("user"))?.kycVerified;
+        const isKyc = JSON.parse(localStorage.getItem("user"))?.kycVerified;
 
         if (isKyc === "Rejected") {
           toast.error("Your KYC Is Rejected ");
-          // navigate("/")
           return true;
         }
         if (isKyc === "Pending") {
@@ -181,26 +167,23 @@ function AurumBalance({ title }) {
         }
         if (isKyc === "in Review") {
           toast.warning("Your KYC is Under Review. ");
-          // navigate("/")
           return true;
         }
       } else {
-        if (!isKyc) {
-          toast.warning("Add Your KYC.");
-          navigate("/KYC");
-        }
+        toast.warning("Add Your KYC.");
+        navigate("/KYC");
       }
-    }else{
+    } else {
       toast.warning("Login First")
     }
   };
 
   return (
     <DefaultLayout>
-      <div className="flex flex-col md:flex md:flex-row  items-center justify-between md:gap-10 gap-5 text-white">
+      <div className="flex flex-col md:flex md:flex-row items-center justify-between md:gap-10 gap-5 text-white">
         <div className="rounded-xl bg-[#272727] py-6 px-7.5 shadow-default w-full px-5">
           <div className="w-full flex flex-col md:flex md:flex-row justify-between gap-5 items-start">
-            <div className="flex flex-col justify-start gap-2 ">
+            <div className="flex flex-col justify-start gap-2">
               <span className="flex items-center gap-4">
                 <h1 className="text-xl md:text-2xl font-semibold">
                   Aurum Balance
@@ -228,7 +211,7 @@ function AurumBalance({ title }) {
                 </h1>
                 <div className="cursor-pointer text-yellow-500">
                   <IoIosArrowDown
-                    className="w-4 h-4 "
+                    className="w-4 h-4"
                     onClick={() => setIsArrow(!isArrow)}
                   />
                   {isArrow && (
@@ -257,7 +240,7 @@ function AurumBalance({ title }) {
                 {isEyeOpen === false ? `${estimatedBalance} ` : "****"}
               </h1>
             </div>
-            <div className=" flex justify-between items-center gap-5 ">
+            <div className="flex justify-between items-center gap-5">
               <AssetsButton
                 text="Deposit"
                 onClick={() => handleAction("Deposit")}
@@ -284,7 +267,3 @@ function AurumBalance({ title }) {
 
 export default AurumBalance;
 
-/* <h1 className="text-white text-center font-semibold text-2xl mt-3">Balance History</h1>
-            <div className='my-3'>
-                <AurumBalanceTable />
-            </div> */

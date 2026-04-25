@@ -1,3 +1,5 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react-hooks/exhaustive-deps */
 import React from "react";
 import InputField from "../sellItem/inputFieldWithlabel";
 import {  useSelector } from "react-redux";

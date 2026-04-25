@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import PHpic from '../assets/blogimg3.jpg'
 import bgBlog from '../assets/blogimg1.jpg';

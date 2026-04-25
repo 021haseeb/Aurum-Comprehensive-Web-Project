@@ -8,7 +8,6 @@ import { Link } from 'react-router-dom';
 import DLA from '../components/DLA';
 import GetInTouch from '../components/getInTouch/GetInTouch';
 import Affiliates from '../components/affiliates/Affiliates';
-import Pagination from '../components/Pagination';
 
 export const LeftDLA = () => {
     return (

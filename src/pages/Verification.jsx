@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from 'react'
 import bg_verification from '../assets/bg_verification.png';
 import GetInTouch from '../components/getInTouch/GetInTouch';

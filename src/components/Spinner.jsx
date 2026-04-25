@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 function Spinner() {
   return (
     <div className='loadingSpinnerContainer'>

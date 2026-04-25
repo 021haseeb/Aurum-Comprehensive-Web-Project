@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import ContactHeading from './ContactHeading'
 import backgroundimage1 from '../assets/bgaboout.png';

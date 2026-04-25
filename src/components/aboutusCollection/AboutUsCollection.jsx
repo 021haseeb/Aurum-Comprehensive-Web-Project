@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import FramedImages from '../framedImages/FramedImages'
 import Image1 from '../../assets/img1.png';

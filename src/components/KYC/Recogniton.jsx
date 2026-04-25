@@ -1,6 +1,5 @@
 import React from 'react'
 import HeadingDesc from './KycComponents/HeadingDesc'
-import BarWithButton from './KycComponents/BarWithButton'
 import RecognitionImageOrText from './KycComponents/RecognitionImageOrText'
 import Face1 from '../../assets/Face1.svg'
 import Face2 from '../../assets/Face2.svg'
@@ -11,9 +10,9 @@ function Recogniton() {
     return (
         <section className="">
             <div className="flex justify-center items-center">
-                <div className="rounded-lg  md:w-[550px] ">
+                <div className="rounded-lg md:w-[550px]">
                     <div className="px-5 py-2">
-                        <div className=''>
+                        <div>
                             <HeadingDesc
                                 heading="Facial Recognition"
                                 desc="We will now confirm your identity. Face the camera and fellow the 
@@ -29,16 +28,15 @@ function Recogniton() {
                                     <RecognitionImageOrText img={Face4} text="Use enough lighting" />
                                 </div>
                                 <p className='text-end mt-5'>
-                                    <a href='#' className="text-sm  text-yellow-500  ">I have completed this on my phone</a>
+                                    <button className="text-sm text-yellow-500 bg-transparent border-none cursor-pointer">I have completed this on my phone</button>
                                 </p>
 
                             </div>
-                            {/* <BarWithButton /> */}
                         </div>
                     </div>
                 </div>
             </div>
-        </section >
+        </section>
     )
 }
 

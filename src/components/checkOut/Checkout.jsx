@@ -1,5 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { placeOrder } from "../../features/order/orderSlice";
 import { toast } from "react-toastify";
@@ -22,33 +21,26 @@ const Checkout = () => {
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
-  const [form] = useForm(); // Create form instance for payment information
+  const [form] = useForm();
 
-  React.useEffect(() => {
-    ;
+  useEffect(() => {
     if (isSuccess) {
       toast.success("Order placed successfully!");
-
-      // Reset cart and remove localStorage items
       dispatch(resetCart());
-
-      // Redirect or perform other actions
       navigate("/orderConfirmation", { state: orders[0] });
       dispatch(resetOrders());
     }
-  }, [isSuccess]);
+  }, [isSuccess, dispatch, navigate, orders]);
 
   const { totalQuantity, totalPrice, items } = useSelector(
     (state) => state.cart
   );
   const { isLogin } = useSelector((state) => state.auth);
 
-
-
   const handlePlaceOrder = async (value) => {
     if (isLogin) {
       const { address, city, name, postalCode, cardHolderName } = value;
-      let shippingInfo = {
+      const shippingInfo = {
         address,
         city,
         name,
@@ -70,8 +62,8 @@ const Checkout = () => {
               "Content-Type": "application/json",
             },
             body: JSON.stringify({
-              amount: totalPrice * 100, // Stripe uses cents
-              currency: "usd", // Change to your desired currency
+              amount: totalPrice * 100,
+              currency: "usd",
             }),
           }
         );
@@ -79,7 +71,6 @@ const Checkout = () => {
         const data = await response.json();
         if (data.error) {
           setLoading(false);
-
           console.error("Error creating payment intent:", data.error);
           toast.error("please fill the required field");
         } else {
@@ -91,13 +82,12 @@ const Checkout = () => {
           console.log(result);
           if (result.error) {
             setLoading(false);
-
             console.error(`catch error from stripe : ${result.error.message}`);
             return toast.error(result.error.message);
           } else {
             const { id, status } = result.paymentIntent;
-            let array = [];
-            items?.map((item) =>
+            const array = [];
+            items?.forEach((item) =>
               array.push({
                 productId: item._id,
                 name: item.name,
@@ -109,7 +99,7 @@ const Checkout = () => {
               })
             );
 
-            array.length > 0 &&
+            if (array.length > 0) {
               dispatch(
                 placeOrder({
                   items: array,
@@ -123,12 +113,12 @@ const Checkout = () => {
                   payment_Id: id,
                 })
               );
+            }
             setLoading(false);
           }
         }
       } catch (error) {
         setLoading(false);
-
         console.error("Error during payment:", error);
       }
     } else {
@@ -219,7 +209,7 @@ const Checkout = () => {
           </div>
 
           <hr className="my-4" />
-          <div className="flex justify-between ">
+          <div className="flex justify-between">
             <span className="font-semibold">Total Price</span>
             <span className="font-semibold">${totalPrice.toFixed(2)}</span>
           </div>
@@ -235,8 +225,8 @@ const Checkout = () => {
         onFinish={handlePlaceOrder}
         onFinishFailed={onFinishFailed}
       >
-        <div className="flex  gap-5 pb-10">
-          <div className="bg-white border rounded-lg shadow-md p-4 md:p-6 w-full md:w-[50%] mt-4 md:mt-0 ">
+        <div className="flex gap-5 pb-10">
+          <div className="bg-white border rounded-lg shadow-md p-4 md:p-6 w-full md:w-[50%] mt-4 md:mt-0">
             <h2 className="font-semibold pb-5">Shipping Information</h2>
 
             <Form.Item
@@ -272,7 +262,7 @@ const Checkout = () => {
               <Input placeholder="Enter Postal Code" />
             </Form.Item>
           </div>
-          <div className="bg-white border rounded-lg shadow-md p-4 md:p-6 w-full md:w-[50%] mt-4 md:mt-0 ">
+          <div className="bg-white border rounded-lg shadow-md p-4 md:p-6 w-full md:w-[50%] mt-4 md:mt-0">
             <h2 className="font-semibold pb-5">Payment Information</h2>
             <Form.Item
               label="Card Number"
@@ -304,7 +294,7 @@ const Checkout = () => {
           <Button
             htmlType="submit"
             loading={loading}
-            className="bg-blue-500 text-white  px-2 rounded-lg h-10 w-[15%]"
+            className="bg-blue-500 text-white px-2 rounded-lg h-10 w-[15%]"
           >
             Place Order
           </Button>
@@ -315,3 +305,4 @@ const Checkout = () => {
 };
 
 export default Checkout;
+

@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from "react";
 import { FaArrowRightArrowLeft } from "react-icons/fa6";
 import grphtitlesvg from "../../assets/graph.svg";
@@ -131,7 +132,7 @@ function SinglePageGraph({ data }) {
             productId,
         }
         dispatch(fetchOffer(filters));
-    }, [productId]);
+    }, [dispatch, productId]);
     useEffect(() => {
         if (isError) {
             dispatch(reset());

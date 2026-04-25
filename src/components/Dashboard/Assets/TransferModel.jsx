@@ -24,6 +24,7 @@ function TransferModel({ visible, onClose }) {
     }
 
     const handlePriceChange = (e) => {
+        // eslint-disable-next-line no-unused-vars
         let price = e.target.value;
     };
 

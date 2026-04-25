@@ -1,5 +1,4 @@
 import React from 'react'
-import orderImg from '../../assets/orderImg.png';
 import { GrClose } from "react-icons/gr";
 
 function OrderCart({ data , removeItem}) {

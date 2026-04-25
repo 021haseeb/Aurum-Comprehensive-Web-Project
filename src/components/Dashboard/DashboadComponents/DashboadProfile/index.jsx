@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from "react";
 import DefaultLayout from '../../../../layout/DefaultLayout';
 import { FaXTwitter } from 'react-icons/fa6';

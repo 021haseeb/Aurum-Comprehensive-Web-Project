@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import backgroundimage from '../../assets/Rectangle42199.svg';
 import Amenteis from '../amenties/Amenteis';

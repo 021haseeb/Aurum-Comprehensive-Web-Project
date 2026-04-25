@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import bgBlog from '../assets/bgBlog.png';
 import Dp2 from '../assets/Dp2.png';

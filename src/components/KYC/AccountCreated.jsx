@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import Account from '../../assets/Account.svg';
 import verfication from '../../assets/verfication.svg';

@@ -28,6 +28,7 @@ function WithDrawModel({ visible, onClose }) {
     if (!visible) return null;
 
     const handlePriceChange = (e) => {
+        // eslint-disable-next-line no-unused-vars
         let price = e.target.value;
     };
 

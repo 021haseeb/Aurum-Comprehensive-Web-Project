@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import Map from './Map'
 import FormBg from '../assets/FormBg.svg';

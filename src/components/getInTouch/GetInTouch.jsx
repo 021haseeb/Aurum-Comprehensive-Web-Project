@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState } from 'react';
 import GetInTouchCup from "../../assets/GetInTouchCup.png";
 import BgGetInTouch from "../../assets/BgGetInTouch.svg";

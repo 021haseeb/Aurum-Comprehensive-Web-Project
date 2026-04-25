@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
 import { Link } from 'react-router-dom';

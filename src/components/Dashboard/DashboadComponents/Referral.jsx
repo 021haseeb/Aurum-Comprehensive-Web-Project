@@ -33,14 +33,14 @@ function Referral() {
 
   useEffect(() => {
     setLogedUser(JSON.parse(localStorage.getItem('user')))
-    var currentUser = JSON.parse(localStorage.getItem('user'))?._id
+    const currentUser = JSON.parse(localStorage.getItem('user'))?._id
     if (currentUser && !users.length) {
-      var filter = {
+      const filter = {
         userId: currentUser
       }
       dispatch(getReferrals(filter));
     }
-  }, [])
+  }, [dispatch, users.length])
   return (
     <div className="flex flex-col  justify-center items-center gap-10 ">
       <div className={` w-full flex justify-center items-center 
@@ -110,3 +110,4 @@ function Referral() {
 }
 
 export default Referral;
+

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { getCurrentUserDetails, logout, reset } from "../../features/auth/authSlice";
 import { toast } from "react-toastify";
@@ -17,7 +16,6 @@ function ProfileDropdown2({ login }) {
 
     }, [])
     const dispatch = useDispatch();
-    const navigate = useNavigate();
     const logOut = () => {
         dispatch(logout());
         dispatch(reset());

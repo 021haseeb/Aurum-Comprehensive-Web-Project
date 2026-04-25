@@ -36,26 +36,15 @@ const Banner = () => {
   const [currentBanner, setCurrentBanner] = useState(null);
   const [createModalVisible, setCreateModalVisible] = useState(false);
   const [imageUrl, setImageUrl] = useState("");
-  const [variationArray, setVariationArray] = useState([]);
-  const [inventory, setInventory] = useState(0);
   const [fileList, setFileList] = useState([]);
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewImage, setPreviewImage] = useState("");
   const [previewTitle, setPreviewTitle] = useState("");
+
   useEffect(() => {
     dispatch(fetchAllBanners());
   }, [dispatch]);
 
-  console.log(banners);
-  
-
-  useEffect(() => {
-    const totalQuantity = variationArray.reduce((accumulator, item) => {
-      return accumulator + item.quantity;
-    }, 0);
-
-    setInventory(totalQuantity);
-  }, [variationArray]);
   useEffect(() => {
     form.setFieldsValue(currentBanner);
   }, [currentBanner, form]);
@@ -70,6 +59,7 @@ const Banner = () => {
       setImageUrl(response.data.imgeUrl);
     }
   };
+
   const getBase64 = (file) =>
     new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -93,8 +83,8 @@ const Banner = () => {
 
   const handleUpdateModalOpen = async (banner) => {
     setCurrentBanner(banner);
-    setImageUrl(""); // Reset the imageUrl
-    setFileList([]); // Reset the fileList
+    setImageUrl("");
+    setFileList([]);
     setUpdateModalVisible(true);
   };
 
@@ -102,6 +92,7 @@ const Banner = () => {
     setCurrentBanner(null);
     setUpdateModalVisible(false);
   };
+
   const handleCreateModalOpen = () => {
     setCreateModalVisible(true);
   };
@@ -109,12 +100,11 @@ const Banner = () => {
   const handleCreateModalClose = () => {
     createForm.resetFields();
     setCreateModalVisible(false);
-    setVariationArray([]);
     setFileList([]);
   };
 
   const handleUpdate = (updatedData) => {
-    let check = {
+    const check = {
       ...updatedData,
       id: currentBanner._id,
       bannerImg: imageUrl,
@@ -123,6 +113,7 @@ const Banner = () => {
     dispatch(updateBanner(check));
     handleUpdateModalClose();
   };
+
   const handleDelete = (bannerId) => {
     Modal.confirm({
       title: "Confirm Delete",
@@ -134,7 +125,7 @@ const Banner = () => {
   };
 
   const handleCreate = (newData) => {
-    let check = {
+    const check = {
       ...newData,
       bannerImg: imageUrl,
     };
@@ -184,7 +175,7 @@ const Banner = () => {
   ];
 
   return (
-    <div className="container mx-auto mt-8 ">
+    <div className="container mx-auto mt-8">
       <h1 className="text-2xl font-bold mb-4">Banner List</h1>
       <Button className="flex justify-end" onClick={handleCreateModalOpen}>
         Create Banner
@@ -196,7 +187,6 @@ const Banner = () => {
         rowKey="_id"
         scroll={{ x: 600 }}
       />
-      {/* ==================Update Banner============== */}
       <Modal
         title="Update Product"
         open={updateModalVisible}
@@ -242,8 +232,6 @@ const Banner = () => {
           </Form.Item>
         </Form>
       </Modal>
-
-      {/* ==================Create Banner============== */}
 
       <Modal
         title="Create Banner"
@@ -291,10 +279,8 @@ const Banner = () => {
                 onCancel={handleCancel}
               >
                 <img
-                  alt="example"
-                  style={{
-                    width: "100%",
-                  }}
+                  alt="Preview"
+                  style={{ width: "100%" }}
                   src={previewImage}
                 />
               </Modal>
@@ -319,3 +305,4 @@ const Banner = () => {
 };
 
 export default Banner;
+

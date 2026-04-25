@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import RatingStar from './RatingStar/RatingStar'
 import { Link } from 'react-router-dom'

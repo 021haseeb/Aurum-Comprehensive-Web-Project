@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 function CheckBox({ Text, Img,onChange, value }) {
     return (

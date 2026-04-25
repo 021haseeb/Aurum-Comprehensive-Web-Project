@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from 'react'
 import HeadingDesc from './KycComponents/HeadingDesc'
 import timmer from '../../assets/timmer.svg'

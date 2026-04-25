@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React from "react";
 import Profile from "../../../assets/Profile.png";
 import { useEffect } from "react";

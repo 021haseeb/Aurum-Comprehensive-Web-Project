@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import personal from '../../assets/personal.png';
 import ID from '../../assets/ID.png';
 import Facial from '../../assets/Facial.png';

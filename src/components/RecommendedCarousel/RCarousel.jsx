@@ -7,6 +7,7 @@ import { getWishlistIdsFromLocalStorage } from "../../utils/localStorageUtils";
 import WishList from "../wishlist/WishList";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchRecommendedProducts } from "../../features/product/productSlice";
+
 export default function RCarousel({ selectedProduct }) {
   const dispatch = useDispatch();
   const [isWishlist, SetIsWishlist] = useState(false);
@@ -16,18 +17,19 @@ export default function RCarousel({ selectedProduct }) {
     getWishlistIdsFromLocalStorage()
   );
   const { products } = useSelector((state) => state.products);
+
   useEffect(() => {
-    var data = getWishlistIdsFromLocalStorage();
-    var pIds = [];
-    data.map((item) => {
+    const data = getWishlistIdsFromLocalStorage();
+    const pIds = [];
+    data.forEach((item) => {
       pIds.push(item._id);
     });
     SetWishlistids(pIds);
     setWishlistDetails(getWishlistIdsFromLocalStorage());
   }, [isWishlist]);
+
   useEffect(() => {
-   
-    var seletedItem = {
+    const seletedItem = {
       productId: selectedProduct,
     };
     dispatch(fetchRecommendedProducts(seletedItem));
@@ -37,10 +39,8 @@ export default function RCarousel({ selectedProduct }) {
     setRecommendedCardData(products?.recommended ?? []);
   }, [products]);
 
-  var wishList = getWishlistIdsFromLocalStorage();
   const responsive = {
     superLargeDesktop: {
-      // the naming can be any, depends on you.
       breakpoint: { max: 4000, min: 3000 },
       items: 5,
     },
@@ -57,9 +57,9 @@ export default function RCarousel({ selectedProduct }) {
       items: 1,
     },
   };
-  //
+
   return (
-    <div className=" lg:w-full  xl:mx-auto flex-col items-center justify-center my-16 overflow-x-hidden ">
+    <div className="lg:w-full xl:mx-auto flex-col items-center justify-center my-16 overflow-x-hidden">
       <div className="mb-9 flex justify-center">
         <h1 className="md:text-start text-2xl lg:text-4xl font-semibold w-[310px] md:w-full text-white">
           Recommended
@@ -72,19 +72,6 @@ export default function RCarousel({ selectedProduct }) {
       >
         {recommendedCardData.map((card, index) => (
           <div className="lg:px-2 2xl:p-1 flex justify-center" key={index}>
-            {/* <CardPlayerPrice
-              Status="Available"
-              key={index}
-              PlayerImg={item.PlayerImg}
-              Heading={item.Heading}
-              price={item.price}
-              PricetextColor="#FEBA12"
-              label="50% off"
-              cardBgColor="#1E1E1E"
-              starColor={wishList.includes(item._id) ? "FaStar" : "GoStar"}
-              ProductId={item._id}
-            /> */}
-
             <CardPlayerPrice
               key={card._id}
               Status={card.soldItem === "yes" ? "Sold" : "Available"}
@@ -111,3 +98,4 @@ export default function RCarousel({ selectedProduct }) {
     </div>
   );
 }
+
